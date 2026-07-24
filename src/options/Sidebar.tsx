@@ -1,7 +1,7 @@
 import { ChevronRight, Database, Download, Plus, Search, Settings, ShieldCheck, Trash2, Upload } from "lucide-react";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import { searchPrompts } from "../shared/search/fuzzySearch";
-import { Badge, Button, Card, Field, Select, TextInput } from "./ui";
+import { Button, Card, Field, Select, TextInput, cx } from "./ui";
 
 export function Sidebar({
   prompts,
@@ -40,7 +40,7 @@ export function Sidebar({
     <aside className="pd-sidebar border-r border-[var(--pd-border)] bg-[var(--pd-surface)]">
       <div className="border-b border-[var(--pd-border)] px-5 py-5">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[var(--pd-primary)] shadow-sm">
+          <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[var(--pd-accent)] to-[var(--pd-accent-hover)] shadow-[var(--pd-shadow-sm)]">
             <img src="/logo.png" alt="" className="h-full w-full object-cover" />
           </div>
           <div>
@@ -63,22 +63,30 @@ export function Sidebar({
       <div className="pd-sidebar-prompts px-3 py-3">
         <div className="mb-2 flex items-center justify-between px-2">
           <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--pd-text-muted)]">Prompts</span>
-          <span className="text-xs text-[var(--pd-text-muted)]">{prompts.length}</span>
+          <span className="text-xs tabular-nums text-[var(--pd-text-muted)]">{prompts.length}</span>
         </div>
         <div className="space-y-1">
-          {results.map((result) => (
-            <button
-              className="group w-full rounded-xl px-3 py-2.5 text-left text-[var(--pd-text)] transition hover:bg-[var(--pd-bg-subtle)] focus:outline-none focus:ring-2 focus:ring-blue-500"
-              key={result.prompt.id}
-              onClick={() => onSelect(result.prompt.id)}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <strong className="truncate text-sm font-medium">{result.prompt.title}</strong>
-                <ChevronRight className="shrink-0 text-[var(--pd-text-muted)]" size={14} />
-              </div>
-              <div className="mt-1 truncate text-xs text-[var(--pd-text-muted)]">{result.prompt.command}</div>
-            </button>
-          ))}
+          {results.map((result) => {
+            const isActive = result.prompt.id === selected?.id;
+            return (
+              <button
+                className={cx(
+                  "group relative w-full rounded-xl py-2.5 pl-4 pr-3 text-left transition focus:outline-none focus:ring-2 focus:ring-[var(--pd-accent)]",
+                  isActive ? "bg-[var(--pd-accent-subtle)] text-[var(--pd-text)]" : "text-[var(--pd-text)] hover:bg-[var(--pd-bg-subtle)]"
+                )}
+                key={result.prompt.id}
+                onClick={() => onSelect(result.prompt.id)}
+                aria-current={isActive}
+              >
+                {isActive ? <span className="absolute inset-y-2 left-1 w-1 rounded-full bg-[var(--pd-accent)]" aria-hidden /> : null}
+                <div className="flex items-center justify-between gap-3">
+                  <strong className={cx("truncate text-sm", isActive ? "font-semibold text-[var(--pd-accent)]" : "font-medium")}>{result.prompt.title}</strong>
+                  <ChevronRight className={cx("shrink-0 transition group-hover:translate-x-0.5", isActive ? "text-[var(--pd-accent)]" : "text-[var(--pd-text-muted)]")} size={14} />
+                </div>
+                <div className="mt-1 truncate text-xs text-[var(--pd-text-muted)]">{result.prompt.command}</div>
+              </button>
+            );
+          })}
           {results.length === 0 ? <div className="rounded-xl border border-dashed border-[var(--pd-border)] p-4 text-sm text-[var(--pd-text-muted)]">No prompts match your search.</div> : null}
         </div>
       </div>

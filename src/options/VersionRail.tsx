@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FileDiff, History, RotateCcw, Trash2 } from "lucide-react";
 import type { Prompt } from "../shared/models/prompt";
 import { deleteVersion, diffLines, restoreVersionAsLatest, setDefaultVersion } from "../shared/versioning/versionService";
-import { Badge, Button, Card, Select } from "./ui";
+import { Badge, Button, Card, Select, cx } from "./ui";
 
 export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraftChange(prompt: Prompt): void }) {
   const [leftVersion, setLeftVersion] = useState(prompt.versions[0]?.id || "v1");
@@ -39,7 +39,16 @@ export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraft
         </div>
         <div className="max-h-[380px] space-y-2 overflow-y-auto pr-1" role="list" aria-label="Saved prompt versions">
           {prompt.versions.map((version) => (
-            <div className="rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] p-3" key={version.id} role="listitem">
+            <div
+              className={cx(
+                "rounded-xl border bg-[var(--pd-surface-elevated)] p-3 shadow-[var(--pd-shadow-xs)] transition",
+                version.id === prompt.defaultVersionId
+                  ? "border-[color-mix(in_srgb,var(--pd-accent)_45%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--pd-accent)_15%,transparent)]"
+                  : "border-[var(--pd-border)]"
+              )}
+              key={version.id}
+              role="listitem"
+            >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <strong className="text-sm text-[var(--pd-text)]">{version.id}</strong>
@@ -94,9 +103,26 @@ export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraft
             ))}
           </Select>
         </div>
-        <pre className="mt-3 max-h-[360px] overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs leading-5 text-slate-100" role="region" aria-label="Version diff">
-          {diff.map((line) => `${line.type === "add" ? "+ " : line.type === "remove" ? "- " : "  "}${line.text}`).join("\n")}
-        </pre>
+        <div className="mt-3 max-h-[360px] overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-xs leading-5" role="region" aria-label="Version diff">
+          {diff.length === 0 ? (
+            <p className="px-1.5 text-slate-500">No differences between these versions.</p>
+          ) : (
+            diff.map((line, index) => (
+              <div
+                key={index}
+                className={cx(
+                  "whitespace-pre-wrap rounded px-1.5",
+                  line.type === "add" && "bg-emerald-500/10 text-emerald-300",
+                  line.type === "remove" && "bg-red-500/10 text-red-300",
+                  line.type === "same" && "text-slate-400"
+                )}
+              >
+                {line.type === "add" ? "+ " : line.type === "remove" ? "- " : "  "}
+                {line.text}
+              </div>
+            ))
+          )}
+        </div>
       </Card>
     </div>
   );

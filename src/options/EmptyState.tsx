@@ -4,13 +4,16 @@ import { Button, Card } from "./ui";
 export function EmptyState({ onCreate }: { onCreate(): void }) {
   return (
     <main className="grid h-full place-items-center p-8">
-      <Card className="max-w-md p-8 text-center">
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[var(--pd-primary)] text-[var(--pd-primary-foreground)]">
-          <Sparkles size={20} />
+      <Card className="max-w-md p-8 text-center shadow-[var(--pd-shadow-md)]">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[var(--pd-accent)] to-[var(--pd-accent-hover)] text-[var(--pd-accent-foreground)] shadow-[var(--pd-shadow-sm)]">
+          <Sparkles size={22} />
         </div>
         <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[var(--pd-text)]">Create your first prompt</h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Save reusable prompts, trigger them with ;;, and keep everything local to this browser.</p>
-        <Button variant="primary" onClick={onCreate} className="mt-5">
+        <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">
+          Save reusable prompts, trigger them with{" "}
+          <code className="rounded-md bg-[var(--pd-bg-subtle)] px-1.5 py-0.5 font-mono text-xs text-[var(--pd-text)]">;;</code> in any text field, and keep everything local to this browser.
+        </p>
+        <Button variant="primary" onClick={onCreate} className="mt-6">
           <Plus size={15} /> New prompt
         </Button>
       </Card>
