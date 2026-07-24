@@ -101,3 +101,50 @@ describe("PromptEditor command field", () => {
     expect(container.textContent).toContain("Enter a command name after the /.");
   });
 });
+
+describe("PromptEditor aliases field", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  function setInputValue(input: HTMLInputElement, value: string) {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
+    setter.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  it("keeps a trailing comma while typing instead of erasing it on re-render", () => {
+    act(() => {
+      root.render(<PromptEditor prompt={prompt()} status="" onSave={async () => {}} onDelete={async () => {}} />);
+    });
+
+    const input = container.querySelector<HTMLInputElement>("[aria-label='Aliases']")!;
+
+    act(() => setInputValue(input, "/paper,"));
+    expect(input.value).toBe("/paper,");
+
+    act(() => setInputValue(input, "/paper,/read-paper"));
+    expect(input.value).toBe("/paper,/read-paper");
+  });
+
+  it("parses comma-separated aliases into a trimmed array as the user types", () => {
+    act(() => {
+      root.render(<PromptEditor prompt={prompt()} status="" onSave={async () => {}} onDelete={async () => {}} />);
+    });
+
+    const input = container.querySelector<HTMLInputElement>("[aria-label='Aliases']")!;
+    act(() => setInputValue(input, "/paper,/read-paper, /third"));
+
+    expect(input.value).toBe("/paper,/read-paper, /third");
+  });
+});

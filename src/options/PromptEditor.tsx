@@ -20,12 +20,14 @@ export function PromptEditor({
 }) {
   const [draft, setDraft] = useState(prompt);
   const [content, setContent] = useState(currentContent(prompt));
+  const [aliasesText, setAliasesText] = useState(prompt.aliases.join(", "));
   const [minorEdit, setMinorEdit] = useState(false);
   const [changelog, setChangelog] = useState("Saved edit");
 
   useEffect(() => {
     setDraft(prompt);
     setContent(currentContent(prompt));
+    setAliasesText(prompt.aliases.join(", "));
     setMinorEdit(false);
     setChangelog("Saved edit");
   }, [prompt]);
@@ -120,8 +122,16 @@ export function PromptEditor({
                 aria-label="Command"
               />
             </Field>
-            <Field label="Aliases" hint="Comma-separated shortcuts, for example /paper, /read-paper.">
-              <TextInput value={draft.aliases.join(", ")} onChange={(event) => setDraft({ ...draft, aliases: event.target.value.split(",").map((alias) => alias.trim()).filter(Boolean) })} />
+            <Field label="Aliases" hint="Comma-separated shortcuts, for example /paper,/read-paper.">
+              <TextInput
+                value={aliasesText}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setAliasesText(value);
+                  setDraft({ ...draft, aliases: value.split(",").map((alias) => alias.trim()).filter(Boolean) });
+                }}
+                aria-label="Aliases"
+              />
             </Field>
             <Field label="Tags">
               <TextInput value={draft.tags.join(", ")} onChange={(event) => setDraft({ ...draft, tags: event.target.value.split(",").map((tag) => tag.trim()).filter(Boolean) })} />
