@@ -1,3 +1,4 @@
+import { FileArchive, GitCompareArrows } from "lucide-react";
 import type { ImportMode, ImportPlan } from "../shared/backup";
 import { Badge, Button, Card, Field, SectionHeader, TextInput, cx } from "./ui";
 
@@ -45,7 +46,7 @@ export function ImportPreviewModal({
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-6 backdrop-blur-sm">
-      <div className="max-h-[88vh] w-full max-w-3xl overflow-auto rounded-3xl border border-[var(--pd-border)] bg-[var(--pd-surface)] shadow-2xl">
+      <div className="max-h-[88vh] w-full max-w-3xl overflow-auto rounded-3xl border border-[var(--pd-border)] bg-[var(--pd-surface)] shadow-[var(--pd-shadow-lg)]">
         <div className="border-b border-[var(--pd-border)] p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -61,7 +62,7 @@ export function ImportPreviewModal({
 
         <div className="grid gap-5 p-5 md:grid-cols-[1fr_1.2fr] md:p-6">
           <Card className="p-4">
-            <SectionHeader title="Backup file" description={fileName} />
+            <SectionHeader icon={<FileArchive size={16} />} title="Backup file" description={fileName} />
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between gap-4">
                 <dt className="text-[var(--pd-text-muted)]">Exported</dt>
@@ -87,7 +88,7 @@ export function ImportPreviewModal({
           </Card>
 
           <Card className="p-4">
-            <SectionHeader title="Import impact" description="Review what will be added, skipped, updated, or replaced before applying." />
+            <SectionHeader icon={<GitCompareArrows size={16} />} title="Import impact" description="Review what will be added, skipped, updated, or replaced before applying." />
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-[var(--pd-bg-subtle)] p-3">
                 <div className="text-2xl font-semibold text-[var(--pd-text)]">{plan.summary.newPromptCount}</div>
@@ -136,7 +137,9 @@ export function ImportPreviewModal({
                 key={strategy.mode}
                 className={cx(
                   "rounded-2xl border p-4 text-left transition",
-                  mode === strategy.mode ? "border-blue-500 bg-blue-50 ring-4 ring-blue-500/10 dark:bg-blue-950/30" : "border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] hover:bg-[var(--pd-surface-muted)]"
+                  mode === strategy.mode
+                    ? "border-[var(--pd-accent)] bg-[var(--pd-accent-subtle)] ring-4 ring-[color-mix(in_srgb,var(--pd-accent)_12%,transparent)]"
+                    : "border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] hover:bg-[var(--pd-surface-muted)]"
                 )}
                 onClick={() => onMode(strategy.mode)}
               >

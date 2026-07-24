@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Save, Trash2 } from "lucide-react";
+import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { limitPromptTitle, MAX_PROMPT_TITLE_LENGTH, nowIso } from "../shared/utils/id";
@@ -80,8 +80,8 @@ export function PromptEditor({
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex items-center gap-2">
             <Badge tone="green">Local-first</Badge>
-            <Badge>{draft.versions.length} versions</Badge>
-            <Badge>{draft.usageCount || 0} uses</Badge>
+            <Badge>{draft.versions.length} {draft.versions.length === 1 ? "version" : "versions"}</Badge>
+            <Badge>{draft.usageCount || 0} {draft.usageCount === 1 ? "use" : "uses"}</Badge>
           </div>
           <input
             className="w-full border-0 bg-transparent p-0 text-3xl font-semibold tracking-[-0.04em] text-[var(--pd-text)] outline-none placeholder:text-[var(--pd-text-subtle)] focus:ring-0"
@@ -92,9 +92,9 @@ export function PromptEditor({
           />
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--pd-text-muted)]">Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.</p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-3">
           <SaveState status={status} dirty={dirty} />
-          <Button variant="danger" onClick={() => onDelete(draft.id)}>
+          <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)}>
             <Trash2 size={15} /> Delete
           </Button>
           <Button variant="primary" onClick={save}>
@@ -105,7 +105,7 @@ export function PromptEditor({
 
       <div className="space-y-5">
         <Card className="p-5">
-          <SectionHeader title="Prompt details" description="Keep commands short and memorable. Aliases and tags improve autocomplete ranking." />
+          <SectionHeader icon={<SlidersHorizontal size={16} />} title="Prompt details" description="Keep commands short and memorable. Aliases and tags improve autocomplete ranking." />
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <Field label="Command" hint="Internal prompt command. The browser trigger remains configurable, default ;;.">
               <TextInput value={draft.command} onChange={(event) => setDraft({ ...draft, command: event.target.value })} />
@@ -124,22 +124,27 @@ export function PromptEditor({
 
         <Card className="overflow-hidden">
           <div className="border-b border-[var(--pd-border)] p-5">
-            <SectionHeader title="Prompt content" description="This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved." />
+            <SectionHeader icon={<FileText size={16} />} title="Prompt content" description="This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved." />
           </div>
-          <TextArea value={content} onChange={(event) => setContent(event.target.value)} className="h-[360px] rounded-none border-0 bg-[var(--pd-surface)] p-5 font-mono text-[13px] text-[var(--pd-text)] shadow-none focus:border-transparent focus:ring-0" />
-          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--pd-border)] bg-[var(--pd-surface-muted)] p-4">
+          <TextArea value={content} onChange={(event) => setContent(event.target.value)} className="h-[360px] rounded-none border-0 bg-[var(--pd-surface)] p-5 font-mono text-[13px] text-[var(--pd-text)] shadow-none focus:bg-[var(--pd-surface)] focus:border-transparent focus:ring-0" />
+          <div className="flex flex-wrap items-end gap-3 border-t border-[var(--pd-border)] bg-[var(--pd-surface-muted)] p-4">
             <Field label="Version note" className="min-w-[260px] flex-1">
               <TextInput value={changelog} onChange={(event) => setChangelog(event.target.value)} aria-label="Changelog" />
             </Field>
-            <label className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] px-3 py-2 text-sm text-[var(--pd-text)] shadow-sm">
-              <input className="h-4 w-4 rounded border-[var(--pd-border)] bg-[var(--pd-surface)] text-blue-600 focus:ring-blue-500" type="checkbox" checked={minorEdit} onChange={(event) => setMinorEdit(event.target.checked)} />
+            <label className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] px-3 text-sm text-[var(--pd-text)] shadow-[var(--pd-shadow-xs)]">
+              <input className="h-4 w-4 rounded border-[var(--pd-border)] bg-[var(--pd-surface)] text-[var(--pd-accent)] focus:ring-[var(--pd-accent)]" type="checkbox" checked={minorEdit} onChange={(event) => setMinorEdit(event.target.checked)} />
               Minor edit without version
             </label>
           </div>
         </Card>
 
         <Card className="p-5">
-          <SectionHeader title="Placeholders" description="Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text." action={<Badge tone="blue">{compiled.variables.length} detected</Badge>} />
+          <SectionHeader
+            icon={<Braces size={16} />}
+            title="Placeholders"
+            description="Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text."
+            action={<Badge tone="blue">{compiled.variables.length} detected</Badge>}
+          />
           <div className="mt-5 overflow-hidden rounded-xl border border-[var(--pd-border)]">
             {compiled.variables.length === 0 ? (
               <div className="p-4 text-sm text-[var(--pd-text-muted)]">No placeholders detected in this prompt.</div>
@@ -166,6 +171,7 @@ export function PromptEditor({
 
         <Card className="p-5">
           <SectionHeader
+            icon={<GitBranch size={16} />}
             title="Variants"
             description="Intentional alternatives such as short, latex, academic, or prod."
             action={
