@@ -4,7 +4,7 @@ import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { limitPromptTitle, MAX_PROMPT_TITLE_LENGTH, nowIso } from "../shared/utils/id";
 import { removeVariant, upsertVariant } from "../shared/versioning/variantService";
-import { Badge, Button, Card, Field, SaveState, SectionHeader, Select, TextArea, TextInput } from "./ui";
+import { Badge, Button, Card, CommandInput, Field, SaveState, SectionHeader, Select, TextArea, TextInput } from "./ui";
 import { currentContent } from "./promptUtils";
 
 export function PromptEditor({
@@ -31,6 +31,7 @@ export function PromptEditor({
   }, [prompt]);
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
+  const commandInvalid = draft.command.replace(/^\//, "").length === 0;
   const dirty =
     draft.title !== prompt.title ||
     draft.command !== prompt.command ||
@@ -97,7 +98,7 @@ export function PromptEditor({
           <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)}>
             <Trash2 size={15} /> Delete
           </Button>
-          <Button variant="primary" onClick={save}>
+          <Button variant="primary" onClick={save} disabled={commandInvalid} title={commandInvalid ? "Enter a command name after the / before saving." : undefined}>
             <Save size={15} /> Save
           </Button>
         </div>
@@ -107,8 +108,17 @@ export function PromptEditor({
         <Card className="p-5">
           <SectionHeader icon={<SlidersHorizontal size={16} />} title="Prompt details" description="Keep commands short and memorable. Aliases and tags improve autocomplete ranking." />
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <Field label="Command" hint="Internal prompt command. The browser trigger remains configurable, default ;;.">
-              <TextInput value={draft.command} onChange={(event) => setDraft({ ...draft, command: event.target.value })} />
+            <Field
+              label="Command"
+              hint="The leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;."
+              error={commandInvalid ? "Enter a command name after the /." : undefined}
+            >
+              <CommandInput
+                value={draft.command}
+                onChange={(command) => setDraft({ ...draft, command })}
+                invalid={commandInvalid}
+                aria-label="Command"
+              />
             </Field>
             <Field label="Aliases" hint="Comma-separated shortcuts, for example /paper, /read-paper.">
               <TextInput value={draft.aliases.join(", ")} onChange={(event) => setDraft({ ...draft, aliases: event.target.value.split(",").map((alias) => alias.trim()).filter(Boolean) })} />

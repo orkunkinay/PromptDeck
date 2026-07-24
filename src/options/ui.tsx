@@ -1,5 +1,6 @@
 import React from "react";
 import { AlertTriangle, Check } from "lucide-react";
+import { sanitizeCommandSlug } from "../shared/utils/id";
 
 export function cx(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
@@ -64,11 +65,13 @@ export function SectionHeader({
 export function Field({
   label,
   hint,
+  error,
   children,
   className
 }: {
   label: string;
   hint?: string;
+  error?: string;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -76,7 +79,13 @@ export function Field({
     <label className={cx("block", className)}>
       <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--pd-text-muted)]">{label}</span>
       <div className="mt-1.5">{children}</div>
-      {hint ? <span className="mt-1.5 block text-xs leading-5 text-[var(--pd-text-subtle)]">{hint}</span> : null}
+      {error ? (
+        <span className="mt-1.5 flex items-center gap-1 text-xs leading-5 text-[var(--pd-danger)]">
+          <AlertTriangle size={12} /> {error}
+        </span>
+      ) : hint ? (
+        <span className="mt-1.5 block text-xs leading-5 text-[var(--pd-text-subtle)]">{hint}</span>
+      ) : null}
     </label>
   );
 }
@@ -86,6 +95,47 @@ const controlClass =
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cx(controlClass, "h-10", props.className)} />;
+}
+
+/**
+ * A "/command" editor whose leading slash is a fixed, non-editable glyph rather than
+ * part of the text value — the user can only type the slug after it, and every
+ * keystroke is sanitized to the same grammar the in-page trigger parser accepts
+ * (see commandParser.ts COMMAND_BODY), so invalid commands can't be typed at all.
+ */
+export function CommandInput({
+  value,
+  onChange,
+  className,
+  invalid,
+  ...props
+}: Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange"> & {
+  value: string;
+  onChange(nextCommand: string): void;
+  invalid?: boolean;
+}) {
+  const slug = value.replace(/^\//, "");
+  return (
+    <div
+      className={cx(
+        "flex h-10 items-center gap-0.5 rounded-xl border bg-[var(--pd-surface-sunken)] pl-3 pr-1 text-sm text-[var(--pd-text)] outline-none transition focus-within:bg-[var(--pd-surface-elevated)] focus-within:ring-4",
+        invalid
+          ? "border-[var(--pd-danger)] focus-within:border-[var(--pd-danger)] focus-within:ring-[color-mix(in_srgb,var(--pd-danger)_25%,transparent)]"
+          : "border-[var(--pd-border)] focus-within:border-[var(--pd-accent)] focus-within:ring-[var(--pd-focus-ring)]",
+        className
+      )}
+    >
+      <span className="select-none font-mono text-[var(--pd-text-subtle)]" aria-hidden="true">
+        /
+      </span>
+      <input
+        {...props}
+        value={slug}
+        onChange={(event) => onChange(`/${sanitizeCommandSlug(event.target.value)}`)}
+        className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-sm text-[var(--pd-text)] outline-none focus:ring-0"
+      />
+    </div>
+  );
 }
 
 export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
