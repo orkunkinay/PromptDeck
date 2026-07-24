@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
-import { limitPromptTitle, MAX_PROMPT_TITLE_LENGTH, nowIso } from "../shared/utils/id";
+import { COMMAND_SLUG_PATTERN, limitPromptTitle, MAX_PROMPT_TITLE_LENGTH, nowIso } from "../shared/utils/id";
 import { removeVariant, upsertVariant } from "../shared/versioning/variantService";
 import { Badge, Button, Card, CommandInput, Field, SaveState, SectionHeader, Select, TextArea, TextInput } from "./ui";
 import { currentContent } from "./promptUtils";
@@ -34,6 +34,8 @@ export function PromptEditor({
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
   const commandInvalid = draft.command.replace(/^\//, "").length === 0;
+  const invalidAlias = draft.aliases.find((alias) => !COMMAND_SLUG_PATTERN.test(alias.replace(/^\//, "")));
+  const aliasesInvalid = invalidAlias !== undefined;
   const dirty =
     draft.title !== prompt.title ||
     draft.command !== prompt.command ||
@@ -100,7 +102,18 @@ export function PromptEditor({
           <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)}>
             <Trash2 size={15} /> Delete
           </Button>
-          <Button variant="primary" onClick={save} disabled={commandInvalid} title={commandInvalid ? "Enter a command name after the / before saving." : undefined}>
+          <Button
+            variant="primary"
+            onClick={save}
+            disabled={commandInvalid || aliasesInvalid}
+            title={
+              commandInvalid
+                ? "Enter a command name after the / before saving."
+                : aliasesInvalid
+                  ? `Fix the alias "${invalidAlias}" before saving.`
+                  : undefined
+            }
+          >
             <Save size={15} /> Save
           </Button>
         </div>
@@ -122,7 +135,11 @@ export function PromptEditor({
                 aria-label="Command"
               />
             </Field>
-            <Field label="Aliases" hint="Comma-separated shortcuts, for example /paper,/read-paper.">
+            <Field
+              label="Aliases"
+              hint="Comma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /."
+              error={aliasesInvalid ? `"${invalidAlias}" isn't a valid alias — use letters, numbers, hyphens, and underscores after the /.` : undefined}
+            >
               <TextInput
                 value={aliasesText}
                 onChange={(event) => {
@@ -131,6 +148,7 @@ export function PromptEditor({
                   setDraft({ ...draft, aliases: value.split(",").map((alias) => alias.trim()).filter(Boolean) });
                 }}
                 aria-label="Aliases"
+                aria-invalid={aliasesInvalid}
               />
             </Field>
             <Field label="Tags">

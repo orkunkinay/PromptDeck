@@ -147,4 +147,31 @@ describe("PromptEditor aliases field", () => {
 
     expect(input.value).toBe("/paper,/read-paper, /third");
   });
+
+  it("accepts aliases that follow the command slug grammar, with or without a leading /", () => {
+    act(() => {
+      root.render(<PromptEditor prompt={prompt()} status="" onSave={async () => {}} onDelete={async () => {}} />);
+    });
+
+    const input = container.querySelector<HTMLInputElement>("[aria-label='Aliases']")!;
+    act(() => setInputValue(input, "/chapter-summary, h5h5, h5h5h5"));
+
+    const saveButton = Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.includes("Save"))!;
+    expect(saveButton.disabled).toBe(false);
+    expect(input.getAttribute("aria-invalid")).toBe("false");
+  });
+
+  it("disables Save and shows an inline error when an alias doesn't match the slug grammar", () => {
+    act(() => {
+      root.render(<PromptEditor prompt={prompt()} status="" onSave={async () => {}} onDelete={async () => {}} />);
+    });
+
+    const input = container.querySelector<HTMLInputElement>("[aria-label='Aliases']")!;
+    act(() => setInputValue(input, "/paper, read paper!"));
+
+    const saveButton = Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.includes("Save"))!;
+    expect(saveButton.disabled).toBe(true);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(container.textContent).toContain(`"read paper!" isn't a valid alias`);
+  });
 });

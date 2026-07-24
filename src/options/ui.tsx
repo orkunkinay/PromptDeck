@@ -91,7 +91,7 @@ export function Field({
 }
 
 const controlClass =
-  "w-full rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-sunken)] px-3 text-sm text-[var(--pd-text)] outline-none transition placeholder:text-[var(--pd-text-subtle)] focus:border-[var(--pd-accent)] focus:bg-[var(--pd-surface-elevated)] focus:ring-4 focus:ring-[var(--pd-focus-ring)]";
+  "w-full rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-sunken)] px-3 text-sm text-[var(--pd-text)] outline-none transition placeholder:text-[var(--pd-text-subtle)] focus:border-[var(--pd-accent)] focus:bg-[var(--pd-surface-elevated)] focus:ring-4 focus:ring-[var(--pd-focus-ring)] [&[aria-invalid=true]]:border-[var(--pd-danger)] [&[aria-invalid=true]]:focus:border-[var(--pd-danger)] [&[aria-invalid=true]]:focus:ring-[color-mix(in_srgb,var(--pd-danger)_25%,transparent)]";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cx(controlClass, "h-10", props.className)} />;
