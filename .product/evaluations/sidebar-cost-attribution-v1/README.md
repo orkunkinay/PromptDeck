@@ -1,23 +1,52 @@
 # Sidebar cost attribution v1
 
-Observation-only recipe. No improvement claimed. It imports the unchanged014 fixture generator directly; every record has one version of at least4096characters, so identical selected version diff uses the existing fast path. Complete result count/order is checked.014runner/scenarios/thresholds remain untouched.
+The recipe uses the unchanged 014 generator. Each prompt has one version of at
+least 4,096 characters. The selected prompt's comparison uses the existing
+identical-version fast path. The probe checks the complete result count and
+order.
 
-Run core separately: `node_modules/.bin/vite-node .product/evaluations/sidebar-cost-attribution-v1/core.mjs <frozen-source-root> <revision> > /tmp/pd030-core.json`. Six repetitions discard one warmup for broad and empty queries at100/5000. This measures shared search including scoring/filtering/sort, not isolated sorting or browser time. Hashes preserve exact result order.
+```sh
+node_modules/.bin/vite-node .product/evaluations/sidebar-cost-attribution-v1/core.mjs FROZEN_SOURCE_ROOT FULL_REVISION > /tmp/pd030-core.json
+node .product/evaluations/sidebar-cost-attribution-v1/trace.mjs PRODUCTION_DIST FULL_REVISION /tmp/pd030
+```
 
-With an EXCLUSIVE slot, run `node .product/evaluations/sidebar-cost-attribution-v1/trace.mjs <production-dist> <revision> /tmp/pd030`. Two disposable profiles,1280×900,100then5000. Each has untraced-before broad, traced broad+empty and untraced-after broad. This is a controlled repeated reveal, not014's fresh-profile latency replication. It records actual input value, row/order hash, automation-to-two-rAF walltime and browser input/end marks. Input capture observer is present for all measured reveals; extra trace overhead is compared against the two untraced neighbors. Row-count checks do not read geometry. End mark follows two rAF callbacks plus automation acknowledgment, not compositor presentation.
+Core measures five repetitions after a warmup with broad and empty queries
+at 100 and 5,000 records. It measures scoring, filtering and sorting together.
+Run the browser probe in an exclusive slot. It uses two disposable profiles at
+1,280 × 900, with 100 rows followed by 5,000. Each profile has an untraced broad
+reveal, traced broad and empty reveals, and a final untraced broad reveal. The
+input observer runs in all reveals and records the actual value. The end mark
+follows the expected row count and two animation frames with automation
+acknowledgment. The probe does not measure compositor presentation.
 
-Hard cap60seconds entire recipe,20MiB aggregated trace event JSON; each browser operation has5second timeout. If tracing shifts broad walltime by more than±20% relative to neighbor mean, stop before further sizes and do not attribute CPU shares. This also catches some drift, not a statistical noise estimate. A100row floor issue can make this conservative; preserve that failure and do not relax it after seeing output. Errors/limit closes are recorded as stopReason; preserve partial results and do not rerun automatically. No screenshots, heap snapshots or large-library keyboard sweep in this diagnostic.
+Limits are 60 seconds, 20 MiB of trace events and five seconds per operation.
+Stop when the traced broad reveal differs by more than 20% in either direction
+from the mean of its untraced neighbors. This guard bounds usable measurements
+and can also catch reference drift. Preserve partial results and the original
+014 validation criteria.
 
-## Trace analysis recipe
+## Trace review
 
-Load raw trace100/5000JSON in DevTools Performance. Restrict MAIN renderer thread identified by pd030 input marks, and crop each positive query input through its rows-two-raf mark; exclude preceding missing-query transition. List Script/GC, UpdateLayoutTree, Layout and PrePaint/Paint selftime separately. Use Bottom-up or interval unions with nesting subtraction; never sum nested inclusive task durations. Keep raster/compositor separately, and report busy union+idle/queue gap. Compare CPU sample stacks for search/sort/localeCompare, React work, DOM placement and selected editor/diff activity. Do not name minified functions confidently without source mapping. Attach raw evidence for any attributed plurality.
+Open the raw JSON in Chrome DevTools Performance. Select the main renderer
+thread identified by `pd030` input marks. Crop each positive query from its
+input mark through the corresponding row-completion mark. Exclude the preceding
+missing query. Report scripting, garbage collection, style, layout, paint,
+main-thread busy union and idle time. Use self-time or interval union to avoid
+double counting nested events. Track raster and compositor time separately.
+Use sampled stacks or reliable source locations to support any attribution.
+The production React 18 build cannot isolate an exact commit duration.
 
-Current React18production has no enabled Profiler hooks, and actualDuration measures render rather than isolated commit. CPU stacks/DOM mutation endpoint cannot prove exact React commit duration. Report scripting+GC and likely React/DOM activity with uncertainty; no residual subtraction labeled commit. A separate profiling/debug artifact may be proposed later, never substituted for production timings. No native React19 performance tracks assumed.
-
-Frozen qualification: an actionable diagnosis requires consistent plurality category across broad+empty5000intervals, at least30% of main-thread busy selftime, identifiable source mechanism, valid complete order, and trace overhead within20%. Pure search times may contextualize sort likelihood but cannot be subtracted from browser time. If gate fails, stop as inconclusive. One100andone5000trace only, at mostfourpositive-query intervals. Diagnostic stop rules do not weaken014's25%improvement/everyfresh<=500ms/geometry/keyboard criteria for any later product change.
+An actionable diagnosis requires complete count and order, variance within 20%,
+and at least 30% of main-thread busy self-time from the same leading category in
+both 5,000-row queries. It also requires a source-based, reversible hypothesis.
+Core Node timings can inform that hypothesis independently of browser time.
 
 ## Frozen result
 
-[Core baseline](core-baseline.json), [trace summary](trace-results.json), [raw100trace](trace-100.json). The registered absolute20%overhead/drift gate failed at100rows (−47.98%); automatic stop meant5000browser attribution was NOT measured. Do not derive component shares from this confounded run. Detailed resource/provenance/decision is in experiment030. No original014files were edited.
-
-Sampling limit: each size has a single fixed-order sequence (untraced-before → traced broad/empty → untraced-after), not balanced repeated controls. Repeated DOM mounts, warm cache, background scheduling and post-trace work could influence neighbors; no measured cause distinguishes them here. The negative ratio is ambiguous, not proof of tracing speedup or impairment. Balanced AB/BA repeats or another reference floor belong only in a separately preregistered evaluation-method follow-up. Do not repeat030 or change its criteria to obtain5000samples. Root owns final opportunity decision and ledger.
+The 100-row gate stopped this run after the untraced reference pair varied
+substantially. No 5,000-row browser attribution was measured. A single
+fixed-order sequence does not distinguish instrumentation overhead from
+scheduling or order effects. A separate preregistration is needed to compare
+balanced repetitions. [Core results](core-baseline.json) ·
+[Trace summary](trace-results.json) · [Raw trace](trace-100.json) ·
+[Experiment record](../../experiments/030-sidebar-cost-attribution.md)
