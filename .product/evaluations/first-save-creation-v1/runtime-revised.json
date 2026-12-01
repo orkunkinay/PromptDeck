@@ -1,0 +1,297 @@
+{
+  "revision": "606b68d74ec535b1ae6c16fc2f86ea55bbb2dcc1",
+  "evidenceType": "synthetic-actual-extension-runtime-contract",
+  "browser": "149.0.7827.55",
+  "runnerSha256": "aedf8199ffdd32155ff3aea729929c18064ce25fa1463b8195f8155f72054ef0",
+  "manifestSha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "absent-first-create",
+      "reply": {
+        "ok": true,
+        "data": {
+          "prompt": {
+            "id": "first-guard-owner",
+            "title": "Guard first-guard-owner",
+            "command": "/first-guard-owner",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "first-guard-owner",
+                "label": "Original",
+                "content": "First real body",
+                "changelog": "First authored version",
+                "createdAt": "2026-12-01T14:06:34.357Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-01T14:06:34.357Z",
+            "updatedAt": "2026-12-01T14:06:34.434Z",
+            "usageCount": 0,
+            "body": "First real body"
+          },
+          "refreshNeeded": false
+        }
+      },
+      "saved": {
+        "id": "first-guard-owner",
+        "title": "Guard first-guard-owner",
+        "command": "/first-guard-owner",
+        "aliases": [],
+        "tags": [
+          "reading",
+          "summary"
+        ],
+        "description": "Summarize a book chapter into notes and reusable takeaways.",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "first-guard-owner",
+            "label": "Original",
+            "content": "First real body",
+            "changelog": "First authored version",
+            "createdAt": "2026-12-01T14:06:34.357Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-01T14:06:34.357Z",
+        "updatedAt": "2026-12-01T14:06:34.434Z",
+        "usageCount": 0,
+        "body": "First real body"
+      },
+      "pass": true
+    },
+    {
+      "id": "same-id-cannot-overwrite",
+      "reply": {
+        "ok": false,
+        "error": "Save failed: this prompt identity is already saved. Check the saved library before creating it again."
+      },
+      "before": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "after": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "case-command-cannot-steal",
+      "reply": {
+        "ok": false,
+        "error": "Command collision with \"Guard first-guard-owner\". Choose a different command or alias."
+      },
+      "before": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "after": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "case-alias-cannot-steal",
+      "reply": {
+        "ok": false,
+        "error": "Command collision with \"Guard first-guard-owner\". Choose a different command or alias."
+      },
+      "before": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "after": [
+        {
+          "id": "first-guard-owner",
+          "title": "Guard first-guard-owner",
+          "command": "/first-guard-owner",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "first-guard-owner",
+              "label": "Original",
+              "content": "First real body",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:06:34.357Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:06:34.357Z",
+          "updatedAt": "2026-12-01T14:06:34.357Z",
+          "usageCount": 0,
+          "body": "First real body"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
