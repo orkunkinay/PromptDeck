@@ -1,0 +1,906 @@
+{
+  "evidenceType": "synthetic",
+  "revision": "9ec5839",
+  "cliSubprocesses": {
+    "fromRevision": "c231d5c",
+    "beforePassed": 11,
+    "afterPassed": 17,
+    "total": 17,
+    "cases": [
+      {
+        "name": "strict no vars uses declared default",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Default {{defaulted}}\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Default fallback\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict no vars resolves optional empty",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Optional {{optional}}\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Optional \n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict plain prompt unchanged",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Plain text\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Plain text\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict missing with no variable flags",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Review {{required}} for {{optional}}; default {{defaulted}}.\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict copy missing with no variable flags",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /probe to the clipboard.\n",
+          "copied": "Review {{required}} for {{optional}}; default {{defaulted}}.",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "raw print preserves template without strict",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Review {{required}} for {{optional}}; default {{defaulted}}.\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Review {{required}} for {{optional}}; default {{defaulted}}.\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict partial values fail before stdout",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict explicit empty required value fails",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict complete values use default and optional",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Review ready for ; default fallback.\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Review ready for ; default fallback.\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict complete copy succeeds through mock clipboard",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /probe to the clipboard.\n",
+          "copied": "Review ready for ; default fallback.",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /probe to the clipboard.\n",
+          "copied": "Review ready for ; default fallback.",
+          "usageDelta": 1
+        }
+      },
+      {
+        "name": "strict empty vars file fails",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: required\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict variant missing is inspected",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Variant {{variant_only}}\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: variant_only\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict version missing is inspected",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Older {{older}}\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: older\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "strict variant complete",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Variant ok\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Variant ok\n",
+          "stderr": "",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "malformed var fails before output",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Invalid --var \"broken\". Use --var name=value.\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Invalid --var \"broken\". Use --var name=value.\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "invalid vars JSON fails before output",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Expected property name or '}' in JSON at position 1 (line 1 column 2)\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Expected property name or '}' in JSON at position 1 (line 1 column 2)\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "array vars JSON fails before output",
+        "before": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-cli-independent-lMfCpL/array.json must contain a JSON object of name/value pairs.\n",
+          "copied": null,
+          "usageDelta": 0
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-cli-independent-NuoHQj/array.json must contain a JSON object of name/value pairs.\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      }
+    ]
+  },
+  "prototypePrintAndMetadata": {
+    "fromRevision": "4cc2dc1",
+    "beforePassed": 8,
+    "afterPassed": 25,
+    "total": 25,
+    "cases": [
+      {
+        "name": "constructor",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function Object() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: constructor\n"
+        }
+      },
+      {
+        "name": "constructor",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "constructor",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "constructor",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function Object() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "constructor",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function Object() { [native code] }\n"
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n"
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function toString() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: toString\n"
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function toString() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function toString() { [native code] }\n"
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n"
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value [object Object]\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: __proto__\n"
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value [object Object]\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value [object Object]\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value [object Object]\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value [object Object]\n"
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n"
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function hasOwnProperty() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: hasOwnProperty\n"
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function hasOwnProperty() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function hasOwnProperty() { [native code] }\n"
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n"
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function valueOf() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: valueOf\n"
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value safe-value\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value json-safe\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function valueOf() { [native code] }\n",
+          "stderr": ""
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n",
+          "stderr": ""
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "Value function valueOf() { [native code] }\n"
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "Value saved-default\n"
+        }
+      }
+    ]
+  },
+  "prototypeCopyWithTemporaryClipboardCommand": {
+    "fromRevision": "4cc2dc1",
+    "beforePassed": 4,
+    "afterPassed": 10,
+    "total": 10,
+    "cases": [
+      {
+        "name": "constructor",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-constructor to the clipboard.\n",
+          "copied": "Value function Object() { [native code] }",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: constructor\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "constructor",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-constructor to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-constructor to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-tostring to the clipboard.\n",
+          "copied": "Value function toString() { [native code] }",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: toString\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "toString",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-tostring to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-tostring to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-__proto__ to the clipboard.\n",
+          "copied": "Value [object Object]",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: __proto__\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "__proto__",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-__proto__ to the clipboard.\n",
+          "copied": "Value [object Object]",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-__proto__ to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-hasownproperty to the clipboard.\n",
+          "copied": "Value function hasOwnProperty() { [native code] }",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: hasOwnProperty\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "hasOwnProperty",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-hasownproperty to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-hasownproperty to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": false,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-valueof to the clipboard.\n",
+          "copied": "Value function valueOf() { [native code] }",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "Missing required variables: valueOf\n",
+          "copied": null,
+          "usageDelta": 0
+        }
+      },
+      {
+        "name": "valueOf",
+        "before": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-valueof to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        },
+        "after": {
+          "passed": true,
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Copied /copy-valueof to the clipboard.\n",
+          "copied": "Value safe",
+          "usageDelta": 1
+        }
+      }
+    ]
+  }
+}
