@@ -65,6 +65,7 @@ exports.run = async () => {
   };
   const observe = document => ({
     text: document.getText(),
+    eol: document.eol,
     version: document.version,
     isDirty: document.isDirty,
     isClosed: document.isClosed,
@@ -135,19 +136,28 @@ exports.run = async () => {
       { id: "writable-filesystem-insert", scheme: "pd-outcome-writable" },
       { id: "selected-text-replacement", selected: true },
       { id: "identical-text-noop", identical: true },
+      { id: "multiple-cursors", multiple: true },
+      { id: "multiline-crlf", multiline: true },
       { id: "cancel-prompt-picker", cancel: true },
     ];
     for (const scenario of scenarios) {
-      await reset(scenario.identical ? original : inserted);
+      const promptContent = scenario.identical ? original
+        : scenario.multiline ? "LINE ONE\nLINE TWO" : inserted;
+      const initialText = scenario.multiple ? "FIRST\nSECOND"
+        : scenario.multiline ? "FIRST\r\nSECOND" : original;
+      await reset(promptContent);
       const document = scenario.scheme
         ? await vscode.workspace.openTextDocument(vscode.Uri.parse(scenario.scheme + ":/fixture-" + uriSequence++ + ".txt"))
-        : await vscode.workspace.openTextDocument({ content: original, language: "plaintext" });
+        : await vscode.workspace.openTextDocument({ content: initialText, language: "plaintext" });
       const editor = await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One });
       editor.selection = scenario.identical
         ? new vscode.Selection(0, 0, 0, original.length)
         : scenario.selected
           ? new vscode.Selection(0, 0, 0, 8)
           : new vscode.Selection(0, 0, 0, 0);
+      if (scenario.multiple) {
+        editor.selections = [new vscode.Selection(0, 0, 0, 0), new vscode.Selection(1, 0, 1, 0)];
+      }
       await wait(100);
       const before = observe(document);
       const completion = vscode.commands.executeCommand(scenario.search ? "promptdeck.searchPrompt" : "promptdeck.insertPrompt");
@@ -170,7 +180,9 @@ exports.run = async () => {
         /could not|couldn't|unable|failed|did not|stopped/i.test(entry.message)
         && /editable|copy|retry|try again|document/i.test(entry.message));
       const expectedText = scenario.identical ? original
-        : scenario.selected ? inserted + " DOCUMENT"
+        : scenario.multiple ? inserted + "FIRST\n" + inserted + "SECOND"
+          : scenario.multiline ? "LINE ONE\r\nLINE TWOFIRST\r\nSECOND"
+            : scenario.selected ? inserted + " DOCUMENT"
           : inserted + original;
       const passed = scenario.cancel
         ? unchanged && settled.usageCount === 0 && copyFree

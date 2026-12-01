@@ -18,12 +18,15 @@ The documented native edit API returns a boolean indicating whether edits could 
 - The decision uses the native edit outcome and observable document state. It must account for the actual reflected result at promise resolution rather than assuming true establishes a mutation.
 - Ordinary untitled and writable filesystem insertion still produce exact content with one usage record.
 - Replacing a selection with identical text is a successful intended no-op and keeps its previous usage behavior. It must not produce a false failure solely because the text or version does not change.
+- Multiple cursors receive the prompt at each selection with one usage increment. A multiline LF prompt inserts through a CRLF document with the native line-ending normalization.
 - Cancellation leaves document, clipboard and usage unchanged.
 - Preserve the prior target-drift and initially absent-editor behavior through the fixed 020 suite.
 - Run the same frozen actual-host cases against baseline and candidate, then VS Code typecheck/build and relevant existing tests. An independent evaluator must challenge no-op, line-ending, selected-range or multiple-selection boundaries before acceptance.
 
 ## Smallest proposed experiment and rollback
 
-Keep the change within the existing shared native insertion helper. Capture enough of the target and intended edits to verify the scoped result after the native call, then record usage only for a reflected insertion. On failed insertion, give a retry or explicit Copy Prompt message and return without forcing a clipboard fallback. Check normal no-op replacement as a positive control. Revert the implementation if its failure detection rejects supported normal insertion behavior.
+Keep the change within the existing shared native insertion helper. Capture the document version and whether any selection's replacement should change content. Normalize prompt line endings to the document's EOL for that comparison. Compare selection offset length first and read selected text only when its length equals the normalized prompt, bounding that read to the prompt length. A false native response or an unchanged document version when a change was expected identifies a failed insertion. True intended no-ops keep their prior successful behavior.
+
+On failed insertion, give an editable-document or explicit Copy Prompt message and return without forcing a clipboard fallback. Revert the implementation if this outcome check rejects supported normal insertion behavior. The measured native controls reflect successful edits at promise resolution, so the candidate can evaluate that state without introducing a timing delay.
 
 The outcome benchmark preserves native return values, document version and text at promise resolution, settled text, library usage, copies and feedback. It does not infer how common this failure is among PromptDeck users. No migration or dependency is proposed.
