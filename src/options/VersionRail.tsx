@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FileDiff, History, RotateCcw, Trash2 } from "lucide-react";
 import type { Prompt } from "../shared/models/prompt";
 import { deleteVersion, diffLines, restoreVersionAsLatest, setDefaultVersion } from "../shared/versioning/versionService";
@@ -15,7 +15,7 @@ export function VersionRail({ prompt, onDraftChange, saving = false }: { prompt:
 
   const left = prompt.versions.find((version) => version.id === leftVersion)?.content || "";
   const right = prompt.versions.find((version) => version.id === rightVersion)?.content || "";
-  const diff = diffLines(left, right);
+  const diff = useMemo(() => diffLines(left, right), [left, right]);
   const canDeleteVersions = prompt.versions.length > 1;
 
   function handleDeleteVersion(versionId: string): void {
