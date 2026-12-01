@@ -162,7 +162,7 @@ promptdeck print /paper-reading --vars vars.json --strict
 
 # Create and edit prompts from the terminal:
 promptdeck add /commit-message --content "Write a conventional commit for:\n{{diff}}" --tags git
-git diff | promptdeck add /wip --file -
+git diff | promptdeck add /wip
 promptdeck edit /commit-message --tags git,vcs --desc "Conventional commit"
 promptdeck import backup.json --dry-run        # preview before writing
 ```
@@ -173,11 +173,11 @@ promptdeck import backup.json --dry-run        # preview before writing
   tokens for `print` and `copy`. Without them, content is emitted verbatim with
   placeholders intact. `--strict` exits non-zero if a required placeholder is
   left unfilled.
-- `add`/`edit` take prompt body from `--content <text>`, `--file <path>`, or
-  `--file -` (stdin). `add` and `edit` reject command/alias collisions; `edit`
-  creates a new version unless `--minor` is passed. `rm`/`edit` address prompts
-  by exact command, id, or alias (no fuzzy fallback, so they never touch the
-  wrong prompt).
+- `add` reads piped text when no other content source is given. Both `add` and
+  `edit` accept `--content <text>`, `--file <path>`, and explicit stdin with
+  `--file -`. Both reject command and alias collisions. `edit` creates a new
+  version unless `--minor` is passed. `rm` and `edit` use exact commands, IDs,
+  and aliases.
 - `import --dry-run` prints the import plan (new / merged / unchanged /
   conflicts) without writing; add `--json` for a machine-readable summary.
 - The local library file is written atomically and with private `0600`
