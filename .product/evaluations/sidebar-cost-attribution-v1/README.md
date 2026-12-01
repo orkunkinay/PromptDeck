@@ -15,3 +15,7 @@ Load raw trace100/5000JSON in DevTools Performance. Restrict MAIN renderer threa
 Current React18production has no enabled Profiler hooks, and actualDuration measures render rather than isolated commit. CPU stacks/DOM mutation endpoint cannot prove exact React commit duration. Report scripting+GC and likely React/DOM activity with uncertainty; no residual subtraction labeled commit. A separate profiling/debug artifact may be proposed later, never substituted for production timings. No native React19 performance tracks assumed.
 
 Frozen qualification: an actionable diagnosis requires consistent plurality category across broad+empty5000intervals, at least30% of main-thread busy selftime, identifiable source mechanism, valid complete order, and trace overhead within20%. Pure search times may contextualize sort likelihood but cannot be subtracted from browser time. If gate fails, stop as inconclusive. One100andone5000trace only, at mostfourpositive-query intervals. Diagnostic stop rules do not weaken014's25%improvement/everyfresh<=500ms/geometry/keyboard criteria for any later product change.
+
+## Frozen result
+
+[Core baseline](core-baseline.json), [trace summary](trace-results.json), [raw100trace](trace-100.json). The registered absolute20%overhead/drift gate failed at100rows (−47.98%); automatic stop meant5000browser attribution was NOT measured. Do not derive component shares from this confounded run. Detailed resource/provenance/decision is in experiment030. No original014files were edited.
