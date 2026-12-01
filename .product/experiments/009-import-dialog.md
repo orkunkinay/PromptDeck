@@ -40,3 +40,19 @@ Revert the dialog source commit independently if containment, restoration, impor
 The first native-dialog candidate correctly announced its name, initially focused the heading, blocked the background, restored Import backup after Escape/Cancel and passed all six existing stale-import UI cases. Repeated keyboard traversal still reached Chromium's browser-chrome focus boundary, where `document.activeElement` became the page body. That failed the registered strict focus-containment criterion at all four widths. The native modal kept background controls inert, so the failure is distinct from the original background-button traversal.
 
 Revise the candidate with a small dialog-local Tab endpoint handler. Resolve the current enabled tabbable controls at key time, wrap forward Tab from the last control to the first and reverse Tab from the first control or introductory heading to the last. When Apply disables all interactive controls, Tab should keep the introductory heading focused. Keep native modality for pointer inertness and Escape handling. Repeat the unchanged traversal probes and independent checks, preserving the first candidate's result.
+
+## Results and decision
+
+**Accepted after revision.** Source e3d473e opens a named native modal, focuses its introductory heading, restores the captured invoker when React removes it, and wraps only Tab endpoints among current enabled controls. When Apply disables the controls, a layout effect moves focus to the introduction before another keyboard event can reach the document.
+
+The fixed v1 probe now reports one dialog, heading focus on entry, Cancel after Tab, Escape closure and Import backup focus after close. The final own browser workflow passed five groups across four widths and a held replacement request. The independent final review passed 35 checks for dialog semantics, repeated Tab movement, pointer inertness, scrolling, Escape/Cancel restoration, disabled confirmation, and the pending-import boundary. The existing six-case stale-import UI journey passed. [Raw observations and probes](../evaluations/import-dialog-v2/)
+
+The native first candidate left the page focused on browser chrome at Tab boundaries. W3C H102 explicitly permits browser chrome as part of native dialog traversal, so this was a mismatch with the experiment's stronger contained-sequence criterion. The revision keeps native inertness and adds local endpoint wrapping. The next independent pass caught that disabling a focused Apply control could move focus to the body before the first Tab reached the dialog handler. Focusing the introduction synchronously on the busy transition resolves that boundary. Both earlier observations are retained. [W3C H102](https://www.w3.org/WAI/WCAG22/Techniques/html/H102)
+
+Production build, typecheck, the focused manager tests, package policy and all 12 Chromium smoke tests passed. The own actual-browser probe also verified Shift+Tab from the introductory heading and wrapping with Apply disabled. No permission, dependency or migration was added.
+
+## Learning and remaining limits
+
+Measure the first key after a control becomes disabled. A test that presses Escape before inspecting busy-state focus can mask that transition. Keep a normal success path and stale-preview path alongside the focus experiment so accessibility work also verifies data outcomes.
+
+The modal's structured review content is named through its heading. Screen-reader announcements need assistive-technology testing. The page cannot be operated through the background while the preview is open. Browser keyboard shortcuts and explicit cancellation remain available. Busy imports retain cycle 007's protection against cancellation and uncertain-outcome replay.
