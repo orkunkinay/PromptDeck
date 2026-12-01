@@ -9,6 +9,14 @@ export interface EditableSnapshot {
   element: EditableElement;
 }
 
+const CREDENTIAL_AUTOCOMPLETE = new Set(["current-password", "new-password", "one-time-code"]);
+
+export function isProtectedInput(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLInputElement)) return false;
+  if (target.type === "password") return true;
+  return target.autocomplete.toLowerCase().split(/\s+/).some((token) => CREDENTIAL_AUTOCOMPLETE.has(token));
+}
+
 export function isTextInput(element: Element | null): element is HTMLInputElement | HTMLTextAreaElement {
   if (!element) return false;
   if (element instanceof HTMLTextAreaElement) return true;
@@ -22,7 +30,7 @@ export function isContentEditableElement(element: Element | null): element is HT
   return Boolean(element.isContentEditable || element.contentEditable === "true" || element.closest("[contenteditable='true']"));
 }
 
-function getDeepActiveElement(): Element | null {
+export function getDeepActiveElement(): Element | null {
   let active = document.activeElement;
   while (active instanceof HTMLElement && active.shadowRoot?.activeElement) {
     active = active.shadowRoot.activeElement;
@@ -32,6 +40,7 @@ function getDeepActiveElement(): Element | null {
 
 export function getActiveEditable(): EditableElement | null {
   const active = getDeepActiveElement();
+  if (isProtectedInput(active)) return null;
   if (isTextInput(active)) return active;
   if (isContentEditableElement(active)) return (active.closest("[contenteditable='true']") as HTMLElement) || active;
   return null;

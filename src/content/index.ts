@@ -8,7 +8,14 @@ import { resolvePromptContent } from "../shared/versioning/versionService";
 import { getCurrentHost, isHostDisabled } from "./adapters/siteAdapter";
 import { parseCommandAt, type ParsedCommand } from "./commandDetection/commandParser";
 import { InputTextTracker } from "./commandDetection/inputTextTracker";
-import { caretRect, getActiveEditable, getEditableSnapshot, type EditableElement } from "./insertion/editable";
+import {
+  caretRect,
+  getActiveEditable,
+  getDeepActiveElement,
+  getEditableSnapshot,
+  isProtectedInput,
+  type EditableElement
+} from "./insertion/editable";
 import { insertOrCopy } from "./insertion/insertionService";
 import { consumePromptDeckKeyboardEvent, isPromptDeckOwnedKey } from "./keyboard/keyboardOwnership";
 
@@ -94,6 +101,7 @@ export class PaletteController {
     document.addEventListener("input", this.onInput, true);
     document.addEventListener("keyup", this.onKeyup, true);
     document.addEventListener("keydown", this.onKeydown, true);
+    document.addEventListener("focusin", this.onFocusIn, true);
     document.addEventListener("focusout", this.onFocusOut, true);
     document.addEventListener("mousedown", this.onMouseDown, true);
     if (typeof chrome !== "undefined") {
@@ -105,6 +113,7 @@ export class PaletteController {
     document.removeEventListener("input", this.onInput, true);
     document.removeEventListener("keyup", this.onKeyup, true);
     document.removeEventListener("keydown", this.onKeydown, true);
+    document.removeEventListener("focusin", this.onFocusIn, true);
     document.removeEventListener("focusout", this.onFocusOut, true);
     document.removeEventListener("mousedown", this.onMouseDown, true);
     if (this.refreshTimer !== undefined) {
@@ -173,9 +182,21 @@ export class PaletteController {
   }
 
   private onInput = (event: Event): void => {
+    if (this.ignoreProtectedInput(event)) return;
     if (this.updateFromCaret()) return;
     if (event instanceof InputEvent) this.updateFromOpaqueInput(event);
   };
+
+  private onFocusIn = (event: FocusEvent): void => {
+    this.ignoreProtectedInput(event);
+  };
+
+  private ignoreProtectedInput(event?: Event): boolean {
+    if (!event?.composedPath().some(isProtectedInput) && !isProtectedInput(getDeepActiveElement())) return false;
+    this.resetOpaqueInput();
+    if (this.state.open) this.dismiss();
+    return true;
+  }
 
   private onFocusOut = (): void => {
     window.setTimeout(() => {
@@ -201,10 +222,12 @@ export class PaletteController {
   };
 
   private onKeyup = (event: KeyboardEvent): void => {
+    if (this.ignoreProtectedInput(event)) return;
     if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab"].includes(event.key)) this.updateFromCaret();
   };
 
   private onKeydown = (event: KeyboardEvent): void => {
+    if (this.ignoreProtectedInput(event)) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       void sendRuntimeMessage<void>({ type: "OPEN_OPTIONS" });
@@ -308,6 +331,7 @@ export class PaletteController {
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
     if (!this.promptsLoaded) await this.refreshData();
+    if (this.ignoreProtectedInput() || isProtectedInput(this.activeEditable)) return;
     const selected = this.state.results[this.state.selectedIndex]?.prompt;
     if (!selected || !this.state.command) return;
     const askChoice = this.settings.insertionMode === "ask" && this.state.askPending && !options.copy && !options.askChoice ? "direct" : options.askChoice;

@@ -177,6 +177,74 @@ describe("PaletteController", () => {
     expect(root.querySelector(".pd-title")?.textContent).toBe("Paper Prompt");
   });
 
+  it.each([
+    ["masked password", "password", "", false],
+    ["revealed password", "text", "section-account CURRENT-PASSWORD", false],
+    ["new password", "text", "new-password", false],
+    ["one-time code", "text", "one-time-code", false],
+    ["open shadow password", "password", "", true]
+  ])("ignores input and keyboard commands in a %s field", async (_label, type, autocomplete, openShadow) => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+
+    openPalette();
+    const root = document.getElementById("promptdeck-root")?.shadowRoot?.querySelector(".pd-root") as HTMLDivElement;
+    expect(root.hidden).toBe(false);
+
+    const parent = document.createElement("div");
+    parent.contentEditable = "true";
+    parent.setAttribute("contenteditable", "true");
+    document.body.append(parent);
+    const input = document.createElement("input");
+    input.type = type;
+    input.setAttribute("autocomplete", autocomplete);
+    const inputParent = openShadow ? parent.attachShadow({ mode: "open" }) : parent;
+    inputParent.append(input);
+    input.focus();
+    expect(root.hidden).toBe(true);
+
+    input.value = ";;paper";
+    input.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true, inputType: "insertText", data: input.value }));
+    const seen = vi.fn();
+    input.addEventListener("keydown", seen);
+    const keyOptions = { bubbles: true, composed: true, cancelable: true };
+    for (const key of ["Enter", "Escape", "Tab", "k"]) {
+      expect(input.dispatchEvent(new KeyboardEvent("keydown", { ...keyOptions, key, ctrlKey: key === "k" }))).toBe(true);
+    }
+    input.dispatchEvent(new KeyboardEvent("keyup", { ...keyOptions, key: "r" }));
+    expect(seen).toHaveBeenCalledTimes(4);
+    expect(input.value).toBe(";;paper");
+    expect(root.hidden).toBe(true);
+    expect(chromeMock.sendMessage.mock.calls.map(([message]) => message.type)).toEqual(["PROMPTS_LIST", "SETTINGS_GET"]);
+
+    openPalette();
+    expect(root.hidden).toBe(false);
+  });
+
+  it("stops owning keys if the current input becomes a credential field without a focus change", async () => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+
+    const input = document.createElement("input");
+    input.value = ";;paper";
+    document.body.append(input);
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: input.value }));
+    const root = document.getElementById("promptdeck-root")?.shadowRoot?.querySelector(".pd-root") as HTMLDivElement;
+    expect(root.hidden).toBe(false);
+
+    input.type = "password";
+    expect(input.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key: "Enter" }))).toBe(true);
+    expect(input.value).toBe(";;paper");
+    expect(root.hidden).toBe(true);
+    expect(chromeMock.sendMessage.mock.calls.map(([message]) => message.type)).toEqual(["PROMPTS_LIST", "SETTINGS_GET"]);
+  });
+
   it("refreshes from storage changes instead of focusin", async () => {
     vi.useFakeTimers();
     const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
