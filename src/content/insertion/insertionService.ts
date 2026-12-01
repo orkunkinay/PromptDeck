@@ -218,6 +218,19 @@ function restoreEditorSelection(element: HTMLElement, previous: ReturnType<typeo
   }
 }
 
+function expectedContentEditableText(element: HTMLElement, beforeText: string, request: InsertionRequest): string | null {
+  const expected = expectedTextFromRequest(beforeText, request);
+  if (expected !== null) return normalizeEditorText(expected);
+  const selection = document.getSelection();
+  if (!selection?.rangeCount) return null;
+  const range = selection.getRangeAt(0);
+  if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) return null;
+  const start = serializeEditable(element, { node: range.startContainer, offset: range.startOffset }).offset;
+  const end = serializeEditable(element, { node: range.endContainer, offset: range.endOffset }).offset;
+  if (start === null || end === null) return null;
+  return normalizeEditorText(beforeText.slice(0, start) + request.text + beforeText.slice(end));
+}
+
 function insertIntoRichContentEditable(request: InsertionRequest, adapterId: string): InsertionResult {
   if (!(request.target instanceof HTMLElement)) return directResult(false, adapterId, "No contenteditable target");
   const element = request.target;
@@ -225,8 +238,12 @@ function insertIntoRichContentEditable(request: InsertionRequest, adapterId: str
   const beforeText = readEditableText(element);
   const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
+  const expected = expectedContentEditableText(element, beforeText, request);
   const accepted = dispatchBeforeInputEvent(element, request.text);
-  if (didApplyRequest(element, beforeText, request)) {
+  const applied = accepted
+    ? didApplyRequest(element, beforeText, request)
+    : expected !== null && expected !== normalizeEditorText(beforeText) && normalizeEditorText(readEditableText(element)) === expected;
+  if (applied) {
     return directResult(true, adapterId, "Inserted");
   }
   if (!accepted) {
@@ -246,8 +263,12 @@ function insertIntoGenericContentEditable(request: InsertionRequest): InsertionR
   const beforeText = readEditableText(element);
   const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
+  const expected = expectedContentEditableText(element, beforeText, request);
   const accepted = dispatchBeforeInputEvent(element, request.text);
-  if (didApplyRequest(element, beforeText, request)) {
+  const applied = accepted
+    ? didApplyRequest(element, beforeText, request)
+    : expected !== null && expected !== normalizeEditorText(beforeText) && normalizeEditorText(readEditableText(element)) === expected;
+  if (applied) {
     return directResult(true, "generic-contenteditable", "Inserted");
   }
   if (!accepted) {
@@ -316,6 +337,8 @@ function plainTextToClipboardHtml(text: string): string {
 
 function copyWithClipboardEvent(text: string, html: string): boolean {
   if (typeof document.execCommand !== "function") return false;
+  const active = document.activeElement;
+  const previousSelection = active instanceof HTMLElement ? captureEditorSelection(active) : null;
   let copied = false;
   const textarea = document.createElement("textarea");
   const onCopy = (event: ClipboardEvent): void => {
@@ -338,6 +361,10 @@ function copyWithClipboardEvent(text: string, html: string): boolean {
   } finally {
     document.removeEventListener("copy", onCopy, true);
     textarea.remove();
+    if (active instanceof HTMLElement && active.isConnected) {
+      focusEditable(active);
+      restoreEditorSelection(active, previousSelection);
+    }
   }
   return copied;
 }

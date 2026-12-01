@@ -336,6 +336,94 @@ describe("insertionService", () => {
     editor.remove();
   });
 
+  it.each(["", "ProseMirror"])("preserves a different host edit after cancellation in %s contenteditable", async (className) => {
+    const editor = document.createElement("div");
+    editor.className = className;
+    editor.contentEditable = "true";
+    editor.tabIndex = 0;
+    editor.textContent = "Use ;;paper later";
+    document.body.append(editor);
+    const hostText = "Different prefix compiled prompt later";
+    const input = vi.fn();
+    editor.addEventListener("beforeinput", (event) => {
+      event.preventDefault();
+      editor.textContent = hostText;
+      editor.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
+    });
+    editor.addEventListener("input", input);
+    const execCommand = vi.fn().mockReturnValue(false);
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+
+    const result = await insertOrCopy({
+      text: "compiled prompt",
+      replaceRange: { start: 4, end: 11 },
+      target: editor
+    });
+
+    expect(result.mode).toBe("clipboard");
+    expect(editor.textContent).toBe(hostText);
+    expect(input).toHaveBeenCalledOnce();
+    expect(execCommand).not.toHaveBeenCalledWith("insertText", false, expect.anything());
+    expect(writeText).toHaveBeenCalledOnce();
+    editor.remove();
+  });
+
+  it.each(["", "ProseMirror"])("verifies host-owned insertion at the preserved caret in %s contenteditable", async (className) => {
+    const editor = document.createElement("div");
+    editor.className = className;
+    editor.contentEditable = "true";
+    editor.tabIndex = 0;
+    editor.textContent = "Use ;;paper later";
+    document.body.append(editor);
+    editor.focus();
+    document.getSelection()!.setBaseAndExtent(editor.firstChild!, 11, editor.firstChild!, 11);
+    editor.addEventListener("beforeinput", (event) => {
+      event.preventDefault();
+      const range = document.getSelection()!.getRangeAt(0);
+      range.insertNode(document.createTextNode("compiled"));
+    });
+    const execCommand = vi.fn().mockReturnValue(false);
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+
+    const result = await insertOrCopy({ text: "compiled", preserveCommand: true, target: editor });
+
+    expect(result.mode).toBe("direct");
+    expect(editor.textContent).toBe("Use ;;papercompiled later");
+    expect(execCommand).not.toHaveBeenCalled();
+    expect(writeText).not.toHaveBeenCalled();
+    editor.remove();
+  });
+
+  it("restores a directional editor selection after legacy clipboard selection", async () => {
+    const editor = document.createElement("div");
+    editor.contentEditable = "true";
+    editor.tabIndex = 0;
+    editor.textContent = "Keep this selection";
+    document.body.append(editor);
+    editor.focus();
+    const node = editor.firstChild!;
+    const selection = document.getSelection()!;
+    selection.setBaseAndExtent(node, 10, node, 2);
+    vi.spyOn(HTMLTextAreaElement.prototype, "select").mockImplementation(() => selection.removeAllRanges());
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+
+    await copyToClipboard("compiled prompt");
+
+    expect(document.activeElement).toBe(editor);
+    expect(selection.anchorNode).toBe(node);
+    expect(selection.anchorOffset).toBe(10);
+    expect(selection.focusNode).toBe(node);
+    expect(selection.focusOffset).toBe(2);
+    expect(writeText).toHaveBeenCalledOnce();
+    editor.remove();
+  });
+
   it("falls back to clipboard when a concrete rich editor adapter cannot verify insertion", async () => {
     const editor = document.createElement("div");
     editor.className = "ProseMirror";
