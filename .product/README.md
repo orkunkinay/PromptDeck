@@ -10,6 +10,7 @@ Protect local storage, user ownership, portability, backwards compatibility and 
 - Read the active experiment in [experiments](experiments/) and its recorded evidence before working on that phase.
 - Read [product intelligence](intelligence.md) for implementation facts, research, prioritised opportunities and resolved decisions.
 - Use the [versioned evaluation suite](evaluations/v1/) for the current benchmark and persona journeys.
+- Use the [browser journey probes](evaluations/browser-journeys-v1/) for draft refresh, popup and backup recovery.
 - Load only the relevant role skills in [project skills](../.agents/skills/).
 
 The repository is the checkpoint. Commit evidence and validated changes in small units. After an interruption, verify the current branch, staged and unstaged changes, ledger, artifact revisions and prior action outcomes. Resume saved work on explicit request, with the first incomplete phase as the entry point. Verify the outcome of an uncertain action before deciding whether it needs doing.
@@ -31,3 +32,5 @@ node scripts/product-rsi.mjs status --json
 ```
 
 Advance in the displayed order after completing each phase. Commit evidence before recording its checkpoint so the recorded revision can recover that version of the file. The decision phase also takes an outcome such as `accept` or `revise`. The repeat phase closes the iteration. Use `close "reason"` to end a session and retain any active phase. Resume it in a new explicitly opened session. See `--help` for usage accounting.
+
+Run `check` after recovery to retrieve and verify historical evidence. For a lock left by an interrupted process, inspect the lock path and recorded process ID before clearing it. Confirm the process has stopped and verify the ledger before advancing.
