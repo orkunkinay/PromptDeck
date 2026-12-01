@@ -1,0 +1,403 @@
+{
+  "evidenceType": "synthetic-actual-browser",
+  "revision": "96f4231",
+  "extension": "/tmp/pd-concurrent-025-focus-final-Mjj8nc/dist",
+  "results": [
+    {
+      "name": "dirty-same-record",
+      "before": {
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true
+      },
+      "after": {
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true
+      },
+      "preserved": true,
+      "remote": {
+        "id": "independent-refresh",
+        "title": "Remote title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:06.705Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:06.705Z",
+        "usageCount": 0,
+        "body": "Remote body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nRemote title\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was saved elsewhere. Your draft is kept here. Discard it and load the saved prompt before saving again.\n\nDiscard draft and load saved\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n2\nv1\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nv2\ndefault\n01/12/2026\n\nSaved edit\n\nDefault\nRestore\nDelete\nCompare\nv1\nv2\nv1\nv2\n- Saved {{subject}}\n+ Remote body {{subject}}"
+    },
+    {
+      "name": "clean-same-record",
+      "observed": {
+        "title": "Remote title",
+        "body": "Remote body {{subject}}",
+        "defaultValue": "",
+        "variant": "Brief",
+        "note": "Saved edit",
+        "minor": false
+      },
+      "stored": {
+        "id": "independent-refresh",
+        "title": "Remote title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:07.530Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:07.530Z",
+        "usageCount": 0,
+        "body": "Remote body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "dirty-unrelated-record",
+      "before": {
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true
+      },
+      "after": {
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true
+      },
+      "stored": {
+        "id": "independent-refresh",
+        "title": "Independent baseline",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:06.294Z",
+        "usageCount": 0,
+        "body": "Saved {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "own-save-reload",
+      "stored": {
+        "id": "independent-refresh",
+        "title": "Local draft title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Local draft {{subject}}",
+            "changelog": "Local note",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Local variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:09.004Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Local default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:09.045Z",
+        "usageCount": 0,
+        "body": "Local draft {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "observed": {
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "rail-local-label-save",
+      "beforeText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nIndependent baseline\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Saved {{subject}}",
+      "stored": {
+        "id": "independent-refresh",
+        "title": "Independent baseline",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Local rail label",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Saved {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:09.229Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:09.229Z",
+        "usageCount": 0,
+        "body": "Saved {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nIndependent baseline\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nSaved locally\n\nLocal-first\n2 versions\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved locally\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n2\nv1\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nv2\ndefault\n01/12/2026\n\nSaved edit\n\nDefault\nRestore\nDelete\nCompare\nv1\nv2\nv1\nv2\n  Saved {{subject}}"
+    },
+    {
+      "name": "edit-during-own-save",
+      "before": {
+        "title": "Edited while save pending",
+        "body": "Newer local {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true
+      },
+      "after": {
+        "title": "Edited while save pending",
+        "body": "Newer local {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Saved edit",
+        "minor": false
+      },
+      "stored": {
+        "id": "independent-refresh",
+        "title": "Local draft title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Local draft {{subject}}",
+            "changelog": "Local note",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Local variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:09.344Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Local default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.294Z",
+        "updatedAt": "2026-12-01T12:48:09.401Z",
+        "usageCount": 0,
+        "body": "Local draft {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nLocal draft title\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nSaved locally\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nLocal note\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Local draft {{subject}}",
+      "classification": "synthetic callback-aware delayed runtime delivery"
+    }
+  ]
+}

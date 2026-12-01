@@ -1,0 +1,173 @@
+{
+  "extension": "/tmp/pd-guarded-024-final-CPAVd8/dist",
+  "passed": 0,
+  "total": 5,
+  "results": [
+    {
+      "name": "dirty external refresh preserves six values and saved record",
+      "passed": false,
+      "observed": {
+        "draft": {
+          "title": "Local title",
+          "body": "Local {{subject}}",
+          "default": "Local default",
+          "variant": "Local variant",
+          "note": "Local note",
+          "minor": true
+        },
+        "after": {
+          "title": "Remote one title",
+          "body": "Remote one {{subject}}",
+          "default": "Remote one default",
+          "variant": "Remote one variant",
+          "note": "Saved edit",
+          "minor": false
+        },
+        "body": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nRemote one title\n/draft-independent\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/12/2026\n\nRemote one note\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Remote one {{subject}}"
+      }
+    },
+    {
+      "name": "unresolved conflict cannot overwrite persisted authoring",
+      "passed": false,
+      "observed": {
+        "attempted": true,
+        "saveDisabled": false
+      }
+    },
+    {
+      "name": "keyboard discard adopts latest second remote without writing",
+      "passed": false,
+      "observed": "No discard action"
+    },
+    {
+      "name": "own acknowledged save retains six post-submit edits without false external conflict",
+      "passed": false,
+      "observed": {
+        "later": {
+          "title": "Later title",
+          "body": "Later {{subject}}",
+          "default": "Later default",
+          "variant": "Later variant",
+          "note": "Later note",
+          "minor": false
+        },
+        "afterAck": {
+          "title": "Submitted title",
+          "body": "Submitted {{subject}}",
+          "default": "Submitted default",
+          "variant": "Submitted variant",
+          "note": "Saved edit",
+          "minor": false
+        },
+        "committed": {
+          "id": "draft-independent",
+          "title": "Submitted title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Submitted {{subject}}",
+              "changelog": "Submitted note",
+              "createdAt": "2026-12-01T12:31:24.660Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Submitted variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:31:29.005Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Submitted default"
+            }
+          },
+          "createdAt": "2026-12-01T12:31:24.660Z",
+          "updatedAt": "2026-12-01T12:31:29.147Z",
+          "usageCount": 0,
+          "body": "Submitted {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      }
+    },
+    {
+      "name": "explicit next save uses acknowledged baseline for retained draft",
+      "passed": false,
+      "observed": {
+        "id": "draft-independent",
+        "title": "Submitted title",
+        "command": "/draft-independent",
+        "aliases": [],
+        "tags": [],
+        "description": "Summarize a book chapter into notes and reusable takeaways.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "draft-independent",
+            "label": "Original",
+            "content": "Submitted {{subject}}",
+            "changelog": "Submitted note",
+            "createdAt": "2026-12-01T12:31:24.660Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "draft-independent",
+            "label": "Current default",
+            "content": "Submitted {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:31:29.567Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "variant",
+            "promptId": "draft-independent",
+            "name": "Submitted variant",
+            "suffix": "alt",
+            "content": "Variant body",
+            "description": "",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:31:29.005Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Submitted default"
+          }
+        },
+        "createdAt": "2026-12-01T12:31:24.660Z",
+        "updatedAt": "2026-12-01T12:31:29.567Z",
+        "usageCount": 0,
+        "body": "Submitted {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    }
+  ]
+}

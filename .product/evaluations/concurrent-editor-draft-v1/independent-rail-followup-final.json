@@ -1,0 +1,149 @@
+{
+  "extension": "/tmp/pd-concurrent-025-final-5WLMgZ/dist",
+  "passed": 2,
+  "total": 2,
+  "results": [
+    {
+      "name": "additional usage-label or delete-current label",
+      "passed": true,
+      "observed": {
+        "displayedLabel": "Mixed rail label",
+        "before": {
+          "title": "Mixed title",
+          "body": "Mixed {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Mixed rail label",
+              "content": "Original {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:40:34.789Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "draft-independent",
+              "label": "Second rail update",
+              "content": "Mixed {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:34.789Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:35.406Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.789Z",
+          "updatedAt": "2026-12-01T12:40:35.910Z",
+          "usageCount": 1,
+          "body": "Mixed {{subject}}",
+          "useCount": 1,
+          "hostUseStats": {
+            "independent.invalid": {
+              "useCount": 1,
+              "lastUsedAt": "2026-12-01T12:40:35.491Z"
+            }
+          },
+          "lastUsedAt": "2026-12-01T12:40:35.491Z"
+        },
+        "noConflict": true
+      }
+    },
+    {
+      "name": "additional usage-label or delete-current delete",
+      "passed": true,
+      "observed": {
+        "displayedLabel": "Original",
+        "before": {
+          "title": "Mixed title",
+          "body": "Original {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Original {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:34.789Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:36.319Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.789Z",
+          "updatedAt": "2026-12-01T12:40:36.462Z",
+          "usageCount": 0,
+          "body": "Original {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        "noConflict": true
+      }
+    }
+  ]
+}

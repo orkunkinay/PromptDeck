@@ -1,0 +1,295 @@
+{
+  "extension": "/tmp/pd-concurrent-025-final-5WLMgZ/dist",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "mixed local editor + rail label",
+      "passed": true,
+      "observed": {
+        "before": {
+          "title": "Mixed title",
+          "body": "Mixed {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Mixed rail label",
+              "content": "Original {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Mixed {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:35.367Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.743Z",
+          "updatedAt": "2026-12-01T12:40:35.504Z",
+          "usageCount": 0,
+          "body": "Mixed {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        "noConflict": true
+      }
+    },
+    {
+      "name": "mixed local editor + rail default",
+      "passed": true,
+      "observed": {
+        "before": {
+          "title": "Mixed title",
+          "body": "Original {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Original {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": true
+            },
+            {
+              "id": "v2",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Second {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": false
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:35.895Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.743Z",
+          "updatedAt": "2026-12-01T12:40:36.018Z",
+          "usageCount": 0,
+          "body": "Original {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        "noConflict": true
+      }
+    },
+    {
+      "name": "mixed local editor + rail restore",
+      "passed": true,
+      "observed": {
+        "before": {
+          "title": "Mixed title",
+          "body": "Original {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v3",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Original {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Second {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v3",
+              "promptId": "draft-independent",
+              "label": "Restored v1",
+              "content": "Original {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:36.493Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:36.420Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.743Z",
+          "updatedAt": "2026-12-01T12:40:36.545Z",
+          "usageCount": 0,
+          "body": "Original {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        "noConflict": true
+      }
+    },
+    {
+      "name": "mixed local editor + rail delete",
+      "passed": true,
+      "observed": {
+        "before": {
+          "title": "Mixed title",
+          "body": "Mixed {{subject}}",
+          "default": "Mixed default",
+          "variant": "Mixed variant",
+          "note": "Mixed note",
+          "minor": true
+        },
+        "stored": {
+          "id": "draft-independent",
+          "title": "Mixed title",
+          "command": "/draft-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v2",
+              "promptId": "draft-independent",
+              "label": "Original",
+              "content": "Mixed {{subject}}",
+              "changelog": "Mixed note",
+              "createdAt": "2026-12-01T12:40:34.743Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "variant",
+              "promptId": "draft-independent",
+              "name": "Mixed variant",
+              "suffix": "alt",
+              "content": "Variant body",
+              "description": "",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T12:40:36.985Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Mixed default"
+            }
+          },
+          "createdAt": "2026-12-01T12:40:34.743Z",
+          "updatedAt": "2026-12-01T12:40:37.099Z",
+          "usageCount": 0,
+          "body": "Mixed {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        "noConflict": true
+      }
+    }
+  ]
+}

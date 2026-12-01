@@ -1,0 +1,290 @@
+{
+  "revision": "96f4231",
+  "extension": "/tmp/pd-concurrent-025-focus-final-Mjj8nc/dist",
+  "results": [
+    {
+      "name": "keyboard discard reads latest without write",
+      "passed": true,
+      "disabled": true,
+      "newest": {
+        "id": "independent-refresh",
+        "title": "Newest remote title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v3",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:06.689Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Newest remote {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:07.362Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Newest variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:07.345Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Newest default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.273Z",
+        "updatedAt": "2026-12-01T12:48:07.362Z",
+        "usageCount": 0,
+        "body": "Newest remote {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "afterDiscard": {
+        "id": "independent-refresh",
+        "title": "Newest remote title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v3",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:06.689Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Newest remote {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:07.362Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Newest variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:07.345Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Newest default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.273Z",
+        "updatedAt": "2026-12-01T12:48:07.362Z",
+        "usageCount": 0,
+        "body": "Newest remote {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "adopted": {
+        "title": "Newest remote title",
+        "body": "Newest remote {{subject}}",
+        "defaultValue": "Newest default",
+        "variant": "Newest variant",
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "post-submit edits extend acknowledged history on explicit next save",
+      "passed": true,
+      "railDisabled": true,
+      "first": {
+        "id": "independent-refresh",
+        "title": "Local draft title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Local draft {{subject}}",
+            "changelog": "Local note",
+            "createdAt": "2026-12-01T12:48:08.554Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Local variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:08.491Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Local default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.273Z",
+        "updatedAt": "2026-12-01T12:48:08.554Z",
+        "usageCount": 0,
+        "body": "Local draft {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "retained": {
+        "title": "Later local title",
+        "body": "Later local {{subject}}",
+        "defaultValue": "Local default",
+        "variant": "Local variant",
+        "note": "Saved edit",
+        "minor": false
+      },
+      "second": {
+        "id": "independent-refresh",
+        "title": "Later local title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v3",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Local draft {{subject}}",
+            "changelog": "Local note",
+            "createdAt": "2026-12-01T12:48:08.554Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Later local {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:48:09.178Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Local variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:48:08.491Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Local default"
+          }
+        },
+        "createdAt": "2026-12-01T12:48:06.273Z",
+        "updatedAt": "2026-12-01T12:48:09.178Z",
+        "usageCount": 0,
+        "body": "Later local {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    }
+  ]
+}
