@@ -45,7 +45,7 @@ Existing backups contain saved state, not the newly typed values. Deletion remov
 
 Before implementation, review whether retention plus explicit leave protection is a useful sufficient bounded experiment. If not, preregister the smallest explicit recovery action separately rather than presenting a trapped, unsaveable form as a complete solution. Browser close, reload, crashes and forced termination remain outside this experiment’s in-tab retention guarantee. No adoption, satisfaction or screen-reader claim follows from the baseline.
 
-Rollback should revert scoped UI ownership/leave handling only. No migration, dependency, backend, account, telemetry or clipboard automation is required. Root owns product-design approval, acceptance and RSI ledger.
+Rollback should revert scoped UI ownership and leave handling only. No migration, dependency, backend, account, telemetry or clipboard automation is required. Product management owns design approval, acceptance and the RSI ledger.
 
 
 ## External design context
