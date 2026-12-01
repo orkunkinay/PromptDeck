@@ -12,3 +12,16 @@ Baseline source is fixed tracked revision `b6def09b8cbb786094aa132c01328c63a65d8
 [Actual browser baseline](browser-baseline.json): primary/alias and duplicate-ID cases × three modes through manager upload, preview, apply and reload. Every preview preserves state. Token overlap retains both owners. Duplicate-ID merge AND Replace retain only the second record because browser storage is keyed by ID. Browser array order differs from file insertion order, so choosing a first owner is not a cross-surface recovery policy.
 
 The probes deliberately record baseline behavior rather than passing criteria. Candidate evaluation must apply the fixed matrix in experiment 021, including byte equality on rejected CLI applies and record equality after browser rejection/reload. Candidate browser harness may add explicit rejection observation without editing these fixtures or original outputs. Native VS Code and recovery tooling are not measured. Keep earlier research artifacts in /tmp separate from these versioned fixed-source results.
+
+The decision checks run the original fixture corpus with assertions. The CLI
+checker verifies the original backup and current library bytes when a file
+is rejected. The Chromium checker seeds a previous backup snapshot as another
+mutation observer and covers the valid import through each mode.
+
+```sh
+node .product/evaluations/backup-incoming-ownership-v1/check.mjs <packaged-cli> <revision>
+node .product/evaluations/backup-incoming-ownership-v1/browser-check.mjs <extension-dist> <revision>
+```
+
+[Asserted CLI baseline](asserted-baseline.json) · [CLI candidate](candidate.json) ·
+[Asserted browser baseline](browser-asserted-baseline.json) · [Browser candidate](browser-candidate.json)
