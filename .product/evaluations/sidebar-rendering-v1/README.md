@@ -20,3 +20,7 @@ The baseline source is bd59d28. The 5,000-row list takes roughly 592–708 ms to
 Run a candidate with identical fixture and scenario hashes in an exclusive latency window. Keep broad-query correctness and responsiveness as separate assertions. Preserve every row, accessibility name, keyboard target and saved selection when evaluating a rendering change. Native screen-reader behavior requires separate verification.
 
 The keyboard supplement installs its library through the runtime repository and compares the editor with the resulting saved records. Repository normalization truncates longer titles to the supported length, so comparing with the original unnormalized fixture title would misidentify a successful selection as a failure. The rendering setup directly installs long legacy rows to stress truncation and geometry. Both data paths are stated explicitly.
+
+Candidate9fb1e70 was reverted after its latency guard failed at every large-library viewport. The full row-order, geometry and keyboard checks passed. Run review.mjs to recompute threshold results from the frozen baseline and candidate files. It uses the arithmetic mean of the middle pair for an even-size warm sample set. The result reports failure without replacing raw observations or changing the fixture.
+
+The candidate screenshots preserve the focused tail row after all measured queries. They document visual continuity in this synthetic fixture. The rejected performance outcome remains the decision criterion.

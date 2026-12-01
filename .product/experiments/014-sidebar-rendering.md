@@ -36,3 +36,25 @@ The fixed runner measures from before filling the query through the complete exp
 Accept only if the improvement clears the measured headroom and behavior criteria. Revise or reject if sizing, keyboard access, names, scrolling or saved selection regress, or if fresh results remain above 500 ms. If improvement is too small for the added CSS behavior, retain the measurements and end as an observation. Any future attempt to restore remembered-phrase retrieval requires its own decision using cycle 011's retained cost evidence.
 
 Reverse the scoped rendering commit to roll back. This experiment needs no persistent data or storage format change, background service or new dependency.
+
+## Results and decision
+
+**Rejected and deferred.** The candidate `9fb1e70` added per-row content visibility and a remembered 2.5 rem intrinsic content height. It preserved the measured row geometry, full result order and keyboard behavior. It missed the original headroom criteria in every 5,000-row viewport. The CSS was reverted in `a31e398`.
+
+| Viewport, 5,000 rows | Baseline fresh median | Candidate fresh median | Fresh gain | Warm gain |
+| --- | ---: | ---: | ---: | ---: |
+| 1,280 × 900 | 666.718 ms | 574.131 ms | 13.89% | 9.10% |
+| 1,280 × 720 | 695.945 ms | 574.264 ms | 17.48% | 19.70% |
+| 640 × 800 | 657.976 ms | 503.604 ms | 23.46% | 17.22% |
+
+The registered minimum gain was 25 percent for both fresh and warm medians at every large-library condition. Eight of nine candidate fresh reveals and five of nine empty-query reveals exceeded 500 ms. The 100-row control stayed within its guard. The independent raw audit agreed with rejection, so additional large performance runs were unnecessary. [Raw candidate](../evaluations/sidebar-rendering-v1/candidate.json) · [Guard comparison](../evaluations/sidebar-rendering-v1/first-candidate-review.json)
+
+All twelve profile observations preserved complete result order, adjacent Tab behavior, the far-row selection marker, exact 60-pixel row height, 40-pixel content height and stable scroll range. The separate six sequential first/middle/final keyboard checks passed. Baseline and candidate tail screenshots show the focused selected row. Typecheck, nine focused manager tests and the isolated production build passed. Typecheck also passed after the source revert. [Keyboard results](../evaluations/sidebar-rendering-v1/keyboard-candidate.json) · [Screenshots](../evaluations/sidebar-rendering-v1/candidate-screenshots/)
+
+## Learning and remaining question
+
+A native rendering hint produced some timing improvement, but the original acceptance thresholds still failed. Node creation, style computation, layout and React reconciliation are plausible remaining costs. Trace attribution remains unmeasured. The evidence supports deferring the CSS change and collecting a narrower cost trace before a larger list architecture experiment.
+
+The comparison script uses the mean of the two middle values for each six-sample warm median. An initial temporary summary used the upper middle value. The committed comparison corrected that calculation before decision recording. Every large condition fails either calculation.
+
+Cycle 011's remembered-content candidate remains reverted. Future work should preserve these measured failures and require a separately registered experiment before changing rendering structure or retrieval behavior.
