@@ -14,6 +14,8 @@ prompt to avoid the cost of comparing two different versions.
 
 ## Preregistered measurement
 
+The recipe and its decision gate were recorded in `91f9f97` before the trace.
+
 Use the original 014 fixture and verify every result's order. Measure core
 search for broad and empty queries at 100 and 5,000 records, with five samples
 after one warmup. These measurements include scoring, filtering and sorting.
@@ -53,7 +55,8 @@ measured 24.638 ms and 64.740 ms. The traced broad reveal measured 23.249 ms,
 47.98% below the untraced mean and outside the allowed range. The reference
 spread prevents a causal interpretation. No 5,000-row browser trace ran.
 [Trace summary](../evaluations/sidebar-cost-attribution-v1/trace-results.json) ·
-[Raw trace](../evaluations/sidebar-cost-attribution-v1/trace-100.json)
+[Raw trace](../evaluations/sidebar-cost-attribution-v1/trace-100.json) ·
+[Independent audit](../evaluations/sidebar-cost-attribution-v1/independent-audit.json)
 
 The 5,000-record core search medians were 0.949 ms for the broad query and
 0.218 ms for the empty query. These warmed Node timings measure only this
