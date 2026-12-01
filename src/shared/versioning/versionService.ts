@@ -110,6 +110,8 @@ export interface DiffLine {
 
 export function diffLines(left: string, right: string): DiffLine[] {
   const a = left.split("\n");
+  if (left === right) return a.map((text) => ({ type: "same", text }));
+
   const b = right.split("\n");
   const rows = a.length + 1;
   const cols = b.length + 1;

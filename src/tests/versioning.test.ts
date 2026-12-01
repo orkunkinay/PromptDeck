@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { seedPrompts } from "../shared/seedPrompts";
-import { createVersion, deleteVersion, resolvePromptContent, restoreVersionAsLatest, setDefaultVersion } from "../shared/versioning/versionService";
+import { createVersion, deleteVersion, diffLines, resolvePromptContent, restoreVersionAsLatest, setDefaultVersion } from "../shared/versioning/versionService";
 import { upsertVariant } from "../shared/versioning/variantService";
 
 describe("versioning and variants", () => {
@@ -41,5 +41,16 @@ describe("versioning and variants", () => {
 
   it("keeps at least one version", () => {
     expect(() => deleteVersion(seedPrompts[0], "v1")).toThrow("at least one version");
+  });
+
+  it("preserves every row when comparing identical content", () => {
+    const content = "repeat\r\nrepeat\r\n🌿\n";
+    expect(diffLines(content, content)).toEqual([
+      { type: "same", text: "repeat\r" },
+      { type: "same", text: "repeat\r" },
+      { type: "same", text: "🌿" },
+      { type: "same", text: "" }
+    ]);
+    expect(diffLines("", "")).toEqual([{ type: "same", text: "" }]);
   });
 });
