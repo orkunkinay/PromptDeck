@@ -1,0 +1,1346 @@
+{
+  "revision": "8b3da012eabe32f79240e96b98b1d88a4e7a1e87",
+  "evidenceType": "synthetic-actual-bulk-delete-ownership",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "scenarioSha256": "a514d22596ffd4446d14f604c97c67632a5964a9731f40c22198bf29db5405bd",
+  "runnerSha256": "86d2d1f1a1f9767cd2fe352267468463373e2363ac234df1fbea371fde85f489",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/options-Ze5o0Wgv.js",
+      "sha256": "adcf862797797918f5bd960a2f579dd60c7928d949195a3d8f98a62a7a3d1675"
+    }
+  ],
+  "passed": 0,
+  "total": 7,
+  "results": [
+    {
+      "id": "cancel-then-uncontended-authorized-draft",
+      "checks": {
+        "cancel": true,
+        "normalDelete": true,
+        "noReseedAndRetention": true,
+        "exactDirtyCopy": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "cancelDialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library and discard this tab’s draft?"
+      },
+      "afterCancel": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library and discard this tab’s draft?"
+      },
+      "whileHeld": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": null,
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": []
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "new-B-save-stale-rejection-and-explicit-retry",
+      "checks": {
+        "staleRejectExact": false,
+        "noAutomaticReplay": true,
+        "retryCancel": true,
+        "explicitRetryDeletes": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "afterB": {
+        "prompts": [
+          {
+            "id": "prompt_d3f6828b-3b80-4bb4-831f-ff4a037a5954",
+            "title": "B saved after confirmation",
+            "command": "/new-prompt",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "prompt_d3f6828b-3b80-4bb4-831f-ff4a037a5954",
+                "label": "Original",
+                "content": "B POST-CONFIRM SAVED BODY",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T14:33:40.464Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-01T14:33:40.464Z",
+            "updatedAt": "2026-12-01T14:33:40.496Z",
+            "usageCount": 0,
+            "body": "B POST-CONFIRM SAVED BODY"
+          },
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt",
+      "retryCancel": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "retryAccept": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          },
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": []
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "different-later-stage-survives",
+      "checks": {
+        "savedSetDeleted": true,
+        "newerDraftExact": false,
+        "noDraftLeakAndRetention": true,
+        "explicitNewSave": false,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "newerDraft": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-CONFIRM BODY",
+        "command": "new-prompt",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "beforeRelease": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": null,
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt",
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": []
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "same-saved-draft-later-edits-survive",
+      "checks": {
+        "savedSetDeleted": true,
+        "newerDraftExact": false,
+        "noDraftLeakAndRetention": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library and discard this tab’s draft?"
+      },
+      "newerDraft": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-CONFIRM BODY",
+        "command": "confirmed-library-a",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "beforeRelease": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": null,
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt",
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": []
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "same-staged-draft-later-edits-survive",
+      "checks": {
+        "savedSetDeleted": true,
+        "newerDraftExact": false,
+        "noDraftLeakAndRetention": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library and discard this tab’s draft?"
+      },
+      "newerDraft": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-CONFIRM BODY",
+        "command": "new-prompt",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "beforeRelease": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": null,
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt",
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": []
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "unknown-delivery-no-replay",
+      "checks": {
+        "commitObserved": true,
+        "oneRequestNoReplay": false,
+        "laterSavedAndDraftPreserved": false,
+        "visibleOutcome": false,
+        "retention": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "afterActualCommit": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "nativeReceipt": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": [
+          {
+            "ok": true
+          }
+        ]
+      },
+      "afterB": {
+        "prompts": [
+          {
+            "id": "prompt_1e89744e-6b10-4fd9-9467-abacb5fb8861",
+            "title": "B saved after confirmation",
+            "command": "/new-prompt",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "prompt_1e89744e-6b10-4fd9-9467-abacb5fb8861",
+                "label": "Original",
+                "content": "B POST-CONFIRM SAVED BODY",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T14:33:43.173Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-01T14:33:43.173Z",
+            "updatedAt": "2026-12-01T14:33:43.213Z",
+            "usageCount": 0,
+            "body": "B POST-CONFIRM SAVED BODY"
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "newerDraft": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-COMMIT BODY",
+        "command": "new-prompt-2",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "after": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": null,
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt",
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          },
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": [
+          {
+            "ok": true
+          }
+        ]
+      },
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "id": "known-committed-notification-failure",
+      "checks": {
+        "commitObserved": true,
+        "oneRequestNoReplay": true,
+        "laterSavedAndDraftPreserved": true,
+        "visibleOutcome": true,
+        "retention": true,
+        "committedFailureReceipt": true,
+        "guardedRequests": false
+      },
+      "before": {
+        "prompts": [
+          {
+            "id": "confirmed-library-a",
+            "title": "Confirmed library A",
+            "command": "/confirmed-library-a",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 1",
+                "content": "PREVIOUS A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "confirmed-library-a",
+                "label": "Saved 2",
+                "content": "SAVED ORIGINAL A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "SAVED ORIGINAL A",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "storageControl": {
+        "callbackHeld": true,
+        "promiseHeld": true,
+        "sameResponse": true
+      },
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete every prompt and version in the current library?"
+      },
+      "afterActualCommit": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "nativeReceipt": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": [
+          {
+            "ok": false,
+            "error": "Prompts were imported, but local change notification failed. Reload the manager before another import."
+          }
+        ]
+      },
+      "afterB": {
+        "prompts": [
+          {
+            "id": "prompt_ec385594-cdee-4a17-a7aa-484474d8de31",
+            "title": "B saved after confirmation",
+            "command": "/new-prompt",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "prompt_ec385594-cdee-4a17-a7aa-484474d8de31",
+                "label": "Original",
+                "content": "B POST-CONFIRM SAVED BODY",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T14:33:43.970Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-01T14:33:43.970Z",
+            "updatedAt": "2026-12-01T14:33:44.012Z",
+            "usageCount": 0,
+            "body": "B POST-CONFIRM SAVED BODY"
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "newerDraft": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-COMMIT BODY",
+        "command": "new-prompt-2",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "after": {
+        "prompts": [
+          {
+            "id": "prompt_ec385594-cdee-4a17-a7aa-484474d8de31",
+            "title": "B saved after confirmation",
+            "command": "/new-prompt",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "prompt_ec385594-cdee-4a17-a7aa-484474d8de31",
+                "label": "Original",
+                "content": "B POST-CONFIRM SAVED BODY",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T14:33:43.970Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-01T14:33:43.970Z",
+            "updatedAt": "2026-12-01T14:33:44.012Z",
+            "usageCount": 0,
+            "body": "B POST-CONFIRM SAVED BODY"
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "dark",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "copy": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"appVersion\":\"0.1.0\",\"exportedAt\":\"2026-01-01T00:00:00.000Z\",\"data\":{\"prompts\":[{\"id\":\"confirmed-library-a\",\"title\":\"Confirmed library A\",\"command\":\"/confirmed-library-a\",\"aliases\":[],\"tags\":[\"synthetic\"],\"description\":\"Summarize a book chapter into notes and reusable takeaways.\",\"defaultVersionId\":\"v2\",\"versions\":[{\"id\":\"v1\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 1\",\"content\":\"PREVIOUS A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":false},{\"id\":\"v2\",\"promptId\":\"confirmed-library-a\",\"label\":\"Saved 2\",\"content\":\"SAVED ORIGINAL A\",\"changelog\":\"Fixture\",\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"createdBy\":\"local user\",\"isDefault\":true}],\"variants\":[],\"variables\":{},\"createdAt\":\"2026-01-01T00:00:00.000Z\",\"updatedAt\":\"2026-01-01T00:00:00.000Z\",\"usageCount\":0,\"body\":\"SAVED ORIGINAL A\",\"useCount\":0}],\"settings\":{\"schemaVersion\":1,\"theme\":\"dark\",\"trigger\":\";;\",\"insertionMode\":\"prefer-direct\",\"disabledHosts\":[],\"favoritePromptIdsByHost\":{},\"rememberVariableValues\":false,\"telemetryEnabled\":false}}}"
+      },
+      "editorAfter": {
+        "title": "Later retained draft",
+        "body": "NEWER POST-COMMIT BODY",
+        "command": "new-prompt-2",
+        "note": "Saved edit",
+        "defaults": [],
+        "variants": []
+      },
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nB saved after confirmation\n/new-prompt\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nDownload pre-import backup\n\nAnother import attempt can replace this copy.\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+      "probe": {
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ],
+        "receipts": [
+          {
+            "ok": false,
+            "error": "Prompts were imported, but local change notification failed. Reload the manager before another import."
+          }
+        ]
+      },
+      "pageErrors": [
+        "Error: Prompts were imported, but local change notification failed. Reload the manager before another import."
+      ],
+      "pass": false
+    }
+  ],
+  "observerAudit": {
+    "classification": "read-only re-evaluation of recorded visible text; no browser rerun",
+    "issue": "Generic delete button plus draft reload help falsely matched committed error feedback",
+    "requiredVisibleOutcome": "A single feedback line must describe the deletion outcome and its relevant failure; unrelated static help is insufficient",
+    "correctedKnownCommittedVisibleOutcome": false,
+    "originalKnownCommittedVisibleOutcome": true,
+    "correctedJourneyPassCount": 0
+  }
+}

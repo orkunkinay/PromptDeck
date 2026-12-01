@@ -41,7 +41,8 @@ try {
   async function manager() {
     const page = await context.newPage(); page.setDefaultTimeout(5000);
     page.testErrors = []; page.on('pageerror', error => page.testErrors.push(String(error)));
-    await page.goto(url); await page.getByLabel('Prompt title', { exact: true }).waitFor();
+    await page.goto(url); await page.getByRole('button', { name: 'New prompt', exact: true }).first().waitFor();
+    if ((await send({ type: 'PROMPTS_LIST' })).length) await page.getByLabel('Prompt title', { exact: true }).waitFor();
     return page;
   }
   async function reset() {
@@ -60,7 +61,10 @@ try {
         await page.getByLabel('Variant name', { exact: true }).evaluateAll(xs => xs.map(x => x.value)) };
   };
   async function draft(page, title, body, staged) {
-    if (staged) await page.getByRole('button', { name: 'New prompt', exact: true }).click();
+    if (staged) {
+      await page.getByRole('button', { name: 'New prompt', exact: true }).first().click();
+      await page.waitForFunction(() => document.querySelector('[aria-label="Command"]')?.value?.replace(/^\//, '').startsWith('new-prompt'));
+    }
     await page.getByLabel('Prompt title', { exact: true }).fill(title);
     await page.getByLabel('Prompt content', { exact: true }).fill(body);
     return editor(page);
@@ -189,8 +193,10 @@ try {
         result.checks.commitObserved = result.afterActualCommit.prompts.length === 0;
         result.checks.oneRequestNoReplay = (await probe(page)).requests.length === 1;
         result.checks.laterSavedAndDraftPreserved = equal(result.after, result.afterB) && equal(result.editorAfter, result.newerDraft);
-        result.checks.visibleOutcome = mode === 'unknown' ? /confirm|unknown|uncertain/i.test(result.text) && /review|reload|check/i.test(result.text) :
-          /delet|removed/i.test(result.text) && /notification|refresh|committed|reload/i.test(result.text);
+        const feedbackLines = result.text.split(/\n+/).map(line => line.trim()).filter(Boolean);
+        result.checks.visibleOutcome = feedbackLines.some(line => mode === 'unknown'
+          ? /delet|remov/i.test(line) && /uncertain|unknown|not be confirmed|could not confirm|couldn't confirm/i.test(line) && /review|reload|check/i.test(line)
+          : /delet|remov/i.test(line) && /notification|refresh/i.test(line) && /fail|could not|couldn't|unable/i.test(line));
         result.checks.retention = intact(result.after);
         if (mode === 'known') result.checks.committedFailureReceipt = result.nativeReceipt.receipts.some(x => x.ok === false && /notification failed/i.test(x.error));
       }
