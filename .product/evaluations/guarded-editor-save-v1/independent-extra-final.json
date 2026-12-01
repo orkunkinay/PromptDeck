@@ -1,0 +1,212 @@
+{
+  "extension": "/tmp/pd-guarded-024-final-CPAVd8/dist",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "rail default original persisted baseline",
+      "passed": true,
+      "observed": {
+        "id": "guard-independent",
+        "title": "Guard baseline",
+        "command": "/guard-independent",
+        "aliases": [],
+        "tags": [],
+        "description": "Summarize a book chapter into notes and reusable takeaways.",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "guard-independent",
+            "label": "Original",
+            "content": "Original {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:46.679Z",
+            "createdBy": "local user",
+            "isDefault": true
+          },
+          {
+            "id": "v2",
+            "promptId": "guard-independent",
+            "label": "Second",
+            "content": "Second {{subject}}",
+            "changelog": "Seed prompt",
+            "createdAt": "2026-12-01T12:29:46.679Z",
+            "createdBy": "local user",
+            "isDefault": false
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "reader"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:46.679Z",
+        "updatedAt": "2026-12-01T12:29:47.568Z",
+        "usageCount": 0,
+        "body": "Original {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail restore original persisted baseline",
+      "passed": true,
+      "observed": {
+        "id": "guard-independent",
+        "title": "Guard baseline",
+        "command": "/guard-independent",
+        "aliases": [],
+        "tags": [],
+        "description": "Summarize a book chapter into notes and reusable takeaways.",
+        "defaultVersionId": "v3",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "guard-independent",
+            "label": "Original",
+            "content": "Original {{subject}}",
+            "changelog": "Seed prompt",
+            "createdAt": "2026-12-01T12:29:46.679Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "guard-independent",
+            "label": "Second",
+            "content": "Second {{subject}}",
+            "changelog": "Seed prompt",
+            "createdAt": "2026-12-01T12:29:46.679Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "guard-independent",
+            "label": "Restored v1",
+            "content": "Original {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:47.857Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "reader"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:46.679Z",
+        "updatedAt": "2026-12-01T12:29:47.908Z",
+        "usageCount": 0,
+        "body": "Original {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail delete original persisted baseline",
+      "passed": true,
+      "observed": {
+        "id": "guard-independent",
+        "title": "Guard baseline",
+        "command": "/guard-independent",
+        "aliases": [],
+        "tags": [],
+        "description": "Summarize a book chapter into notes and reusable takeaways.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v2",
+            "promptId": "guard-independent",
+            "label": "Second",
+            "content": "Second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:46.679Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "reader"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:46.679Z",
+        "updatedAt": "2026-12-01T12:29:48.252Z",
+        "usageCount": 0,
+        "body": "Second {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "lost response after real commit is not replayed",
+      "passed": true,
+      "observed": {
+        "errorClass": "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
+        "sends": 1,
+        "body": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nUncertain delivery\n/guard-independent\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nSave could not be confirmed. Reload to check the saved prompt before trying again.\n\nLocal-first\n2 versions\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSave could not be confirmed. Reload to check the saved prompt before trying again.\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n2\nv1\n01/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nv2\ndefault\n01/12/2026\n\nSaved edit\n\nDefault\nRestore\nDelete\nCompare\nv1\nv2\nv1\nv2\n  Original {{subject}}",
+        "stored": {
+          "id": "guard-independent",
+          "title": "Uncertain delivery",
+          "command": "/guard-independent",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "guard-independent",
+              "label": "Original",
+              "content": "Original {{subject}}",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T12:29:46.679Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "guard-independent",
+              "label": "Current default",
+              "content": "Original {{subject}}",
+              "changelog": "Saved edit",
+              "createdAt": "2026-12-01T12:29:48.526Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "reader"
+            }
+          },
+          "createdAt": "2026-12-01T12:29:46.679Z",
+          "updatedAt": "2026-12-01T12:29:48.526Z",
+          "usageCount": 0,
+          "body": "Original {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      }
+    }
+  ]
+}

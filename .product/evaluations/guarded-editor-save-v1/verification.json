@@ -1,0 +1,78 @@
+{
+  "source": "17b999a12f532c427292125dc98c71478aa0460a",
+  "decision": "accepted",
+  "verificationSource": "Exact integrated coordinating run and independent final Chromium review",
+  "gates": {
+    "unitPass": 217,
+    "optionalIndexedDbSkips": 6,
+    "chromiumSmokePass": 12,
+    "typecheck": "pass",
+    "browserBuild": "pass",
+    "cliBuild": "pass",
+    "browserAndCliPackageChecks": "pass",
+    "frozen": {
+      "search": [
+        9,
+        10
+      ],
+      "cli": [
+        4,
+        4
+      ],
+      "browser": [
+        6,
+        6
+      ]
+    }
+  },
+  "syntheticBrowser": {
+    "fixedDelayed": [
+      1,
+      1
+    ],
+    "managerPositive": [
+      6,
+      6
+    ],
+    "passiveObservationsIncludingKnownBoundary": [
+      10,
+      10
+    ],
+    "independentBaseline": [
+      3,
+      8
+    ],
+    "independentAtomicFinal": [
+      8,
+      8
+    ],
+    "independentSupplement": [
+      4,
+      4
+    ],
+    "independentFixedDelayed": [
+      1,
+      1
+    ],
+    "rejectedInvalidationEvents": 0
+  },
+  "resourceAccounting": {
+    "tokenConsumption": null,
+    "monetaryCost": null,
+    "note": "Not exposed for this delegated task; no fabricated cost estimate. Existing local Chromium and dependencies only."
+  },
+  "remainingLimits": [
+    "Genuine external authoring refresh can still replace unsaved draft; separate025.",
+    "Unguarded existing callers remain last-write-wins.",
+    "A lost response may follow a committed save; reload to reconcile before explicit retry."
+  ],
+  "sha256": {
+    "src/shared/storage/promptRepository.ts": "450d5ce576ebb72db5bc98942e7cad69bf61d334f7071f3325b8fb875bfcbbe4",
+    "src/shared/runtime/sendMessage.ts": "2ff16b0faddfc58026cdcf44298a0cd8d9df34cddd775e25487b56b56e0d6250",
+    "src/shared/models/messages.ts": "d8e124ae5ae3e66efb8abbff7c73f94624311e0f0790a80b258f5e687d61ffa5",
+    "src/background/index.ts": "18a4528fa2ce709a57386759792833eac0246dae8a139411d09830e6af522265",
+    "src/options/main.tsx": "707c78f38e341fd7b3cf2eecfecdc3bb8b5e1e812ba99a38723b73d965cb3429",
+    "src/options/PromptEditor.tsx": "cde12264a457f1700ad5e1f4e37d80516473ad521fcc3c1c2c5dcf6d6bfbe0ed",
+    "src/options/ui.tsx": "bf559aacab5658f090abe529659a290c130b6adbe1d713bc7cdf5fa402b01aee"
+  }
+}

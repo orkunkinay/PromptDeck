@@ -1,0 +1,191 @@
+{
+  "kind": "synthetic-independent-refresh-holdouts-v1",
+  "extension": "/tmp/pd-guarded-024-final-CPAVd8/dist",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "variant-only survives usage",
+      "passed": true,
+      "observed": {
+        "title": "Independent baseline",
+        "body": "Saved {{subject}}",
+        "variant": "Unsaved independent variant",
+        "variantBody": "Unsaved alternative body",
+        "defaultValue": "",
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "placeholder-only survives settings",
+      "passed": true,
+      "observed": {
+        "title": "Independent baseline",
+        "body": "Saved {{subject}}",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": "Unsaved default",
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "note and minor choice survive usage",
+      "passed": true,
+      "observed": {
+        "title": "Independent baseline",
+        "body": "Saved {{subject}}",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": "",
+        "note": "Independent version note",
+        "minor": true
+      }
+    },
+    {
+      "name": "draft save retains edits and refreshed usage",
+      "passed": true,
+      "observed": {
+        "title": "Independent edited title",
+        "body": "Independent edited {{subject}}",
+        "variant": "Retained variant",
+        "variantBody": "Saved variant",
+        "defaultValue": "Retained metadata",
+        "note": "Retained note",
+        "minor": false
+      },
+      "editedUsageDisplay": true,
+      "refreshedUsage": {
+        "usageCount": 2,
+        "useCount": 2,
+        "hostUseStats": {
+          "independent.invalid": {
+            "useCount": 2,
+            "lastUsedAt": "2026-12-01T12:29:09.500Z"
+          }
+        }
+      },
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Independent edited title",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Independent edited {{subject}}",
+            "changelog": "Retained note",
+            "createdAt": "2026-12-01T12:29:09.926Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Retained variant",
+            "suffix": "brief",
+            "content": "Saved variant",
+            "description": "Fixture variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-12-01T12:29:09.492Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "Retained metadata"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:06.002Z",
+        "updatedAt": "2026-12-01T12:29:09.926Z",
+        "usageCount": 2,
+        "body": "Independent edited {{subject}}",
+        "useCount": 2,
+        "hostUseStats": {
+          "independent.invalid": {
+            "useCount": 2,
+            "lastUsedAt": "2026-12-01T12:29:09.500Z"
+          }
+        },
+        "lastUsedAt": "2026-12-01T12:29:09.500Z"
+      }
+    },
+    {
+      "name": "saved draft persists after reload",
+      "passed": true,
+      "title": "Independent edited title"
+    },
+    {
+      "name": "clean same-prompt substantive refresh",
+      "passed": true,
+      "observed": {
+        "title": "External genuine edit",
+        "body": "External genuine content",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": null,
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "intentional selection displays chosen prompt",
+      "passed": true,
+      "expected": "Summarize Chapter",
+      "actual": "Summarize Chapter"
+    },
+    {
+      "name": "other prompt usage preserves selected draft",
+      "passed": true,
+      "observed": {
+        "title": "Unaffected draft",
+        "body": "Saved {{subject}}",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": "",
+        "note": "Saved edit",
+        "minor": false
+      }
+    },
+    {
+      "name": "clean editor displays refreshed usage",
+      "passed": true,
+      "usageDisplayFound": true,
+      "storedUsage": 1
+    },
+    {
+      "name": "documented genuine concurrent-edit boundary",
+      "passed": true,
+      "classification": "known boundary, draft replaced by genuine external authoring edit",
+      "observed": {
+        "title": "Concurrent stored edit",
+        "body": "Concurrent remote body",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": null,
+        "note": "Saved edit",
+        "minor": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "kind": "synthetic-independent-refresh-holdouts-v1",
+  "extension": "/tmp/pd-guarded-024-final-CPAVd8/dist",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "name": "delayed UI save rejects stale payload without remote mutation",
+      "passed": true,
+      "errorClass": "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
+      "storedBeforeRelease": {
+        "id": "independent-refresh",
+        "title": "Remote saved during pending lo",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote latest body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:48.864Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:46.677Z",
+        "updatedAt": "2026-12-01T12:29:48.864Z",
+        "usageCount": 0,
+        "body": "Remote latest body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "storedAfterRelease": {
+        "id": "independent-refresh",
+        "title": "Remote saved during pending lo",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote latest body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:48.864Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:29:46.677Z",
+        "updatedAt": "2026-12-01T12:29:48.864Z",
+        "usageCount": 0,
+        "body": "Remote latest body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "observed": {
+        "title": "Remote saved during pending lo",
+        "body": "Remote latest body {{subject}}",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": "",
+        "note": "Saved edit",
+        "minor": false
+      },
+      "feedback": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n6\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nRemote saved during pending lo\n/independent-refresh\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nSave failed: this prompt changed since editing began. Reload it before saving again.\n\nLocal-first\n2 versions\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSave failed: this prompt changed since editing began. Reload it before saving again.\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n2\nv1\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nv2\ndefault\n01/12/2026\n\nSaved edit\n\nDefault\nRestore\nDelete\nCompare\nv1\nv2\nv1\nv2\n- Saved {{subject}}\n+ Remote latest body {{subject}}",
+      "classification": "controlled transport delay, no real network"
+    }
+  ]
+}

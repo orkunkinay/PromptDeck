@@ -34,3 +34,21 @@ Separate observation: a genuine same-record refresh currently replaces six unsav
 Start with the fixed delayed browser probe, then targeted atomic repository and runtime tests, then actual manager normal/rail/usage controls and relevant existing suites. Record exact revisions and raw outcomes. No acceptance is inferred from passing unit tests alone. Preserve baseline and failed candidates; do not change thresholds retrospectively. Root coordinates independent review and final decision.
 
 Rollback is a scoped revert of guarded Save contract, baseline ownership and comparison. No migration or new storage format, mandatory service, dependency, account or telemetry is required. This preregistration changes no production source.
+
+## Results and decision
+
+**Accepted after a feedback correction.** Source `96531fb` introduced the atomic guard, persisted baseline ownership and no-replay behavior. Review found that the existing SaveState classifier displayed the two new rejection/uncertainty messages with a green check. Revision `17b999a12f532c427292125dc98c71478aa0460a` prefixes confirmed stale rejection with Save failed and classifies uncertainty as a warning. Both messages now use the existing red warning styling; the first candidate's successful data guard does not excuse its misleading visual outcome.
+
+The fixed delayed-save scenario improves from 0/1 to 1/1. The rejected request leaves the entire remote record, including v2, unchanged. Six actual manager positive controls pass: normal Save, subsequent acknowledged Save, rail label, default, restore and delete. The existing passive suite passes 10/10 observations, including its explicitly documented genuine external-edit draft-loss boundary. That tenth observation is not evidence of draft preservation.
+
+Independent review passes 8/8 boundary controls versus 3/8 baseline, four supplemental UI/transport controls and the fixed delayed-save scenario. It covers structural changes sharing a timestamp, deleted-record rejection, concurrent guarded writes with one winner, reordered nested keys, live usage preservation, rail operations and visible stale/uncertain warning styling. A real save with its reply deliberately lost produces one request and one durable version; no automatic replay occurs. Three rejected requests produce zero state-invalidation events after prior remote writes settle. [Raw evidence and reproduction](../evaluations/guarded-editor-save-v1/).
+
+The exact integrated final revision passes 217 unit tests with six optional IndexedDB skips, all 12 existing Chromium smoke tests, browser and CLI build/package/typecheck checks. Frozen product results remain search 9/10, CLI 4/4 and browser 6/6, including the known search failure. Native Chromium review supplies transactional evidence absent from the skipped Node IndexedDB tests.
+
+## Limits and learning
+
+The guard protects manager ordinary Save requests that carry their persisted expectedPrompt. Other existing unguarded callers remain compatible and can still overwrite records. UpdatedAt is excluded as a non-authoring timestamp; structural data, rather than timestamp equality, decides conflict. Current usage fields are merged inside the guarded transaction. Local VersionRail changes do not become the expected persisted baseline.
+
+This iteration deliberately retains the pre-existing behavior of replacing a dirty draft on a genuine external authoring refresh. Experiment 025 must solve that separately without silently upgrading a preserved draft's expected state. Uncertain transport feedback requests authoritative reload rather than automatic resubmission; a committed request may have lost only its acknowledgement. No real-user satisfaction, screen-reader or adoption inference follows from these synthetic results.
+
+Process lesson: verify the visual status classifier as well as its text when introducing a new failure outcome. Keep real commit/lost-reply tests alongside denied-before-write tests, since only the former exposes duplicate side effects from uncertain replay.

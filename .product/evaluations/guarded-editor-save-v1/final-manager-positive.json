@@ -1,0 +1,468 @@
+{
+  "kind": "synthetic-independent-refresh-holdouts-v1",
+  "extension": "/tmp/pd-guarded-024-final-CPAVd8/dist",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "normal editor save",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:28:59.636Z",
+        "usageCount": 0,
+        "body": "Normal first {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "subsequent acknowledged save",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v3",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.200Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:29:00.200Z",
+        "usageCount": 0,
+        "body": "Normal second {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail label keeps persisted baseline",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v4",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Rail edited label",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.200Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v4",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.733Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:29:00.733Z",
+        "usageCount": 0,
+        "body": "Normal second {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail default save",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Rail edited label",
+            "content": "Saved {{subject}}",
+            "changelog": "Saved edit",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": true
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.200Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v4",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.733Z",
+            "createdBy": "local user",
+            "isDefault": false
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:29:01.318Z",
+        "usageCount": 0,
+        "body": "Saved {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail restore save",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v5",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Rail edited label",
+            "content": "Saved {{subject}}",
+            "changelog": "Saved edit",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.200Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v4",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.733Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v5",
+            "promptId": "independent-refresh",
+            "label": "Restored v2",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:01.842Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:29:01.885Z",
+        "usageCount": 0,
+        "body": "Normal first {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    },
+    {
+      "name": "rail delete save",
+      "passed": true,
+      "persisted": {
+        "id": "independent-refresh",
+        "title": "Normal first save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v5",
+        "versions": [
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:28:59.636Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v3",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.200Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v4",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Normal second {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:00.733Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v5",
+            "promptId": "independent-refresh",
+            "label": "Restored v2",
+            "content": "Normal first {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:29:01.842Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:28:58.912Z",
+        "updatedAt": "2026-12-01T12:29:02.474Z",
+        "usageCount": 0,
+        "body": "Normal first {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    }
+  ]
+}
