@@ -181,7 +181,7 @@ export function Sidebar({
           </div>
           <div className="mt-3 border-t border-[var(--pd-border-subtle)] pt-3">
             <Button variant="danger" onClick={onDeleteAll} className="w-full justify-center">
-              <Trash2 size={14} /> Delete all data
+              <Trash2 size={14} /> Delete all library prompts
             </Button>
           </div>
           {status ? <p className="mt-3 text-xs text-[var(--pd-text-muted)]">{status}</p> : null}

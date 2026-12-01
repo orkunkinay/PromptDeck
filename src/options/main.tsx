@@ -511,7 +511,12 @@ export function App() {
           onDownloadPreImportBackup={hasPreImportBackup ? () => void downloadPreImportBackup() : undefined}
           onImport={(file) => void previewBackupImport(file)}
           onDeleteAll={async () => {
-            if (confirm("Delete all PromptDeck data from this browser?")) {
+            const draft = editorSelectionRef.current;
+            const discardsDraft = draft?.prompt.id === selected?.id && (draft?.dirty || draft?.detached);
+            const message = discardsDraft
+              ? "Delete every prompt and version in the current library and discard this tab’s draft?"
+              : "Delete every prompt and version in the current library?";
+            if (confirm(message)) {
               await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [] });
               await load();
               if (selected) forgetEditorSelection(selected.id);
