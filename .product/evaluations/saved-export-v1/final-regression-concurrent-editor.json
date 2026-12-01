@@ -1,0 +1,58 @@
+{
+  "evidenceType": "synthetic",
+  "sourceRevision": "72b6759686dc6d9ec6373357985b2fefbca7a6fb",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "dirty-same-record",
+      "passed": true,
+      "check": {
+        "allSixFieldsRetained": true,
+        "explicitRecoveryVisible": true,
+        "remoteVersionRetained": true
+      }
+    },
+    {
+      "name": "clean-same-record",
+      "passed": true,
+      "check": {
+        "adoptsRemote": true
+      }
+    },
+    {
+      "name": "dirty-unrelated-record",
+      "passed": true,
+      "check": {
+        "allSixFieldsRetained": true,
+        "localRecordUnchanged": true
+      }
+    },
+    {
+      "name": "own-save-reload",
+      "passed": true,
+      "check": {
+        "savedDraft": true,
+        "storedMatches": true,
+        "ordinaryEphemeralReset": true
+      }
+    },
+    {
+      "name": "rail-local-label-save",
+      "passed": true,
+      "check": {
+        "railProposalSaved": true,
+        "noExternalConflict": true
+      }
+    },
+    {
+      "name": "edit-during-own-save",
+      "passed": true,
+      "check": {
+        "newTextRetained": true,
+        "submittedVersionSaved": true,
+        "editorShowsUnsaved": true
+      }
+    }
+  ]
+}
