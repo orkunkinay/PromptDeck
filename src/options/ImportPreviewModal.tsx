@@ -1,3 +1,4 @@
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { FileArchive, GitCompareArrows } from "lucide-react";
 import type { ImportMode, ImportPlan } from "../shared/backup";
 import { Badge, Button, Card, Field, SectionHeader, TextInput, cx } from "./ui";
@@ -25,8 +26,27 @@ export function ImportPreviewModal({
   onCancel(): void;
   onApply(): void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingId = useId();
   const destructive = mode === "replace";
   const canApply = !destructive || confirmation === "REPLACE";
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const opener = document.activeElement;
+    dialog.showModal();
+    headingRef.current?.focus();
+    return () => {
+      dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (busy && dialogRef.current?.open) headingRef.current?.focus();
+  }, [busy]);
 
   const strategies: Array<{ mode: ImportMode; title: string; description: string; recommended?: boolean; danger?: boolean }> = [
     {
@@ -49,13 +69,40 @@ export function ImportPreviewModal({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-6 backdrop-blur-sm">
-      <div className="max-h-[88vh] w-full max-w-3xl overflow-auto rounded-3xl border border-[var(--pd-border)] bg-[var(--pd-surface)] shadow-[var(--pd-shadow-lg)]">
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={headingId}
+      aria-modal="true"
+      className="m-auto max-h-[88vh] w-[calc(100%-3rem)] max-w-3xl overflow-auto rounded-3xl border border-[var(--pd-border)] bg-[var(--pd-surface)] p-0 text-[var(--pd-text)] shadow-[var(--pd-shadow-lg)] backdrop:bg-slate-950/40 backdrop:backdrop-blur-sm"
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!busy) onCancel();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex="0"]'
+        );
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        const active = document.activeElement;
+        if (!first) {
+          event.preventDefault();
+          headingRef.current?.focus();
+        } else if (event.shiftKey && (active === first || active === headingRef.current)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }}
+    >
         <div className="border-b border-[var(--pd-border)] p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <Badge tone="blue">Import preview</Badge>
-              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)]">Backup & migration</h2>
+              <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)] outline-none">Backup & migration</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Importing changes only this browser’s local PromptDeck data. Nothing is uploaded.</p>
               {busy || notice ? <p role="status" className="mt-3 text-sm font-medium text-[var(--pd-text)]">{busy ? "Importing..." : notice}</p> : null}
             </div>
@@ -173,7 +220,6 @@ export function ImportPreviewModal({
             </Button>
           </div>
         </div>
-      </div>
-    </div>
+    </dialog>
   );
 }
