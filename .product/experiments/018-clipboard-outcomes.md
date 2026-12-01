@@ -16,3 +16,9 @@ Check clipboard outcomes at the copy boundary, maintain its ordered format fallb
 - A successful retry follows a single explicit user action with the same command still focused. It produces one controlled clipboard write and the correct usage count. The four failure scenarios all retry.
 - Direct allowed insertion, successful explicit copy cleanup, successful direct fallback, multiline clipboard formats and host veto behavior retain their existing results.
 - Independent browser review probes any false-return or exception branch and confirms a genuine positive control. Focused tests, build, package policy and existing Chromium smoke pass.
+
+## First browser challenge
+
+The first candidate passed four of the six fixed scenarios. It preserved commands and focus, avoided usage on failed copies, and produced no rejected-promise leak. Explicit Ctrl+Enter failures still lost their visible error when releasing Control triggered a caret refresh that reopened the same command state. The adapter result was correct and the feedback was overwritten.
+
+Retain that candidate result. Modifier-only key releases should not rescan an unchanged caret or clear copy feedback. Add a focused regression for Control release after a failed copy, then repeat the unchanged six browser scenarios.
