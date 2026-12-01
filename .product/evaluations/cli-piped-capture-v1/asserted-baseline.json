@@ -1,0 +1,180 @@
+{
+  "evidenceType": "synthetic",
+  "sourceRevision": "21ebaea8599f8e36bf69cfb00fa679cfdeb7b500",
+  "cli": {
+    "passed": 7,
+    "total": 9,
+    "data": [
+      {
+        "name": "implicit-pipe",
+        "passed": false,
+        "checks": {
+          "exited": true,
+          "exactBody": false,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": "Review this change for correctness.\nKeep the author’s intent.\n",
+        "status": 0
+      },
+      {
+        "name": "explicit-stdin",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "Review this change for correctness.\nKeep the author’s intent.\n",
+        "expected": "Review this change for correctness.\nKeep the author’s intent.\n",
+        "status": 0
+      },
+      {
+        "name": "inline-precedence",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "INLINE",
+        "expected": "INLINE",
+        "status": 0
+      },
+      {
+        "name": "file-precedence",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "FILE CONTENT\n",
+        "expected": "FILE CONTENT\n",
+        "status": 0
+      },
+      {
+        "name": "explicit-empty-inline",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": "",
+        "status": 0
+      },
+      {
+        "name": "empty-pipe",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": "",
+        "status": 0
+      },
+      {
+        "name": "explicit-empty-stdin",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": "",
+        "status": 0
+      },
+      {
+        "name": "whitespace-pipe",
+        "passed": false,
+        "checks": {
+          "exited": true,
+          "exactBody": false,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": " \n\t",
+        "status": 0
+      },
+      {
+        "name": "conflicting-sources",
+        "passed": true,
+        "checks": {
+          "exited": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": null,
+        "expected": null,
+        "status": 1
+      }
+    ]
+  },
+  "interactive": {
+    "passed": 4,
+    "total": 4,
+    "data": [
+      {
+        "name": "tty-no-source",
+        "passed": true,
+        "checks": {
+          "status": true,
+          "neverReadsStdin": true,
+          "opensEditorOnlyWhenRequested": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "",
+        "expected": "",
+        "status": 0
+      },
+      {
+        "name": "tty-editor-save",
+        "passed": true,
+        "checks": {
+          "status": true,
+          "neverReadsStdin": true,
+          "opensEditorOnlyWhenRequested": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "\nEDITOR BODY\n",
+        "expected": "\nEDITOR BODY\n",
+        "status": 0
+      },
+      {
+        "name": "pipe-editor-save",
+        "passed": true,
+        "checks": {
+          "status": true,
+          "neverReadsStdin": true,
+          "opensEditorOnlyWhenRequested": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": "\nEDITOR BODY\n",
+        "expected": "\nEDITOR BODY\n",
+        "status": 0
+      },
+      {
+        "name": "tty-editor-cancel",
+        "passed": true,
+        "checks": {
+          "status": true,
+          "neverReadsStdin": true,
+          "opensEditorOnlyWhenRequested": true,
+          "exactBody": true,
+          "receipt": true
+        },
+        "storedContent": null,
+        "expected": null,
+        "status": 1
+      }
+    ]
+  }
+}
