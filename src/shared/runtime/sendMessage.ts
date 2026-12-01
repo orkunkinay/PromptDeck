@@ -17,9 +17,9 @@ export function sendRuntimeMessage<T>(message: RuntimeMessage): Promise<T> {
         const lastError = chrome.runtime.lastError;
         if (lastError) {
           const errorMessage = lastError.message || "Runtime request failed.";
-          const guardedReplacement = (message.type === "PROMPTS_REPLACE_ALL" && message.expectedPrompts !== undefined) ||
+          const guardedWrite = (message.type === "PROMPTS_REPLACE_ALL" && message.expectedPrompts !== undefined) ||
             (message.type === "PROMPTS_SAVE" && message.expectedPrompt !== undefined);
-          if (attempt === 0 && !guardedReplacement && isTransientRuntimeError(errorMessage)) {
+          if (attempt === 0 && !guardedWrite && isTransientRuntimeError(errorMessage)) {
             void delay(RETRY_BACKOFF_MS)
               .then(() => send(1))
               .then(resolve, reject);

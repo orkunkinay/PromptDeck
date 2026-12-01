@@ -53,7 +53,7 @@ function fromStoredPrompt(prompt: StoredPrompt): Prompt {
   return publicPrompt;
 }
 
-function promptSnapshot(prompts: Prompt[]): string {
+function promptSnapshot(prompts: Pick<Prompt, "id">[]): string {
   return JSON.stringify([...prompts].sort((first, second) => first.id < second.id ? -1 : first.id > second.id ? 1 : 0), (_key, value: unknown) => {
     if (value && typeof value === "object" && !Array.isArray(value)) {
       const record = value as Record<string, unknown>;
@@ -66,7 +66,7 @@ function promptSnapshot(prompts: Prompt[]): string {
 // Authoring timestamps are not revision tokens; structural edits can share a timestamp.
 export function authoringSnapshot(prompt: Prompt): string {
   const { usageCount, useCount, lastUsedAt, hostUseStats, updatedAt, ...authored } = prompt;
-  return promptSnapshot([authored as Prompt]);
+  return promptSnapshot([authored]);
 }
 
 export class DexiePromptRepository implements PromptRepository {
@@ -88,7 +88,7 @@ export class DexiePromptRepository implements PromptRepository {
     await db.transaction("rw", db.prompts, async () => {
       const existing = await db.prompts.get(prompt.id);
       if (options.expectedPrompt && (options.expectedPrompt.id !== prompt.id || !existing || authoringSnapshot(fromStoredPrompt(existing)) !== authoringSnapshot(options.expectedPrompt))) {
-        throw new Error("This prompt changed since editing began. Reload it before saving again.");
+        throw new Error("Save failed: this prompt changed since editing began. Reload it before saving again.");
       }
       const usage = options.expectedPrompt && existing ? {
         usageCount: existing.usageCount,

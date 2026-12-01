@@ -457,4 +457,13 @@ describe("options manager", () => {
       expect(container.textContent).toBe(expected);
     }
   });
+  it("shows stale and uncertain save outcomes with failure styling", async () => {
+    root = createRoot(container);
+    for (const status of ["Save failed: this prompt changed since editing began. Reload it before saving again.", "Save could not be confirmed. Reload to check the saved prompt before trying again."]) {
+      await act(async () => { root?.render(<SaveState status={status} dirty={false} />); });
+      expect(container.textContent).toBe(status);
+      expect(container.querySelector("span")?.className).toContain("text-red-800");
+    }
+  });
+
 });
