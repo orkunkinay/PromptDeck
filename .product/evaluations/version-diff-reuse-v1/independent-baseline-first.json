@@ -1,0 +1,714 @@
+{
+  "kind": "synthetic independent native extension correctness; no timings",
+  "revision": "72b6759686dc6d9ec6373357985b2fefbca7a6fb",
+  "extension": "/tmp/promptdeck-031-final-4LPqih/dist",
+  "passed": 10,
+  "total": 12,
+  "results": [
+    {
+      "name": "initial repeated-line exact rows",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "3ab018c110318c40ee2b50b6d6023df070e7a2d5ee65c3447edbd7a3b1a8f634"
+      },
+      "details": {}
+    },
+    {
+      "name": "both selector directions",
+      "passed": true,
+      "expected": {
+        "left": "v2",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- B"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v2",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- B"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "a065dffed58567bc17cec5c57188cccd4ef018784eaf98f8f332178628ba49a8"
+      },
+      "details": {}
+    },
+    {
+      "name": "repeated-line tie exact row order",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v4",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v4",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "46f567cef63be117c5209db11417ae1d393e9d0e8b29c9fb1359cd615ee20537"
+      },
+      "details": {}
+    },
+    {
+      "name": "switch to distinct prompt",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  other"
+          },
+          {
+            "type": "same",
+            "rendered": "  other"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  other"
+          },
+          {
+            "type": "same",
+            "rendered": "  other"
+          }
+        ],
+        "hash": "06676fd65c505f96b884496dc244fc6e3efd52a3dd932c6e35c20562d345ec05"
+      },
+      "details": {}
+    },
+    {
+      "name": "switch back resets intended pair",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "3ab018c110318c40ee2b50b6d6023df070e7a2d5ee65c3447edbd7a3b1a8f634"
+      },
+      "details": {}
+    },
+    {
+      "name": "same-ID left content edit invalidates",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A-left"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A-left"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "2cb907c873bd225ee7a4cedbf09392e325c5219d1853bca96ad6689c5bb57682"
+      },
+      "details": {
+        "versionIdsUnchanged": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "actual other-tab same-ID right minor edit invalidates",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A-left"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B-right"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A-left"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B-right"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "7598593d92b2abb8c2451b4ed3f67f9969e0bbb83d561ff23c4d5bccff66724c"
+      },
+      "details": {
+        "versionIdsUnchanged": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "usage and label preserve pair and full draft",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v2",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "3ab018c110318c40ee2b50b6d6023df070e7a2d5ee65c3447edbd7a3b1a8f634"
+      },
+      "details": {
+        "draft": {
+          "title": "Unsaved independent title",
+          "body": "Unsaved independent body",
+          "note": "Unsaved independent note"
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "default changes pair and intended body",
+      "passed": false,
+      "expected": {
+        "left": "v1",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v1",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "fd766d0a45d8eec2ea1b9a593b4f0d0c4db936ff99956b83d9f0d74909d60865"
+      },
+      "details": {
+        "draft": {
+          "title": "Unsaved independent title",
+          "body": "Unsaved independent body",
+          "note": "Unsaved independent note"
+        },
+        "passed": false
+      }
+    },
+    {
+      "name": "restore extends local history and comparison",
+      "passed": false,
+      "expected": {
+        "left": "v1",
+        "right": "v5",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v5",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "3ab018c110318c40ee2b50b6d6023df070e7a2d5ee65c3447edbd7a3b1a8f634"
+      },
+      "details": {
+        "draft": {
+          "title": "Unsaved independent title",
+          "body": "repeat\nA\nrepeat\ntail",
+          "note": "Unsaved independent note"
+        },
+        "passed": false
+      }
+    },
+    {
+      "name": "delete nondefault preserves comparison and draft",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v5",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v5",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "add",
+            "rendered": "+ B"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "3ab018c110318c40ee2b50b6d6023df070e7a2d5ee65c3447edbd7a3b1a8f634"
+      },
+      "details": {
+        "draft": {
+          "title": "Unsaved independent title",
+          "body": "repeat\nB\nrepeat\ntail",
+          "note": "Unsaved independent note"
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "delete current default adopts remaining content",
+      "passed": true,
+      "expected": {
+        "left": "v1",
+        "right": "v4",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ]
+      },
+      "observed": {
+        "left": "v1",
+        "right": "v4",
+        "rows": [
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "remove",
+            "rendered": "- A"
+          },
+          {
+            "type": "same",
+            "rendered": "  repeat"
+          },
+          {
+            "type": "add",
+            "rendered": "+ A"
+          },
+          {
+            "type": "same",
+            "rendered": "  tail"
+          }
+        ],
+        "hash": "46f567cef63be117c5209db11417ae1d393e9d0e8b29c9fb1359cd615ee20537"
+      },
+      "details": {
+        "draft": {
+          "title": "Unsaved independent title",
+          "body": "repeat\nrepeat\nA\ntail",
+          "note": "Unsaved independent note"
+        },
+        "passed": true
+      }
+    }
+  ]
+}

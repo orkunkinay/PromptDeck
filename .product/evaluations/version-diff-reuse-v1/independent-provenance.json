@@ -1,0 +1,37 @@
+{
+  "scope": "independent actual native-extension correctness only; no CPU or task timings",
+  "baseline": {
+    "source": "72b6759686dc6d9ec6373357985b2fefbca7a6fb",
+    "dist": "/tmp/promptdeck-031-final-4LPqih/dist",
+    "optionsSha256": "e28a016ebf6a99249f871069795d9c9e76055f8e554aaf80ee045bdb84084716",
+    "pass": 12,
+    "total": 12
+  },
+  "candidate": {
+    "source": "ae4a8b3b8195cc9c529ddeb52cc61b80e94f3ed3",
+    "dist": "/tmp/promptdeck-032-integrated-girYgz/dist",
+    "optionsSha256": "16e7617b321a3c09005f7d913fc39061c153f6a423b5551233ad03aae16c9764",
+    "pass": 12,
+    "total": 12
+  },
+  "fullRowHashParity": true,
+  "initialObserver": {
+    "scriptSha256": "2e59464720d63b91ac3d36d2b806b29debc7a4a1160f1ae4ef14072698be5ed9",
+    "baseline": [
+      10,
+      12
+    ],
+    "candidate": [
+      10,
+      12
+    ],
+    "finding": "Two draft detail reads preceded React effects; settled comparison rows were correct in both builds. Corrected only observation order, retaining all original expected values."
+  },
+  "review": "Accept correctness scope; product management separately grades fixed timing thresholds and integrated gates.",
+  "sha256": {
+    "independent-run.mjs": "eb3166ac33bdb6d9318bb8ebb75c1fea472a8cb2677e483b66328628f67bfdd5",
+    "independent-first-run.mjs": "2e59464720d63b91ac3d36d2b806b29debc7a4a1160f1ae4ef14072698be5ed9",
+    "independent-baseline.json": "7e3211de65c98882bb22dcb5ed6a25aa173946f0ac278296c6ad831abe5dcbc6",
+    "independent-candidate.json": "11f286dc2e9031f59693dd8961f5ad5763dc8d01981b9656a11c5d86875872f6"
+  }
+}
