@@ -1,0 +1,433 @@
+{
+  "evidenceType": "synthetic-actual-browser",
+  "revision": "da4fd043d63e500b324885ea39b074a67d937b99",
+  "extension": "/tmp/promptdeck-029-final-VD0XyO/dist",
+  "results": [
+    {
+      "name": "dirty selected saved record deleted in second tab",
+      "before": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nIndependent baseline\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Saved {{subject}}"
+      },
+      "after": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [
+          "This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.Discard draft and continue"
+        ],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove"
+      },
+      "records": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "updatedAt": "2026-12-01T13:19:58.241Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-01T13:19:58.241Z",
+          "updatedAt": "2026-12-01T13:19:58.241Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        }
+      ]
+    },
+    {
+      "name": "new draft on fallback survives passive usage",
+      "before": {
+        "editorPresent": 1,
+        "title": "New fallback draft",
+        "body": "New fallback unsaved body",
+        "command": "summarize-chapter",
+        "subjectDefault": null,
+        "variant": "Notes",
+        "note": "Saved edit",
+        "minor": false,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions."
+      },
+      "after": {
+        "editorPresent": 1,
+        "title": "New fallback draft",
+        "body": "New fallback unsaved body",
+        "command": "summarize-chapter",
+        "subjectDefault": null,
+        "variant": "Notes",
+        "note": "Saved edit",
+        "minor": false,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions."
+      }
+    },
+    {
+      "name": "clean selected record remote deletion control",
+      "before": {
+        "editorPresent": 1,
+        "title": "Independent baseline",
+        "body": "Saved {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "",
+        "variant": "Brief",
+        "note": "Saved edit",
+        "minor": false,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nIndependent baseline\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Saved {{subject}}"
+      },
+      "after": {
+        "editorPresent": 1,
+        "title": "Summarize Chapter",
+        "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "command": "summarize-chapter",
+        "subjectDefault": null,
+        "variant": "Notes",
+        "note": "Saved edit",
+        "minor": false,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions."
+      },
+      "records": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "updatedAt": "2026-12-01T13:19:58.241Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-01T13:19:58.241Z",
+          "updatedAt": "2026-12-01T13:19:58.241Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        }
+      ]
+    },
+    {
+      "name": "dirty newly created prompt deleted in second tab",
+      "created": {
+        "id": "new-prompt",
+        "title": "New Prompt",
+        "command": "/new-prompt",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "new-prompt",
+            "label": "Original",
+            "content": "",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-01T13:20:01.188Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-01T13:20:01.188Z",
+        "updatedAt": "2026-12-01T13:20:01.188Z",
+        "usageCount": 0,
+        "body": ""
+      },
+      "before": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "new-prompt",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n3\nIndependent baseline\n/independent-refresh\nNew Prompt\n/new-prompt\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nCreated locally\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nCreated locally\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/12/2026\n\nCreated prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  "
+      },
+      "after": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "new-prompt",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [
+          "This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.Discard draft and continue"
+        ],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nIndependent baseline\n/independent-refresh\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove"
+      },
+      "records": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-01T13:19:58.241Z",
+              "updatedAt": "2026-12-01T13:19:58.241Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-01T13:19:58.241Z",
+          "updatedAt": "2026-12-01T13:19:58.241Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "independent-refresh",
+          "title": "Independent baseline",
+          "command": "/independent-refresh",
+          "aliases": [],
+          "tags": [],
+          "description": "Evaluation fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-refresh",
+              "label": "Original",
+              "content": "Saved {{subject}}",
+              "changelog": "Fixture baseline",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "holdout-variant",
+              "promptId": "independent-refresh",
+              "name": "Brief",
+              "suffix": "brief",
+              "description": "Fixture variant",
+              "content": "Saved variant",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-01-01T00:00:00Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-01T13:19:58.241Z",
+          "updatedAt": "2026-12-01T13:19:58.241Z",
+          "usageCount": 0,
+          "body": "Saved {{subject}}",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      ]
+    },
+    {
+      "name": "dirty sole record deleted in second tab",
+      "before": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nIndependent baseline\n/independent-refresh\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Saved {{subject}}"
+      },
+      "after": {
+        "editorPresent": 1,
+        "title": "Local draft title",
+        "body": "Local draft {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "Local default",
+        "variant": "Local variant",
+        "note": "Local note",
+        "minor": true,
+        "alerts": [
+          "This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.Discard draft and continue"
+        ],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove"
+      },
+      "records": []
+    },
+    {
+      "name": "clean sole record deleted in second tab control",
+      "before": {
+        "editorPresent": 1,
+        "title": "Independent baseline",
+        "body": "Saved {{subject}}",
+        "command": "independent-refresh",
+        "subjectDefault": "",
+        "variant": "Brief",
+        "note": "Saved edit",
+        "minor": false,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nIndependent baseline\n/independent-refresh\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture baseline\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Saved {{subject}}"
+      },
+      "after": {
+        "editorPresent": 0,
+        "title": null,
+        "body": null,
+        "command": null,
+        "subjectDefault": null,
+        "variant": null,
+        "note": null,
+        "minor": null,
+        "alerts": [],
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt"
+      },
+      "records": []
+    }
+  ]
+}
