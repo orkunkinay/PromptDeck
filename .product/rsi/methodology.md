@@ -69,3 +69,11 @@ The real interaction converted the newline to a space, while assigning input.val
 ## 012. Measure the same output at two layers
 
 The identical-version shortcut had matching output for all 150 independent pairs. Timing the pure diff established the compute mechanism, and timing the actual manager with the same row counts established the browser benefit. The residual DOM work kept browser savings below the compute speedup. Measure each layer separately and preserve the near-match control. [Identical comparison experiment](../experiments/012-identical-version-cost.md)
+
+## 013. Separate editor ownership from refusal
+
+Count the beforeinput proposal, draft and value changes, clipboard writes, and resulting events. The plain-text fixture separated permission to write, refusal, and a host that canceled after applying the proposed edit. The isolated clipboard replacement was installed in the synthetic extension context, which verifies the product's fallback call without touching the system clipboard. Keep a normally allowed field as a positive control. [Text insertion experiment](../experiments/013-text-insertion-veto.md)
+
+## 014. Test offscreen layout with a change in text size
+
+The sidebar containment candidate preserved ordinary row geometry and keyboard traversal, but a larger-font run shortened the scroll range by 650–710 pixels. Future rendering experiments should match total scroll range at both default and enlarged text sizes after scrolling and filtering. The candidate also missed every registered latency improvement target. Preserve the fresh, warm and small-library comparisons when considering another architecture. [Sidebar rendering experiment](../experiments/014-sidebar-rendering.md)
