@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "existing native reuse picker parent aliases only",
+  "cases": [
+    {"id":"absent-first-control","command":"insertPrompt","cue":"/zzqqnope","expect":"absent"},
+    {"id":"unique-exact-alias","command":"insertPrompt","cue":"/qxroute","body":"KNOWN-V2"},
+    {"id":"unique-bare-alias","command":"insertPrompt","cue":"qxroute","body":"KNOWN-V2"},
+    {"id":"canonical-default","command":"insertPrompt","cue":"/review-patch","body":"KNOWN-V2"},
+    {"id":"title-control","command":"insertPrompt","cue":"Review patch","body":"KNOWN-V2"},
+    {"id":"description-control","command":"insertPrompt","cue":"Careful code assessment","body":"KNOWN-V2"},
+    {"id":"variant-control","command":"insertPrompt","cue":"/review-patch:brief","body":"KNOWN-BRIEF"},
+    {"id":"old-version-control","command":"insertPrompt","cue":"/review-patch:v1","body":"KNOWN-V1"},
+    {"id":"exact-alias-prefix-description-challenge","command":"insertPrompt","cue":"/gatecheck","body":"KNOWN-V2","hardChallenge":true},
+    {"id":"ambiguous-bare-explicit-selection","command":"insertPrompt","cue":"gatecheck","selectPrefix":"/review-patchReview patch","body":"KNOWN-V2"},
+    {"id":"search-shared-picker","command":"searchPrompt","cue":"/qxroute","body":"KNOWN-V2","action":"Insert at cursor"},
+    {"id":"copy-file-only-boundary","command":"copyPrompt","cue":"/qxroute","body":"KNOWN-V2","copyOnly":true}
+  ]
+}
