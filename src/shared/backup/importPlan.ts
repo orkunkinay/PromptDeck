@@ -96,7 +96,7 @@ function authoredDefinitionMatches(local: PromptVariableDefinition, imported: Pr
   const kind = local.inputKind ?? "text";
   return kind === (imported.inputKind ?? "text") &&
     (local.required !== false) === (imported.required !== false) &&
-    local.defaultValue === imported.defaultValue &&
+    (local.defaultValue ?? "") === (imported.defaultValue ?? "") &&
     (kind !== "select" || JSON.stringify(local.options ?? []) === JSON.stringify(imported.options ?? []));
 }
 

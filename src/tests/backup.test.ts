@@ -237,6 +237,19 @@ describe("backup import/export", () => {
     expect(applyImportPlanToState(plan, "merge-update").prompts[0].variables).toEqual(imported.variables);
   });
 
+  it.each([true, false])("keeps absent and empty defaults equivalent for required=%s fields", (required) => {
+    const base = withVersions(seedPrompts[0], [{ id: "v1", content: "Hello {{audience}}" }]);
+    const audience = { name: "audience", required };
+    const local = clonePrompt(base, { variables: { audience } });
+    const planForDefault = (defaultValue: string) => {
+      const imported = clonePrompt(base, { variables: { audience: { ...audience, defaultValue } } });
+      return createImportPlan([local], defaultSettings, createBackup([imported], settings));
+    };
+
+    expect(planForDefault("").summary).toMatchObject({ conflictCount: 0, unchangedPromptCount: 1 });
+    expect(planForDefault(" ").summary).toMatchObject({ conflictCount: 1, unchangedPromptCount: 0 });
+  });
+
   it("adds new placeholder definitions with compatible history and preserves local recent values", () => {
     const first = { id: "v1", content: "Hello {{audience}}" };
     const local = clonePrompt(withVersions(seedPrompts[0], [first]), {
