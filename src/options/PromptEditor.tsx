@@ -239,7 +239,7 @@ export function PromptEditor({
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--pd-text-muted)]">Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <SaveState status={status} dirty={dirty} />
+          <SaveState status={status} dirty={dirty || missing} />
           <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
             <Trash2 size={15} /> Delete
           </Button>

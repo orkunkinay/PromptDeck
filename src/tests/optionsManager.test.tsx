@@ -302,6 +302,7 @@ describe("options manager", () => {
     await invalidate();
     expect(container.textContent).toContain("Your draft is still in this tab");
     expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe(item.title);
+    expect(container.textContent).toContain("Unsaved changes");
     prompts = [prompt("latest", "Latest Prompt", "/latest"), ...prompts];
     const originalSend = chromeMock.sendMessage.getMockImplementation()!;
     let completeRead: ((response: RuntimeTestResponse) => void) | undefined;
