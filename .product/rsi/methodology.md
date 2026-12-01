@@ -1,0 +1,23 @@
+# Product improvement methods
+
+## 001. Verify the evaluator's assertions
+
+During initial v1 development, the independent review found that a search scenario with an expected count and first result checked only the count. A correct count could hide an incorrect rank. The fixed predicate requires every declared assertion. The first v1 baseline and candidate share the same scenario hash, and their records retain the body-memory failure. The versioned suite also tests an actual CLI miss with a boosted library, where a fresh library would conceal the defect.
+
+Use a deliberate wrong-order case to challenge a future ranking check. Keep the scenario data, artifact hash and implementation revision together. The benchmark skill records this lesson.
+
+## 002. Verify a resumed checkpoint against its evidence
+
+**Hypothesis.** Recording a Git revision and content checksum only improves recovery if the checker verifies both and new checkpoints refer to committed bytes.
+
+An independent forward test advanced a temporary Git clone through interruption, reopen, rejection and an iteration-limit stop. It verified that existing evidence could be recovered at every recorded revision. The original checker still accepted corruption of the reference and checksum.
+
+In a separate temporary clone, changing the SHA-256 to zeros and changing the Git reference to a nonexistent commit each passed the original check. The revised checker rejected both cases. It accepted an intact history even with later working-copy edits, rejected uncommitted evidence at a new checkpoint without changing state, and accepted a committed evidence artifact. Keep the stricter check. It adds no application dependency or network call.
+
+## 002. Challenge the browser refresh evaluation
+
+Use fresh Chromium profiles and run identical scenarios on distinct builds. Cover the symptom with the original title/body trials and independently cover variant, placeholder, save, usage and cross-tab behavior. A genuine external edit still resets a local draft. Track that known boundary explicitly so a passing passive-refresh benchmark cannot imply conflict-safe editing.
+
+## Budget and usefulness
+
+Use targeted probes for decision-making, then run the fixed suite and technical gates for a candidate that warrants retaining. Report the outcomes affected, verified regression boundaries, elapsed session time and available resource measurements. Timing comparisons in v1 include synthetic search CPU and heap samples. They cannot show human effort or model cost. The session ledger records unavailable token and dollar accounting as null.

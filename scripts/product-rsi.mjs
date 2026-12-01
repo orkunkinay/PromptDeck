@@ -24,7 +24,7 @@ const outcomes = ["accept", "revise", "reject", "revert", "observe"];
 const help = `PromptDeck product improvement ledger
 
   status [--json]                    Current phase, history and budgets
-  check                              Check recorded phase order and evidence files
+  check                              Check phase order and committed evidence hashes
   open [minutes] [iterations]        Open a bounded session
   start <id>                         Start an iteration
   advance <phase> <evidence> [result]  Complete the current phase
@@ -40,6 +40,21 @@ function fail(message) {
 
 function git(...args) {
   return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+}
+
+function evidenceAt(revision, path) {
+  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) fail(`Invalid evidence revision: ${revision}`);
+  try {
+    return execFileSync("git", ["cat-file", "blob", `${revision}:${path}`], {
+      cwd: root, stdio: ["ignore", "pipe", "pipe"]
+    });
+  } catch {
+    fail(`Cannot recover evidence at ${revision}:${path}.`);
+  }
+}
+
+function digest(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
 }
 
 function evidencePath(path) {
@@ -86,7 +101,7 @@ function activeSession(state) {
   return session;
 }
 
-function verify(state) {
+function verify(state, checkEvidence = false) {
   const iterations = [...state.completed, ...(state.active ? [state.active] : [])];
   const ids = new Set();
   for (const iteration of iterations) {
@@ -96,7 +111,9 @@ function verify(state) {
     iteration.checkpoints.forEach((checkpoint, index) => {
       if (checkpoint.phase !== phases[index]) fail(`Out-of-order checkpoint in ${iteration.id}.`);
       if (checkpoint.phase === "decide" && !outcomes.includes(checkpoint.result)) fail(`Missing decision in ${iteration.id}.`);
-      evidencePath(checkpoint.evidence);
+      if (checkEvidence && digest(evidenceAt(checkpoint.revision, checkpoint.evidence)) !== checkpoint.sha256) {
+        fail(`Evidence checksum mismatch in ${iteration.id}/${checkpoint.phase}.`);
+      }
     });
   }
 }
@@ -160,7 +177,7 @@ function main([command, ...args]) {
   }
   if (command === "check") {
     if (args.length) fail("Check takes no arguments.");
-    verify(readState());
+    verify(readState(), true);
     console.log("Ledger checks passed.");
     return;
   }
@@ -205,10 +222,12 @@ function main([command, ...args]) {
       const expected = nextPhase(state.active);
       if (!expected || phase !== expected) fail(`Expected phase: ${expected ?? "start an iteration"}.`);
       const { absolute, local } = evidencePath(path);
+      const revision = git("rev-parse", "HEAD");
+      const sha256 = digest(readFileSync(absolute));
+      if (digest(evidenceAt(revision, local)) !== sha256) fail(`Commit the current evidence before recording it: ${local}.`);
       state.active.checkpoints.push({
         phase, time: new Date().toISOString(), evidence: local,
-        revision: git("rev-parse", "HEAD"),
-        sha256: createHash("sha256").update(readFileSync(absolute)).digest("hex"),
+        revision, sha256,
         ...(result ? { result } : {})
       });
       if (phase === "repeat") {
