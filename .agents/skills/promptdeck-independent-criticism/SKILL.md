@@ -14,3 +14,5 @@ Evaluate user value, correctness, privacy, compatibility, performance, and evide
 Repository lessons — Independently test zero-match queries with populated usage metadata. For template changes, challenge names across the accepted grammar. Test missing and explicitly supplied values through the real entry point, then check whether defaults survive persistence. The first strict CLI candidate passed the fixed suite and failed on inherited object names.
 
 For a canceled edit, challenge exact host ownership with a change that contains the proposed text but alters nearby content. Verify the final state after each fallback, including a reversed selection and an open-shadow editor with a legacy clipboard path.
+
+For a destructive confirmation, hold dispatch while another writer changes the reviewed saved set. In a separate case, hold the reply after a durable commit and edit the same local draft. Use a later saved record and count requests to distinguish safe reconciliation from a replay hidden by an already-empty library.
