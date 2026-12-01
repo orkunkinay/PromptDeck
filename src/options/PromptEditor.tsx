@@ -198,7 +198,7 @@ export function PromptEditor({
           <div className="border-b border-[var(--pd-border)] p-5">
             <SectionHeader icon={<FileText size={16} />} title="Prompt content" description="This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved." />
           </div>
-          <TextArea value={content} onChange={(event) => setContent(event.target.value)} className="h-[360px] rounded-none border-0 bg-[var(--pd-surface)] p-5 font-mono text-[13px] text-[var(--pd-text)] shadow-none focus:bg-[var(--pd-surface)] focus:border-transparent focus:ring-0" />
+          <TextArea aria-label="Prompt content" value={content} onChange={(event) => setContent(event.target.value)} className="h-[360px] rounded-none border-0 bg-[var(--pd-surface)] p-5 font-mono text-[13px] text-[var(--pd-text)] shadow-none focus:bg-[var(--pd-surface)] focus:border-transparent focus:ring-0" />
           <div className="flex flex-wrap items-end gap-3 border-t border-[var(--pd-border)] bg-[var(--pd-surface-muted)] p-4">
             <Field label="Version note" className="min-w-[260px] flex-1">
               <TextInput value={changelog} onChange={(event) => setChangelog(event.target.value)} aria-label="Changelog" />
@@ -228,12 +228,21 @@ export function PromptEditor({
                     <div className="flex items-center">
                       <code className="rounded-lg bg-[var(--pd-bg-subtle)] px-2 py-1 text-xs font-semibold text-[var(--pd-text)]">{`{{${name}}}`}</code>
                     </div>
-                    <Select value={variable.inputKind || "text"} onChange={(event) => setVariable(name, { inputKind: event.target.value as PromptVariableDefinition["inputKind"] })}>
+                    <Select
+                      aria-label={`Input type for ${name}`}
+                      value={variable.inputKind || "text"}
+                      onChange={(event) => setVariable(name, { inputKind: event.target.value as PromptVariableDefinition["inputKind"] })}
+                    >
                       <option value="text">Text</option>
                       <option value="textarea">Textarea</option>
                       <option value="select">Select</option>
                     </Select>
-                    <TextInput value={variable.defaultValue || ""} onChange={(event) => setVariable(name, { defaultValue: event.target.value })} placeholder="Default value metadata" />
+                    <TextInput
+                      aria-label={`Default value for ${name}`}
+                      value={variable.defaultValue || ""}
+                      onChange={(event) => setVariable(name, { defaultValue: event.target.value })}
+                      placeholder="Default value metadata"
+                    />
                   </div>
                 );
               })
@@ -263,7 +272,12 @@ export function PromptEditor({
                     Remove
                   </Button>
                 </div>
-                <TextArea className="mt-3 h-28 font-mono text-[13px]" value={variant.content} onChange={(event) => updateVariant(variant, { content: event.target.value })} />
+                <TextArea
+                  aria-label={`Variant content for ${variant.name} (${variant.suffix})`}
+                  className="mt-3 h-28 font-mono text-[13px]"
+                  value={variant.content}
+                  onChange={(event) => updateVariant(variant, { content: event.target.value })}
+                />
               </div>
             ))}
           </div>

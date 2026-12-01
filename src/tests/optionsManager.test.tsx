@@ -140,6 +140,34 @@ describe("options manager", () => {
     vi.restoreAllMocks();
   });
 
+  it("names prompt content and identifies repeated editor controls", async () => {
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    item.versions[0].content = "{{topic}} {{constructor}}";
+    item.variants = ["brief", "detailed"].map((suffix) => ({
+      id: suffix,
+      promptId: item.id,
+      name: "Summary",
+      suffix,
+      content: suffix,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt
+    }));
+    root = createRoot(container);
+
+    await act(async () => {
+      root?.render(<PromptEditor prompt={item} status="" onSave={vi.fn()} onDelete={vi.fn()} />);
+    });
+
+    expect(container.querySelector('textarea[aria-label="Prompt content"]')).not.toBeNull();
+    for (const name of ["topic", "constructor"]) {
+      expect(container.querySelector(`select[aria-label="Input type for ${name}"]`)).not.toBeNull();
+      expect(container.querySelector(`input[aria-label="Default value for ${name}"]`)).not.toBeNull();
+    }
+    for (const suffix of ["brief", "detailed"]) {
+      expect(container.querySelector(`textarea[aria-label="Variant content for Summary (${suffix})"]`)).not.toBeNull();
+    }
+  });
+
   it("exports and composes split manager modules", async () => {
     const item = prompt("paper", "Paper Prompt", "/paper");
     root = createRoot(container);
