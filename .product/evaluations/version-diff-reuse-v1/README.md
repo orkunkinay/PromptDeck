@@ -1,23 +1,49 @@
 # Unchanged version comparison work v1
 
-Preparation only until an exclusive baseline slot is assigned. No product implementation. Frozen fixture contains3000lines and one middle-line edit, following012's content pattern. Original012/014files are untouched.
+The fixed library contains one prompt with 3,000 lines and a single edit in
+its second version. Run the three probes against an isolated tracked build.
+The browser timing needs a slot free from other builds and browser activity.
 
-Run against a frozen checkout/dist:
+```sh
+node .product/evaluations/version-diff-reuse-v1/compute.mjs SOURCE REVISION > /tmp/compare-compute.json
+node .product/evaluations/version-diff-reuse-v1/activity.mjs SOURCE REVISION > /tmp/compare-activity.json
+node .product/evaluations/version-diff-reuse-v1/browser.mjs PRODUCTION_DIST REVISION > /tmp/compare-browser.json
+node .product/evaluations/version-diff-reuse-v1/check.mjs /tmp/compare-browser.json /tmp/compare-activity.json /tmp/compare-compute.json
+```
 
-- `node .product/evaluations/version-diff-reuse-v1/compute.mjs <source> <revision>`: real diff3000lines, equal/unequal, five measured samples after one warmup, exact complete output/hash. Pure compute is separate from user-path timing.
-- `node .product/evaluations/version-diff-reuse-v1/activity.mjs <source> <revision>`: actual VersionRail bundled to a temporary directory. An evaluation-only source transform wraps the REAL diff function with a call recorder while returning its unchanged output.100line fixture keeps deterministic count checks inexpensive. Same-reference parent render, usage/label new object, same-ID content, selectors and default/restore/delete proposals capture full rendered rows and content-pair hashes. No activity timing claim; temporary bundle removed. Candidate may alter source syntax and must update observer with review rather than silently count zero if mapping fails.
-- `node .product/evaluations/version-diff-reuse-v1/browser.mjs <production-dist> <revision>`: actual isolated Chromium1280×900, a SINGLE3000line2version prompt. Fixed ABBA equal/unequal/unequal/equal blocks. Each types five characters into actual manager search, waits for delivered value+two rAF, and checks complete diff rows+selectors unchanged. The whole five-character task is the unit; do not divide into unsupported per-key latency. Equal is a same-scale repeated reference, not a100row floor.60second watchdog,8second operation limit, no automatic reruns. Usage and rail-label semantic controls follow. This is synthetic task latency, not native OS keyboard or human completion time.
+Compute records five samples after a warmup and keeps every diff row. Activity
+wraps the actual calculation in a temporary component bundle. It counts calls
+for a small fixture and compares the rendered result. The production browser
+uses a 1,280 × 900 viewport and equal, unequal, unequal and equal blocks. It
+measures typing five characters into search, delivered input and two animation
+frames. Each block verifies the selected pair and complete diff rows. Usage
+refresh and version label controls follow. Each browser operation has an
+8-second limit, with a 60-second budget for the whole run.
 
-Qualifying baseline requires deterministic repeated identical-pair real-diff calls AND both unequal task samples at least50ms, unequal median at least20ms above equal median. Otherwise stop as observation/defer; no product memoization. Candidate success requires unchanged complete row hashes/semantic controls, zero additional diff calls for unchanged CONTENT STRINGS after mount, recompute on content change, at least25%lower unequal median and no more than20ms equal-reference median regression. Do not change thresholds after baseline.
+The baseline qualifies when unchanged strings cause repeated calculations,
+both unequal tasks reach 50 ms, and their median exceeds the equal median by
+20 ms. Acceptance requires full semantic parity, zero additional calculations
+for unchanged strings, recomputation on changed strings, at least 25% lower
+unequal median, and at most 20 ms equal-reference median regression.
 
-Activity observer is a small mechanistic test, not proof the entire manager uses the cache correctly; actual production timing/parity and independent rail/same-ID checks remain required. No V8 coverage or CPU trace is included, and no broad attribution claim is possible. React may invoke memo calculations more than once in development; use production build for responsiveness and explain any count-test environment differences.012 identical/fixed 150-pair parity remains required. Keep original 014 files and thresholds unchanged; its historical speedup bar is not a 032 target, and this scoped comparison suite is not 5,000-row efficacy evidence. Preserve relevant manager result order and navigation. Product management owns implementation and acceptance decisions.
+## Results
 
-## Frozen baseline
+The frozen baseline at `72b6759` repeated each unchanged calculation. The
+unequal tasks took 618.86 and 597.52 ms, with equal references at 78.00 and
+53.97 ms. The activity driver initially failed to import lucide through an ESM
+bundle. Externalizing the existing dependency repaired the observer without
+changing the fixture or product. [Original error](activity-initial-error.txt) ·
+[Frozen browser baseline](browser-baseline.json)
 
-Source `72b6759686dc6d9ec6373357985b2fefbca7a6fb`, audited031final archive; Chromium149.0.7827.55, Node24.18.0. [Activity](activity-baseline.json), [compute summary](compute-baseline.json), [browser summary](browser-baseline.json). Complete unmodified row arrays are retained losslessly in `compute-baseline.full.json.gz` and `browser-baseline.full.json.gz`; decompress to compare exact type/text/order, not just counts. Summary files omit only repeated rows and point to those full records.
+Final `ae4a8b3` met all registered checks and preserves exact rows across the
+browser, component and Node probes. The complete rows are retained losslessly
+in the browser and compute `.full.json.gz` files. Summary JSON omits those
+arrays and links to their archives. [Checked comparison](comparison.json) ·
+[Browser candidate](browser-candidate.json) · [Independent review](independent-review.md) ·
+[Integrated verification](verification.json)
 
-Initial activity attempt failed before rendering because bundling lucide's CommonJS entry produced a dynamic React require in ESM. [Original error](activity-initial-error.txt) retained. The evaluation runner now externalizes lucide-react as well as React, using the same existing dependency installation; no product code or fixture changed. Rerun completed with only an act deprecation warning ([stderr](activity-baseline.stderr.txt)). This was infrastructure repair, not a second timing attempt. Actual browser/compute each ran once.
-
-Preregistered go criteria met: same-reference parent, usage-only and label-only renders each call the real diff again on unchanged v1/v2 strings. Browser ABBA five-character task values: equal78.001ms, unequal618.858ms, unequal597.525ms, equal53.970ms. Both unequal samples exceed50ms and unequal midpoint608.191ms exceeds equal65.986ms by542.206ms. Complete3000/3001rows and selected pairs remain unchanged through search; usage refresh and rail label preserve comparison hash. Pure compute medians: equal0.0852ms, unequal133.353ms. This supports requesting a bounded implementation; it is not an accepted improvement or a general causal decomposition of the browser task.
-
-Fixed-order/two-sample limitation remains: ABBA provides same-scale references but no population distribution or randomization. Activity100line bundle supplies deterministic mechanism separately from production latency. Browser task includes automation and two paint opportunities, not native OS/human timing. No5000row or012/014historical speedup claim.
+The browser samples include automation and two paint opportunities on one
+machine. They describe the five-character task with a comparison already open.
+There are two samples of each condition. The method does not isolate renderer
+causes or estimate human time. The 012 comparison and 014 large-library
+fixtures remain available under their original evaluation contracts.
