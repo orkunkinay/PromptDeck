@@ -29,3 +29,13 @@ Baseline SHA-256 `d507bc9ade39bced7af8fd3521f2ec8a83224f1ff4f1a537de9dc6d7980292
 Preserved [first setup error](first-attempt-infrastructure.json), [narrow driver error](second-attempt-infrastructure.json), [first complete observation](initial-complete-observation.json), [second complete observation](second-complete-observation.json) and [pre-callback-repair observation](pre-callback-repair-observation.json). The setup driver initially attempted to send runtime requests from the worker to itself; it now uses the options page's captured original native sender. The 390px control now opens the existing Workspace & backups disclosure using Enter before focusing Export backup. Fixture storage invalidation is allowed to settle before fault arming. The snapshot waits until the deliberate default-version change has actually updated the body, avoiding attribution of that pending authoring effect to export. Before/after snapshots and per-scenario checkpoints now preserve those distinctions.
 
 Review identified that production runtime transport uses callbacks; the earlier Promise-only injected error would not have delivered a callback. Both transport forms are now preserved and verified before scenario execution. These are driver repairs, with unchanged fixtures and acceptance criteria. The earlier complete observations are not the frozen candidate comparator. Six disposable browser launches were used (two infrastructure failures and four complete observations). All profiles were closed and removed in `finally`; no product edits, heavy suites, user library, OS clipboard or timing benchmark were used. Monetary cost and token accounting are unavailable to this runner.
+
+## Accepted result
+
+The baseline scores 5/12 scenarios and 52/69 assertions. Both evaluated
+candidates score 12/12 and 69/69 with identical fixed drivers and fixtures.
+Independent viewport checks detected offscreen errors in the first candidate.
+Final source `72b6759` displays an export-specific alert while retaining the
+editor draft and focus. [Final data](final.json) ·
+[Integrated verification](final-verification.json) ·
+[Experiment decision](../../experiments/031-saved-browser-exports.md)
