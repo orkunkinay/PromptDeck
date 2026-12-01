@@ -22,3 +22,9 @@ Check clipboard outcomes at the copy boundary, maintain its ordered format fallb
 The first candidate passed four of the six fixed scenarios. It preserved commands and focus, avoided usage on failed copies, and produced no rejected-promise leak. Explicit Ctrl+Enter failures still lost their visible error when releasing Control triggered a caret refresh that reopened the same command state. The adapter result was correct and the feedback was overwritten.
 
 Retain that candidate result. Modifier-only key releases should not rescan an unchanged caret or clear copy feedback. Add a focused regression for Control release after a failed copy, then repeat the unchanged six browser scenarios.
+
+## Existing native fallback regression
+
+The first committed source eb7979a passed all six clipboard outcome scenarios and the independent API branches, but the existing Chromium smoke suite passed 11/12. Its fallback fixture restores the command while handling the extension's synthetic input notification. The controller's document-capture input listener first saw the proposed inserted content and dismissed its own palette before the host target listener restored the command. The new command-identity guard then incorrectly marked the eventual clipboard result stale.
+
+Preserve that failed gate and revise only notification ownership. Mark the exact input events created by the extension's insertion dispatcher in a module-local WeakSet. The controller should ignore those own notifications while hosts continue receiving them. Actual host and user input remain observable, and the explicit service result still controls success or failure. Keep the async ownership guard intact and rerun the unchanged native fallback test, all existing smoke cases and clipboard outcome scenarios.
