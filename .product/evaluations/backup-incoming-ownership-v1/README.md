@@ -25,3 +25,10 @@ node .product/evaluations/backup-incoming-ownership-v1/browser-check.mjs <extens
 
 [Asserted CLI baseline](asserted-baseline.json) · [CLI candidate](candidate.json) ·
 [Asserted browser baseline](browser-asserted-baseline.json) · [Browser candidate](browser-candidate.json)
+
+Run the independent scripts using their full paths from the repository.
+`independent.mjs` and `independent-diagnostics.mjs` take the built source root
+and output path. `independent-browser.mjs` takes the extension dist and
+output path. [Independent baseline](independent-baseline.json) ·
+[Independent candidate](independent-candidate.json) · [Browser](independent-browser.json) ·
+[Diagnostics](independent-diagnostics.json)

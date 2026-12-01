@@ -101,3 +101,7 @@ The backup plan and strict rendering caught lost defaults, while the saved brows
 ## 020. Assert destination identity in native editor tests
 
 A native command can start in one document and complete in another after a picker. Assert the editor at the start and just before acceptance, plus both documents and usage after the command. The first holdout assumed that returning to a document restores its old view and that opening a split makes it active. Recording the editor instance and pane separated those preparation errors from accepted behavior. [Native targeting experiment](../experiments/020-vscode-insertion-target.md)
+
+## 021. Check file ownership before applying an import mode
+
+An incoming backup with a repeated ID reported two additions while the keyed store kept one. The preflight fixes the issue before planning. The independent test compares existing library and original backup bytes on rejection. The browser test seeds an existing safety snapshot, checks it after the rejection and reload, and uses a real successful import as a positive observer. [Backup validation experiment](../experiments/021-backup-incoming-ownership.md)

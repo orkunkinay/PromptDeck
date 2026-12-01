@@ -1,0 +1,74 @@
+{
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "name": "escaped control duplicate ID merge-safe",
+      "passed": true,
+      "observed": {
+        "dry": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "apply": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "dryUnchanged": true,
+        "fileUnchanged": true,
+        "libraryUnchanged": true,
+        "storedIds": [
+          "sentinel"
+        ]
+      }
+    },
+    {
+      "name": "escaped control duplicate ID merge-update",
+      "passed": true,
+      "observed": {
+        "dry": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "apply": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "dryUnchanged": true,
+        "fileUnchanged": true,
+        "libraryUnchanged": true,
+        "storedIds": [
+          "sentinel"
+        ]
+      }
+    },
+    {
+      "name": "escaped control duplicate ID replace",
+      "passed": true,
+      "observed": {
+        "dry": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "apply": {
+          "status": 1,
+          "out": "",
+          "error": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.\nPrompt records 1 and 2 share ID \"synthetic\\n\\u0007id\".\n"
+        },
+        "dryUnchanged": true,
+        "fileUnchanged": true,
+        "libraryUnchanged": true,
+        "storedIds": [
+          "sentinel"
+        ]
+      }
+    }
+  ],
+  "sourceRevision": "23b7720",
+  "evidenceType": "synthetic"
+}
