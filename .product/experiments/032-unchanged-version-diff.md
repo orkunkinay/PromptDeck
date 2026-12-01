@@ -1,0 +1,36 @@
+# 032 — Avoid recomputing unchanged version comparisons
+
+Status: preregistered baseline preparation only; no product change.
+
+## Hypothesis and boundary
+
+Current VersionRail calls diffLines(left,right) on every render. Parent query/settings/status updates can rerender it even when selected content strings are unchanged.012removed identical-input quadratic work; unequal3000line comparisons retain quadratic DP. Reusing the exact result while BOTH selected content strings stay unchanged may improve unrelated search responsiveness without changing any diff algorithm or tie semantics.
+
+This is source-backed avoidable work, not yet demonstrated user harm. Users with one short version already have the equality fast path. Long multi-version frequency is unknown. Baseline must establish real repeated calls AND actual user-path delay before implementation. If it fails, retain observation and consider a first-time capture/save/reuse journey instead.
+
+## Fixed baseline design
+
+[Recipe and runners](../evaluations/version-diff-reuse-v1/README.md). Frozen100line activity fixture and3000line one-middle-edit task fixture. Exclusive slot only after031exact verification; source/dist/tool hashes recorded before measuring. No timing or browser work during preparation.
+
+Pure real diff:3000equal/unequal, one warmup+five measured calls, full exact rows/hash. Deterministic component observer wraps the actual existing diff in a TEMPORARY evaluation bundle, recording content-pair calls and complete DOM rows; no production edits or count timing claim. Ordinary parent rerender, new-object usage/label, same-ID content, selector/default/restore/delete controls are fixed.
+
+Actual production manager:one3000line/two-version prompt,1280×900, fixed ABBA(equal/unequal/unequal/equal) sequence, five-character search task each block, delivered query and unchanged selected pair/full rowhash verified. Repeated equal references at the SAME scale reduce warm-order confounding without repeating030trace design. Measure automation-through-two-rAF, not compositor/human time. Usage refresh/rail-label controls record actual semantics.60second total watchdog/8second operation limit. One bounded run; no reruns to obtain desired timing. No traces,100row timing tier or broad CPU attribution.
+
+## Go/no-go criteria fixed before baseline
+
+Proceed to a separate implementation decision only if component observer demonstrates repeated REAL diff calls for identical selected strings, BOTH unequal task samples>=50ms and unequal median exceeds equal median by>=20ms. Two samples are a bounded diagnostic, not a population estimate; retain them all and disclose fixed order. If conditions fail or UI pair changes unexpectedly, end as observation/defer without memoization.
+
+## Candidate acceptance if authorized later
+
+- Cache only by actual left/right CONTENT STRINGS; not prompt identity,version IDs,labels or timestamps. Initial calculation and changed either string recompute; unchanged strings do not. Same-ID minor content edits must invalidate correctly.
+- Complete exact diff row type/text/order matches frozen real output. Preserve012fixed computation/independent150pairs and all current algorithm semantics. No algorithm replacement,prefix/suffix trimming or render cap.
+- Unequal search-task median improves>=25%; equal-reference median regresses<=20ms on same controlled runner. Input/query,selected pair,rowcount and fullhash remain identical. Passing count alone is not performance improvement. No claim this improves5000row014reveal.
+- Version selectors and local rail label/default/restore/delete keep existing behavior, including deliberate selector resets on genuine prompt changes. Test changed left and right independently, same-ID edits, switching selected prompt and repeated lines. Keep full version history and default selection valid.
+- Preserve dirty editor/rail ownership,024atomic saves,025/029recovery and031export semantics. A memo cache is advisory calculation reuse; do not turn it into persisted state or a stale authoring baseline. Existing save/usage/navigation behavior remains observable.
+- Focused tests,typecheck,build/package/smoke,untouched012/014/fixedv1 and independent actual-manager validation pass. Independent reviewer challenges content dependencies and real source mapping of call observer. No changes to oldbenchmarks or threshold reinterpretation.
+
+## Decision and resources
+
+Root owns go/no-go,final decision and ledger. Revert scoped memo change on failure if one is authorized later; keep original evidence. Preparation adds only new032files. No dependencies,accounts,telemetry,backend or data migrations. Token/monetary costs unavailable unless supplied externally. Report timings,callcounts,fullrowhashes,artifact identity,limits and inconclusive outcomes separately.
+
+A cache appears lower risk than replacing DP because it preserves computation results. It still needs harm evidence. Immediate first-time New Prompt persists a blank record before editing, which may deserve an observation cycle but is not proven friction here. Do not manufacture a memoization improvement simply because the code is easy to change.
