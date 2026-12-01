@@ -29,3 +29,9 @@ Use targeted probes for decision-making, then run the fixed suite and technical 
 The independent browser probe recorded zero host Enter events while the miss was visible and one event after Escape followed by Enter. It checked forward and reverse focus, draft text and dismissal separately in textarea and contenteditable fixtures. A guard-only probe would accept zero for either a working guard or an unreachable host listener. Apply the same method to future matcher and UI cases with clipboard, submission or persistence effects.
 
 Start backup access testing with real key traversal and widths on both sides of the relevant breakpoint. The earlier DOM visibility proxy identified a hidden file input. The new probe showed Tab skipping Import backup at 901 pixels and both backup controls disappearing at 900 pixels. That distinction changes the next experiment's scope. [Backup access v1](../evaluations/backup-access-v1/)
+
+## 004. Challenge the accepted input grammar
+
+**Hypothesis.** A named counterexample from the parser's supported grammar can reveal a contract violation even after representative fixed cases pass.
+
+The first strict CLI candidate passed all 18 registered cases. A real subprocess then reported success with native function text for an unsupplied placeholder named `constructor`. A separate independent challenge covered missing and supplied object-property names, saved defaults, optional definitions, and metadata through an edit round trip. The first candidate passed 8/25 of those checks. Its revision passed 25/25 while all 18 registered cases stayed green. This demonstrates why a named counterexample and persisted-state test belong in independent review. Keep the fixed suite and the challenge results separately. [Strict CLI experiment](../experiments/004-cli-strict-variables.md)

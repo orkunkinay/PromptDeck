@@ -11,4 +11,4 @@ Example — A retrieval result improves on hand-picked queries. Test whether usa
 
 Evaluate user value, correctness, privacy, compatibility, performance, and evidence quality. Avoid manufactured agreement or accepting passing tests as the entire product argument. The implementer cannot be the sole acceptance authority.
 
-Repository lesson — The ranking function combines lexical match and behavioral boosts before filtering. Independently test zero-match queries with populated usage metadata.
+Repository lessons — Independently test zero-match queries with populated usage metadata. For template changes, challenge names across the accepted grammar. Test missing and explicitly supplied values through the real entry point, then check whether defaults survive persistence. The first strict CLI candidate passed the fixed suite and failed on inherited object names.

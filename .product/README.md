@@ -11,6 +11,7 @@ Protect local storage, user ownership, portability, backwards compatibility and 
 - Read [product intelligence](intelligence.md) for implementation facts, research, prioritised opportunities and resolved decisions.
 - Use the [versioned evaluation suite](evaluations/v1/) for the current benchmark and persona journeys.
 - Use the [browser journey probes](evaluations/browser-journeys-v1/) for draft refresh, popup and backup recovery.
+- Use the [palette keyboard](evaluations/keyboard-recovery-v1/), [CLI strict](evaluations/cli-strict-v1/) and [backup access](evaluations/backup-access-v1/) suites for those specific journeys.
 - Load only the relevant role skills in [project skills](../.agents/skills/).
 
 The repository is the checkpoint. Commit evidence and validated changes in small units. After an interruption, verify the current branch, staged and unstaged changes, ledger, artifact revisions and prior action outcomes. Resume saved work on explicit request, with the first incomplete phase as the entry point. Verify the outcome of an uncertain action before deciding whether it needs doing.
@@ -26,7 +27,7 @@ No background execution is implied by the ledger. A session has an explicit iter
 ```sh
 node scripts/product-rsi.mjs check
 node scripts/product-rsi.mjs open 45 2
-node scripts/product-rsi.mjs start 003-keyboard-recovery
+node scripts/product-rsi.mjs start 005-backup-access
 node scripts/product-rsi.mjs advance remember .product/intelligence.md
 node scripts/product-rsi.mjs status --json
 ```
