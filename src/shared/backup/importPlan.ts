@@ -2,15 +2,8 @@ import type { Prompt, PromptDeckSettings, PromptVariableDefinition, PromptVersio
 import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { defaultSettings } from "../settings/defaultSettings";
 import { getDefaultVersion } from "../versioning/versionService";
+import { backupCommandKey, backupCommandTokens } from "./commandTokens";
 import type { ImportConflict, ImportMerge, ImportMode, ImportPlan, ImportResult, PromptDeckBackup } from "./types";
-
-function commandKey(command?: string): string {
-  return typeof command === "string" ? command.toLowerCase().replace(/^\//, "") : "";
-}
-
-function commandTokens(prompt: Prompt): Set<string> {
-  return new Set([prompt.command, ...(prompt.aliases || [])].map(commandKey).filter(Boolean));
-}
 
 function conflictDetails(imported: Prompt, local: Prompt, reason: ImportConflict["reason"]): ImportConflict {
   return {
@@ -26,7 +19,7 @@ function conflictDetails(imported: Prompt, local: Prompt, reason: ImportConflict
 }
 
 function findTokenConflict(imported: Prompt, match: Prompt | undefined, owners: Map<string, Prompt[]>): ImportConflict | undefined {
-  for (const token of commandTokens(imported)) {
+  for (const token of backupCommandTokens(imported)) {
     const other = owners.get(token)?.find((owner) => owner.id !== match?.id);
     if (other) return { ...conflictDetails(imported, other, "token"), token: `/${token}` };
   }
@@ -149,9 +142,9 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
 
   for (const local of currentPrompts) {
     if (!localsById.has(local.id)) localsById.set(local.id, local);
-    const primary = commandKey(local.command);
+    const primary = backupCommandKey(local.command);
     if (!localsByCommand.has(primary)) localsByCommand.set(primary, local);
-    for (const token of commandTokens(local)) {
+    for (const token of backupCommandTokens(local)) {
       const matches = owners.get(token);
       if (matches) matches.push(local);
       else owners.set(token, [local]);
@@ -160,7 +153,7 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
 
   for (const imported of backup.data.prompts) {
     const idMatch = localsById.get(imported.id);
-    const local = idMatch ?? localsByCommand.get(commandKey(imported.command));
+    const local = idMatch ?? localsByCommand.get(backupCommandKey(imported.command));
     const tokenConflict = findTokenConflict(imported, local, owners);
 
     if (tokenConflict) {

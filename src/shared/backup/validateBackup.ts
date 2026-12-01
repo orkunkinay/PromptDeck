@@ -1,5 +1,6 @@
 import type { Prompt, PromptDeckSettings } from "../models/prompt";
 import { defaultSettings } from "../settings/defaultSettings";
+import { backupCommandTokens } from "./commandTokens";
 import { migrateBackupToCurrent } from "./migrateBackup";
 import { BACKUP_KIND, BACKUP_SCHEMA_VERSION, type PromptDeckBackup, type ValidationResult } from "./types";
 
@@ -56,6 +57,26 @@ function normalizeSettings(raw: unknown): PromptDeckSettings | undefined {
   } as PromptDeckSettings;
 }
 
+function findOwnershipErrors(prompts: Prompt[]): string[] {
+  const recordById = new Map<string, number>();
+  const recordByToken = new Map<string, number>();
+  const errors: string[] = [];
+
+  prompts.forEach((prompt, index) => {
+    const record = index + 1;
+    const idOwner = recordById.get(prompt.id);
+    if (idOwner === undefined) recordById.set(prompt.id, record);
+    else errors.push(`Prompt records ${idOwner} and ${record} share ID "${prompt.id}".`);
+
+    for (const token of backupCommandTokens(prompt)) {
+      const tokenOwner = recordByToken.get(token);
+      if (tokenOwner === undefined) recordByToken.set(token, record);
+      else errors.push(`Prompt records ${tokenOwner} and ${record} both use "/${token}".`);
+    }
+  });
+  return errors;
+}
+
 export function validateBackup(raw: unknown): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -89,6 +110,18 @@ export function validateBackup(raw: unknown): ValidationResult {
       return { ok: false, errors: [`This backup is damaged: ${damaged} prompt record issues were found.`, ...errors], warnings };
     }
     return { ok: false, errors, warnings };
+  }
+
+  const ownershipErrors = findOwnershipErrors(prompts);
+  if (ownershipErrors.length > 0) {
+    return {
+      ok: false,
+      errors: [
+        "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy.",
+        ...ownershipErrors
+      ],
+      warnings
+    };
   }
 
   return {

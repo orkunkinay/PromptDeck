@@ -52,6 +52,32 @@ describe("backup import/export", () => {
     if (result.ok) expect(result.backup.data.prompts[0].versions[0].content).toBe(seedPrompts[0].versions[0].content);
   });
 
+  it("rejects duplicate record IDs without choosing a record to retain", () => {
+    const first = clonePrompt(seedPrompts[0], { id: "repeated-id" });
+    const second = clonePrompt(seedPrompts[1], { id: "repeated-id" });
+    const result = validateBackup(createBackup([first, second], settings));
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors[0]).toContain("Keep the original backup");
+      expect(result.errors).toContain('Prompt records 1 and 2 share ID "repeated-id".');
+    }
+  });
+
+  it("detects cross-record aliases after migration and allows repeated aliases within a record", () => {
+    const first = clonePrompt(seedPrompts[0], { aliases: ["/reserved", "RESERVED"] });
+    const second = clonePrompt(seedPrompts[1], { command: "/Reserved" });
+    const backup = { ...createBackup([first, second], settings), schemaVersion: 0 };
+    const result = validateBackup(backup);
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors).toContain('Prompt records 1 and 2 both use "/reserved".');
+
+    const valid = validateBackup({ ...backup, data: { ...backup.data, prompts: [first] } });
+    expect(valid.ok).toBe(true);
+    if (valid.ok) expect(valid.backup.data.prompts[0].aliases).toEqual(first.aliases);
+  });
+
   it("fails invalid, wrong-kind, future, and corrupted backups clearly", () => {
     expect(validateBackup({}).ok).toBe(false);
     expect(validateBackup({ kind: "other", schemaVersion: 1, data: { prompts: [] } }).ok).toBe(false);
