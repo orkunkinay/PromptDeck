@@ -34,3 +34,9 @@ Implementation must start after cycle 007 releases ownership of the manager and 
 Build baseline and candidate into distinct unpacked extension directories and use temporary Chromium profiles with synthetic backups. Run the unchanged dialog baseline, then a separate fixed holdout covering Tab wrapping, Shift+Tab, Escape, Cancel, both Apply outcomes and the import-in-progress boundary. Record native focus targets, accessible names, library effects and viewport measurements. Screen-reader announcements require a separate assistive-technology evaluation.
 
 Revert the dialog source commit independently if containment, restoration, import guards or responsive access fail. The experiment needs no dependency, permission or data migration.
+
+## Post-challenge preregistration
+
+The first native-dialog candidate correctly announced its name, initially focused the heading, blocked the background, restored Import backup after Escape/Cancel and passed all six existing stale-import UI cases. Repeated keyboard traversal still reached Chromium's browser-chrome focus boundary, where `document.activeElement` became the page body. That failed the registered strict focus-containment criterion at all four widths. The native modal kept background controls inert, so the failure is distinct from the original background-button traversal.
+
+Revise the candidate with a small dialog-local Tab endpoint handler. Resolve the current enabled tabbable controls at key time, wrap forward Tab from the last control to the first and reverse Tab from the first control or introductory heading to the last. When Apply disables all interactive controls, Tab should keep the introductory heading focused. Keep native modality for pointer inertness and Escape handling. Repeat the unchanged traversal probes and independent checks, preserving the first candidate's result.
