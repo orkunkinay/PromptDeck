@@ -13,6 +13,7 @@ import { defaultSettings } from "../shared/settings/defaultSettings";
 import { SETTINGS_KEY } from "../shared/settings/settingsService";
 import { createPromptFromCommand } from "../shared/storage/promptRepository";
 import { PROMPTDECK_STATE_KEY } from "../shared/state/stateInvalidation";
+import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../shared/backup/types";
 import { nextBlankPromptCommand } from "../options/promptUtils";
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -63,8 +64,8 @@ async function flushPromises(): Promise<void> {
   await Promise.resolve();
 }
 
-type RuntimeTestMessage = { type: string; prompt?: Prompt; expectedPrompt?: Prompt | null; content?: string };
-type RuntimeTestResponse = { ok: boolean; data?: unknown };
+type RuntimeTestMessage = { type: string; prompt?: Prompt; expectedPrompt?: Prompt | null; content?: string; prompts?: Prompt[]; expectedPrompts?: Prompt[] };
+type RuntimeTestResponse = { ok: boolean; data?: unknown; error?: string };
 
 function installChromeMock(
   getPrompts: () => Prompt[],
@@ -332,6 +333,129 @@ describe("options manager", () => {
     expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Latest Prompt");
     expect(container.textContent).not.toContain("Your draft is still in this tab");
     expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_SAVE" || message.type === "PROMPTS_DELETE" || message.type === "PROMPTS_REPLACE_ALL")).toHaveLength(0);
+  });
+
+  it("guards the confirmed saved set and retains same-record input entered during bulk deletion", async () => {
+    const initial = [prompt("paper", "Paper Prompt", "/paper")];
+    let prompts = initial;
+    const chromeMock = installChromeMock(() => prompts);
+    const originalSend = chromeMock.sendMessage.getMockImplementation()!;
+    let request: RuntimeTestMessage | undefined;
+    let completeDelete: ((response: RuntimeTestResponse) => void) | undefined;
+    chromeMock.sendMessage.mockImplementation((message, callback) => {
+      if (message.type === "PROMPTS_REPLACE_ALL") {
+        request = message;
+        completeDelete = callback;
+      } else originalSend(message, callback);
+    });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<App />);
+      await flushPromises();
+    });
+    const deleteButton = () => Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Delete all library prompts")!;
+    await act(async () => { deleteButton().click(); await flushPromises(); });
+    expect(request).toBeUndefined();
+    confirm.mockReturnValue(true);
+    await act(async () => { deleteButton().click(); await flushPromises(); });
+    expect(confirm).toHaveBeenLastCalledWith("Delete every prompt and version in the current library?");
+    expect(request).toMatchObject({ type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts: initial });
+    expect(deleteButton().disabled).toBe(true);
+    await act(async () => {
+      const title = container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(title, "Later unsaved title");
+      title.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    prompts = [];
+    await act(async () => {
+      completeDelete!({ ok: true });
+      await flushPromises();
+    });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Later unsaved title");
+    expect(container.querySelector("[data-pd-editor-deleted]")).not.toBeNull();
+    expect(deleteButton().disabled).toBe(false);
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_REPLACE_ALL")).toHaveLength(1);
+    expect(chromeMock.sendMessage.mock.calls.some(([message]) => message.type === "PROMPTS_SAVE" || message.type === "SETTINGS_SAVE")).toBe(false);
+  });
+
+  it.each(["unchanged", "later input", "newer stage"])("limits bulk-delete cleanup to the confirmed staged draft: %s", async (scenario) => {
+    let prompts = [prompt("saved", "Saved Prompt", "/saved")];
+    const chromeMock = installChromeMock(() => prompts);
+    const originalSend = chromeMock.sendMessage.getMockImplementation()!;
+    let completeDelete: ((response: RuntimeTestResponse) => void) | undefined;
+    chromeMock.sendMessage.mockImplementation((message, callback) => {
+      if (message.type === "PROMPTS_REPLACE_ALL") completeDelete = callback;
+      else originalSend(message, callback);
+    });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<App />);
+      await flushPromises();
+    });
+    const create = async () => {
+      await act(async () => {
+        container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+        await flushPromises();
+      });
+    };
+    const editBody = async (value: string) => {
+      await act(async () => {
+        const body = container.querySelector<HTMLTextAreaElement>("[aria-label='Prompt content']")!;
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(body, value);
+        body.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    };
+    await create();
+    await editBody("Confirmed draft");
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Delete all library prompts")!.click();
+      await flushPromises();
+    });
+    expect(confirm).toHaveBeenLastCalledWith("Delete every prompt and version in the current library and discard this tab’s draft?");
+    if (scenario === "newer stage") await create();
+    if (scenario !== "unchanged") await editBody("Later draft input");
+    prompts = [];
+    await act(async () => { completeDelete!({ ok: true }); await flushPromises(); });
+    if (scenario === "unchanged") {
+      expect(container.querySelector("[data-pd-editor-new]")).toBeNull();
+      expect(container.querySelector("[aria-label='Prompt content']")).toBeNull();
+    } else {
+      expect(container.querySelector("[data-pd-editor-new]")).not.toBeNull();
+      expect(container.querySelector<HTMLTextAreaElement>("[aria-label='Prompt content']")!.value).toBe("Later draft input");
+    }
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_REPLACE_ALL")).toHaveLength(1);
+    expect(chromeMock.sendMessage.mock.calls.some(([message]) => message.type === "PROMPTS_SAVE")).toBe(false);
+  });
+
+  it.each([
+    [IMPORT_STALE_ERROR, "The saved library changed. Review it and confirm deletion again."],
+    [IMPORT_COMMITTED_ERROR, "Library prompts were deleted. Refresh other managers to review the saved library."],
+    ["Connection closed", "The deletion outcome could not be confirmed."]
+  ])("reports guarded bulk-delete outcome without replay: %s", async (error, expectedFeedback) => {
+    const initial = [prompt("saved", "Saved Prompt", "/saved")];
+    let prompts = initial;
+    const chromeMock = installChromeMock(() => prompts);
+    const originalSend = chromeMock.sendMessage.getMockImplementation()!;
+    chromeMock.sendMessage.mockImplementation((message, callback) => {
+      if (message.type === "PROMPTS_REPLACE_ALL") {
+        prompts = error === IMPORT_COMMITTED_ERROR ? [] : [...initial, prompt("later", "Later Prompt", "/later")];
+        callback({ ok: false, error });
+      } else originalSend(message, callback);
+    });
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    root = createRoot(container);
+    await act(async () => { root?.render(<App />); await flushPromises(); });
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Delete all library prompts")!.click();
+      await flushPromises();
+    });
+    expect(container.querySelector("[role='alert']")!.textContent).toContain(expectedFeedback);
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_REPLACE_ALL")).toHaveLength(1);
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_LIST").length).toBeGreaterThan(1);
+    if (error !== IMPORT_COMMITTED_ERROR) expect(container.textContent).toContain("Later Prompt");
+    expect(chromeMock.sendMessage.mock.calls.some(([message]) => message.type === "PROMPTS_SAVE" || message.type === "SETTINGS_SAVE")).toBe(false);
   });
 
   it("creates prompts from the latest runtime list and clears active search", async () => {

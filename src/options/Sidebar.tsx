@@ -12,6 +12,7 @@ export function Sidebar({
   settings,
   status,
   creatingPrompt,
+  deletingPrompts,
   onQuery,
   onSelect,
   onCreate,
@@ -29,6 +30,7 @@ export function Sidebar({
   settings: PromptDeckSettings;
   status: string;
   creatingPrompt?: boolean;
+  deletingPrompts?: boolean;
   onQuery(value: string): void;
   onSelect(id: string): void;
   onCreate(): void;
@@ -180,7 +182,7 @@ export function Sidebar({
             Prompt content stays in this browser. No account, sync, or telemetry.
           </div>
           <div className="mt-3 border-t border-[var(--pd-border-subtle)] pt-3">
-            <Button variant="danger" onClick={onDeleteAll} className="w-full justify-center">
+            <Button variant="danger" onClick={onDeleteAll} disabled={deletingPrompts} className="w-full justify-center">
               <Trash2 size={14} /> Delete all library prompts
             </Button>
           </div>

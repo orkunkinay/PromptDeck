@@ -57,19 +57,21 @@ export function App() {
   const latestSaveRequest = useRef(0);
   const latestLoadRequest = useRef(0);
   const pendingCreations = useRef(new Set<string>());
-  const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean }>();
+  const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean; snapshotDraft: () => string }>();
   const editorSelectionRef = useRef(editorSelection);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
-  const [exportFeedback, setExportFeedback] = useState<{ message: string; error: boolean }>();
+  const [feedback, setFeedback] = useState<{ message: string; error: boolean }>();
   const [hasPreImportBackup, setHasPreImportBackup] = useState(false);
   const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
   const [creatingPrompt, setCreatingPrompt] = useState(false);
   const [applyingImport, setApplyingImport] = useState(false);
+  const [deletingPrompts, setDeletingPrompts] = useState(false);
   const creatingPromptRef = useRef(false);
   const applyingImportRef = useRef(false);
+  const deletingPromptsRef = useRef(false);
 
   const selected = (stagedPrompt?.id === selectedId ? stagedPrompt : undefined) || prompts.find((prompt) => prompt.id === selectedId) ||
     ((editorSelection?.dirty || editorSelection?.detached) && editorSelection.prompt.id === selectedId ? editorSelection.prompt : prompts[0]);
@@ -77,10 +79,10 @@ export function App() {
   const selectedMissing = Boolean(selected && !selectedNew && !persistedPrompts.some((prompt) => prompt.id === selected.id));
   const results = useMemo(() => searchPrompts(prompts, query), [prompts, query]);
 
-  const updateEditorSelection = useCallback((prompt: Prompt, dirty: boolean) => {
+  const updateEditorSelection = useCallback((prompt: Prompt, dirty: boolean, snapshotDraft: () => string) => {
     const previous = editorSelectionRef.current;
-    if (previous?.prompt === prompt && previous.dirty === dirty) return;
-    const next = { prompt, dirty, detached: previous?.prompt.id === prompt.id && previous.detached };
+    if (previous?.prompt === prompt && previous.dirty === dirty && previous.snapshotDraft === snapshotDraft) return;
+    const next = { prompt, dirty, snapshotDraft, detached: previous?.prompt.id === prompt.id && previous.detached };
     editorSelectionRef.current = next;
     if (previous?.detached) setEditorSelection(next);
   }, []);
@@ -324,57 +326,57 @@ export function App() {
     }
   };
 
-  const showExportSuccess = (message: string) => {
+  const showSuccess = (message: string) => {
     const feedback = { message, error: false };
-    setExportFeedback(feedback);
-    window.setTimeout(() => setExportFeedback((current) => current === feedback ? undefined : current), 1800);
+    setFeedback(feedback);
+    window.setTimeout(() => setFeedback((current) => current === feedback ? undefined : current), 1800);
   };
 
   const exportBackup = async () => {
-    setExportFeedback(undefined);
+    setFeedback(undefined);
     try {
       const [savedPrompts, savedSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
       download(backupFilename(), stringifyBackup(createBackup(savedPrompts, savedSettings)));
-      showExportSuccess("Backup exported");
+      showSuccess("Backup exported");
     } catch {
-      setExportFeedback({ message: "Backup export failed. Try again.", error: true });
+      setFeedback({ message: "Backup export failed. Try again.", error: true });
     }
   };
 
   const downloadPreImportBackup = async () => {
-    setExportFeedback(undefined);
+    setFeedback(undefined);
     try {
       const snapshot = await readPreImportSnapshot();
       if (snapshot === undefined) {
-        setExportFeedback({ message: "The pre-import backup is no longer available.", error: true });
+        setFeedback({ message: "The pre-import backup is no longer available.", error: true });
         return;
       }
       if (!isValidPreImportSnapshot(snapshot)) {
-        setExportFeedback({ message: "The stored pre-import backup is invalid.", error: true });
+        setFeedback({ message: "The stored pre-import backup is invalid.", error: true });
         return;
       }
       download("promptdeck-pre-import-backup.json", snapshot);
-      showExportSuccess("Pre-import backup downloaded");
+      showSuccess("Pre-import backup downloaded");
     } catch {
-      setExportFeedback({ message: "Pre-import backup download failed. Try again.", error: true });
+      setFeedback({ message: "Pre-import backup download failed. Try again.", error: true });
     }
   };
 
   const exportMarkdown = async (id: string) => {
-    setExportFeedback(undefined);
+    setFeedback(undefined);
     try {
       const savedPrompts = await sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
       const saved = savedPrompts.find((prompt) => prompt.id === id);
       if (!saved) {
-        setExportFeedback({ message: "Markdown export failed. Select a saved prompt.", error: true });
+        setFeedback({ message: "Markdown export failed. Select a saved prompt.", error: true });
         return;
       }
       download(saved.id + ".md", promptToMarkdown(saved));
     } catch {
-      setExportFeedback({ message: "Markdown export failed. Try again.", error: true });
+      setFeedback({ message: "Markdown export failed. Try again.", error: true });
     }
   };
 
@@ -491,6 +493,70 @@ export function App() {
     }
   };
 
+  const deleteLibraryPrompts = async () => {
+    if (deletingPromptsRef.current) return;
+    deletingPromptsRef.current = true;
+    const expectedPrompts = persistedPrompts;
+    const confirmedDraft = editorSelectionRef.current;
+    const confirmedSnapshot = confirmedDraft?.snapshotDraft();
+    const confirmedStageId = stagedPromptRef.current?.id;
+    const discardsDraft = confirmedDraft?.prompt.id === selected?.id && (confirmedDraft?.dirty || confirmedDraft?.detached);
+    const message = discardsDraft
+      ? "Delete every prompt and version in the current library and discard this tab’s draft?"
+      : "Delete every prompt and version in the current library?";
+
+    try {
+      if (!confirm(message)) return;
+      setDeletingPrompts(true);
+      let notificationFailed = false;
+      try {
+        await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts });
+      } catch (error) {
+        if (!(error instanceof Error) || error.message !== IMPORT_COMMITTED_ERROR) throw error;
+        notificationFailed = true;
+      }
+
+      let latest: Prompt[];
+      try {
+        latest = await load();
+      } catch {
+        setFeedback({ message: "Library prompts were deleted. Reload this manager to review the saved library.", error: true });
+        return;
+      }
+      const currentDraft = editorSelectionRef.current;
+      if (confirmedDraft && currentDraft?.prompt.id === confirmedDraft.prompt.id &&
+        currentDraft.snapshotDraft === confirmedDraft.snapshotDraft && currentDraft.snapshotDraft() === confirmedSnapshot) {
+        forgetEditorSelection(confirmedDraft.prompt.id);
+        if (confirmedStageId === confirmedDraft.prompt.id && stagedPromptRef.current?.id === confirmedStageId) {
+          stagedPromptRef.current = undefined;
+          setStagedPrompt(undefined);
+          setUnconfirmedCreation(undefined);
+        }
+        setSelectedId((current) => current === confirmedDraft.prompt.id ? latest[0]?.id || "" : current);
+      }
+      if (notificationFailed) {
+        setFeedback({ message: "Library prompts were deleted. Refresh other managers to review the saved library.", error: true });
+      } else {
+        showSuccess("Library prompts deleted.");
+      }
+    } catch (error) {
+      const stale = error instanceof Error && error.message === IMPORT_STALE_ERROR;
+      let refreshed = true;
+      try { await load(); } catch { refreshed = false; }
+      setFeedback({
+        message: stale
+          ? "The saved library changed. Review it and confirm deletion again." +
+            (refreshed ? "" : " Reload this manager to review it.")
+          : "The deletion outcome could not be confirmed. Review the saved library before confirming another deletion." +
+            (refreshed ? "" : " Reload this manager to review it."),
+        error: true
+      });
+    } finally {
+      deletingPromptsRef.current = false;
+      setDeletingPrompts(false);
+    }
+  };
+
   return (
     <AppShell
       sidebar={
@@ -505,42 +571,28 @@ export function App() {
           onSelect={selectPrompt}
           onCreate={createPrompt}
           creatingPrompt={creatingPrompt}
+          deletingPrompts={deletingPrompts}
           onSettings={(patch) => void updateSettings(patch)}
           onExportBackup={() => void exportBackup()}
           onExportMarkdown={selectedMissing || selectedNew ? undefined : () => { if (selected) void exportMarkdown(selected.id); }}
           onDownloadPreImportBackup={hasPreImportBackup ? () => void downloadPreImportBackup() : undefined}
           onImport={(file) => void previewBackupImport(file)}
-          onDeleteAll={async () => {
-            const draft = editorSelectionRef.current;
-            const discardsDraft = draft?.prompt.id === selected?.id && (draft?.dirty || draft?.detached);
-            const message = discardsDraft
-              ? "Delete every prompt and version in the current library and discard this tab’s draft?"
-              : "Delete every prompt and version in the current library?";
-            if (confirm(message)) {
-              await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [] });
-              await load();
-              if (selected) forgetEditorSelection(selected.id);
-              stagedPromptRef.current = undefined;
-              setStagedPrompt(undefined);
-              setUnconfirmedCreation(undefined);
-              setSelectedId("");
-            }
-          }}
+          onDeleteAll={() => void deleteLibraryPrompts()}
         />
       }
       rail={selected && !selectedMissing && !selectedNew ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
       {selected ? <PromptEditor key={editorSession} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
-      {exportFeedback ? (
+      {feedback ? (
         <div className={cx(
           "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",
-          exportFeedback.error
+          feedback.error
             ? "border-red-300 bg-red-50 text-red-950 dark:bg-red-950 dark:text-red-100"
             : "border-[var(--pd-border)] bg-[var(--pd-surface)] text-[var(--pd-text)]"
         )}>
-          <p role={exportFeedback.error ? "alert" : "status"}>{exportFeedback.message}</p>
-          {exportFeedback.error ? <Button variant="ghost" onClick={() => setExportFeedback(undefined)}>Dismiss</Button> : null}
+          <p role={feedback.error ? "alert" : "status"}>{feedback.message}</p>
+          {feedback.error ? <Button variant="ghost" onClick={() => setFeedback(undefined)}>Dismiss</Button> : null}
         </div>
       ) : null}
       {pendingImport ? (

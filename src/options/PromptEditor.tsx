@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
@@ -48,7 +48,7 @@ export function PromptEditor({
   newPrompt?: boolean;
   creationUnconfirmed?: boolean;
   railProposal?: { prompt: Prompt; replaceContent: boolean };
-  onDraftStateChange?(baseline: Prompt, dirty: boolean): void;
+  onDraftStateChange?(baseline: Prompt, dirty: boolean, snapshotDraft: () => string): void;
   onDiscardDeleted?(canDiscard: () => boolean): Promise<Prompt | undefined>;
   onDiscardNew?(): void;
   onCheckCreation?(): Promise<void>;
@@ -71,6 +71,7 @@ export function PromptEditor({
   const pending = useRef(false);
   const local = useRef({ draft, content, aliasesText, minorEdit, changelog });
   local.current = { draft, content, aliasesText, minorEdit, changelog };
+  const snapshotDraft = useCallback(() => JSON.stringify(local.current), []);
 
   const differs = (candidate: Prompt, text: string, baseline: Prompt) =>
     candidate.title !== baseline.title || candidate.command !== baseline.command ||
@@ -85,7 +86,7 @@ export function PromptEditor({
   const dirty = differs(draft, content, draftBaseline.current) || minorEdit || changelog !== "Saved edit";
 
   useLayoutEffect(() => {
-    onDraftStateChange?.(draftBaseline.current, dirty);
+    onDraftStateChange?.(draftBaseline.current, dirty, snapshotDraft);
   });
 
   const adopt = (saved: Prompt) => {
