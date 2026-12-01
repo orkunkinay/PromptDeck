@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "classification": "synthetic actual-manager correctness; no timing claim",
+  "source": "accepted audited 035 build must be recorded before measurement",
+  "actionLabel": "Delete all library prompts",
+  "cleanConfirm": "Delete every prompt and version in the current library?",
+  "dirtyConfirm": "Delete every prompt and version in the current library and discard this tab’s draft?",
+  "scenarios": [
+    {
+      "id": "cancel-then-uncontended-authorized-draft",
+      "steps": ["Seed saved A plus fixed settings and raw safety copy", "Create/edit current local stage D", "Click action and dismiss exact dirty confirmation", "Verify exact saved set, current D, settings and raw copy retained and zero delete writes", "Click again and accept exact dirty confirmation without intervening edits", "Dispatch once and verify saved library empty and unchanged authorized D discarded", "Reload: no reseeding, settings and raw copy exact"],
+      "guards": ["existing 035 clean and wholly blank-stage deletion behavior remains compatible", "no staged draft written to saved library"]
+    },
+    {
+      "id": "new-B-save-stale-rejection-and-explicit-retry",
+      "steps": ["A captures authoritative saved set and accepts confirmation", "Hold A guarded empty replacement before dispatch", "B actually New/Save distinct prompt and verify persisted new ID/body/history", "Release A once", "Verify library exactly equals pre-release state and visible changed-library/new-decision feedback", "Verify no automatic second write", "A explicitly activates action again with latest set, cancels and verifies no mutation", "A explicitly activates and confirms latest set, verify ordinary delete succeeds"],
+      "guards": ["intervening update/delete and same-timestamp mutations are independent atomic-guard holdouts", "no refreshed expected set silently substituted into original request"]
+    },
+    {
+      "id": "different-later-stage-survives",
+      "steps": ["Confirm saved library deletion in A, hold before dispatch", "Actually create/edit a different new local stage after confirmation", "Verify stage ID/body visible and not persisted", "Release old request successfully", "Verify new stage ID/body/dirty state remain and saved library empty", "Explicitly Save new stage and verify exactly intended one new saved record"]
+    },
+    {
+      "id": "same-saved-draft-later-edits-survive",
+      "steps": ["Edit current saved A draft, confirm exact dirty wording, hold delete", "Edit same draft body again after confirmation", "Capture exact newer authoring snapshot", "Release successful old delete", "Verify newer body/metadata retained as recoverable orphan and no saved record resurrected", "Verify settings and raw safety copy unchanged"]
+    },
+    {
+      "id": "same-staged-draft-later-edits-survive",
+      "steps": ["Create/edit current staged D and confirm exact dirty wording designating its discard", "Hold delete before dispatch", "Edit SAME D after confirmation and capture exact newer title/body", "Release successful old delete", "Verify D and newer edits retained unsaved; no library draft leakage", "Compare against first scenario where same unchanged designated D is correctly discarded"]
+    },
+    {
+      "id": "unknown-delivery-no-replay",
+      "steps": ["Confirm delete and intercept callback-aware guarded request", "Deliver once to native worker but replace successful response with explicit transport uncertainty", "Create saved B or newer local stage after possible first commit before reconciliation", "Observe exactly one destructive request and visible outcome-unconfirmed/review guidance", "Reconcile by read only and verify later B/stage retained", "No automatic re-confirmation or deletion of newly read state"],
+      "classification": "injected lost/uncertain response, not a native incident"
+    },
+    {
+      "id": "known-committed-notification-failure",
+      "steps": ["Inject failure of state notification after repository transaction commits confirmed delete", "Observe known committed error contract", "Verify original confirmed records actually deleted", "Verify exactly one destructive request, no replay", "Preserve a subsequent saved B or later local draft during read reconciliation", "Show committed-but-notification/refresh-failed feedback distinct from stale and unknown outcomes", "Settings and raw safety copy remain exact"],
+      "classification": "injected post-commit notification failure, not stale rejection"
+    }
+  ]
+}
