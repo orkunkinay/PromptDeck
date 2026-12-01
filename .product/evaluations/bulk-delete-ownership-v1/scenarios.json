@@ -13,7 +13,7 @@
     },
     {
       "id": "new-B-save-stale-rejection-and-explicit-retry",
-      "steps": ["A captures authoritative saved set and accepts confirmation", "Hold A guarded empty replacement before dispatch", "B actually New/Save distinct prompt and verify persisted new ID/body/history", "Release A once", "Verify library exactly equals pre-release state and visible changed-library/new-decision feedback", "Verify no automatic second write", "A explicitly activates action again with latest set, cancels and verifies no mutation", "A explicitly activates and confirms latest set, verify ordinary delete succeeds"],
+      "steps": ["A freezes the already loaded and reviewable persisted saved snapshot, without a blind fresh read, and accepts confirmation", "Hold A guarded empty replacement before dispatch", "B actually New/Save distinct prompt and verify persisted new ID/body/history", "Release A once", "Verify library exactly equals pre-release state and visible changed-library/new-decision feedback", "Verify no automatic second write", "Stale rejection refreshes by read only; after latest snapshot is reviewable, A explicitly activates action again, cancels and verifies no mutation", "A explicitly activates and confirms latest set, verify ordinary delete succeeds"],
       "guards": ["intervening update/delete and same-timestamp mutations are independent atomic-guard holdouts", "no refreshed expected set silently substituted into original request"]
     },
     {
