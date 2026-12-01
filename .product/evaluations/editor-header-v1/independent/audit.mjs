@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const directory=resolve(process.argv[2]);
+const input=JSON.parse(await readFile(resolve(directory,'result.json')));
+const geometryRecords=input.results.flatMap(row=>row.geometry?[{name:row.name,geometry:row.geometry}]:row.after?[{name:row.name,geometry:row.after}]:[]);
+const records=geometryRecords.map(row=>({name:row.name,titleWithin:row.geometry.title.within,titlePositive:row.geometry.title.positive,titleCenterHit:row.geometry.title.centerHit,passed:row.geometry.title.within&&row.geometry.title.positive&&row.geometry.title.centerHit}));
+const focus=JSON.parse(await readFile(resolve(directory,'025-focused.json')));
+const expected={title:'Local draft title',body:'Local draft {{subject}}',defaultValue:'Local default',variant:'Local variant',note:'Local note',minor:true};
+for(const row of focus.results)records.push({name:'025 six-field and saved-record audit '+row.width,passed:JSON.stringify(row.snapshot)===JSON.stringify(expected)&&row.remoteUnchanged===true});
+const controls=JSON.parse(await readFile(resolve(directory,'029-controls.json')));
+records.push({name:'029 unchanged controls all original predicates',passed:controls.results.length===9&&controls.results.every(row=>row.passed)});
+const report={kind:'independent-editor-header-raw-audit-v1',runnerRevision:'frozen before candidate',passed:records.filter(r=>r.passed).length,total:records.length,records};
+await writeFile(resolve(directory,'raw-audit.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
