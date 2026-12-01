@@ -44,7 +44,7 @@ export function searchPrompts(prompts: Prompt[], query: string, host?: string): 
   const normalized = normalize(query);
 
   return prompts
-    .map((prompt): SearchResult => {
+    .map((prompt): SearchResult | undefined => {
       let baseScore = 0;
       let reason = normalized ? "fuzzy" : "recent";
 
@@ -76,6 +76,8 @@ export function searchPrompts(prompts: Prompt[], query: string, host?: string): 
         }
       }
 
+      if (normalized && baseScore === 0) return undefined;
+
       const hostStats = host ? prompt.hostUseStats?.[host] : undefined;
       let score = baseScore;
       if (prompt.favorite) score += 80;
@@ -91,6 +93,6 @@ export function searchPrompts(prompts: Prompt[], query: string, host?: string): 
 
       return { prompt, score, reason };
     })
-    .filter((result) => result.score > 0 || !normalized)
+    .filter((result): result is SearchResult => result !== undefined && (result.score > 0 || !normalized))
     .sort((a, b) => b.score - a.score || a.prompt.title.localeCompare(b.prompt.title));
 }
