@@ -1,0 +1,161 @@
+{
+  "kind": "placeholder-metadata-v1",
+  "evidenceType": "synthetic",
+  "dist": "/tmp/promptdeck-metadata-baseline-BKS4C0/dist",
+  "scenariosSha256": "802d2745059058c868d550390dedad486cc2ab312b87b85c916b05b52d465550",
+  "passed": 3,
+  "total": 9,
+  "results": [
+    {
+      "name": "manager first save retains new default",
+      "passed": false,
+      "observed": {
+        "body": "Review {{subject}}",
+        "defaultValue": ""
+      }
+    },
+    {
+      "name": "major save retains submitted definitions",
+      "passed": false,
+      "observed": {
+        "variables": {
+          "existing": {
+            "name": "existing",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "existing fallback"
+          },
+          "new_value": {
+            "name": "new_value",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    },
+    {
+      "name": "major save retains prior version and selects new default",
+      "passed": true,
+      "observed": {
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "metadata-major",
+            "label": "Original",
+            "content": "Saved {{existing}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "metadata-major",
+            "label": "Current default",
+            "content": "Saved {{existing}} with {{new_value}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T10:50:28.924Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "minor save retains submitted definitions",
+      "passed": false,
+      "observed": {
+        "variables": {
+          "existing": {
+            "name": "existing",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "existing fallback"
+          },
+          "new_value": {
+            "name": "new_value",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    },
+    {
+      "name": "minor save updates default without adding a version",
+      "passed": true,
+      "observed": {
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "metadata-minor",
+            "label": "Original",
+            "content": "Saved {{existing}} with {{new_value}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "removed definitions follow effective content",
+      "passed": false,
+      "observed": {
+        "variables": {
+          "replacement": {
+            "name": "replacement",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    },
+    {
+      "name": "no-content save uses selected default",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "replacement": {
+            "name": "replacement",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    },
+    {
+      "name": "new repository record retains supplied metadata",
+      "passed": false,
+      "observed": {
+        "variables": {
+          "created": {
+            "name": "created",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    },
+    {
+      "name": "object-property names retain supplied metadata",
+      "passed": false,
+      "observed": {
+        "variables": {
+          "constructor": {
+            "name": "constructor",
+            "required": true,
+            "inputKind": "text"
+          },
+          "toString": {
+            "name": "toString",
+            "required": true,
+            "inputKind": "text"
+          }
+        }
+      }
+    }
+  ]
+}
