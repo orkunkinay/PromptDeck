@@ -123,6 +123,7 @@ export class PaletteController {
     if (typeof chrome !== "undefined") {
       chrome.storage?.onChanged?.removeListener?.(this.onStorageChanged);
     }
+    this.setActiveEditable(null);
     this.host.remove();
   }
 
@@ -214,6 +215,20 @@ export class PaletteController {
     }, 0);
   };
 
+  private onShadowEditableFocusOut = (event: Event): void => {
+    if (!event.composedPath().includes(document)) this.onFocusOut();
+  };
+
+  private setActiveEditable(editable: EditableElement | null): void {
+    if (editable === this.activeEditable) return;
+    this.activeEditable?.removeEventListener("focusout", this.onShadowEditableFocusOut);
+    this.activeEditable = editable;
+    // Focus changes within a shadow root can be hidden from document listeners.
+    if (editable?.getRootNode() instanceof ShadowRoot) {
+      editable.addEventListener("focusout", this.onShadowEditableFocusOut);
+    }
+  }
+
   private onMouseDown = (event: MouseEvent): void => {
     const target = event.target;
     if (target instanceof Node && this.host.contains(target)) return;
@@ -279,7 +294,7 @@ export class PaletteController {
       if (this.state.open) this.dismiss();
       return true;
     }
-    this.activeEditable = editable;
+    this.setActiveEditable(editable);
     if (!this.promptsLoaded) void this.refreshData();
     this.openForCommand(command, caretRect(editable));
     return true;
@@ -294,7 +309,7 @@ export class PaletteController {
       return;
     }
 
-    this.activeEditable = null;
+    this.setActiveEditable(null);
     this.opaqueInputTarget = event.target instanceof Element ? event.target : document.activeElement;
     if (!this.promptsLoaded) void this.refreshData();
     const anchor = this.opaqueInputTarget instanceof Element ? this.opaqueInputTarget.getBoundingClientRect() : undefined;
@@ -361,7 +376,7 @@ export class PaletteController {
   }
 
   private dismiss(): void {
-    this.activeEditable = null;
+    this.setActiveEditable(null);
     this.setState({ open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false, message: undefined, error: undefined });
   }
 
