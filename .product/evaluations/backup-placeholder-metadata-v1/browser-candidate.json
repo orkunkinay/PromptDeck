@@ -1,0 +1,84 @@
+{
+  "sourceRevision": "92833abdf3bc823d5daf7e203f849fb145804878",
+  "evidenceType": "synthetic",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "scenario": "default-only",
+      "mode": "merge-safe",
+      "checks": {
+        "previewCounts": true,
+        "initialControl": true,
+        "updatedEditor": true,
+        "persistedVersions": true,
+        "reportSkips": true
+      },
+      "passed": true,
+      "conflictCount": 1,
+      "mergedCount": 0,
+      "receipt": "Import complete: 0 added, 1 skipped",
+      "definitions": {
+        "audience": "local",
+        "place": null
+      }
+    },
+    {
+      "scenario": "default-only",
+      "mode": "merge-update",
+      "checks": {
+        "previewCounts": true,
+        "initialControl": true,
+        "updatedEditor": true,
+        "persistedVersions": true,
+        "reportSkips": true
+      },
+      "passed": true,
+      "conflictCount": 1,
+      "mergedCount": 0,
+      "receipt": "Import complete: 1 imported",
+      "definitions": {
+        "audience": "imported",
+        "place": null
+      }
+    },
+    {
+      "scenario": "history-addition",
+      "mode": "merge-safe",
+      "checks": {
+        "previewCounts": true,
+        "initialControl": true,
+        "updatedEditor": true,
+        "persistedVersions": true,
+        "reportSkips": true
+      },
+      "passed": true,
+      "conflictCount": 0,
+      "mergedCount": 1,
+      "receipt": "Import complete: 0 added, 0 skipped",
+      "definitions": {
+        "audience": "local",
+        "place": "imported place"
+      }
+    },
+    {
+      "scenario": "history-addition",
+      "mode": "merge-update",
+      "checks": {
+        "previewCounts": true,
+        "initialControl": true,
+        "updatedEditor": true,
+        "persistedVersions": true,
+        "reportSkips": true
+      },
+      "passed": true,
+      "conflictCount": 0,
+      "mergedCount": 1,
+      "receipt": "Import complete: 0 imported",
+      "definitions": {
+        "audience": "local",
+        "place": "imported place"
+      }
+    }
+  ]
+}
