@@ -1,3 +1,4 @@
+import { useId, useRef, useState } from "react";
 import { ChevronRight, Database, Download, Plus, Search, Settings, ShieldCheck, Trash2, Upload } from "lucide-react";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import { searchPrompts } from "../shared/search/fuzzySearch";
@@ -36,6 +37,10 @@ export function Sidebar({
   onImport(file: File): void;
   onDeleteAll(): void;
 }) {
+  const [utilitiesExpanded, setUtilitiesExpanded] = useState(false);
+  const utilitiesId = useId();
+  const importInput = useRef<HTMLInputElement>(null);
+
   return (
     <aside className="pd-sidebar border-r border-[var(--pd-border)] bg-[var(--pd-surface)]">
       <div className="border-b border-[var(--pd-border)] px-5 py-5">
@@ -91,7 +96,16 @@ export function Sidebar({
         </div>
       </div>
 
-      <div className="pd-sidebar-utilities border-t border-[var(--pd-border)] p-4">
+      <Button
+        className="pd-sidebar-utilities-toggle mx-4 mb-4"
+        aria-expanded={utilitiesExpanded}
+        aria-controls={utilitiesId}
+        onClick={() => setUtilitiesExpanded((expanded) => !expanded)}
+      >
+        <Settings size={15} /> Workspace &amp; backups
+      </Button>
+
+      <div id={utilitiesId} className={cx("pd-sidebar-utilities border-t border-[var(--pd-border)] p-4", utilitiesExpanded && "pd-sidebar-utilities-expanded")}>
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <Settings size={15} className="text-[var(--pd-text-muted)]" />
@@ -128,10 +142,20 @@ export function Sidebar({
             <Button onClick={onExportBackup} className="w-full">
               <Download size={14} /> Export backup
             </Button>
-            <label className="pd-button pd-button-secondary w-full cursor-pointer">
+            <Button onClick={() => importInput.current?.click()} className="w-full">
               <Upload size={14} /> Import backup
-              <input type="file" accept="application/json" className="hidden" onChange={(event) => event.target.files?.[0] && onImport(event.target.files[0])} />
-            </label>
+            </Button>
+            <input
+              ref={importInput}
+              type="file"
+              accept="application/json"
+              className="hidden"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) onImport(file);
+              }}
+            />
             <Button onClick={onExportMarkdown} disabled={!selected} className="w-full">
               <Download size={14} /> Export selected Markdown
             </Button>

@@ -158,7 +158,7 @@ svg {
     min-height: 100%;
     height: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(360px, 48vh) minmax(520px, auto);
+    grid-template-rows: auto minmax(520px, auto);
   }
 }
 
@@ -186,6 +186,10 @@ svg {
   overflow: auto;
 }
 
+.pd-sidebar .pd-sidebar-utilities-toggle {
+  display: none;
+}
+
 @media (max-height: 760px) {
   .pd-sidebar {
     grid-template-rows: auto minmax(220px, 1.7fr) minmax(160px, 0.75fr);
@@ -196,11 +200,21 @@ svg {
   .pd-sidebar {
     border-right: 0 !important;
     border-bottom: 1px solid var(--pd-border);
-    grid-template-rows: auto minmax(120px, 1fr);
+    grid-template-rows: auto minmax(120px, 240px) auto auto;
+    overflow: visible;
+  }
+
+  .pd-sidebar .pd-sidebar-utilities-toggle {
+    display: inline-flex;
   }
 
   .pd-sidebar-utilities {
     display: none;
+    overflow: visible;
+  }
+
+  .pd-sidebar-utilities-expanded {
+    display: block;
   }
 }
 
