@@ -221,4 +221,39 @@ describe("backup import/export", () => {
     expect(plan.conflicts).toMatchObject([{ reason: "token", localPromptId: second.id }]);
     expect(applyImportPlanToState(plan, "merge-update").prompts).toEqual([first, second]);
   });
+
+  it("treats effective placeholder changes as conflicts even when history is identical", () => {
+    const base = withVersions(seedPrompts[0], [{ id: "v1", content: "Hello {{audience}}" }]);
+    const local = clonePrompt(base, {
+      variables: { audience: { name: "audience", required: true, defaultValue: "local" } }
+    });
+    const imported = clonePrompt(base, {
+      variables: { audience: { name: "audience", required: true, defaultValue: "imported" } }
+    });
+    const plan = createImportPlan([local], defaultSettings, createBackup([imported], settings));
+
+    expect(plan.summary).toMatchObject({ conflictCount: 1, unchangedPromptCount: 0 });
+    expect(applyImportPlanToState(plan, "merge-safe").prompts[0].variables).toEqual(local.variables);
+    expect(applyImportPlanToState(plan, "merge-update").prompts[0].variables).toEqual(imported.variables);
+  });
+
+  it("adds new placeholder definitions with compatible history and preserves local recent values", () => {
+    const first = { id: "v1", content: "Hello {{audience}}" };
+    const local = clonePrompt(withVersions(seedPrompts[0], [first]), {
+      variables: { audience: { name: "audience", required: true, recentValues: ["local"] } }
+    });
+    const place = { name: "place", required: false, defaultValue: "home", inputKind: "select", options: ["home", "office"] } as const;
+    const imported = clonePrompt(withVersions(seedPrompts[0], [first, { id: "v2", content: "Hello {{audience}} at {{place}}" }]), {
+      variables: {
+        audience: { name: "audience", required: true, inputKind: "text", recentValues: ["remote"] },
+        place: { ...place, options: [...place.options] }
+      }
+    });
+    const plan = createImportPlan([local], defaultSettings, createBackup([imported], settings));
+
+    expect(plan.summary).toMatchObject({ conflictCount: 0, mergedPromptCount: 1 });
+    expect(applyImportPlanToState(plan, "merge-safe").prompts[0].variables).toEqual({
+      audience: local.variables.audience, place
+    });
+  });
 });

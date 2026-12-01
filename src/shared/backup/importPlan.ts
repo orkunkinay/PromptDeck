@@ -1,5 +1,7 @@
-import type { Prompt, PromptDeckSettings, PromptVersion } from "../models/prompt";
+import type { Prompt, PromptDeckSettings, PromptVariableDefinition, PromptVersion } from "../models/prompt";
+import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { defaultSettings } from "../settings/defaultSettings";
+import { getDefaultVersion } from "../versioning/versionService";
 import type { ImportConflict, ImportMerge, ImportMode, ImportPlan, ImportResult, PromptDeckBackup } from "./types";
 
 function commandKey(command?: string): string {
@@ -90,8 +92,21 @@ function sameVersionIds(local: Prompt, imported: Prompt): boolean {
   return localIds.size === importedIds.size && [...localIds].every((id) => importedIds.has(id));
 }
 
-function promptsAreEquivalent(local: Prompt, imported: Prompt): boolean {
-  return promptMetadataMatches(local, imported) && compatibleVersions(local, imported) && sameVersionIds(local, imported);
+function authoredDefinitionMatches(local: PromptVariableDefinition, imported: PromptVariableDefinition): boolean {
+  const kind = local.inputKind ?? "text";
+  return kind === (imported.inputKind ?? "text") &&
+    (local.required !== false) === (imported.required !== false) &&
+    local.defaultValue === imported.defaultValue &&
+    (kind !== "select" || JSON.stringify(local.options ?? []) === JSON.stringify(imported.options ?? []));
+}
+
+function compatibleVariableDefinitions(local: Prompt, imported: Prompt): boolean {
+  const localDefinitions = ensureVariableDefinitions(getDefaultVersion(local).content, local.variables);
+  const importedDefinitions = ensureVariableDefinitions(getDefaultVersion(imported).content, imported.variables);
+  return Object.entries(localDefinitions).every(([name, definition]) => {
+    const incoming = importedDefinitions[name];
+    return !incoming || authoredDefinitionMatches(definition, incoming);
+  });
 }
 
 function newestVersionId(prompt: Prompt): string {
@@ -106,6 +121,7 @@ function mergeCompatiblePrompt(local: Prompt, imported: Prompt): ImportMerge {
   const versions = [...local.versions.map((version) => ({ ...version, isDefault: false })), ...importedOnlyVersions];
   const defaultSource = imported.versions.length > local.versions.length ? imported : local;
   const defaultVersionId = versions.some((version) => version.id === defaultSource.defaultVersionId) ? defaultSource.defaultVersionId : newestVersionId({ ...local, versions });
+  const defaultContent = versions.find((version) => version.id === defaultVersionId)?.content;
 
   return {
     importedPromptId: imported.id,
@@ -115,7 +131,8 @@ function mergeCompatiblePrompt(local: Prompt, imported: Prompt): ImportMerge {
       ...local,
       versions: versions.map((version) => ({ ...version, isDefault: version.id === defaultVersionId })),
       defaultVersionId,
-      body: versions.find((version) => version.id === defaultVersionId)?.content || local.body,
+      body: defaultContent || local.body,
+      variables: ensureVariableDefinitions(defaultContent ?? "", { ...imported.variables, ...local.variables }),
       updatedAt: isNewer(imported.updatedAt, local.updatedAt) ? imported.updatedAt : local.updatedAt
     }
   };
@@ -156,12 +173,11 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
       continue;
     }
 
-    if (promptsAreEquivalent(local, imported)) {
-      unchangedPrompts.push(imported);
-      continue;
-    }
-
-    if (promptMetadataMatches(local, imported) && compatibleVersions(local, imported)) {
+    if (promptMetadataMatches(local, imported) && compatibleVersions(local, imported) && compatibleVariableDefinitions(local, imported)) {
+      if (sameVersionIds(local, imported)) {
+        unchangedPrompts.push(imported);
+        continue;
+      }
       const merge = mergeCompatiblePrompt(local, imported);
       if (merge.addedVersionCount > 0) {
         mergedPrompts.push(merge);
