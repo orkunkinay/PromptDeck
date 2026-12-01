@@ -20,3 +20,7 @@ When an experiment guards a side effect, add a positive control that reaches the
 For transactional changes, force another operation between preview and write. Observe persisted state after rejection, confirmation and transport loss. Test failures before and after the commit separately because a lost response can follow a successful write.
 
 For latency gates, preserve the result count and test fresh and warmed workloads. Record the actual input value delivered by the browser when it differs from a DOM assignment or a simulated environment.
+
+For capture and import, inspect exact persisted IDs and output. A successful receipt, a fuzzy lookup or an unchanged visible field can conceal a missing write. Include a failed-input control and an actual successful write so the data observer is verified.
+
+For native editor probes, record the observed view identity, document, pane and edit result at the action boundary. An API that opens a split may preserve earlier focus, and a successful edit reply may leave a read-only document unchanged.

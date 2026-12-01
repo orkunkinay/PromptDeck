@@ -12,3 +12,5 @@ Example — Search for reports of failing to retrieve a saved snippet when its t
 Evaluate whether sources change a specific product decision. One public complaint establishes an instance, with frequency still unknown. Avoid inferring prevalence from search results, promotional claims, or synthetic personas.
 
 Repository lesson — Existing insertion smoke tests exercise local editor fixtures. They provide controlled integration evidence. Support claims for changing provider websites require current observations of those websites.
+
+When investigating a cross-surface workflow, separate what the source shares from what each actual interface demonstrates. For example, a packaged CLI import can prove the file-store result, while a shared planner reference explains why Chromium and VS Code merit their own checks. Read the stored command or version when testing a claimed capture or import.
