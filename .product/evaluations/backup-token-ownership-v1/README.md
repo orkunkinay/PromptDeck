@@ -18,3 +18,12 @@ each merge mode and reloads to check persisted token ownership. The browser
 baseline created two owners in both modes.
 
 [CLI candidate](candidate.json) · [Browser baseline](browser-baseline.json) · [Browser candidate](browser-candidate.json)
+
+A separate descriptive planning probe alternates two warmups and seven recorded
+samples per implementation. Bundle each revision's
+`src/shared/backup/importPlan.ts` through the existing esbuild binary with
+`--bundle --platform=node --format=esm`, then pass the output modules and
+revision IDs to `planner-cost.mjs <baseline.mjs> <candidate.mjs> <baseline-revision> <candidate-revision>`.
+The fixed mix is half unchanged records and half distinct additions. It
+measures only planner work and excludes import preview rendering and persistence.
+[Planner samples](planner-cost.json)
