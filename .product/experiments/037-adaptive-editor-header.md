@@ -19,6 +19,10 @@ The [six journeys](../evaluations/editor-header-v1/) cover clean saved, staged i
 
 All six named journey contracts and every width must pass. Baseline/failures remain unchanged; discovery's invalid canvas text-width proxy is not reused. The mirror is observer-only DOM measurement, removed immediately; no product CSS/status/state is injected. Real collision feedback comes from an actual Save against another saved prompt's command.
 
+## Challenge and selected trial
+
+The zero-width title follows the available editor pane and feedback width. At 1280 px the pane occupies just over half the viewport, and a real error clips the actions inside that pane. Adjusting a viewport breakpoint alone would leave some wide-window failures. A permanent action row would avoid competition but take more vertical space in every state. Try pane-responsive wrapping with a useful title basis and bounded status text, keeping short states on one row when space allows. Keep the existing controls, tab order and names. Verify the added vertical space against the existing sticky recovery controls.
+
 ## Separate independent positive controls
 
 Replay untouched 025 `focused-recovery.mjs` and 029 `controls.mjs` at their existing 1280/640/375 scenarios. Their fixed predicates, six fields, Changelog focus/selection, sticky recovery/action visibility, non-overlap and no-write recovery remain unchanged. Record their script hashes/results separately; do not fold them into the six-journey score or silently adapt away failures. Their fixtures are existing saved records, independent of new-stage lifecycle.
