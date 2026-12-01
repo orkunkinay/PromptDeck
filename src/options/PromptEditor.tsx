@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
@@ -23,14 +23,25 @@ export function PromptEditor({
   const [aliasesText, setAliasesText] = useState(prompt.aliases.join(", "));
   const [minorEdit, setMinorEdit] = useState(false);
   const [changelog, setChangelog] = useState("Saved edit");
+  const authoringSnapshot = useMemo(() => JSON.stringify({
+    ...prompt,
+    usageCount: undefined,
+    useCount: undefined,
+    lastUsedAt: undefined,
+    hostUseStats: undefined
+  }), [prompt]);
+  const previousAuthoringSnapshot = useRef(authoringSnapshot);
 
+  // Runtime reloads return new objects even when the saved authoring data is identical.
   useEffect(() => {
+    if (previousAuthoringSnapshot.current === authoringSnapshot) return;
+    previousAuthoringSnapshot.current = authoringSnapshot;
     setDraft(prompt);
     setContent(currentContent(prompt));
     setAliasesText(prompt.aliases.join(", "));
     setMinorEdit(false);
     setChangelog("Saved edit");
-  }, [prompt]);
+  }, [prompt, authoringSnapshot]);
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
   const commandInvalid = draft.command.replace(/^\//, "").length === 0;
@@ -47,6 +58,10 @@ export function PromptEditor({
   const save = async () => {
     const next = {
       ...draft,
+      usageCount: prompt.usageCount,
+      useCount: prompt.useCount,
+      lastUsedAt: prompt.lastUsedAt,
+      hostUseStats: prompt.hostUseStats,
       body: content,
       variables: ensureVariableDefinitions(content, draft.variables),
       updatedAt: nowIso()
@@ -86,7 +101,7 @@ export function PromptEditor({
           <div className="mb-3 flex items-center gap-2">
             <Badge tone="green">Local-first</Badge>
             <Badge>{draft.versions.length} {draft.versions.length === 1 ? "version" : "versions"}</Badge>
-            <Badge>{draft.usageCount || 0} {draft.usageCount === 1 ? "use" : "uses"}</Badge>
+            <Badge>{prompt.usageCount || 0} {prompt.usageCount === 1 ? "use" : "uses"}</Badge>
           </div>
           <input
             className="w-full border-0 bg-transparent p-0 text-3xl font-semibold tracking-[-0.04em] text-[var(--pd-text)] outline-none placeholder:text-[var(--pd-text-subtle)] focus:ring-0"

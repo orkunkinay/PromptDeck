@@ -280,4 +280,92 @@ describe("options manager", () => {
     expect(container.textContent).toContain("Renamed Prompt");
     expect(container.textContent).toContain("New Prompt 2");
   });
+
+  it("preserves authoring inputs across passive snapshots and saves current usage metadata", async () => {
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    const onSave = vi.fn().mockResolvedValue(undefined);
+    root = createRoot(container);
+    const renderEditor = async (next: Prompt) => {
+      await act(async () => {
+        root?.render(<PromptEditor prompt={next} status="" onSave={onSave} onDelete={vi.fn()} />);
+      });
+    };
+    const changeInput = (selector: string, value: string) => {
+      const input = container.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(selector)!;
+      const prototype = Object.getPrototypeOf(input);
+      Object.getOwnPropertyDescriptor(prototype, "value")!.set!.call(input, value);
+      input.dispatchEvent(new Event(input instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }));
+    };
+
+    await renderEditor(item);
+    await act(async () => {
+      changeInput("[aria-label='Prompt title']", "Unsaved title");
+      changeInput("textarea", "Unsaved {{subject}}");
+      changeInput("[aria-label='Aliases']", "/short, ");
+      changeInput("[aria-label='Changelog']", "My version note");
+      container.querySelector<HTMLInputElement>("input[type='checkbox']")!.click();
+    });
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.includes("Add variant"))!.click();
+    });
+    await act(async () => {
+      changeInput("[aria-label='Variant name']", "Unsaved variant");
+      changeInput("[placeholder='Default value metadata']", "Unsaved default");
+      changeInput("select", "textarea");
+    });
+
+    await renderEditor(JSON.parse(JSON.stringify(item)));
+    const lastUsedAt = "2026-02-01T12:00:00.000Z";
+    const refreshed = {
+      ...item,
+      usageCount: 7,
+      useCount: 7,
+      lastUsedAt,
+      hostUseStats: { "example.com": { useCount: 3, lastUsedAt } }
+    };
+    await renderEditor(refreshed);
+
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Unsaved title");
+    expect(container.querySelector<HTMLTextAreaElement>("textarea")!.value).toBe("Unsaved {{subject}}");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Aliases']")!.value).toBe("/short, ");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Variant name']")!.value).toBe("Unsaved variant");
+    expect(container.querySelector<HTMLInputElement>("[placeholder='Default value metadata']")!.value).toBe("Unsaved default");
+    expect(container.querySelector<HTMLSelectElement>("select")!.value).toBe("textarea");
+    expect(container.textContent).toContain("7 uses");
+
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Save")!.click();
+      await flushPromises();
+    });
+    const [saved, content, minorEdit, changelog] = onSave.mock.calls[0];
+    expect(saved).toMatchObject({
+      title: "Unsaved title",
+      aliases: ["/short"],
+      usageCount: 7,
+      useCount: 7,
+      lastUsedAt,
+      hostUseStats: refreshed.hostUseStats,
+      variants: [{ name: "Unsaved variant" }],
+      variables: { subject: { defaultValue: "Unsaved default", inputKind: "textarea" } }
+    });
+    expect(content).toBe("Unsaved {{subject}}");
+    expect(minorEdit).toBe(true);
+    expect(changelog).toBe("My version note");
+  });
+
+  it("loads genuine same-prompt authoring changes and intentional selections", async () => {
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    root = createRoot(container);
+    const renderEditor = async (next: Prompt) => {
+      await act(async () => {
+        root?.render(<PromptEditor prompt={next} status="" onSave={vi.fn()} onDelete={vi.fn()} />);
+      });
+    };
+    await renderEditor(item);
+    await renderEditor({ ...item, title: "Saved externally", updatedAt: "2026-02-01T12:00:00.000Z" });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Saved externally");
+    await renderEditor(prompt("summary", "Summary Prompt", "/summary"));
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Summary Prompt");
+    expect(container.querySelector<HTMLTextAreaElement>("textarea")!.value).toBe("Summary Prompt body");
+  });
 });
