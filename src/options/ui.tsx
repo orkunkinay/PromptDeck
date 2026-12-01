@@ -166,14 +166,14 @@ export function SaveState({ status, dirty }: { status: string; dirty: boolean })
   if (status && !(dirty && status === "Saved locally")) {
     const error = /fail|collision|error|missing|could not be confirmed/i.test(status);
     return (
-      <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", error ? "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200")}>
+      <span className={cx("inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold [&>svg]:shrink-0", error ? "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200")}>
         {error ? <AlertTriangle size={13} /> : <Check size={13} />}
-        {status}
+        <span className="min-w-0 [overflow-wrap:anywhere]">{status}</span>
       </span>
     );
   }
   return (
-    <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", dirty ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-[var(--pd-bg-subtle)] text-[var(--pd-text-muted)]")}>
+    <span className={cx("inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold [&>svg]:shrink-0", dirty ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-[var(--pd-bg-subtle)] text-[var(--pd-text-muted)]")}>
       {dirty ? "Unsaved changes" : "Saved"}
     </span>
   );

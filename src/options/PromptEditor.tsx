@@ -242,8 +242,8 @@ export function PromptEditor({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-6 lg:px-8 lg:py-7">
-      <header className="mb-7 flex items-start justify-between gap-6">
-        <div className="min-w-0 flex-1">
+      <header className="mb-7 flex flex-wrap items-start justify-between gap-6">
+        <div className="min-w-0 flex-[1_1_16rem]">
           <div className="mb-3 flex items-center gap-2">
             <Badge tone="green">Local-first</Badge>
             {!newPrompt ? <Badge>{draft.versions.length} {draft.versions.length === 1 ? "version" : "versions"}</Badge> : null}
@@ -260,29 +260,31 @@ export function PromptEditor({
             ? creationUnconfirmed ? "Check the saved library before deciding how to continue." : "Save this draft to add it to your local library."
             : "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor."}</p>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
           <SaveState status={status} dirty={dirty || missing || newPrompt} />
-          {newPrompt ? (
-            <Button variant="ghost" onClick={onDiscardNew}>Discard unsaved draft</Button>
-          ) : (
-            <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
-              <Trash2 size={15} /> Delete
+          <div className="flex max-w-full flex-wrap items-center gap-3">
+            {newPrompt ? (
+              <Button variant="ghost" onClick={onDiscardNew}>Discard unsaved draft</Button>
+            ) : (
+              <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
+                <Trash2 size={15} /> Delete
+              </Button>
+            )}
+            <Button
+              variant="primary"
+              onClick={save}
+              disabled={commandInvalid || aliasesInvalid || conflict || saving || missing || creationUnconfirmed}
+              title={
+                commandInvalid
+                  ? "Enter a command name after the / before saving."
+                  : aliasesInvalid
+                    ? `Fix the alias "${invalidAlias}" before saving.`
+                    : undefined
+              }
+            >
+              <Save size={15} /> Save
             </Button>
-          )}
-          <Button
-            variant="primary"
-            onClick={save}
-            disabled={commandInvalid || aliasesInvalid || conflict || saving || missing || creationUnconfirmed}
-            title={
-              commandInvalid
-                ? "Enter a command name after the / before saving."
-                : aliasesInvalid
-                  ? `Fix the alias "${invalidAlias}" before saving.`
-                  : undefined
-            }
-          >
-            <Save size={15} /> Save
-          </Button>
+          </div>
         </div>
       </header>
 
