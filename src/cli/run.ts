@@ -21,7 +21,7 @@ export const EXIT_NOT_FOUND = 2;
 export const EXIT_CLIPBOARD = 3;
 
 export interface CliIO {
-  stdout(text: string): void;
+  stdout(text: string, appendNewline?: boolean): void;
   stderr(text: string): void;
   copy(text: string): ClipboardResult;
   clipboardAvailable(): boolean;
@@ -70,6 +70,7 @@ Options:
   --var name=value              Fill a {{placeholder}} (repeatable; copy/print).
   --vars <file.json>            Fill placeholders from a JSON object of name/value pairs.
   --strict                      Fail if required placeholders are left unfilled (copy/print).
+  --exact                       Print content without appending a newline (print).
   --content <text>              Prompt body for add/edit.
   --file <path>                 Read the prompt body from a file ("-" for stdin) for add/edit.
   -e, --edit                    Open $EDITOR on a prompt document for add/edit.
@@ -479,7 +480,7 @@ function cmdPrint(
 ): number {
   const token = positionals[0];
   if (!token) {
-    io.stderr("Usage: promptdeck print <command-or-id>[:variant-or-version]");
+    io.stderr("Usage: promptdeck print <command-or-id>[:variant-or-version] [--exact]");
     return EXIT_ERROR;
   }
   const resolution = libraryFrom(io, flags).resolve(token);
@@ -499,7 +500,7 @@ function cmdPrint(
     return EXIT_ERROR;
   }
   if (missingRequired.length) io.stderr(`Warning: unfilled variables: ${missingRequired.join(", ")}`);
-  io.stdout(content);
+  io.stdout(content, !flagBool(flags, "exact"));
   return EXIT_OK;
 }
 
@@ -657,10 +658,16 @@ async function cmdPick(io: CliIO, flags: Record<string, string | boolean>): Prom
 }
 
 export async function run(argv: string[], io: CliIO): Promise<number> {
-  const { positionals, flags, lists } = parseArgs(argv, {
+  const options = {
     booleans: ["json", "help", "version", "yes", "strict", "minor", "new-version", "dry-run", "edit"],
     arrays: ["var", "alias"]
-  });
+  };
+  let parsed = parseArgs(argv, options);
+  // Keep the parser's existing behavior for commands that do not support --exact.
+  if (parsed.positionals[0] === "print" && parsed.flags.exact !== undefined) {
+    parsed = parseArgs(argv, { ...options, booleans: [...options.booleans, "exact"] });
+  }
+  const { positionals, flags, lists } = parsed;
   const command = positionals.shift();
 
   if (flagBool(flags, "version")) {
@@ -707,7 +714,7 @@ export async function run(argv: string[], io: CliIO): Promise<number> {
 /** Default IO wired to the real filesystem and clipboard. */
 export function createDefaultIO(overrides: Partial<CliIO> = {}): CliIO {
   return {
-    stdout: (text) => process.stdout.write(`${text}\n`),
+    stdout: (text, appendNewline = true) => process.stdout.write(appendNewline ? `${text}\n` : text),
     stderr: (text) => process.stderr.write(`${text}\n`),
     copy: (text) => copyToClipboard(text),
     clipboardAvailable: () => defaultClipboardAvailable(),

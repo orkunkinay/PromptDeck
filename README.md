@@ -140,7 +140,7 @@ promptdeck list
 promptdeck search <query>
 promptdeck show <command-or-id>[:variant-or-version]
 promptdeck copy <command-or-id>[:variant-or-version]
-promptdeck print <command-or-id>[:variant-or-version]
+promptdeck print <command-or-id>[:variant-or-version] [--exact]
 promptdeck add <command> [--content <text> | --file <path>] [--title] [--tags a,b] [--alias x] [--desc]
 promptdeck edit <command-or-id> [--content | --file] [--title] [--tags] [--alias] [--desc] [--minor]
 promptdeck rm <command-or-id>
@@ -155,6 +155,7 @@ Examples:
 ```bash
 promptdeck search refactor --json
 promptdeck print /paper-reading:short
+promptdeck print /paper-reading --exact > prompt.txt
 promptdeck copy /commit-message
 promptdeck export - > backup.json
 
@@ -170,7 +171,8 @@ promptdeck import backup.json --dry-run        # preview before writing
 ```
 
 - `--json` gives machine-readable output for `list`, `search`, `show`, and `doctor`.
-- `print` writes raw prompt content to stdout for pipes and coding agents.
+- `print` writes prompt content to stdout and appends one newline. Use `--exact`
+  to preserve the prompt's original whitespace when saving it to a file or passing it to another command.
 - `--var name=value` (repeatable) and `--vars <file.json>` fill `{{placeholder}}`
   tokens for `print` and `copy`. Without them, content is emitted verbatim with
   placeholders intact. `--strict` exits non-zero if a required placeholder is
