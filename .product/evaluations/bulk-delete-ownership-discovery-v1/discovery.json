@@ -1,0 +1,350 @@
+{
+  "evidenceType": "synthetic-actual-manager-held-runtime-race",
+  "source": "/tmp/promptdeck-034-integrated-UVnyVy/dist",
+  "revision": "3d5526643852529ab5f46df80e0e8ae342bf0c8e",
+  "cases": [
+    {
+      "name": "cancel-control",
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete all PromptDeck data from this browser?"
+      },
+      "before": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "after": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "probe": {
+        "held": 0,
+        "requests": []
+      }
+    },
+    {
+      "name": "uncontended-positive",
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete all PromptDeck data from this browser?"
+      },
+      "before": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "whileHeld": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "after": [],
+      "ui": {
+        "title": null,
+        "body": null,
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt"
+      },
+      "probe": {
+        "held": 1,
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "new-B-save-after-confirmation",
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete all PromptDeck data from this browser?"
+      },
+      "confirmedSet": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "afterBSave": [
+        {
+          "id": "prompt_35b768dc-5536-4672-b4b5-adc1eb0dc73e",
+          "title": "B saved after confirmation",
+          "command": "/new-prompt",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "prompt_35b768dc-5536-4672-b4b5-adc1eb0dc73e",
+              "label": "Original",
+              "content": "B NEW SAVED BODY AFTER CONFIRMATION",
+              "changelog": "Saved edit",
+              "createdAt": "2026-12-01T14:23:35.484Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:35.484Z",
+          "updatedAt": "2026-12-01T14:23:35.560Z",
+          "usageCount": 0,
+          "body": "B NEW SAVED BODY AFTER CONFIRMATION"
+        },
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "afterRelease": [],
+      "uiA": {
+        "title": null,
+        "body": null,
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt"
+      },
+      "probe": {
+        "held": 1,
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "new-local-stage-after-confirmation",
+      "dialog": {
+        "type": "confirm",
+        "message": "Delete all PromptDeck data from this browser?"
+      },
+      "newerDraft": {
+        "title": "New local draft after confirma",
+        "body": "NEW UNSAVED LOCAL BODY",
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nBulk deletion fixture\n/bulk-fixture\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet."
+      },
+      "persistedBeforeRelease": [
+        {
+          "id": "bulk-fixture",
+          "title": "Bulk deletion fixture",
+          "command": "/bulk-fixture",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "bulk-fixture",
+              "label": "Original",
+              "content": "ORIGINAL SAVED BODY",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-01T14:23:33.631Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-01T14:23:33.631Z",
+          "updatedAt": "2026-12-01T14:23:33.631Z",
+          "usageCount": 0,
+          "body": "ORIGINAL SAVED BODY",
+          "useCount": 0
+        }
+      ],
+      "afterRelease": [],
+      "uiAfterRelease": {
+        "title": null,
+        "body": null,
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nCreate your first prompt\n\nSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser.\n\nNew prompt"
+      },
+      "probe": {
+        "held": 1,
+        "requests": [
+          {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": []
+          }
+        ]
+      }
+    }
+  ],
+  "chromium": "149.0.7827.55",
+  "provenance": {
+    "sourceRevision": "3d5526643852529ab5f46df80e0e8ae342bf0c8e",
+    "node": "v24.18.0",
+    "artifacts": [
+      {
+        "path": "manifest.json",
+        "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+      },
+      {
+        "path": "content/index.js",
+        "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+      },
+      {
+        "path": "background/index.js",
+        "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+      },
+      {
+        "path": "assets/options-GJDNH5qe.js",
+        "sha256": "8767338c6840e8d59f29411f7b6ecf51dd77cfc0fc5d9468b6d0b3b4ae9ac749"
+      }
+    ],
+    "originalProbeSha256": "c8969a5bcb117a3861a368f30023413fd87d08496135b809ed36ab23fd8abb31"
+  }
+}
