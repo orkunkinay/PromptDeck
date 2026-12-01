@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
@@ -49,6 +49,7 @@ export function PromptEditor({
   const [changelog, setChangelog] = useState("Saved edit");
   const draftBaseline = useRef(persistedPrompt);
   const [conflict, setConflict] = useState(false);
+  const conflictNotice = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
   const pending = useRef(false);
   const local = useRef({ draft, content, aliasesText, minorEdit, changelog });
@@ -90,6 +91,27 @@ export function PromptEditor({
       adopt(persistedPrompt);
     }
   }, [prompt.id, persistedPrompt, saving]);
+
+  useLayoutEffect(() => {
+    const notice = conflictNotice.current;
+    if (!conflict || !notice) return;
+    let scroller = notice.parentElement;
+    while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
+      scroller = scroller.parentElement;
+    }
+    if (!scroller) return;
+    const previousPadding = scroller.style.scrollPaddingTop;
+    const noticeBox = notice.getBoundingClientRect();
+    scroller.style.scrollPaddingTop = `${noticeBox.height + 8}px`;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && notice.parentElement?.contains(active) && !notice.contains(active)) {
+      const fieldBox = active.getBoundingClientRect();
+      if (fieldBox.bottom > noticeBox.top - 8 && fieldBox.top < noticeBox.bottom + 8) {
+        scroller.scrollBy({ top: fieldBox.top - noticeBox.bottom - 8 });
+      }
+    }
+    return () => { scroller.style.scrollPaddingTop = previousPadding; };
+  }, [conflict]);
 
   useEffect(() => {
     if (!railProposal || railProposal.prompt.id !== local.current.draft.id) return;
@@ -211,7 +233,7 @@ export function PromptEditor({
       </header>
 
       {conflict ? (
-        <div role="alert" data-pd-editor-conflict="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+        <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <p>This prompt was saved elsewhere. Your draft is kept here. Discard it and load the saved prompt before saving again.</p>
           <Button className="mt-3" onClick={discardAndReadLatest}>Discard draft and load saved</Button>
         </div>
