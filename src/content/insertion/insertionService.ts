@@ -197,16 +197,41 @@ function getSelectionRangeInside(element: HTMLElement): Range | null {
   return range;
 }
 
+function captureEditorSelection(element: HTMLElement) {
+  const selection = document.getSelection();
+  if (!selection?.anchorNode || !selection.focusNode) return null;
+  if (!element.contains(selection.anchorNode) || !element.contains(selection.focusNode)) return null;
+  return {
+    anchorNode: selection.anchorNode,
+    anchorOffset: selection.anchorOffset,
+    focusNode: selection.focusNode,
+    focusOffset: selection.focusOffset
+  };
+}
+
+function restoreEditorSelection(element: HTMLElement, previous: ReturnType<typeof captureEditorSelection>): void {
+  if (!previous || !element.contains(previous.anchorNode) || !element.contains(previous.focusNode)) return;
+  try {
+    document.getSelection()?.setBaseAndExtent(previous.anchorNode, previous.anchorOffset, previous.focusNode, previous.focusOffset);
+  } catch {
+    // The host may have removed or shortened the original selection during beforeinput.
+  }
+}
+
 function insertIntoRichContentEditable(request: InsertionRequest, adapterId: string): InsertionResult {
   if (!(request.target instanceof HTMLElement)) return directResult(false, adapterId, "No contenteditable target");
   const element = request.target;
   focusEditable(element);
   const beforeText = readEditableText(element);
+  const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
-  dispatchBeforeInputEvent(element, request.text);
+  const accepted = dispatchBeforeInputEvent(element, request.text);
   if (didApplyRequest(element, beforeText, request)) {
-    dispatchInputEvents(element, request.text);
     return directResult(true, adapterId, "Inserted");
+  }
+  if (!accepted) {
+    restoreEditorSelection(element, previousSelection);
+    return directResult(false, adapterId, "Editor declined insertion");
   }
   if (selectedRequestedRange && insertTextThroughEditorApi(element, request, beforeText, adapterId)) {
     return directResult(true, adapterId, "Inserted");
@@ -219,11 +244,15 @@ function insertIntoGenericContentEditable(request: InsertionRequest): InsertionR
   const element = request.target;
   focusEditable(element);
   const beforeText = readEditableText(element);
+  const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
-  dispatchBeforeInputEvent(element, request.text);
+  const accepted = dispatchBeforeInputEvent(element, request.text);
   if (didApplyRequest(element, beforeText, request)) {
-    dispatchInputEvents(element, request.text);
     return directResult(true, "generic-contenteditable", "Inserted");
+  }
+  if (!accepted) {
+    restoreEditorSelection(element, previousSelection);
+    return directResult(false, "generic-contenteditable", "Editor declined insertion");
   }
   if (selectedRequestedRange && insertTextThroughEditorApi(element, request, beforeText, "generic-contenteditable")) {
     return directResult(true, "generic-contenteditable", "Inserted");

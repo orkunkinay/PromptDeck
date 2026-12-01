@@ -261,6 +261,81 @@ describe("insertionService", () => {
     editor.remove();
   });
 
+  it.each(["", "ProseMirror"])("respects a canceled edit and restores selection in %s contenteditable", async (className) => {
+    const editor = document.createElement("div");
+    editor.className = className;
+    editor.contentEditable = "true";
+    editor.tabIndex = 0;
+    editor.textContent = "Use ;;paper later";
+    document.body.append(editor);
+    editor.focus();
+    const node = editor.firstChild!;
+    const selection = document.getSelection()!;
+    selection.setBaseAndExtent(node, 14, node, 8);
+    const before = editor.innerHTML;
+    const input = vi.fn();
+    editor.addEventListener("beforeinput", (event) => event.preventDefault());
+    editor.addEventListener("input", input);
+    const execCommand = vi.fn().mockReturnValue(false);
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+
+    const result = await insertOrCopy({
+      text: "compiled prompt",
+      replaceRange: { start: 4, end: 11 },
+      target: editor
+    });
+
+    expect(result.mode).toBe("clipboard");
+    expect(editor.innerHTML).toBe(before);
+    expect(input).not.toHaveBeenCalled();
+    expect(execCommand).not.toHaveBeenCalledWith("insertText", false, expect.anything());
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(writeText).toHaveBeenCalledWith("compiled prompt");
+    expect(selection.anchorNode).toBe(node);
+    expect(selection.anchorOffset).toBe(14);
+    expect(selection.focusNode).toBe(node);
+    expect(selection.focusOffset).toBe(8);
+    editor.remove();
+  });
+
+  it.each(["", "ProseMirror"])("does not duplicate host-owned edits or events in %s contenteditable", async (className) => {
+    const editor = document.createElement("div");
+    editor.className = className;
+    editor.contentEditable = "true";
+    editor.tabIndex = 0;
+    editor.textContent = "Use ;;paper later";
+    document.body.append(editor);
+    editor.focus();
+    const input = vi.fn();
+    const beforeInput = vi.fn((event: Event) => {
+      event.preventDefault();
+      editor.textContent = "Use compiled prompt later";
+      editor.dispatchEvent(new InputEvent("input", { bubbles: true, data: "compiled prompt", inputType: "insertText" }));
+    });
+    editor.addEventListener("beforeinput", beforeInput);
+    editor.addEventListener("input", input);
+    const execCommand = vi.fn().mockReturnValue(false);
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+
+    const result = await insertOrCopy({
+      text: "compiled prompt",
+      replaceRange: { start: 4, end: 11 },
+      target: editor
+    });
+
+    expect(result.mode).toBe("direct");
+    expect(editor.textContent).toBe("Use compiled prompt later");
+    expect(beforeInput).toHaveBeenCalledOnce();
+    expect(input).toHaveBeenCalledOnce();
+    expect(execCommand).not.toHaveBeenCalled();
+    expect(writeText).not.toHaveBeenCalled();
+    editor.remove();
+  });
+
   it("falls back to clipboard when a concrete rich editor adapter cannot verify insertion", async () => {
     const editor = document.createElement("div");
     editor.className = "ProseMirror";
