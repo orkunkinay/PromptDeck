@@ -1,0 +1,86 @@
+{
+  "evidenceType": "synthetic-actual-CLI-browser-parity",
+  "source": "/tmp/promptdeck-036-final-H9FZlC",
+  "revision": "5d6245396c4fe697e62b84cc874c857b3ea243fb",
+  "fixtureSha256": "4f59bd0c373bf78c51da3adc5faa38ce694825ce6eaca3983de9f845d2bb06c8",
+  "cli": [
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-alias-parity-AjNX4c/identical-backup.json",
+        "--mode",
+        "replace"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": "Imported (replace): 2 added, 0 merged, 5 replaced, 0 skipped.\n"
+    },
+    {
+      "args": [
+        "print",
+        "/review-patch",
+        "--exact"
+      ],
+      "status": 0,
+      "stdout": "KNOWN-V2",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "print",
+        "/gatecheck",
+        "--exact"
+      ],
+      "status": 0,
+      "stdout": "KNOWN-V2",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "print",
+        "/zzqqnope",
+        "--exact"
+      ],
+      "status": 2,
+      "stdout": "",
+      "stderr": "No prompt found for \"/zzqqnope\".\n"
+    }
+  ],
+  "browser": [
+    {
+      "cue": "/review-patch",
+      "managerRows": [
+        "Review patch/review-patch"
+      ],
+      "palette": "✦\nReview patch\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+      "finalValue": "BEFORE\nKNOWN-V2\nAFTER",
+      "caret": [
+        15,
+        15
+      ]
+    },
+    {
+      "cue": "/gatecheck",
+      "managerRows": [
+        "Review patch/review-patch"
+      ],
+      "palette": "✦\nReview patch\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+      "finalValue": "BEFORE\nKNOWN-V2\nAFTER",
+      "caret": [
+        15,
+        15
+      ]
+    },
+    {
+      "cue": "/zzqqnope",
+      "managerRows": [],
+      "palette": "✦\nNo matching prompt\nEsc dismiss · Tab next\nInsert\nCopy\n0/0\n⚙",
+      "finalValue": "BEFORE\n;;zzqqnope\nAFTER",
+      "caret": [
+        17,
+        17
+      ]
+    }
+  ],
+  "chromium": "149.0.7827.55"
+}
