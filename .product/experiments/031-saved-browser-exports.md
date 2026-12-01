@@ -1,6 +1,6 @@
 # 031. Export saved browser records at activation
 
-Status: preregistered; no product change or candidate outcome.
+Status: preregistered with frozen baseline; no product change or candidate outcome.
 
 ## Evidence and falsifiable hypothesis
 
@@ -26,3 +26,7 @@ All named outcomes must pass. Baseline is expected to fail the draft cases and a
 ## Review, regression and rollback
 
 Independent review must challenge saved-vs-draft ownership, clicked-ID identity and error recovery. Require focused tests, typecheck/build/package, fixed browser smoke, 029 exclusion, 025 draft preservation, and actual CLI reimport. A fresh read cannot be claimed atomic across prompts/settings; preserve that limitation unless separately solved. Revert only scoped export handlers if acceptance fails. Preserve failed candidates and fixed discovery. Product management owns final acceptance and ledger changes.
+
+## Baseline freeze
+
+Audited 029 revision `da4fd043d63e500b324885ea39b074a67d937b99`: **5/12 scenarios, 52/69 checks**. Native clean/Save/external-refresh/orphan/narrow controls pass. Draft label/default and version deletion reproduce bad files; every ordinary JSON file reimports faithfully through the packaged CLI, including erroneous omitted history. Current synchronous export does not perform the new authoritative reads, so injected error/delay guardrails are not reached; do not describe those as observed native read failures. Callback/Promise fault transport preflight passes 4/4. [Raw baseline and preserved driver corrections](../evaluations/saved-export-v1/) distinguish asynchronous fixture effects from export. Discovery bytes, fixed scenarios and product source remain unchanged.
