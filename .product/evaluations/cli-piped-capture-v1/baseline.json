@@ -1,0 +1,268 @@
+{
+  "evidenceType": "synthetic",
+  "revision": "21ebaea8599f8e36bf69cfb00fa679cfdeb7b500",
+  "node": "v24.18.0",
+  "directory": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-piped-capture-msPTjQ",
+  "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+  "results": [
+    {
+      "name": "implicit-pipe",
+      "args": [],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": ""
+    },
+    {
+      "name": "explicit-stdin",
+      "args": [
+        "--file",
+        "-"
+      ],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--file",
+          "-"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Review this change for correctness.\\nKeep the author’s intent.\\n\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": "Review this change for correctness.\nKeep the author’s intent.\n"
+    },
+    {
+      "name": "inline-precedence",
+      "args": [
+        "--content",
+        "INLINE"
+      ],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--content",
+          "INLINE"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"INLINE\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": "INLINE"
+    },
+    {
+      "name": "file-precedence",
+      "args": [
+        "--file",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-piped-capture-msPTjQ/source.txt"
+      ],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--file",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-piped-capture-msPTjQ/source.txt"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"FILE CONTENT\\n\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": "FILE CONTENT\n"
+    },
+    {
+      "name": "explicit-empty-inline",
+      "args": [
+        "--content",
+        ""
+      ],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--content",
+          ""
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": ""
+    },
+    {
+      "name": "empty-pipe",
+      "args": [],
+      "input": "",
+      "add": {
+        "args": [
+          "add",
+          "/capture"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": ""
+    },
+    {
+      "name": "explicit-empty-stdin",
+      "args": [
+        "--file",
+        "-"
+      ],
+      "input": "",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--file",
+          "-"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": ""
+    },
+    {
+      "name": "whitespace-pipe",
+      "args": [],
+      "input": " \n\t",
+      "add": {
+        "args": [
+          "add",
+          "/capture"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Added /capture (capture).\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"capture\",\n  \"title\": \"Capture\",\n  \"command\": \"/capture\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": ""
+    },
+    {
+      "name": "conflicting-sources",
+      "args": [
+        "--content",
+        "INLINE",
+        "--file",
+        "-"
+      ],
+      "input": "Review this change for correctness.\nKeep the author’s intent.\n",
+      "add": {
+        "args": [
+          "add",
+          "/capture",
+          "--content",
+          "INLINE",
+          "--file",
+          "-"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Use either --content or --file, not both.\n"
+      },
+      "show": {
+        "args": [
+          "show",
+          "/capture",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"research-critique\",\n  \"title\": \"Research Critique\",\n  \"command\": \"/research-critique\",\n  \"aliases\": [\n    \"/critique-research\"\n  ],\n  \"tags\": [\n    \"research\",\n    \"critique\"\n  ],\n  \"description\": \"Critique research claims with assumptions, counterexamples, and missing controls.\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [\n    {\n      \"name\": \"Academic\",\n      \"suffix\": \"academic\"\n    }\n  ],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Critique the following research argument.\\n\\nArgument or paper excerpt:\\n{{paper_text}}\\n\\nContext:\\n{{project_context}}\\n\\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.\"\n  }\n}\n",
+        "stderr": ""
+      },
+      "storedContent": null
+    }
+  ]
+}

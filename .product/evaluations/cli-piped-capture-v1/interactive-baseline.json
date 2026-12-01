@@ -1,0 +1,68 @@
+{
+  "evidenceType": "synthetic-cli-io-not-native-terminal",
+  "revision": "21ebaea8599f8e36bf69cfb00fa679cfdeb7b500",
+  "results": [
+    {
+      "name": "tty-no-source",
+      "tty": true,
+      "args": [],
+      "editor": "unchanged",
+      "status": 0,
+      "reads": 0,
+      "editorCalls": 0,
+      "stdout": [],
+      "stderr": [
+        "Added /capture (capture)."
+      ],
+      "storedContent": ""
+    },
+    {
+      "name": "tty-editor-save",
+      "tty": true,
+      "args": [
+        "--edit"
+      ],
+      "editor": "save",
+      "status": 0,
+      "reads": 0,
+      "editorCalls": 1,
+      "stdout": [],
+      "stderr": [
+        "Added /capture (capture)."
+      ],
+      "storedContent": "\nEDITOR BODY\n"
+    },
+    {
+      "name": "pipe-editor-save",
+      "tty": false,
+      "args": [
+        "--edit"
+      ],
+      "editor": "save",
+      "status": 0,
+      "reads": 0,
+      "editorCalls": 1,
+      "stdout": [],
+      "stderr": [
+        "Added /capture (capture)."
+      ],
+      "storedContent": "\nEDITOR BODY\n"
+    },
+    {
+      "name": "tty-editor-cancel",
+      "tty": true,
+      "args": [
+        "--edit"
+      ],
+      "editor": "cancel",
+      "status": 1,
+      "reads": 0,
+      "editorCalls": 1,
+      "stdout": [],
+      "stderr": [
+        "Editor exited without saving a prompt document."
+      ],
+      "storedContent": null
+    }
+  ]
+}
