@@ -1,0 +1,16 @@
+{
+  "status": "prepared before candidate; no launches or product changes",
+  "discovery": "4dd234d4954c7add539b2f6ee20f0b80a0512cf7",
+  "scope": "974408255863427e7ebaf54d63729eba863499a8",
+  "groups": [
+    {"name":"Mutation during native confirmation","mechanism":"Hold A native confirm open; B actually minor-saves same existing ID; accept A then release once if instrumented","expect":"Captured expected set predates confirmation. Exact pre-release saved records/settings/raw copy survive rejection, one guarded request, readable stale/new-decision feedback."},
+    {"name":"Narrower set after confirmed request","mechanism":"Hold confirmed request before native dispatch; B deletes sibling; release A once","expect":"Remaining records/history/settings/raw copy deeply equal pre-release snapshot. No retry or deferred delete."},
+    {"name":"Later draft ownership","mechanism":"While confirmed request is held, change aliases/version note on same saved ID; separately start a different stage","expect":"New local authored values survive successful old completion, deleted saved ID is not resurrected, newer stage remains unsaved. Ownership is not ID/body alone."},
+    {"name":"Authorized unchanged draft positive pair","mechanism":"Hold confirmed dirty saved draft or dirty staged draft, make no later edits, then release","expect":"Existing 035 exact dirty text; original unchanged authorized draft clears and library remains empty. No accidental blanket retention policy."},
+    {"name":"Known commit with notification failure","mechanism":"One-shot background notification failure after actual transaction; hold actual returned error; B saves new record before delivery","expect":"Known commit is evidenced and distinct from stale rejection. Deliver error once; reconcile preserves B/settings/raw copy, no replay, visible committed-but-refresh-failed explanation."},
+    {"name":"Actual commit with lost native reply","mechanism":"Hold callback after actual successful clear; B saves new record; deliver callback under transient lastError then restore native property","expect":"At most one guarded delete, no sweep of B during recovery, outcome-unconfirmed/reconcile feedback, newer local ownership retained."}
+  ],
+  "observers": ["Full saved record/settings/raw slot equality at operation boundary", "Exact native confirmation text", "All local authored fields used by each ownership case", "Guarded request count and captured expectedPrompts", "Visible role alert/state in actual viewport", "Native repository result and authoritative read to distinguish known commit from unknown response"],
+  "reuse": ["007 replaceAll atomic expectedPrompts transaction", "024 independent-extra real-commit lost-reply property restoration pattern"],
+  "limits": ["No performance or adoption claim", "Injected notification/transport failures are observer scenarios, not production incidents", "If native modal blocks B UI, report limitation instead of silently moving mutation after confirmation", "Browser/profile must close before the next coordinated heavy slot"]
+}

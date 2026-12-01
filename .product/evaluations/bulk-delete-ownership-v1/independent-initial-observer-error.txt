@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: getByRole('button', { name: 'New prompt', exact: true }) resolved to 2 elements:
+    1) <button aria-label="New prompt" class="pd-button pd-button-primary">…</button> aka getByLabel('New prompt')
+    2) <button class="pd-button pd-button-primary mt-6">…</button> aka getByText('New prompt')
+
+Call log:
+[2m  - waiting for getByRole('button', { name: 'New prompt', exact: true }) to be visible[22m
+
+    at manager (/private/tmp/pd-independent-bulk036.mjs:17:163)
+    at async file:///private/tmp/pd-independent-bulk036.mjs:82:18 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'New prompt', exact: true }) to be visible"
+  ]
+}
+
+Node.js v24.18.0
