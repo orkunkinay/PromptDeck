@@ -226,6 +226,11 @@ export class PaletteController {
       consumePromptDeckKeyboardEvent(event);
       this.select(this.nextIndex(-1));
     } else if (event.key === "Tab") {
+      if (this.promptsLoaded && this.state.results.length === 0 && !this.state.error && !this.state.message) {
+        this.resetOpaqueInput();
+        this.dismiss();
+        return;
+      }
       consumePromptDeckKeyboardEvent(event);
       void this.insertSelected();
     } else if (event.key === "Enter") {
@@ -469,7 +474,9 @@ export class PaletteController {
     title.textContent = this.state.message || selected?.title || (this.state.command?.raw ? "No matching prompt" : `Type ${this.settings.trigger}`);
     hint.hidden = this.state.askPending || Boolean(this.state.message);
     hint.textContent =
-      this.settings.insertionMode === "ask"
+      this.promptsLoaded && !selected && !this.state.error
+        ? "Esc dismiss · Tab next"
+        : this.settings.insertionMode === "ask"
         ? "Enter choose"
         : this.settings.insertionMode === "clipboard"
           ? "Enter copy"

@@ -300,6 +300,54 @@ describe("PaletteController", () => {
     expect(root.hidden).toBe(true);
   });
 
+  it("releases Tab on loaded misses while guarding Enter and composition", async () => {
+    installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+
+    const textarea = openPalette(";;zzzzzz");
+    const root = document.getElementById("promptdeck-root")?.shadowRoot?.querySelector(".pd-root") as HTMLDivElement;
+    let hostSubmissions = 0;
+    textarea.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.defaultPrevented) hostSubmissions += 1;
+    });
+    const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    textarea.dispatchEvent(enter);
+    expect(enter.defaultPrevented).toBe(true);
+    expect(hostSubmissions).toBe(0);
+    expect(root.hidden).toBe(false);
+    expect(root.querySelector(".pd-hint")?.textContent).toContain("Tab next");
+
+    const composingTab = new KeyboardEvent("keydown", { key: "Tab", isComposing: true, bubbles: true, cancelable: true });
+    textarea.dispatchEvent(composingTab);
+    expect(composingTab.defaultPrevented).toBe(false);
+    expect(root.hidden).toBe(false);
+
+    for (const shiftKey of [false, true]) {
+      const target = openPalette(";;zzzzzz");
+      const tab = new KeyboardEvent("keydown", { key: "Tab", shiftKey, bubbles: true, cancelable: true });
+      target.dispatchEvent(tab);
+      expect(tab.defaultPrevented).toBe(false);
+      expect(root.hidden).toBe(true);
+      expect(target.value).toBe(";;zzzzzz");
+    }
+  });
+
+  it("keeps Tab owned while the first prompt library load is pending", async () => {
+    const chromeMock = installChromeMock([]);
+    chromeMock.sendMessage.mockImplementation(() => undefined);
+    controller = new PaletteController();
+    controller.start();
+    const textarea = openPalette(";;zzzzzz");
+    const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    textarea.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(true);
+    const root = document.getElementById("promptdeck-root")?.shadowRoot?.querySelector(".pd-root") as HTMLDivElement;
+    expect(root.hidden).toBe(false);
+    expect(root.querySelector(".pd-hint")?.textContent).not.toContain("Tab next");
+  });
+
   it("exposes palette listbox, option, ask-control, and reduced-motion attributes", async () => {
     installChromeMock([prompt("paper", "Paper Prompt", "/paper"), prompt("plan", "Plan Prompt", "/plan")], {
       ...defaultSettings,
