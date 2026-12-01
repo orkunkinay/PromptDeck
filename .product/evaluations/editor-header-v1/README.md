@@ -20,3 +20,11 @@ node .product/evaluations/deleted-editor-draft-v1/controls.mjs DIST FULL_REVISIO
 ```
 
 The latter prints raw JSON to stdout. Its existing nine cases include three focus/geometry widths; none are removed or rescored for this experiment. Script hashes are frozen in `controls.json`. Keep every original baseline/candidate/error. Product management owns final acceptance and the ledger; independent review must challenge focused recovery and clipping beyond these observations.
+
+## Frozen 036 baseline
+
+[Raw baseline](baseline.json), exact accepted 036 `5d6245396c4fe697e62b84cc874c857b3ea243fb`, `/tmp/promptdeck-036-final-H9FZlC/dist`: **0/6 journeys**. The six journeys retain individual geometry/interaction predicates; failing a journey does not mean every substep fails. Saved fixtures remain exact throughout; dirty fields and focused title value/selection survive measurement/resize. Layout and visible native entry/reachability fail independently of those state controls.
+
+The DOM-mirror-based minimum is recorded per state using the actual 30px/600 title type. At 375, clean title width is insufficient and staged title has zero content width. Direct narrow collision entry therefore fails; its desktop-prepared→375 measurement is explicitly supplemental. Long status collapses the title and clips/overflows actions at other widths as well. Fresh keyboard traversal is observed separately, without a preceding horizontal scroll correction.
+
+One disposable profile completed all six journeys without a driver error or retry, then closed and was removed. Native screenshots remain in `/tmp/pd-o37-fixed-baseline-screenshots`; exact boxes, source artifacts, every check, vertical-only reveal and threshold measurements are in raw. No product edits, status/CSS injection, real user data or clipboard were involved. Original discovery is unchanged. Untouched 025/029 positive controls remain separate from this score and must accompany candidate acceptance.
