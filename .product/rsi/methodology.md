@@ -181,3 +181,13 @@ observers in the runtime's callback and Promise modes. Check recovery feedback
 in the viewport after editing a lower field. A visible retry path needs more
 than matching DOM text or a correctly colored offscreen indicator.
 [Saved export experiment](../experiments/031-saved-browser-exports.md)
+
+## 032. Measure repeated work and invalidate it with real edits
+
+The calculation observer counted genuine comparison calls separately from
+production browser timing. Equal comparisons of the same size provided a
+repeated reference for the unrelated search task. Keep individual samples and
+complete rows, since a median can conceal variation. Test invalidation through
+an actual minor Save that retains the version ID and wait for both the form
+and comparison to settle after a version action.
+[Version comparison experiment](../experiments/032-unchanged-version-diff.md)

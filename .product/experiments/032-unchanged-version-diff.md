@@ -1,6 +1,6 @@
 # 032 — Avoid recomputing unchanged version comparisons
 
-Status: preregistered baseline preparation only; no product change.
+Status **Accepted** at `ae4a8b3b8195cc9c529ddeb52cc61b80e94f3ed3`.
 
 ## Hypothesis and boundary
 
@@ -34,6 +34,40 @@ Proceed to a separate implementation decision only if component observer demonst
 Product management owns go/no-go, final acceptance and the product ledger. Revert scoped memo change on failure if one is authorized later; keep original evidence. Preparation adds only new032files. No dependencies,accounts,telemetry,backend or data migrations. Token/monetary costs unavailable unless supplied externally. Report timings,callcounts,fullrowhashes,artifact identity,limits and inconclusive outcomes separately.
 
 A cache appears lower risk than replacing DP because it preserves computation results. It still needs harm evidence. Immediate first-time New Prompt persists a blank record before editing, which may deserve an observation cycle but is not proven friction here. Do not manufacture a memoization improvement simply because the code is easy to change.
+
+## Results and decision
+
+The version rail now reuses the diff until either compared string changes.
+The existing algorithm and version controls remain in use. In the instrumented
+component, parent, usage and label renders made zero additional calls for the
+same pair. Initial calculation, selector changes and an edited string retaining
+its version ID still recalculated the comparison. Full output matched across
+the component, browser and Node runs. [Fixed comparison](../evaluations/version-diff-reuse-v1/comparison.json)
+
+| Five-character Chromium search | Baseline median | Candidate median |
+| --- | ---: | ---: |
+| 3,000-line unequal comparison | 608.19 ms | 29.91 ms |
+| 3,000-line equal reference | 65.99 ms | 65.27 ms |
+
+The unequal task improved 95.08% in the fixed fixture. The two equal candidate
+samples were 103.31 ms and 27.23 ms, so its median conceals substantial spread.
+These are two samples per condition on one machine with one selected prompt.
+A first or changed unequal comparison still runs the original calculation.
+The large-library bottleneck from 014 and 030 remains unresolved.
+
+Independent Chromium checks passed **12/12** on both builds, with identical
+complete rows for repeated lines, same-ID edits on either side, selectors,
+prompt switching, usage, default, restore and delete. The first independent
+run read two post-action fields before settling. Its raw results remain
+available alongside the corrected observer. [Independent review](../evaluations/version-diff-reuse-v1/independent-review.md)
+
+The exact build passed 225 units, 12 Chromium smoke tests, both typechecks,
+production browser build and package policy, CLI and VS Code builds. Six
+optional IndexedDB tests were skipped. The 012 browser replay retained all
+18 exact row counts, and the shared comparison source is byte-identical to
+the version accepted in 012. The 024, 025, 029 and 031 product checks passed
+1/1, 6/6, 9/9 and 12/12 respectively. Fixed v1 remained search 9/10, CLI 4/4
+and browser 6/6.
 
 ## Baseline result and implementation gate
 
