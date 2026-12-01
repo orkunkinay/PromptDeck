@@ -28,6 +28,7 @@ import { PromptEditor } from "./PromptEditor";
 import { Sidebar } from "./Sidebar";
 import { VersionRail } from "./VersionRail";
 import { download, nextBlankPromptCommand, savePreImportSnapshot } from "./promptUtils";
+import { Button, cx } from "./ui";
 
 const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
 
@@ -43,6 +44,7 @@ export function App() {
   const editorSelectionRef = useRef(editorSelection);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
+  const [exportFeedback, setExportFeedback] = useState<{ message: string; error: boolean }>();
   const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
@@ -204,30 +206,33 @@ export function App() {
   };
 
   const exportBackup = async () => {
+    setExportFeedback(undefined);
     try {
       const [savedPrompts, savedSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
       download(backupFilename(), stringifyBackup(createBackup(savedPrompts, savedSettings)));
-      setStatus("Backup exported");
-      window.setTimeout(() => setStatus((current) => current === "Backup exported" ? "" : current), 1800);
+      const feedback = { message: "Backup exported", error: false };
+      setExportFeedback(feedback);
+      window.setTimeout(() => setExportFeedback((current) => current === feedback ? undefined : current), 1800);
     } catch {
-      setStatus("Backup export failed. Try again.");
+      setExportFeedback({ message: "Backup export failed. Try again.", error: true });
     }
   };
 
   const exportMarkdown = async (id: string) => {
+    setExportFeedback(undefined);
     try {
       const savedPrompts = await sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
       const saved = savedPrompts.find((prompt) => prompt.id === id);
       if (!saved) {
-        setStatus("Markdown export failed. Select a saved prompt.");
+        setExportFeedback({ message: "Markdown export failed. Select a saved prompt.", error: true });
         return;
       }
       download(saved.id + ".md", promptToMarkdown(saved));
     } catch {
-      setStatus("Markdown export failed. Try again.");
+      setExportFeedback({ message: "Markdown export failed. Try again.", error: true });
     }
   };
 
@@ -376,6 +381,17 @@ export function App() {
       theme={settings.theme}
     >
       {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {exportFeedback ? (
+        <div className={cx(
+          "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",
+          exportFeedback.error
+            ? "border-red-300 bg-red-50 text-red-950 dark:bg-red-950 dark:text-red-100"
+            : "border-[var(--pd-border)] bg-[var(--pd-surface)] text-[var(--pd-text)]"
+        )}>
+          <p role={exportFeedback.error ? "alert" : "status"}>{exportFeedback.message}</p>
+          {exportFeedback.error ? <Button variant="ghost" onClick={() => setExportFeedback(undefined)}>Dismiss</Button> : null}
+        </div>
+      ) : null}
       {pendingImport ? (
         <ImportPreviewModal
           fileName={pendingImport.fileName}
