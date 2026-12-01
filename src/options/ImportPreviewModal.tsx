@@ -171,8 +171,14 @@ export function ImportPreviewModal({
               <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
                 {plan.conflicts.slice(0, 3).map((conflict) => (
                   <div key={`${conflict.importedPromptId}-${conflict.localPromptId}`}>
-                    Conflict by {conflict.reason}: backup <strong>{conflict.importedPromptId}</strong> matches local <strong>{conflict.localPromptId}</strong>
-                    {conflict.localIsNewer ? " (local appears newer)" : ""}.
+                    {conflict.reason === "token" ? (
+                      <>Another local prompt already uses <strong>{conflict.token}</strong>. Both merge options skip the backup prompt that uses it.</>
+                    ) : (
+                      <>
+                        Conflict by {conflict.reason}: backup <strong>{conflict.importedPromptId}</strong> matches local <strong>{conflict.localPromptId}</strong>
+                        {conflict.localIsNewer ? " (local appears newer)" : ""}.
+                      </>
+                    )}
                   </div>
                 ))}
                 {plan.conflicts.length > 3 ? <div>And {plan.conflicts.length - 3} more conflicts.</div> : null}

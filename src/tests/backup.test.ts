@@ -197,4 +197,28 @@ describe("backup import/export", () => {
     const plan = createImportPlan([local], defaultSettings, createBackup([imported], settings));
     expect(plan.conflicts[0].reason).toBe("command");
   });
+
+  it.each(["merge-safe", "merge-update"] as const)("keeps an unrelated local alias owner in %s", (mode) => {
+    const owner = clonePrompt(seedPrompts[0], { aliases: ["/reserved"] });
+    const incoming = clonePrompt(seedPrompts[1], { command: "RESERVED" });
+    const peer = clonePrompt(seedPrompts[2]);
+    const plan = createImportPlan([owner], defaultSettings, createBackup([incoming, peer], settings));
+
+    expect(plan.conflicts).toMatchObject([
+      { reason: "token", token: "/reserved", importedPromptId: incoming.id, localPromptId: owner.id }
+    ]);
+    const result = applyImportPlanToState(plan, mode);
+    expect(result.prompts).toEqual([owner, peer]);
+    expect(result.skippedConflictCount).toBe(1);
+    expect(result.replacedPromptCount).toBe(0);
+  });
+
+  it("does not let a same-id update claim a second local primary command", () => {
+    const [first, second] = seedPrompts;
+    const incoming = clonePrompt(first, { command: second.command });
+    const plan = createImportPlan([first, second], defaultSettings, createBackup([incoming], settings));
+
+    expect(plan.conflicts).toMatchObject([{ reason: "token", localPromptId: second.id }]);
+    expect(applyImportPlanToState(plan, "merge-update").prompts).toEqual([first, second]);
+  });
 });

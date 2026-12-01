@@ -3,7 +3,31 @@ import { defaultSettings } from "../settings/defaultSettings";
 import type { ImportConflict, ImportMerge, ImportMode, ImportPlan, ImportResult, PromptDeckBackup } from "./types";
 
 function commandKey(command?: string): string {
-  return (command || "").toLowerCase();
+  return typeof command === "string" ? command.toLowerCase().replace(/^\//, "") : "";
+}
+
+function commandTokens(prompt: Prompt): Set<string> {
+  return new Set([prompt.command, ...(prompt.aliases || [])].map(commandKey).filter(Boolean));
+}
+
+function conflictDetails(imported: Prompt, local: Prompt, reason: ImportConflict["reason"]): ImportConflict {
+  return {
+    importedPromptId: imported.id,
+    localPromptId: local.id,
+    reason,
+    localUpdatedAt: local.updatedAt,
+    importedUpdatedAt: imported.updatedAt,
+    localVersionCount: local.versions.length,
+    importedVersionCount: imported.versions.length,
+    localIsNewer: isNewer(local.updatedAt, imported.updatedAt)
+  };
+}
+
+function findTokenConflict(imported: Prompt, match: Prompt | undefined, owners: Map<string, Prompt[]>): ImportConflict | undefined {
+  for (const token of commandTokens(imported)) {
+    const other = owners.get(token)?.find((owner) => owner.id !== match?.id);
+    if (other) return { ...conflictDetails(imported, other, "token"), token: `/${token}` };
+  }
 }
 
 function isNewer(local?: string, imported?: string): boolean {
@@ -102,11 +126,30 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
   const newPrompts: Prompt[] = [];
   const unchangedPrompts: Prompt[] = [];
   const mergedPrompts: ImportMerge[] = [];
+  const localsById = new Map<string, Prompt>();
+  const localsByCommand = new Map<string, Prompt>();
+  const owners = new Map<string, Prompt[]>();
+
+  for (const local of currentPrompts) {
+    if (!localsById.has(local.id)) localsById.set(local.id, local);
+    const primary = commandKey(local.command);
+    if (!localsByCommand.has(primary)) localsByCommand.set(primary, local);
+    for (const token of commandTokens(local)) {
+      const matches = owners.get(token);
+      if (matches) matches.push(local);
+      else owners.set(token, [local]);
+    }
+  }
 
   for (const imported of backup.data.prompts) {
-    const idConflict = currentPrompts.find((prompt) => prompt.id === imported.id);
-    const commandConflict = currentPrompts.find((prompt) => prompt.id !== imported.id && commandKey(prompt.command) === commandKey(imported.command));
-    const local = idConflict || commandConflict;
+    const idMatch = localsById.get(imported.id);
+    const local = idMatch ?? localsByCommand.get(commandKey(imported.command));
+    const tokenConflict = findTokenConflict(imported, local, owners);
+
+    if (tokenConflict) {
+      conflicts.push(tokenConflict);
+      continue;
+    }
 
     if (!local) {
       newPrompts.push(imported);
@@ -128,16 +171,7 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
       continue;
     }
 
-    conflicts.push({
-      importedPromptId: imported.id,
-      localPromptId: local.id,
-      reason: idConflict ? "id" : "command",
-      localUpdatedAt: local.updatedAt,
-      importedUpdatedAt: imported.updatedAt,
-      localVersionCount: local.versions.length,
-      importedVersionCount: imported.versions.length,
-      localIsNewer: isNewer(local.updatedAt, imported.updatedAt)
-    });
+    conflicts.push(conflictDetails(imported, local, idMatch ? "id" : "command"));
   }
 
   return {
@@ -200,7 +234,7 @@ export function applyImportPlanToState(plan: ImportPlan, mode: ImportMode): Impo
       continue;
     }
 
-    if (mode === "merge-safe") {
+    if (mode === "merge-safe" || conflict.reason === "token") {
       skippedConflictCount += 1;
       continue;
     }

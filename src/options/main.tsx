@@ -183,7 +183,8 @@ export function App() {
       setStatus(
         importMode === "merge-safe"
           ? "Import complete: " + result.importedPromptCount + " added, " + result.skippedConflictCount + " skipped"
-          : "Import complete: " + result.importedPromptCount + " imported"
+          : "Import complete: " + result.importedPromptCount + " imported" +
+            (result.skippedConflictCount ? ", " + result.skippedConflictCount + " skipped" : "")
       );
     } catch (error) {
       if (error instanceof Error && error.message === IMPORT_STALE_ERROR) {

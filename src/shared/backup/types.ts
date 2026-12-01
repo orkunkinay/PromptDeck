@@ -24,7 +24,8 @@ export type ImportMode = "merge-safe" | "merge-update" | "replace";
 export interface ImportConflict {
   importedPromptId: string;
   localPromptId: string;
-  reason: "id" | "command";
+  reason: "id" | "command" | "token";
+  token?: string;
   localUpdatedAt?: string;
   importedUpdatedAt?: string;
   localVersionCount: number;
