@@ -1,0 +1,14 @@
+---
+name: promptdeck-independent-criticism
+description: Independently challenge PromptDeck experiments, measurements, regressions, and acceptance decisions.
+---
+
+Read the registered hypothesis and raw baseline, then inspect the implementation and result artifacts through [product memory](../../../.product/README.md). Form a judgement independently from the implementer's conclusion. Use a separate session or reviewer where available.
+
+Check whether the task represents a plausible intention, success criteria preceded implementation, holdouts stayed fixed, and measurements compare equivalent environments. Try a counterexample and inspect unintended consequences across callers. Verify visible outcomes through the relevant interface when possible. Report accept, revise, reject, or insufficient evidence with concrete findings.
+
+Example — A retrieval result improves on hand-picked queries. Test whether usage boosts still return irrelevant prompts and whether exact aliases retain priority under host history.
+
+Evaluate user value, correctness, privacy, compatibility, performance, and evidence quality. Avoid manufactured agreement or accepting passing tests as the entire product argument. The implementer cannot be the sole acceptance authority.
+
+Repository lesson — The ranking function combines lexical match and behavioral boosts before filtering. Independently test zero-match queries with populated usage metadata.

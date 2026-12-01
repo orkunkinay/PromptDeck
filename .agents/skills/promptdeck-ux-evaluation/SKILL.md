@@ -1,0 +1,14 @@
+---
+name: promptdeck-ux-evaluation
+description: Evaluate PromptDeck journeys through actual interfaces, screenshots, keyboard use, and accessibility checks.
+---
+
+Read the scenario definitions and prior evidence in [.product/evaluations/v1](../../../.product/evaluations/v1). Use an isolated synthetic library and profile when possible. Record build revision, interface, environment, starting state, task, expected outcome, and observation method.
+
+Attempt the task without reading its implementation first. Capture actions, clicks, keystrokes, elapsed time, errors, recovery, focus order, accessible names, visible feedback, and screenshots of meaningful states. Assess first-use discoverability separately from an informed repeat attempt. Use AgentLane when available and appropriate, following its surface and permission boundaries.
+
+Example — Ask a first-time synthetic persona to save a reusable prompt, find it again, and insert it into an ordinary textarea. Verify the final text and preservation of surrounding content.
+
+Evaluate completion and effort with the raw interaction record. A simulated persona is a heuristic lens and supplies no actual user satisfaction evidence. Avoid treating automation timing as human task time.
+
+Repository lesson — Insertion tests include multi-block and opaque editors. Extend evaluation to their visible fallback feedback and preservation of existing text.

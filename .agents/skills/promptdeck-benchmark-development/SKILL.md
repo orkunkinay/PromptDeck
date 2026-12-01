@@ -1,0 +1,14 @@
+---
+name: promptdeck-benchmark-development
+description: Develop versioned PromptDeck product benchmarks, fixtures, holdouts, and reproducible measurements.
+---
+
+Read the current suite in [.product/evaluations/v1](../../../.product/evaluations/v1). Define the construct each metric measures, its expected range, measurement method, and known blind spots. Preserve existing fixed holdouts and success criteria when testing product changes.
+
+Use deterministic datasets, controlled clocks where needed, isolated stores, and recorded revisions. Measure actual interface outcomes alongside component checks. Track completion, ranking, interactions, responsiveness, errors, CPU or memory where available. Mark unavailable measurements explicitly. Separate warm-up, repeated samples, machine time, and human time.
+
+Example — Measure successful target retrieval at 10, 1,000, and 10,000 prompts while verifying that duplicate titles and variants remain distinguishable.
+
+Treat a suite change as an evaluation experiment with an independent comparison against the prior version. Keep old results and explain added coverage. Avoid tuning fixtures to the proposed implementation or removing difficult cases after a failure.
+
+Repository lesson — The existing smoke suite tests insertion and editor boundaries, while product benchmarks also need manager creation, backup recovery, retrieval quality, and scale.
