@@ -21,3 +21,12 @@ The original CUA run used full app path `/Users/orkunkinay/Library/Caches/ms-pla
 Leave all 015 fixtures, raw holdouts and thresholds untouched. Rerun the original renderer-event holdouts: observable password/OTP fields must produce zero extension value reads, snapshot/opaque tracking, library loads, usage records, clipboard calls and renderer OPEN_OPTIONS messages. Event-level host default behavior remains available; the unmarked closed-shadow limitation remains explicit.
 
 Add a separately versioned settings-control observation for REAL NATIVE keys while credential focus is active. A deliberately assigned Chrome command may open the manager independently of the renderer. Identify it through commands.onCommand, and still require zero credential reads/writes and no renderer message. Never lower the original zero-read/no-write protection or treat native manager opening as permission to access the field. With the native binding cleared, old chord must remain entirely host-owned, including observable credential fields.
+
+[Native candidate replay](native-candidate/README.md) records actual default,
+clear and reassigned shortcuts. [Native credential replay](native-credential/README.md)
+separates assigned browser commands from renderer activity while a synthetic
+credential input is focused. `independent-host.mjs` and
+`independent-credential.mjs` take the extension dist and output JSON path.
+They preserve the previous credential suite and add the versioned renderer
+shortcut expectation. [Host results](independent-host.json) ·
+[Credential results](independent-credential.json)

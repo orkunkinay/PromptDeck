@@ -135,3 +135,11 @@ same eight gate kinds. They disagreed on wall-time direction. Count the
 verified duplicate processes removed and use elapsed time diagnostically.
 Rehash complete raw and prepared output trees and keep native journeys
 separate from browser smoke. [Workflow experiment](../experiments/026-validation-workflow-reuse.md)
+
+## 027. Separate renderer shortcuts from browser-native commands
+
+Protocol key input is useful for observing host events, while browser-native
+shortcut proof requires actual browser input and an independent command
+counter. Exercise clearing and reassignment in a disposable profile. Preserve
+startup observations and compare credential activity against a recorded
+pre-interaction baseline. [Shortcut experiment](../experiments/027-shortcut-ownership.md)
