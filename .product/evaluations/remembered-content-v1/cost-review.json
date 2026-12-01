@@ -1,0 +1,108 @@
+{
+  "evidenceType": "synthetic",
+  "thresholdMs": 500,
+  "candidateRevision": "5b1f284",
+  "fixedRunnerCommon": [
+    {
+      "size": 100,
+      "query": "return clear next steps",
+      "count": 88,
+      "expectedCount": 88,
+      "passed": true,
+      "elapsedMs": 17.234
+    },
+    {
+      "size": 1000,
+      "query": "return clear next steps",
+      "count": 988,
+      "expectedCount": 988,
+      "passed": true,
+      "elapsedMs": 73.586
+    },
+    {
+      "size": 5000,
+      "query": "return clear next steps",
+      "count": 4988,
+      "expectedCount": 4988,
+      "passed": true,
+      "elapsedMs": 482.558
+    }
+  ],
+  "independentFixedRunner": [
+    {
+      "size": 100,
+      "query": "return clear next steps",
+      "count": 88,
+      "expectedCount": 88,
+      "passed": true,
+      "elapsedMs": 25.34
+    },
+    {
+      "size": 1000,
+      "query": "return clear next steps",
+      "count": 988,
+      "expectedCount": 988,
+      "passed": true,
+      "elapsedMs": 70.92
+    },
+    {
+      "size": 5000,
+      "query": "return clear next steps",
+      "count": 4988,
+      "expectedCount": 4988,
+      "passed": true,
+      "elapsedMs": 483.5
+    }
+  ],
+  "independentFresh900": {
+    "kind": "independent-common-phrase-cost-v1",
+    "records": 5000,
+    "minimumCharacters": 4096,
+    "samples": [
+      {
+        "trial": 0,
+        "elapsedMs": 699.044875,
+        "count": 4988,
+        "passed": true
+      },
+      {
+        "trial": 1,
+        "elapsedMs": 461.3154999999997,
+        "count": 4988,
+        "passed": true
+      },
+      {
+        "trial": 2,
+        "elapsedMs": 494.6913340000001,
+        "count": 4988,
+        "passed": true
+      }
+    ]
+  },
+  "independentFresh720": {
+    "kind": "independent-common-phrase-cost-v1",
+    "records": 5000,
+    "minimumCharacters": 4096,
+    "samples": [
+      {
+        "trial": 0,
+        "elapsedMs": 625.7188330000008,
+        "count": 4988,
+        "passed": true
+      },
+      {
+        "trial": 1,
+        "elapsedMs": 592.4322910000001,
+        "count": 4988,
+        "passed": true
+      },
+      {
+        "trial": 2,
+        "elapsedMs": 600.3379169999998,
+        "count": 4988,
+        "passed": true
+      }
+    ]
+  },
+  "interpretation": "The raw per-sample passed field reports correct result count. The registered latency guard also requires elapsedMs <= 500. The first independent 900px trial and all 720px trials exceeded the latency guard."
+}

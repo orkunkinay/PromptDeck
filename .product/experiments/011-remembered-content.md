@@ -31,3 +31,30 @@ Reject or revise if any metadata order changes, a historical/variant/stale body 
 ## Validation and rollback
 
 Use the original frozen source archive and a separate candidate build with identical fixture hashes. Report correctness and latency separately. Use normal manager typing and content selection, then validate the intended saved text. Observe CPU and heap in the component process with their scope stated. Revert the manager experiment independently if it fails. Native assistive technology, human completion time, adoption and satisfaction require separate evidence.
+
+## Results and decision
+
+**Revise and defer.** The candidate `5b1f284` passed retrieval correctness and exceeded the registered common-query responsiveness limit in an independent fresh workload. Its scoped source and regression tests were reverted in a new commit. Keep the benchmark, source comparison and all observations to guide a separate sidebar rendering experiment.
+
+| Synthetic check | Baseline | Candidate |
+| --- | ---: | ---: |
+| Rendered development manager cases | 9/17 | 17/17 |
+| Component fixture and metadata-parity checks | 18/18 fixture oracle | 18/18 actual helper |
+| Independent correctness, boundaries and mutation checks | Held-out review | 47/47 |
+| 5,000-prompt warm manager p95 | 39.357 ms | 40.422 ms |
+| First measured recalled phrase | No content result | 45.863 ms |
+| Fixed warmed 4,988-result common phrase | No content result | 482.558 ms |
+| Independent fixed warmed common phrase | No content result | 483.548 ms |
+| Independent fresh common phrase at 1,280 × 900 | No content result | 699.045 / 461.315 / 494.691 ms |
+
+The 699 ms fresh trial fails the preregistered 500 ms cap at the registered viewport. Additional trials at 720 pixels high were 625.719, 592.432 and 600.338 ms. Each returned all 4,988 expected rows. Correct result count does not satisfy the latency guard. The candidate's actual helper cost was about 5.6–6.9 ms p95 at 5,000 prompts, without a cache or one-time preparation. The remaining bottleneck is consistent with rendering a large result list. These synthetic measurements cannot establish user demand or satisfaction. [Development results](../evaluations/remembered-content-v1/candidate.json) · [Component costs](../evaluations/remembered-content-v1/candidate-component.json) · [Independent correctness](../evaluations/remembered-content-v1/independent.json) · [All cost observations](../evaluations/remembered-content-v1/cost-review.json)
+
+The candidate passed typecheck, build, package policy, 174 tracked unit tests and 12 Chromium smoke tests. Four optional IndexedDB tests skipped. The shared search implementation was unchanged, and the independent corpus verified CLI and palette boundaries. The original v1 body-memory gap stays recorded. The reverted product has no content-search additions.
+
+## Evaluation learning
+
+An initial concern inferred from assigning an HTML input's value was disproven through Chromium. Direct value assignment strips a newline and joins tokens. Playwright fill inserts it as a space. The frozen query therefore reached the manager as a valid phrase and passed without special handling. Keep the actual input observation alongside the original case. [Input observation](../evaluations/remembered-content-v1/input-normalization.json)
+
+The warmed full runner put the common query just below its limit. An independent fresh workload crossed it. Future large-list experiments need both workload states, with correct row sets and rendering time asserted separately. The independent raw sample field named passed checks row count only. Its latency interpretation is recorded explicitly in cost-review.json.
+
+A future cycle may measure whether a small sidebar rendering change improves current large-library browsing before reintroducing phrase retrieval. Preserve these failed cost observations and the same guard if the feature is reconsidered.

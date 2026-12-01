@@ -27,3 +27,5 @@ node --expose-gc .product/evaluations/remembered-content-v1/measure-manager-sear
 The component does no one-time content-index preparation and keeps no content cache. The measured implementation scans lowercased effective content with an escaped literal token expression joined by whitespace runs. This avoids allocating a normalized whitespace copy for every record.
 
 The recorded Chromium input observation shows why input methods belong in evaluation evidence. Playwright fill turns the newline in the frozen query into a space. Direct assignment to the same HTML input value removes the newline and joins two tokens. The candidate does not special-case either query. [Input observation](input-normalization.json)
+
+The candidate was reverted after independent fresh-workload measurements exceeded the registered common-phrase cap. The fixed warmed runner passes are preserved. In cost-review.json, the independent raw samples' passed field describes row-count correctness. Compare elapsedMs separately with the 500 ms guard. Reconsider retrieval only through a separately registered performance experiment and retain this failure.
