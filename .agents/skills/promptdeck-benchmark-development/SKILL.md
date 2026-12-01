@@ -12,3 +12,5 @@ Example — Measure successful target retrieval at 10, 1,000, and 10,000 prompts
 Treat a suite change as an evaluation experiment with an independent comparison against the prior version. Keep old results and explain added coverage. Avoid tuning fixtures to the proposed implementation or removing difficult cases after a failure.
 
 Repository lesson — The existing smoke suite tests insertion and editor boundaries, while product benchmarks also need manager creation, backup recovery, retrieval quality, and scale.
+
+Review lesson — A search case that specifies both result count and first result must assert both. Introduce an intentionally wrong rank with the right count when checking the evaluator itself. Use a history-bearing fixture for zero-result CLI checks so a fresh library cannot hide a preference-boost regression.
