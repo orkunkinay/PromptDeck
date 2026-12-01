@@ -183,6 +183,33 @@ describe("PaletteController", () => {
     expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_RECORD_USAGE")).toHaveLength(1);
   });
 
+  it("shows fallback success when the host restores a command during insertion notification", async () => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+    const textarea = openPalette();
+    const hostInput = vi.fn(() => {
+      textarea.value = ";;paper";
+      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    });
+    textarea.addEventListener("input", hostInput);
+    const root = document.getElementById("promptdeck-root")!.shadowRoot!.querySelector(".pd-root") as HTMLDivElement;
+
+    textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+
+    await vi.waitFor(() => expect(root.querySelector(".pd-title")?.textContent).toMatch(/copied.+press/i));
+    expect(root.hidden).toBe(false);
+    expect(textarea.value).toBe(";;paper");
+    expect(document.activeElement).toBe(textarea);
+    expect(hostInput).toHaveBeenCalledOnce();
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_RECORD_USAGE")).toHaveLength(1);
+  });
+
   it.each(["success", "failure"])("leaves a newer palette alone after a pending copy %s", async (outcome) => {
     const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper"), prompt("summary", "Summary Prompt", "/summary")]);
     let finish: () => void = () => {};

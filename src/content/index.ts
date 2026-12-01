@@ -16,7 +16,7 @@ import {
   isProtectedInput,
   type EditableElement
 } from "./insertion/editable";
-import { insertOrCopy } from "./insertion/insertionService";
+import { insertOrCopy, isInsertionInputEvent } from "./insertion/insertionService";
 import { consumePromptDeckKeyboardEvent, isPromptDeckOwnedKey } from "./keyboard/keyboardOwnership";
 
 const PALETTE_CSS = `
@@ -185,6 +185,7 @@ export class PaletteController {
 
   private onInput = (event: Event): void => {
     if (this.ignoreProtectedInput(event)) return;
+    if (isInsertionInputEvent(event)) return;
     if (this.updateFromCaret()) return;
     if (event instanceof InputEvent) this.updateFromOpaqueInput(event);
   };

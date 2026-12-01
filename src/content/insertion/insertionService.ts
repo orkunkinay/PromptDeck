@@ -30,8 +30,20 @@ function dispatchBeforeInputEvent(element: Element, text: string, inputType = "i
   return element.dispatchEvent(createTextInputEvent("beforeinput", text, inputType));
 }
 
+const insertionInputEvents = new WeakSet<Event>();
+
+export function isInsertionInputEvent(event: Event): boolean {
+  return insertionInputEvents.has(event);
+}
+
 function dispatchInputEvents(element: Element, text = "", inputType = "insertText"): void {
-  element.dispatchEvent(createTextInputEvent("input", text, inputType));
+  const event = createTextInputEvent("input", text, inputType);
+  insertionInputEvents.add(event);
+  try {
+    element.dispatchEvent(event);
+  } finally {
+    insertionInputEvents.delete(event);
+  }
   element.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
