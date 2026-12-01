@@ -10,8 +10,10 @@ import { isDeepStrictEqual } from 'node:util';
 const [distArg, revision, output] = process.argv.slice(2);
 if (!output) throw Error('Usage: run.mjs DIST FULL_REVISION OUTPUT');
 const dist = resolve(distArg), here = dirname(fileURLToPath(import.meta.url));
+const runnerBytes = await readFile(fileURLToPath(import.meta.url));
 const scenarioBytes = await readFile(resolve(here, 'scenarios.json'));
 const scenarios = JSON.parse(scenarioBytes), results = [];
+const token = value => '/' + value.replace(/^\//, '');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const pause = milliseconds => new Promise(done => setTimeout(done, milliseconds));
 const temporary = await mkdtemp(resolve(tmpdir(), 'pd-first-save-v1-'));
@@ -104,12 +106,13 @@ try {
     await button(p, 'New prompt').click();
     await p.waitForFunction(previous => document.querySelector('[aria-label="Command"]')?.value !== previous, previous);
     await pause(180);
-    return { command: await command(p).inputValue(), title: await title(p).inputValue() };
+    return { command: token(await command(p).inputValue()), title: await title(p).inputValue() };
   }
   async function recordByCommand(value) { return (await list()).find(prompt => prompt.command === value); }
   const contentOf = prompt => prompt?.versions.find(version => version.id === prompt.defaultVersionId)?.content;
+  const feedback = p => p.locator('main header > div:last-child > span').first().innerText();
   const writes = p => p.evaluate(() => window.creationProbe.writes);
-  const observe = async p => ({ title: await title(p).inputValue(), body: await body(p).inputValue(), command: await command(p).inputValue(),
+  const observe = async p => ({ title: await title(p).inputValue(), body: await body(p).inputValue(), command: token(await command(p).inputValue()),
     variables: await p.locator('input[aria-label^="Default value for"]').evaluateAll(inputs => inputs.map(input => [input.getAttribute('aria-label'), input.value])),
     variants: await p.getByLabel('Variant name', { exact: true }).evaluateAll(inputs => inputs.map(input => input.value)),
     note: await p.getByLabel('Changelog', { exact: true }).inputValue(), minor: await p.getByLabel('Minor edit without version', { exact: true }).isChecked() });
@@ -160,7 +163,7 @@ try {
   if (!Object.values(transportControl).every(Boolean)) throw Error('Transport control failed');
   for (const scenario of scenarios) {
     await reset();
-    const checks = {}, detail = { id: scenario.id, syntheticTransport: ['held', 'failure', 'uncertain', 'refresh-failure', 'late'].includes(scenario.kind) };
+    const checks = {}, detail = { id: scenario.id, syntheticTransport: ['held', 'failure', 'uncertain', 'refresh-failure', 'late', 'invalidation-failure'].includes(scenario.kind) };
     if (scenario.kind === 'import') {
       const legacy = { ...baseline, id: 'legacy-empty', title: 'Legacy imported empty', command: '/legacy-empty', body: '',
         versions: [{ ...baseline.versions[0], promptId: 'legacy-empty', content: '', changelog: 'Imported historic empty', createdAt: timestamp }] };
@@ -200,7 +203,7 @@ try {
         if (['metadata', 'delete'].includes(scenario.kind)) await metadata(page, 'Metadata'); else await body(page).fill(text);
         detail.submitted = await observe(page); await save(); detail.firstSaved = await recordByCommand(draft.command);
         checks.oneRealV1 = detail.firstSaved?.versions.length === 1 && detail.firstSaved.versions[0].id === 'v1' && contentOf(detail.firstSaved) === detail.submitted.body;
-        if (scenario.kind === 'metadata') checks.metadataPreserved = detail.firstSaved?.variables.subject?.defaultValue === 'Metadata default Ω' && detail.firstSaved.variables.subject.inputKind === 'textarea' && detail.firstSaved.variants[0]?.content === 'Metadata variant content Ω\n';
+        if (scenario.kind === 'metadata') checks.metadataPreserved = detail.firstSaved?.variables.subject?.defaultValue === 'Metadata default Ω' && detail.firstSaved.variables.subject.inputKind === 'textarea' && detail.firstSaved.variants[0]?.content === 'Metadata variant content Ω\n' && detail.firstSaved.variants[0]?.name === 'Metadata variant' && detail.firstSaved.variants[0]?.suffix === 'metadata' && detail.firstSaved.versions.at(-1)?.changelog === 'Metadata note';
         if (scenario.kind === 'history') {
           await body(page).fill('Real second body Ω\n'); await save(); detail.secondSaved = await recordByCommand(draft.command);
           checks.exactRealHistory = detail.secondSaved?.versions.length === 2 && detail.secondSaved.versions[0].content === text && contentOf(detail.secondSaved) === 'Real second body Ω\n';
@@ -247,15 +250,36 @@ try {
         detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.writes = await writes(page);
         checks.departureRetained = isDeepStrictEqual(detail.departure, detail.after) && (scenario.route === 'sidebar' ? detail.after.command === baseline.command : detail.after.body === '');
         checks.exactOneLateCommit = detail.writes.length === 1 && detail.saved?.versions.length === 1 && contentOf(detail.saved) === 'Late submitted first body';
+      } else if (scenario.kind === 'invalidation-failure') {
+        await body(page).fill('Durably committed before invalidation failure'); const before = await observe(page);
+        await worker.evaluate(() => {
+          const native = chrome.storage.local.set.bind(chrome.storage.local);
+          globalThis.creationInvalidation = { triggered: false, restore: () => { chrome.storage.local.set = native; } };
+          chrome.storage.local.set = (items, ...args) => {
+            if (Object.hasOwn(items, 'promptdeck.state')) {
+              globalThis.creationInvalidation.triggered = true; chrome.storage.local.set = native;
+              throw Error('Synthetic notification failure after database commit');
+            }
+            return native(items, ...args);
+          };
+        });
+        await page.evaluate(() => { window.creationProbe.writes = []; });
+        try { await button(page, 'Save').click(); await pause(450); }
+        finally { detail.notificationTriggered = await worker.evaluate(() => { const state = globalThis.creationInvalidation; state.restore(); return state.triggered; }); }
+        detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.visible = await page.locator('body').innerText(); detail.feedback = await feedback(page); detail.writes = await writes(page);
+        checks.notificationAfterCommitReached = detail.notificationTriggered;
+        checks.durableSingleV1 = detail.saved?.versions.length === 1 && contentOf(detail.saved) === before.body && detail.writes.length === 1;
+        checks.retainedWithKnownCommitFeedback = detail.after.body === before.body && /saved|committed/i.test(detail.feedback) && /notification|refresh|update/i.test(detail.feedback) && !/failed|could not be confirmed/i.test(detail.feedback);
       } else if (scenario.kind === 'refresh-failure') {
         await body(page).fill('Committed despite refresh failure'); const before = await observe(page); await arm('refresh-failure');
-        await button(page, 'Save').click(); await pause(450); detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.visible = await page.locator('body').innerText(); detail.writes = await writes(page);
+        await button(page, 'Save').click(); await pause(450); detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.visible = await page.locator('body').innerText(); detail.feedback = await feedback(page); detail.writes = await writes(page);
         checks.oneRealCommit = detail.writes.length === 1 && detail.saved?.versions.length === 1 && contentOf(detail.saved) === before.body;
         checks.draftNotReplaced = detail.after.body === before.body && detail.after.command === before.command;
-        checks.acknowledgedRefreshFeedback = /saved|committed/i.test(detail.visible) && /refresh|reload|load/i.test(detail.visible);
+        checks.acknowledgedRefreshFeedback = /saved|committed/i.test(detail.feedback) && /refresh|reload|load/i.test(detail.feedback) && !/failed before commit|could not be confirmed/i.test(detail.feedback);
       } else if (scenario.kind === 'failure' || scenario.kind === 'uncertain') {
         await body(page).fill('Explicit first Save body Ω'); const before = await observe(page); await arm(scenario.kind);
         await button(page, 'Save').click(); await pause(400); detail.after = await observe(page); detail.visible = await page.locator('body').innerText(); detail.saved = await recordByCommand(draft.command); detail.writes = await writes(page);
+        detail.feedback = await feedback(page);
         checks.oneAttemptNoReplay = detail.writes.length === 1;
         checks.draftRetained = isDeepStrictEqual(before, detail.after);
         if (scenario.kind === 'failure') {
@@ -263,7 +287,7 @@ try {
           await save(); detail.retried = await recordByCommand(draft.command); checks.explicitRetrySingleV1 = detail.retried?.versions.length === 1 && contentOf(detail.retried) === before.body;
         } else {
           checks.actualSingleCommit = detail.saved?.versions.length === 1 && contentOf(detail.saved) === before.body;
-          checks.unconfirmedNotice = /could not be confirmed|unconfirmed|reload.*check|check.*saved/i.test(detail.visible);
+          checks.unconfirmedNotice = /could not be confirmed|unconfirmed|reload.*check|check.*saved/i.test(detail.feedback);
           await page.reload(); await title(page).waitFor(); detail.afterReconcile = await recordByCommand(draft.command);
           checks.readOnlyReconcile = isDeepStrictEqual(detail.saved, detail.afterReconcile);
         }
@@ -275,7 +299,7 @@ try {
   const paths = ['manifest.json', 'background/index.js', 'content/index.js', ...(await readdir(resolve(dist, 'assets'))).filter(name => /^options-.*\.js$/.test(name)).map(name => 'assets/' + name)];
   const artifacts = await Promise.all(paths.map(async path => ({ path, sha256: hash(await readFile(resolve(dist, path))) })));
   const report = { revision, dist, evidenceType: 'synthetic-actual-browser-first-save-journeys', browser: context.browser()?.version(), node: process.version,
-    artifacts, scenarioSha256: hash(scenarioBytes), runnerSha256: hash(await readFile(fileURLToPath(import.meta.url))), transportControl,
+    artifacts, scenarioSha256: hash(scenarioBytes), runnerSha256: hash(runnerBytes), transportControl,
     passed: results.filter(result => result.pass).length, total: results.length, results };
   await writeFile(output, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ passed: report.passed, total: report.total, checks: results.map(({ id, checks }) => ({ id, checks })) }, null, 2));
