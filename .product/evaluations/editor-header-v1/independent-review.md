@@ -1,6 +1,6 @@
 # Independent editor header review
 
-Decision pending reconciliation of the fixed runner's 375 post-typing vertical reveal failure. The independent header and recovery cases pass the candidate. This is insufficient to accept a change while one unchanged fixed journey remains unresolved.
+Decision — accept contingent on the corrected fixed suite passing the same frozen geometry and ownership criteria. The original fixed result remains 5/6, including its 375 px post-typing measurement failure. The independent header and recovery checks pass the candidate. The static calibration review below supports correcting when the observer measures native scrolling; it does not replace the required equivalent baseline/candidate rerun.
 
 ## Independent outcome
 
@@ -39,3 +39,11 @@ node .product/evaluations/concurrent-editor-draft-v1/focused-recovery.mjs DIST F
 node .product/evaluations/deleted-editor-draft-v1/controls.mjs DIST FULL_REVISION OUTPUT_DIRECTORY/029 > OUTPUT_DIRECTORY/029-controls.json
 node .product/evaluations/editor-header-v1/independent/audit.mjs OUTPUT_DIRECTORY
 ```
+
+## Static review of scroll calibration
+
+The measured calibration at `/tmp/pd-o37-scroll-calibration.json` compares the explicit End-key path with natural continued typing after native fill, whose caret is already at the end. Its raw timeline records window/document/body and main-pane vertical offsets at zero while the manager offset changes after End and typing. The first vertical reveal returns the manager to 458 px, but pending native scrolling subsequently moves it again, eventually to 1149 px. Exact title text, focus and caret position 30 survive. After native scrolling settles, the same second vertical-only reveal returns the manager to 458 px, the header to y=0 and title to y=36. Natural continued typing without the redundant End remains at the revealed manager position through the observation window.
+
+This is a static audit of another recorded actual-browser calibration, with no new native run by the independent reviewer. It supports settling native scrolling before applying the existing reveal and measurement, equivalently for baseline and candidate. Keep original runner/results, the failing image, exact interaction and calibration available. The corrected fixed comparison must retain the same scenarios, typography, minimum content width, complete status, pane/viewport bounds, hit tests, horizontal-overflow and ownership thresholds. The correction changes observation order and settling only. It establishes no broader End-key behavior or performance improvement.
+
+The final product acceptance remains conditional until that corrected fixed comparison passes. Independent 25/25 header checks, 23/23 raw audits and unchanged 025/029 controls remain valid separate evidence.
