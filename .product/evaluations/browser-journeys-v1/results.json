@@ -1,0 +1,570 @@
+{
+  "kind": "promptdeck-browser-journeys-v1",
+  "evidenceType": "synthetic",
+  "baselineCommit": "806d83d95a5b05919beb9c2a3d080f6713d7f95b",
+  "candidateCommit": "37c1c6b19004aaa8c1fbf5b4133b4a441d2f1d91",
+  "draftRefresh": [
+    {
+      "scenario": "create-reload",
+      "trial": 0,
+      "expectedDraft": {
+        "title": "Draft race 0",
+        "body": "UNSAVED BODY 0"
+      },
+      "before": {
+        "title": "New Prompt",
+        "body": ""
+      },
+      "after": {
+        "title": "Draft race 0",
+        "body": "UNSAVED BODY 0"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "create-reload",
+      "trial": 1,
+      "expectedDraft": {
+        "title": "Draft race 1",
+        "body": "UNSAVED BODY 1"
+      },
+      "before": {
+        "title": "New Prompt 2",
+        "body": ""
+      },
+      "after": {
+        "title": "Draft race 1",
+        "body": "UNSAVED BODY 1"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "create-reload",
+      "trial": 2,
+      "expectedDraft": {
+        "title": "Draft race 2",
+        "body": "UNSAVED BODY 2"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Draft race 2",
+        "body": "UNSAVED BODY 2"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "settings-refresh",
+      "trial": 0,
+      "expectedDraft": {
+        "title": "Unsaved settings-refresh 0",
+        "body": "BODY settings-refresh 0"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved settings-refresh 0",
+        "body": "BODY settings-refresh 0"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "settings-refresh",
+      "trial": 1,
+      "expectedDraft": {
+        "title": "Unsaved settings-refresh 1",
+        "body": "BODY settings-refresh 1"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved settings-refresh 1",
+        "body": "BODY settings-refresh 1"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "settings-refresh",
+      "trial": 2,
+      "expectedDraft": {
+        "title": "Unsaved settings-refresh 2",
+        "body": "BODY settings-refresh 2"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved settings-refresh 2",
+        "body": "BODY settings-refresh 2"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "usage-refresh",
+      "trial": 0,
+      "expectedDraft": {
+        "title": "Unsaved usage-refresh 0",
+        "body": "BODY usage-refresh 0"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved usage-refresh 0",
+        "body": "BODY usage-refresh 0"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "usage-refresh",
+      "trial": 1,
+      "expectedDraft": {
+        "title": "Unsaved usage-refresh 1",
+        "body": "BODY usage-refresh 1"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved usage-refresh 1",
+        "body": "BODY usage-refresh 1"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    },
+    {
+      "scenario": "usage-refresh",
+      "trial": 2,
+      "expectedDraft": {
+        "title": "Unsaved usage-refresh 2",
+        "body": "BODY usage-refresh 2"
+      },
+      "before": {
+        "title": "New Prompt 3",
+        "body": ""
+      },
+      "after": {
+        "title": "Unsaved usage-refresh 2",
+        "body": "BODY usage-refresh 2"
+      },
+      "beforePreserved": false,
+      "afterPreserved": true
+    }
+  ],
+  "independentHoldouts": [
+    {
+      "name": "variant-only survives usage",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Unsaved independent variant",
+          "variantBody": "Unsaved alternative body",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      }
+    },
+    {
+      "name": "placeholder-only survives settings",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "Unsaved default",
+          "note": "Saved edit",
+          "minor": false
+        }
+      }
+    },
+    {
+      "name": "note and minor choice survive usage",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Independent version note",
+          "minor": true
+        }
+      }
+    },
+    {
+      "name": "draft save retains edits and refreshed usage",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        },
+        "editedUsageDisplay": true,
+        "refreshedUsage": {
+          "usageCount": 2,
+          "useCount": 2,
+          "hostUseStats": {
+            "independent.invalid": {
+              "useCount": 2,
+              "lastUsedAt": "2026-12-01T01:01:43.633Z"
+            }
+          }
+        },
+        "persisted": {
+          "id": "independent-refresh",
+          "title": "Independent baseline",
+          "command": "/independent-refresh",
+          "aliases": [],
+          "tags": [],
+          "description": "Evaluation fixture",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-refresh",
+              "label": "Original",
+              "content": "Saved {{subject}}",
+              "changelog": "Fixture baseline",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "independent-refresh",
+              "label": "Current default",
+              "content": "Saved {{subject}}",
+              "changelog": "Saved edit",
+              "createdAt": "2026-12-01T01:01:44.076Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "holdout-variant",
+              "promptId": "independent-refresh",
+              "name": "Brief",
+              "suffix": "brief",
+              "description": "Fixture variant",
+              "content": "Saved variant",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-01-01T00:00:00Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-01T01:01:40.398Z",
+          "updatedAt": "2026-12-01T01:01:44.076Z",
+          "usageCount": 2,
+          "body": "Saved {{subject}}",
+          "useCount": 2,
+          "hostUseStats": {
+            "independent.invalid": {
+              "useCount": 2,
+              "lastUsedAt": "2026-12-01T01:01:43.633Z"
+            }
+          },
+          "lastUsedAt": "2026-12-01T01:01:43.633Z"
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "Independent edited title",
+          "body": "Independent edited {{subject}}",
+          "variant": "Retained variant",
+          "variantBody": "Saved variant",
+          "defaultValue": "Retained metadata",
+          "note": "Retained note",
+          "minor": false
+        },
+        "editedUsageDisplay": true,
+        "refreshedUsage": {
+          "usageCount": 2,
+          "useCount": 2,
+          "hostUseStats": {
+            "independent.invalid": {
+              "useCount": 2,
+              "lastUsedAt": "2026-12-01T01:00:53.667Z"
+            }
+          }
+        },
+        "persisted": {
+          "id": "independent-refresh",
+          "title": "Independent edited title",
+          "command": "/independent-refresh",
+          "aliases": [],
+          "tags": [],
+          "description": "Evaluation fixture",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-refresh",
+              "label": "Original",
+              "content": "Saved {{subject}}",
+              "changelog": "Fixture baseline",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "independent-refresh",
+              "label": "Current default",
+              "content": "Independent edited {{subject}}",
+              "changelog": "Retained note",
+              "createdAt": "2026-12-01T01:00:54.096Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "holdout-variant",
+              "promptId": "independent-refresh",
+              "name": "Retained variant",
+              "suffix": "brief",
+              "content": "Saved variant",
+              "description": "Fixture variant",
+              "createdAt": "2026-01-01T00:00:00Z",
+              "updatedAt": "2026-12-01T01:00:53.662Z"
+            }
+          ],
+          "variables": {
+            "subject": {
+              "name": "subject",
+              "required": true,
+              "inputKind": "text",
+              "defaultValue": "Retained metadata"
+            }
+          },
+          "createdAt": "2026-12-01T01:00:50.299Z",
+          "updatedAt": "2026-12-01T01:00:54.096Z",
+          "usageCount": 2,
+          "body": "Independent edited {{subject}}",
+          "useCount": 2,
+          "hostUseStats": {
+            "independent.invalid": {
+              "useCount": 2,
+              "lastUsedAt": "2026-12-01T01:00:53.667Z"
+            }
+          },
+          "lastUsedAt": "2026-12-01T01:00:53.667Z"
+        }
+      }
+    },
+    {
+      "name": "saved draft persists after reload",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "title": "Independent baseline"
+      },
+      "after": {
+        "passed": true,
+        "title": "Independent edited title"
+      }
+    },
+    {
+      "name": "clean same-prompt substantive refresh",
+      "knownBoundary": false,
+      "before": {
+        "passed": true,
+        "observed": {
+          "title": "External genuine edit",
+          "body": "External genuine content",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": null,
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "External genuine edit",
+          "body": "External genuine content",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": null,
+          "note": "Saved edit",
+          "minor": false
+        }
+      }
+    },
+    {
+      "name": "intentional selection displays chosen prompt",
+      "knownBoundary": false,
+      "before": {
+        "passed": true,
+        "expected": "Summarize Chapter",
+        "actual": "Summarize Chapter"
+      },
+      "after": {
+        "passed": true,
+        "expected": "Summarize Chapter",
+        "actual": "Summarize Chapter"
+      }
+    },
+    {
+      "name": "other prompt usage preserves selected draft",
+      "knownBoundary": false,
+      "before": {
+        "passed": false,
+        "observed": {
+          "title": "Independent baseline",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "observed": {
+          "title": "Unaffected draft",
+          "body": "Saved {{subject}}",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": "",
+          "note": "Saved edit",
+          "minor": false
+        }
+      }
+    },
+    {
+      "name": "clean editor displays refreshed usage",
+      "knownBoundary": false,
+      "before": {
+        "passed": true,
+        "usageDisplayFound": true,
+        "storedUsage": 1
+      },
+      "after": {
+        "passed": true,
+        "usageDisplayFound": true,
+        "storedUsage": 1
+      }
+    },
+    {
+      "name": "documented genuine concurrent-edit boundary",
+      "knownBoundary": true,
+      "before": {
+        "passed": true,
+        "classification": "known boundary, draft replaced by genuine external authoring edit",
+        "observed": {
+          "title": "Concurrent stored edit",
+          "body": "Concurrent remote body",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": null,
+          "note": "Saved edit",
+          "minor": false
+        }
+      },
+      "after": {
+        "passed": true,
+        "classification": "known boundary, draft replaced by genuine external authoring edit",
+        "observed": {
+          "title": "Concurrent stored edit",
+          "body": "Concurrent remote body",
+          "variant": "Brief",
+          "variantBody": "Saved variant",
+          "defaultValue": null,
+          "note": "Saved edit",
+          "minor": false
+        }
+      }
+    }
+  ],
+  "popupAndBackup": {
+    "evidenceType": "synthetic",
+    "triggerHintVisible": true,
+    "managerOpenedFromPopup": true,
+    "exportPromptCount": 5,
+    "schemaVersion": 1,
+    "keyboardReachableImport": false,
+    "invalidFeedback": "This file is not valid JSON.",
+    "countAfterInvalid": 5,
+    "countAfterMerge": 5,
+    "initialCount": 5,
+    "replaceRequiresConfirmation": true
+  }
+}
