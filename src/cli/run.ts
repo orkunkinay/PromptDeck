@@ -9,6 +9,7 @@ import { PromptLibrary } from "../core/library";
 import { clipboardAvailable as defaultClipboardAvailable, copyToClipboard, type ClipboardResult } from "../core/clipboard";
 import { parsePromptDocument, promptTemplate, serializePromptDocument } from "../core/promptDocument";
 import { compilePrompt } from "../shared/promptCompiler/compiler";
+import { commandToId } from "../shared/utils/id";
 import type { TokenResolution } from "../core/resolve";
 import { flagBool, flagString, parseArgs } from "./args";
 
@@ -27,7 +28,7 @@ export interface CliIO {
   createLibrary(libraryPath?: string): PromptLibrary;
   readFile(filePath: string): string;
   writeFile(filePath: string, data: string): void;
-  /** Read all of stdin (used for `--file -`). */
+  /** Read the full stdin body after selecting it as the content source. */
   readStdin(): string;
   /** Whether stdin is attached to an interactive terminal. */
   stdinIsTTY(): boolean;
@@ -187,19 +188,19 @@ interface ContentArg {
   error?: string;
 }
 
-/** Resolve prompt body from --content, --file <path>, or --file - (stdin). */
-function readContentArg(io: CliIO, flags: Record<string, string | boolean>): ContentArg {
+function readContentArg(io: CliIO, flags: Record<string, string | boolean>, implicitStdin = false): ContentArg {
   const inline = flagString(flags, "content");
   const file = flagString(flags, "file");
   if (inline !== undefined && file !== undefined) {
     return { error: "Use either --content or --file, not both." };
   }
   if (inline !== undefined) return { content: inline };
-  if (file !== undefined) {
+  const source = file ?? (implicitStdin && !io.stdinIsTTY() ? "-" : undefined);
+  if (source !== undefined) {
     try {
-      return { content: file === "-" ? io.readStdin() : io.readFile(file) };
+      return { content: source === "-" ? io.readStdin() : io.readFile(source) };
     } catch (error) {
-      return { error: error instanceof Error ? error.message : `Could not read ${file}.` };
+      return { error: error instanceof Error ? error.message : `Could not read ${source === "-" ? "stdin" : source}.` };
     }
   }
   return {};
@@ -256,7 +257,11 @@ async function cmdAdd(
       return EXIT_ERROR;
     }
   }
-  const { content, error } = readContentArg(io, flags);
+  if (!commandToId(command)) {
+    io.stderr("A command is required.");
+    return EXIT_ERROR;
+  }
+  const { content, error } = readContentArg(io, flags, true);
   if (error) {
     io.stderr(error);
     return EXIT_ERROR;

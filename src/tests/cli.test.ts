@@ -304,6 +304,38 @@ Edited body`
     expect(new PromptLibrary({ path: libPath }).resolve("/piped")?.resolved.content).toBe("from stdin body");
   });
 
+  it("captures an implicit pipe once and preserves the saved text", async () => {
+    const body = "Résumé\r\n  Keep the author’s intent.\n";
+    let reads = 0;
+    const h = makeHarness({ readStdin: () => {
+      reads += 1;
+      return body;
+    } });
+
+    expect(await run(["add", "/captured"], h.io)).toBe(EXIT_OK);
+    expect(reads).toBe(1);
+    expect(h.io.createLibrary().list().find((prompt) => prompt.command === "/captured")?.versions[0].content).toBe(body);
+  });
+
+  it("returns a read failure without creating a prompt or touching the library", async () => {
+    const h = makeHarness({ readStdin: () => { throw new Error("Synthetic input failure"); } });
+    h.io.createLibrary().list();
+    const before = fs.readFileSync(libPath, "utf8");
+
+    expect(await run(["add", "/capture-failed"], h.io)).toBe(1);
+    expect(h.err).toContain("Synthetic input failure");
+    expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+  });
+
+  it("rejects an empty command before reading piped input", async () => {
+    let reads = 0;
+    const h = makeHarness({ readStdin: () => { reads += 1; return "Synthetic input"; } });
+
+    expect(await run(["add", "/"], h.io)).toBe(1);
+    expect(h.err).toContain("A command is required.");
+    expect(reads).toBe(0);
+  });
+
   it("edits a prompt and creates a new version by default", async () => {
     const h = makeHarness();
     await run(["add", "/note", "--content", "v1 body"], h.io);
