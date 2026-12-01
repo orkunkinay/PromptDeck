@@ -245,7 +245,7 @@ export class PaletteController {
 
   private onKeydown = (event: KeyboardEvent): void => {
     if (this.ignoreProtectedInput(event)) return;
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    if (this.state.open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       void sendRuntimeMessage<void>({ type: "OPEN_OPTIONS" });
       return;

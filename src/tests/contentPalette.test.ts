@@ -329,6 +329,31 @@ describe("PaletteController", () => {
     expect(chromeMock.sendMessage.mock.calls.map(([message]) => message.type)).toEqual(["PROMPTS_LIST", "SETTINGS_GET"]);
   });
 
+  it.each(["Control", "Meta"])("lets the host handle %s+K while the palette is closed", async (modifier) => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+
+    const field = document.createElement("textarea");
+    field.value = "Host editor draft";
+    document.body.append(field);
+    field.focus();
+    const shortcut = () => new KeyboardEvent("keydown", {
+      key: "k", bubbles: true, cancelable: true, ctrlKey: modifier === "Control", metaKey: modifier === "Meta"
+    });
+    const host = vi.fn();
+    field.addEventListener("keydown", host);
+    const closedKey = shortcut();
+    expect(field.dispatchEvent(closedKey)).toBe(true);
+    expect(host).toHaveBeenCalledWith(closedKey);
+    expect(field.value).toBe("Host editor draft");
+    expect(chromeMock.sendMessage.mock.calls.map(([message]) => message.type)).toEqual(["PROMPTS_LIST", "SETTINGS_GET"]);
+
+    expect(openPalette().dispatchEvent(shortcut())).toBe(false);
+    expect(chromeMock.sendMessage.mock.calls.map(([message]) => message.type)).toEqual(["PROMPTS_LIST", "SETTINGS_GET", "OPEN_OPTIONS"]);
+  });
+
   it("refreshes from storage changes instead of focusin", async () => {
     vi.useFakeTimers();
     const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);

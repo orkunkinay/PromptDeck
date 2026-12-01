@@ -92,10 +92,12 @@ After rebuilding, reload the extension in `chrome://extensions` and refresh any 
 
 ## Basic Usage
 
-Open the manager with the browser action popup, the extension options page, or the keyboard shortcut:
+Open the manager with the browser action popup, the extension options page, or Chrome's default PromptDeck shortcut:
 
 - macOS: `Command+K`
 - Windows/Linux: `Ctrl+K`
+
+Change or clear the browser shortcut in Chrome's extension keyboard settings at `chrome://extensions/shortcuts`.
 
 Create or edit a prompt in the manager. Commands are stored with a leading slash, for example `/paper-reading`, but the browser trigger is separate. With the default trigger, type `;;paper` in an editable field to search for matching prompts.
 
