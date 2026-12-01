@@ -1,0 +1,672 @@
+{
+  "sourceRevision": "5d6245396c4fe697e62b84cc874c857b3ea243fb",
+  "evidenceType": "synthetic isolated tracked build",
+  "chromium": "149.0.7827.55",
+  "artifactFiles": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/options-CK3p7Hj1.js",
+      "sha256": "6641fd3632b32d5781b84ba42f4c84de3718a37db6e64ac845e1d1bb5d2bff62"
+    }
+  ],
+  "fixedJourneys": {
+    "baseline": "0/7",
+    "firstCandidate": "6/7",
+    "final": "7/7"
+  },
+  "fixedAssertions": {
+    "baselineAfterObserverAudit": "20/36",
+    "firstCandidate": "35/36",
+    "final": "36/36"
+  },
+  "integration": {
+    "rootTypecheck": "pass",
+    "unitPassed": 237,
+    "unitSkippedOptionalIndexedDB": 8,
+    "chromiumSmokePassed": 12,
+    "browserBuild": "pass",
+    "packagePolicy": "pass",
+    "cliBuild": "pass",
+    "vscodeTypecheck": "pass",
+    "vscodeBuild": "pass"
+  },
+  "fixedV1": {
+    "search": "9/10",
+    "cli": "4/4",
+    "browser": "6/6"
+  },
+  "regressions": [
+    {
+      "runner": "import-staleness-v1/guard.mjs",
+      "runnerSha256": "a328395d32c569e7162ccb3488d39104c3957cf094476d094c4f4df137309795",
+      "rawSha256": "5028b5d9f53a396ba12f3f9fd7cbb371cb4aca80a7f91b51df66d062e4d0b3c7",
+      "passed": 11,
+      "total": 11,
+      "cases": [
+        {
+          "name": "fresh unordered expected rows apply",
+          "passed": true
+        },
+        {
+          "name": "stale addition rejects without write",
+          "passed": true
+        },
+        {
+          "name": "stale edit rejects without write",
+          "passed": true
+        },
+        {
+          "name": "stale deletion rejects without write",
+          "passed": true
+        },
+        {
+          "name": "stale usage rejects without write",
+          "passed": true
+        },
+        {
+          "name": "concurrent guarded changing replacements serialize",
+          "passed": true
+        },
+        {
+          "name": "legacy unguarded replacement retains contract",
+          "passed": true
+        },
+        {
+          "name": "empty expected snapshot applies",
+          "passed": true
+        },
+        {
+          "name": "Unicode-distinct IDs compare independently of input order",
+          "passed": true
+        },
+        {
+          "name": "notification failure reports committed replacement",
+          "passed": true
+        },
+        {
+          "name": "five thousand records tolerate ordering differences",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "runner": "import-staleness-v1/ui.mjs",
+      "runnerSha256": "b618065a55a12729982e4ae726c1434b15aa31be3fe008b4f86051848644ff77",
+      "rawSha256": "65325dceed0bcb532309d9995eaf008555051fad403a45595a157a94cc63c182",
+      "passed": 6,
+      "total": 6,
+      "cases": [
+        {
+          "name": "stale addition retains saved records",
+          "passed": true
+        },
+        {
+          "name": "reviewed safe merge retains concurrent prompt",
+          "passed": true
+        },
+        {
+          "name": "safe merge preserves newer settings",
+          "passed": true
+        },
+        {
+          "name": "safety copy captures committed state before attempt",
+          "passed": true
+        },
+        {
+          "name": "stale replacement clears confirmation",
+          "passed": true
+        },
+        {
+          "name": "cancelled refreshed preview retains records",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "runner": "guarded-editor-save-v1/delayed-save.mjs",
+      "runnerSha256": "7680bc0b9c53d63e6b6c4b3c3cd865531fd49af6afb7b26dd54988129f7e744b",
+      "rawSha256": "6a00276c90fa9c5262ad21199c5f3f96baff8698eef18501d036091b8a427d60",
+      "passed": 1,
+      "total": 1,
+      "cases": [
+        {
+          "name": "delayed UI save rejects stale payload without remote mutation",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "runner": "concurrent-editor-draft-v1/check.mjs",
+      "runnerSha256": "443d9041a97c5e8bc5514764aa0778304545c6e3b6c16463890f8de26d3aaf14",
+      "rawSha256": "2db41bbd88da2c0e6f1f86f7a5a379f227252601fe288e7de2d50698beb0b146",
+      "passed": 6,
+      "total": 6,
+      "cases": [
+        {
+          "name": "dirty-same-record",
+          "passed": true
+        },
+        {
+          "name": "clean-same-record",
+          "passed": true
+        },
+        {
+          "name": "dirty-unrelated-record",
+          "passed": true
+        },
+        {
+          "name": "own-save-reload",
+          "passed": true
+        },
+        {
+          "name": "rail-local-label-save",
+          "passed": true
+        },
+        {
+          "name": "edit-during-own-save",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "runner": "deleted-editor-draft-v1/controls.mjs",
+      "runnerSha256": "9b07491ba6bd165856c034995447b3bdc5dbe23c66cb6e6499af32d215721207",
+      "rawSha256": "787715730ef425df8cefaf6100af08902dfbab110f0df44d78a9d2114efff6c1",
+      "passed": 9,
+      "total": 9,
+      "cases": [
+        {
+          "name": "Cancel sidebar departure preserves deleted draft",
+          "passed": true
+        },
+        {
+          "name": "Cancel New prompt does not create or discard",
+          "passed": true
+        },
+        {
+          "name": "Keyboard discard reads latest survivor without writes",
+          "passed": true
+        },
+        {
+          "name": "Own confirmed Delete completes normally",
+          "passed": true
+        },
+        {
+          "name": "Pending guarded Save cannot resurrect remotely deleted record",
+          "passed": true
+        },
+        {
+          "name": "Pending discard does not silently lose later input",
+          "passed": true
+        },
+        {
+          "name": "Recovery geometry 1280",
+          "passed": true
+        },
+        {
+          "name": "Recovery geometry 640",
+          "passed": true
+        },
+        {
+          "name": "Recovery geometry 375",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "runner": "first-save-creation-v1/run.mjs",
+      "runnerSha256": "76cf27ad0c8705f0b3669fa535a571cccb5aa51981a1aacaa3998a9ce7574674",
+      "rawSha256": "b70b9123c51848cf221dd69f2a8fc25e52f5a9742bf66a9c7fa95919052b967d",
+      "passed": 24,
+      "total": 24,
+      "cases": [
+        {
+          "name": "blank-sidebar-abandonment",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "abandonedAbsent": true,
+            "noEmptyHit": true
+          }
+        },
+        {
+          "name": "blank-reload-abandonment",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "abandonedAbsent": true,
+            "noEmptyHit": true
+          }
+        },
+        {
+          "name": "edited-sidebar-cancel",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "explicitChoice": true,
+            "choiceApplied": true,
+            "noAbandonedWrite": true
+          }
+        },
+        {
+          "name": "edited-sidebar-discard",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "explicitChoice": true,
+            "choiceApplied": true,
+            "noAbandonedWrite": true
+          }
+        },
+        {
+          "name": "edited-new-cancel",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "explicitChoice": true,
+            "choiceApplied": true,
+            "noAbandonedWrite": true
+          }
+        },
+        {
+          "name": "edited-new-discard",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "explicitChoice": true,
+            "choiceApplied": true,
+            "noAbandonedWrite": true
+          }
+        },
+        {
+          "name": "unsaved-nonempty-surfaces",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "otherTabExcludesDraft": true,
+            "markdownUnavailable": true,
+            "backupExcludesDraft": true,
+            "localNotice": true
+          }
+        },
+        {
+          "name": "first-nonempty-save-reuse",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "reuseExact": true,
+            "usageRecorded": true
+          }
+        },
+        {
+          "name": "intentional-empty-first-save",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "reuseExact": true,
+            "usageRecorded": true
+          }
+        },
+        {
+          "name": "unicode-whitespace-first-save",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "reuseExact": true,
+            "usageRecorded": true
+          }
+        },
+        {
+          "name": "first-save-variables-variants",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "metadataPreserved": true,
+            "reuseExact": true,
+            "usageRecorded": true
+          }
+        },
+        {
+          "name": "real-first-second-history",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "exactRealHistory": true
+          }
+        },
+        {
+          "name": "legacy-imported-empty",
+          "passed": true,
+          "checks": {
+            "importedEmptyPreserved": true,
+            "reusable": true
+          }
+        },
+        {
+          "name": "two-tab-first-command-collision",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "collisionNoOverwrite": true,
+            "contenderRetainedWithFeedback": true,
+            "explicitResolutionCreatesOwnV1": true
+          }
+        },
+        {
+          "name": "held-first-save-later-input",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "submittedOnlyCommitted": true,
+            "laterDraftRetained": true,
+            "nextSaveRealV2": true
+          }
+        },
+        {
+          "name": "failed-first-save-explicit-retry",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneAttemptNoReplay": true,
+            "draftRetained": true,
+            "noPrecommitRecord": true,
+            "actionableFailure": true,
+            "explicitRetrySingleV1": true
+          }
+        },
+        {
+          "name": "unconfirmed-first-save-no-replay",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneAttemptNoReplay": true,
+            "draftRetained": true,
+            "actualSingleCommit": true,
+            "unconfirmedNotice": true,
+            "readOnlyReconcile": true
+          }
+        },
+        {
+          "name": "first-saved-then-dirty-remote-delete",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealV1": true,
+            "sixFieldsRetained": true,
+            "savedDeletedDraftProtected": true
+          }
+        },
+        {
+          "name": "confirmed-first-save-refresh-failure",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "oneRealCommit": true,
+            "draftNotReplaced": true,
+            "acknowledgedRefreshFeedback": true
+          }
+        },
+        {
+          "name": "late-first-save-ack-after-sidebar",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "departureRetained": true,
+            "exactOneLateCommit": true
+          }
+        },
+        {
+          "name": "late-first-save-ack-after-new-stage",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "departureRetained": true,
+            "exactOneLateCommit": true
+          }
+        },
+        {
+          "name": "two-tab-case-command-collision",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "collisionNoOverwrite": true,
+            "contenderRetainedWithFeedback": true,
+            "explicitResolutionCreatesOwnV1": true
+          }
+        },
+        {
+          "name": "two-tab-alias-case-collision",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "collisionNoOverwrite": true,
+            "contenderRetainedWithFeedback": true,
+            "explicitResolutionCreatesOwnV1": true
+          }
+        },
+        {
+          "name": "durable-first-save-invalidation-failure",
+          "passed": true,
+          "checks": {
+            "noProvisionalRecord": true,
+            "notificationAfterCommitReached": true,
+            "durableSingleV1": true,
+            "retainedWithKnownCommitFeedback": true
+          }
+        }
+      ]
+    },
+    {
+      "runner": "pre-import-backup-access-v1/run.mjs",
+      "runnerSha256": "a34506abd82a934c5e93d4e0c14bd8238d4acd2a157712b2a8fa56096ace20e8",
+      "rawSha256": "4011eae167b46ae668e2331323b19e3e4f0b6b8a0b741a404adbbd8d8ae3e2f9",
+      "passed": 7,
+      "total": 7,
+      "cases": [
+        {
+          "name": "clean-absent-and-payload-free-startup",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "hiddenWhenAbsent": true,
+            "currentExportExact": true,
+            "exportDoesNotCreateCopy": true
+          }
+        },
+        {
+          "name": "actual-replace-exact-previous-bytes-current-export",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "replaceGuard": true,
+            "copyExactlyPreviousSavedState": true,
+            "actionAvailable": true,
+            "exactOriginalBytes": true,
+            "distinctFilename": true,
+            "downloadReadOnly": true,
+            "ordinaryExportStillB": true,
+            "noExistingPayloadStartupFetch": true,
+            "validWhitespaceBytesUnchanged": true
+          }
+        },
+        {
+          "name": "explicit-recovery-preview-confirmation-one-slot",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "replaceGuard": true,
+            "copyExactlyPreviousSavedState": true,
+            "actionAvailable": true,
+            "exactOriginalBytes": true,
+            "distinctFilename": true,
+            "downloadReadOnly": true,
+            "cancelReadOnly": true,
+            "explicitRecoveryExactA": true,
+            "oneSlotNowContainsB": true
+          }
+        },
+        {
+          "name": "malformed-slot-no-file-no-mutation",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "malformedNeverDownloadedOrMutated": true
+          }
+        },
+        {
+          "name": "removed-during-activation-no-file",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "availableBeforeRemoval": true,
+            "heldActivationObserved": true,
+            "noMissingCopyDownload": true,
+            "actionableMissing": true,
+            "missingReadNonmutating": true
+          }
+        },
+        {
+          "name": "narrow-keyboard-exact-download",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "replaceGuard": true,
+            "copyExactlyPreviousSavedState": true,
+            "actionAvailable": true,
+            "keyboardDisclosure": true,
+            "exactOriginalBytes": true,
+            "distinctFilename": true,
+            "downloadReadOnly": true
+          }
+        },
+        {
+          "name": "cross-tab-presence-and-stale-attempt",
+          "passed": true,
+          "checks": {
+            "noStartupPayloadRead": true,
+            "peerInitiallyAbsent": true,
+            "peerSeesCreation": true,
+            "peerNoPayloadFetch": true,
+            "peerSeesRemoval": true,
+            "staleRejectPreservesSaved": true,
+            "confirmationReset": true,
+            "staleAttemptSingleSlot": true
+          }
+        }
+      ]
+    },
+    {
+      "runner": "library-delete-scope-v1/run.mjs",
+      "runnerSha256": "34681db63b223c028e87cf1813425562506ba261f8d6097964b6c8c48ee87eeb",
+      "rawSha256": "197042d38cdc59ab3987e43829d615293938a3fafd5deda93cd5aada6dfd0206",
+      "passed": 6,
+      "total": 6,
+      "cases": [
+        {
+          "name": "clean-cancel-with-pre-import-copy",
+          "passed": true,
+          "checks": {
+            "cancelTruthfulLabel": true,
+            "cancelTruthfulConfirmation": true,
+            "cancelNoMutation": true
+          }
+        },
+        {
+          "name": "clean-confirm-with-pre-import-copy",
+          "passed": true,
+          "checks": {
+            "confirmTruthfulLabel": true,
+            "confirmTruthfulConfirmation": true,
+            "allLibraryPromptsVersionsRemoved": true,
+            "remainsEmptyNoReseed": true,
+            "settingsRetainedIndependently": true,
+            "seedMetadataRetainedIndependently": true,
+            "preImportSlotRetainedIndependently": true,
+            "retainedCopyDownloadsExactBytes": true
+          }
+        },
+        {
+          "name": "clean-confirm-without-copy-no-reseed",
+          "passed": true,
+          "checks": {
+            "confirmTruthfulLabel": true,
+            "confirmTruthfulConfirmation": true,
+            "allLibraryPromptsVersionsRemoved": true,
+            "remainsEmptyNoReseed": true,
+            "settingsRetainedIndependently": true,
+            "seedMetadataRetainedIndependently": true,
+            "preImportSlotRetainedIndependently": true,
+            "noCopyFabricated": true
+          }
+        },
+        {
+          "name": "narrow-keyboard-clean-cancel",
+          "passed": true,
+          "checks": {
+            "cancelTruthfulLabel": true,
+            "cancelTruthfulConfirmation": true,
+            "cancelNoMutation": true,
+            "keyboardDisclosure": true
+          }
+        },
+        {
+          "name": "saved-edited-draft-cancel-confirm",
+          "passed": true,
+          "checks": {
+            "cancelTruthfulLabel": true,
+            "cancelTruthfulConfirmation": true,
+            "cancelNoMutation": true,
+            "confirmTruthfulLabel": true,
+            "confirmTruthfulConfirmation": true,
+            "allLibraryPromptsVersionsRemoved": true,
+            "disclosedDraftActuallyDiscarded": true,
+            "remainsEmptyNoReseed": true,
+            "settingsRetainedIndependently": true,
+            "seedMetadataRetainedIndependently": true,
+            "preImportSlotRetainedIndependently": true,
+            "retainedCopyDownloadsExactBytes": true
+          }
+        },
+        {
+          "name": "staged-edited-draft-cancel-confirm",
+          "passed": true,
+          "checks": {
+            "cancelTruthfulLabel": true,
+            "cancelTruthfulConfirmation": true,
+            "cancelNoMutation": true,
+            "confirmTruthfulLabel": true,
+            "confirmTruthfulConfirmation": true,
+            "allLibraryPromptsVersionsRemoved": true,
+            "disclosedDraftActuallyDiscarded": true,
+            "remainsEmptyNoReseed": true,
+            "settingsRetainedIndependently": true,
+            "seedMetadataRetainedIndependently": true,
+            "preImportSlotRetainedIndependently": true,
+            "retainedCopyDownloadsExactBytes": true
+          }
+        }
+      ]
+    }
+  ],
+  "observerNotes": [
+    "The first O25 invocation passed a JSON filename to its optional screenshot parameter and stopped with unsupported screenshot MIME. The unchanged runner was rerun with a PNG filename and its JSON stdout checked separately. No product conclusion was drawn from the incomplete invocation."
+  ],
+  "tokenConsumption": null,
+  "costUsd": null
+}
