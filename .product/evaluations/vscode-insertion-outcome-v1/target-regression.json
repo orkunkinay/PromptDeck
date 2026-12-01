@@ -1,0 +1,147 @@
+{
+  "kind": "vscode-insertion-target-v1",
+  "evidenceType": "synthetic",
+  "version": "1.147.0",
+  "cases": [
+    {
+      "id": "insert-cursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEDOCUMENT A",
+        "expected": "SYNTHETIC VALUEDOCUMENT A"
+      }
+    },
+    {
+      "id": "insert-selection",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "DOCUMENT SYNTHETIC VALUE",
+        "expected": "DOCUMENT SYNTHETIC VALUE"
+      }
+    },
+    {
+      "id": "insert-multicursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEFIRST\nSYNTHETIC VALUESECOND",
+        "expected": "SYNTHETIC VALUEFIRST\nSYNTHETIC VALUESECOND"
+      }
+    },
+    {
+      "id": "search-insert-cursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEDOCUMENT A",
+        "expected": "SYNTHETIC VALUEDOCUMENT A"
+      }
+    },
+    {
+      "id": "insert-target-drift",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck insertion stopped because the target editor changed or closed. Return to the intended editor and try again."
+          }
+        ],
+        "firstClosed": false,
+        "firstText": "DOCUMENT A",
+        "secondText": "DOCUMENT B",
+        "activeUriDuringInput": "untitled:Untitled-2"
+      }
+    },
+    {
+      "id": "search-insert-target-drift",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck insertion stopped because the target editor changed or closed. Return to the intended editor and try again."
+          }
+        ],
+        "firstClosed": false,
+        "firstText": "DOCUMENT A",
+        "secondText": "DOCUMENT B",
+        "activeUriDuringInput": "untitled:Untitled-2"
+      }
+    },
+    {
+      "id": "insert-target-disappears",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck insertion stopped because the target editor changed or closed. Return to the intended editor and try again."
+          }
+        ],
+        "firstClosed": true,
+        "firstText": null,
+        "secondText": null,
+        "activeUriDuringInput": null
+      }
+    },
+    {
+      "id": "insert-without-editor",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [
+          "SYNTHETIC VALUE"
+        ],
+        "feedback": [
+          {
+            "kind": "showInformationMessage",
+            "message": "No active editor — prompt copied to the clipboard instead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insert-cancel-placeholder",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "text": "DOCUMENT A"
+      }
+    }
+  ],
+  "active": true,
+  "completed": true,
+  "passed": 9,
+  "total": 9,
+  "sourceRevision": "7d85dfac8e369f29edc2e2cdf5613bd7bb2da065",
+  "sourceSha256": "e0c0cbab2fa64bd51049751e2b4dbe4dafac8db2ab79ac6b345d35b5464769f1",
+  "originalBundleSha256": "b82045a92e15c07c5116343afa53b03c333157782e09178236a30de82d8b10af",
+  "scenariosSha256": "672ed5c6f2642ab355798efd263d239e4134e99d2d0003dfa7198e6afdcd4958",
+  "instrumentation": {
+    "temporaryGeneratedBundleOnly": true,
+    "nativeClipboardCallsReplaced": 3,
+    "feedbackCallsObserved": 21,
+    "nativeClipboard": "Replaced with a file recorder.",
+    "feedback": "Recorded and forwarded to VS Code.",
+    "input": "Native Quick Pick and input box accepted through VS Code commands."
+  }
+}
