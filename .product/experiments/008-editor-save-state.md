@@ -25,3 +25,15 @@ Comparing complete prompt objects would include usage counters and generated tim
 Extend the existing editor dirty predicate to the missing authored fields and adjust SaveState's precedence for a stale successful-save notification. Keep the change within PromptEditor, SaveState and focused regression coverage. Use a separate isolated baseline and candidate extension build with synthetic libraries. Reverse the implementation commit if state feedback or persistence regressions appear.
 
 The version rail edits parent prompt objects directly and has a separate draft ownership boundary. This experiment concerns fields edited inside PromptEditor. It does not establish conflict handling for concurrent substantive saves or edit-during-save completion.
+
+## Results and independent decision
+
+**Accepted** at `3d1ed70`. Dirty state now includes authored variants and variable definitions. It excludes generated timestamps and treats equivalent empty or absent optional metadata consistently. A new edit supersedes the recent Saved locally notification. Pending and error messages retain their existing priority.
+
+The unchanged original five Chromium scenarios improved from **1/5 to 5/5** expected indicators. Independent checks improved from **12/20 to 20/20**, including variant fields, placeholder default/input kind, restoring saved values, add/remove recovery, passive usage refresh, actual variant save/reload and a fresh edit during the success notification. Pending and error checks use a mocked runtime save callback inside the actual extension. [Fixed candidate](../evaluations/editor-save-state-v1/candidate.json) · [Independent observations](../evaluations/editor-save-state-v1/independent.json)
+
+The isolated candidate passed typecheck, production build, package validation, **167 tracked unit tests** and **12 Chromium smoke tests**. Four existing optional IndexedDB tests skipped.
+
+## Learning
+
+Measure a dirty-state change in both directions. A field edit should be visible as unsaved, and restoring its authored value should return to clean even if a helper updated a timestamp. The save notification must describe the current draft after subsequent input. The current version-rail ownership and in-flight substantive save boundaries remain separate opportunities. Synthetic results establish feedback and persistence for the tested inputs, while human understanding and screen-reader announcements need separate evidence.

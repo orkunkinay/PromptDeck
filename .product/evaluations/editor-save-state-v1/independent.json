@@ -1,0 +1,244 @@
+{
+  "evidenceType": "synthetic",
+  "baselineRevision": "268a3d5",
+  "candidateRevision": "3d1ed70",
+  "beforePassed": 12,
+  "afterPassed": 20,
+  "total": 20,
+  "before": [
+    {
+      "name": "clean editor saved",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "variant name becomes dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant name restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "variant suffix becomes dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant suffix restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "variant body becomes dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant body restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "placeholder default becomes dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "placeholder default restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "title becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "title restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "placeholder kind dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "placeholder kind restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "add variant dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "add remove variant restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "usage refresh keeps draft dirty",
+      "passed": false,
+      "observed": "Local-first\n1 version\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "recent success yields to new edit",
+      "passed": false,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved locally\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "saved variant persisted",
+      "passed": true,
+      "observed": "Pending variant"
+    },
+    {
+      "name": "pending status stays visible",
+      "passed": true,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaving...\nDelete\nSave",
+      "expected": "Saving..."
+    },
+    {
+      "name": "error stays visible",
+      "passed": true,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSave failed for synthetic review\nDelete\nSave",
+      "expected": "Save failed for synthetic review"
+    }
+  ],
+  "after": [
+    {
+      "name": "clean editor saved",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "variant name becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant name restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "variant suffix becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant suffix restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "variant body becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "variant body restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "placeholder default becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "placeholder default restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "title becomes dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "title restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave"
+    },
+    {
+      "name": "placeholder kind dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "placeholder kind restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "add variant dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "add remove variant restores clean",
+      "passed": true,
+      "observed": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+      "expected": "Saved"
+    },
+    {
+      "name": "usage refresh keeps draft dirty",
+      "passed": true,
+      "observed": "Local-first\n1 version\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "recent success yields to new edit",
+      "passed": true,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave",
+      "expected": "Unsaved changes"
+    },
+    {
+      "name": "saved variant persisted",
+      "passed": true,
+      "observed": "Pending variant"
+    },
+    {
+      "name": "pending status stays visible",
+      "passed": true,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaving...\nDelete\nSave",
+      "expected": "Saving..."
+    },
+    {
+      "name": "error stays visible",
+      "passed": true,
+      "observed": "Local-first\n2 versions\n1 use\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSave failed for synthetic review\nDelete\nSave",
+      "expected": "Save failed for synthetic review"
+    }
+  ],
+  "limitations": [
+    "Pending and error checks use a mocked runtime save callback.",
+    "Human discoverability and screen-reader announcements were not measured."
+  ]
+}
