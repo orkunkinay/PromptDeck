@@ -1,0 +1,631 @@
+{
+  "sourceRevision": "6b4f28fb4342a19b64f8bd3dba5e3ebf5cc79c6d",
+  "sourceHashes": {
+    "src/options/main.tsx": "ddc2cb8dacd6b7fb2db640d1d3468584578f1f918d383de27a79d29456816223",
+    "src/options/PromptEditor.tsx": "47bc23cfa4353df33f4cd60f83648c597f0c39343ec8d19f126ca96c38303a39",
+    "src/options/Sidebar.tsx": "10de413536fd286519a9b96750103d2736457ba512adafb1b141483c47958790",
+    "src/shared/storage/promptRepository.ts": "450d5ce576ebb72db5bc98942e7cad69bf61d334f7071f3325b8fb875bfcbbe4",
+    "src/shared/runtime/sendMessage.ts": "2ff16b0faddfc58026cdcf44298a0cd8d9df34cddd775e25487b56b56e0d6250"
+  },
+  "distHashes": {
+    "manifest.json": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9",
+    "background/index.js": "117a96ad16ae82e5e8b31c33e36a04cafd927e27f20ae9ec501172e1fa4f847d",
+    "content/index.js": "761cb781947052a2bb970465b936b4ec542cd2688b457ec86097d2af7c3b5d63",
+    "assets/options-D3xkISiE.js": "c9fb0af47c56efec8f4bd9f449ce073ae9920debba71eca75fa29aef63ab319b"
+  },
+  "originalProbeSha256": "393b02f57dbcc26167f7cf43be5fa6c38e89dc9a3a229609b3bbb066f7f03a9e",
+  "portableDriverSha256": "1f1d04a0f46fcc8afa8d59dec022fec274ac9a9a16872421aeb20c73a0d9ce23",
+  "evidenceType": "Synthetic actual isolated Chromium; controlled runtime delivery delay; no real clipboard or user library.",
+  "provenanceNote": "Original observations preserved unchanged. Revision and hashes added from the exact frozen source/dist archives. Original probes did not record Node/browser version strings.",
+  "passed": 14,
+  "total": 15,
+  "results": [
+    {
+      "name": "held guarded save cannot resurrect remote deletion or discard six fields",
+      "passed": true,
+      "observed": {
+        "draft": {
+          "title": "Orphan title",
+          "body": "Orphan {{subject}}",
+          "default": "Orphan default",
+          "variant": "Orphan variant",
+          "note": "Orphan note",
+          "minor": true
+        },
+        "after": {
+          "title": "Orphan title",
+          "body": "Orphan {{subject}}",
+          "default": "Orphan default",
+          "variant": "Orphan variant",
+          "note": "Orphan note",
+          "minor": true
+        },
+        "visible": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\n\nSave failed: this prompt changed since editing began. Reload it before saving again.\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSave failed: this prompt changed since editing began. Reload it before saving again.\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove",
+        "deletedBeforeRelease": [
+          {
+            "id": "summarize-chapter",
+            "title": "Summarize Chapter",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "chapter_text": {
+                "name": "chapter_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:17.122Z",
+            "usageCount": 0,
+            "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+          }
+        ],
+        "afterRelease": [
+          {
+            "id": "summarize-chapter",
+            "title": "Summarize Chapter",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "chapter_text": {
+                "name": "chapter_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:17.122Z",
+            "usageCount": 0,
+            "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "orphan absent from actual exported backup and serialized storage/saved surfaces",
+      "passed": true,
+      "observed": {
+        "storedIds": [
+          "summarize-chapter"
+        ],
+        "exportedIds": [
+          "summarize-chapter"
+        ],
+        "railCount": 0,
+        "markdownCount": 0
+      }
+    },
+    {
+      "name": "orphan sidebar Cancel preserves fields and selection",
+      "passed": true,
+      "observed": {
+        "afterCancel": {
+          "title": "Orphan title",
+          "body": "Orphan {{subject}}",
+          "default": "Orphan default",
+          "variant": "Orphan variant",
+          "note": "Orphan note",
+          "minor": true
+        },
+        "selection": [
+          1,
+          4
+        ],
+        "afterSelection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "name": "orphan new Cancel preserves fields and selection",
+      "passed": true,
+      "observed": {
+        "afterCancel": {
+          "title": "Orphan title",
+          "body": "Orphan {{subject}}",
+          "default": "Orphan default",
+          "variant": "Orphan variant",
+          "note": "Orphan note",
+          "minor": true
+        },
+        "selection": [
+          1,
+          4
+        ],
+        "afterSelection": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "name": "keyboard discard reads late saved sibling without writing or ghost",
+      "passed": true,
+      "observed": {
+        "latestBefore": [
+          {
+            "id": "summarize-chapter",
+            "title": "Latest remaining record",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "summarize-chapter",
+                "label": "Current default",
+                "content": "Latest remaining body",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T13:20:18.970Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {},
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:18.970Z",
+            "usageCount": 0,
+            "body": "Latest remaining body"
+          }
+        ],
+        "after": [
+          {
+            "id": "summarize-chapter",
+            "title": "Latest remaining record",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "summarize-chapter",
+                "label": "Current default",
+                "content": "Latest remaining body",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T13:20:18.970Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {},
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:18.970Z",
+            "usageCount": 0,
+            "body": "Latest remaining body"
+          }
+        ],
+        "title": "Latest remaining record"
+      }
+    },
+    {
+      "name": "own confirmed Delete clean completes intentionally",
+      "passed": true,
+      "observed": {
+        "ids": [
+          "summarize-chapter"
+        ],
+        "title": "Summarize Chapter"
+      }
+    },
+    {
+      "name": "own confirmed Delete dirty completes intentionally",
+      "passed": true,
+      "observed": {
+        "ids": [
+          "summarize-chapter"
+        ],
+        "title": "Summarize Chapter"
+      }
+    },
+    {
+      "name": "orphan sidebar explicit discard proceeds without resurrection",
+      "passed": true,
+      "observed": {
+        "remainingIds": [
+          "summarize-chapter"
+        ],
+        "current": "Summarize Chapter"
+      }
+    },
+    {
+      "name": "orphan new explicit discard proceeds without resurrection",
+      "passed": true,
+      "observed": {
+        "remainingIds": [
+          "new-prompt",
+          "summarize-chapter"
+        ],
+        "current": "New Prompt"
+      }
+    },
+    {
+      "name": "only record dirty deletion retains six values without serialized record",
+      "passed": true,
+      "observed": {
+        "lastBefore": {
+          "title": "Last title",
+          "body": "Last {{subject}}",
+          "default": "Last default",
+          "variant": "Last variant",
+          "note": "Last note",
+          "minor": true
+        },
+        "retainedLast": {
+          "title": "Last title",
+          "body": "Last {{subject}}",
+          "default": "Last default",
+          "variant": "Last variant",
+          "note": "Last note",
+          "minor": true
+        },
+        "rows": []
+      }
+    },
+    {
+      "name": "only record explicit discard reaches real empty state",
+      "passed": true,
+      "observed": {
+        "editorCount": 0,
+        "rows": []
+      }
+    },
+    {
+      "name": "actual newly created draft remains after peer deletion",
+      "passed": true,
+      "observed": {
+        "createdId": "new-prompt",
+        "recentBefore": {
+          "title": "Recent title",
+          "body": "Recent {{subject}}",
+          "default": "Recent default",
+          "variant": "Recent variant",
+          "note": "Recent note",
+          "minor": true
+        },
+        "recentAfter": {
+          "title": "Recent title",
+          "body": "Recent {{subject}}",
+          "default": "Recent default",
+          "variant": "Recent variant",
+          "note": "Recent note",
+          "minor": true
+        },
+        "remaining": [
+          {
+            "id": "summarize-chapter",
+            "title": "Summarize Chapter",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "chapter_text": {
+                "name": "chapter_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:17.122Z",
+            "usageCount": 0,
+            "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reverting all orphan inputs cannot silently abandon explicit recovery",
+      "passed": false,
+      "observed": {
+        "revertedStatus": "Local-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave",
+        "title": "Draft baseline",
+        "saveDisabled": true,
+        "recoveryActions": 1,
+        "remaining": [
+          {
+            "id": "summarize-chapter",
+            "title": "Summarize Chapter",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-01T13:20:17.122Z",
+                "updatedAt": "2026-12-01T13:20:17.122Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "chapter_text": {
+                "name": "chapter_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-01T13:20:17.122Z",
+            "updatedAt": "2026-12-01T13:20:17.122Z",
+            "usageCount": 0,
+            "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+          }
+        ]
+      }
+    },
+    {
+      "name": "orphan notice and focused input usable 1280",
+      "passed": true,
+      "observed": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "focus": true,
+        "focusBox": {
+          "x": 356.1875,
+          "y": 280,
+          "width": 338.1875,
+          "height": 40
+        },
+        "alertBox": {
+          "x": 339.1875,
+          "y": 0,
+          "width": 601.59375,
+          "height": 142
+        },
+        "actionBox": {
+          "x": 356.1875,
+          "y": 89,
+          "width": 209.453125,
+          "height": 36
+        },
+        "body": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all data\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove"
+      }
+    },
+    {
+      "name": "orphan notice and focused input usable 375",
+      "passed": true,
+      "observed": {
+        "viewport": {
+          "width": 375,
+          "height": 667
+        },
+        "focus": true,
+        "focusBox": {
+          "x": 37,
+          "y": 170,
+          "width": 301,
+          "height": 40
+        },
+        "alertBox": {
+          "x": 20,
+          "y": 0,
+          "width": 335,
+          "height": 162
+        },
+        "actionBox": {
+          "x": 37,
+          "y": 109,
+          "width": 209.453125,
+          "height": 36
+        },
+        "body": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n1\nSummarize Chapter\n/summarize-chapter\nWorkspace & backups\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\n\nThis prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.\n\nDiscard draft and continue\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n1 detected\n{{subject}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove"
+      }
+    }
+  ]
+}
