@@ -23,3 +23,9 @@ Moving normalization to the effective saved snapshot is smaller than merging def
 ## Experiment and rollback
 
 Apply version creation or modification before the existing normalization call, then run command collision checks and the atomic database write through their existing path. Keep the change in the browser repository. Validate against an isolated historical build and an isolated candidate build with fresh Chromium profiles and synthetic prompt data. Revert the implementation commit if criteria fail.
+
+## Pre-acceptance challenge
+
+The first implementation moved all normalization after editing versions. Independent source review identified a compatibility risk: minor saves with an invalid default-version reference previously selected the first available version before applying content. Preserve that normalization behavior. Revise only the metadata source used after content takes effect, using the submitted definitions rather than the already-pruned intermediate definitions. This keeps fallback selection and collision behavior on the established path.
+
+The first fixed probe also exposed a transport issue in the test harness for the `__proto__` property. Pass runtime fixture messages across Playwright as JSON text and parse them inside the browser before calling the extension API. Regenerate the baseline and candidate with unchanged expectations so serialization cannot hide metadata from the repository.
