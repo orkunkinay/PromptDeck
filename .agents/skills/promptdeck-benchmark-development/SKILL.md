@@ -18,3 +18,5 @@ Review lesson — A search case that specifies both result count and first resul
 When an experiment guards a side effect, add a positive control that reaches the same observer. On a palette miss, verify that Enter leaves the draft intact and the host submit count stays zero. Then dismiss the palette, press Enter and verify that the counter increments.
 
 For transactional changes, force another operation between preview and write. Observe persisted state after rejection, confirmation and transport loss. Test failures before and after the commit separately because a lost response can follow a successful write.
+
+For latency gates, preserve the result count and test fresh and warmed workloads. Record the actual input value delivered by the browser when it differs from a DOM assignment or a simulated environment.

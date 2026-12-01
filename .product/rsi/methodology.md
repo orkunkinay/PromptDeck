@@ -61,3 +61,11 @@ The native modal kept manager controls inert. At Tab boundaries Chromium moved f
 ## 010. Read accessible names independently of visible values
 
 The Chromium tree displayed the textarea value after its textbox role even when no accessible name existed. The independent check queried names directly and exercised blank fields, repeated labels and duplicate variant names. Check actual role/name identity, keyboard reachability and a saved edit together. [Editor control names experiment](../experiments/010-editor-control-names.md)
+
+## 011. Separate input semantics, retrieval and fresh rendering
+
+The real interaction converted the newline to a space, while assigning input.value directly removed it. Capturing the actual search value preserved the original case and avoided a special-case implementation. The candidate then passed correctness and the warmed cost run. Independent fresh trials exposed a 699 ms common-query render that exceeded the 500 ms cap. Revert code when a representative registered boundary fails, and preserve its positive observations and failed timings. [Remembered content experiment](../experiments/011-remembered-content.md)
+
+## 012. Measure the same output at two layers
+
+The identical-version shortcut had matching output for all 150 independent pairs. Timing the pure diff established the compute mechanism, and timing the actual manager with the same row counts established the browser benefit. The residual DOM work kept browser savings below the compute speedup. Measure each layer separately and preserve the near-match control. [Identical comparison experiment](../experiments/012-identical-version-cost.md)
