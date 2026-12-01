@@ -1,0 +1,57 @@
+{
+  "protocol": "independent-first-save-boundaries-v1",
+  "evidenceType": "Synthetic isolated Chromium; actual IndexedDB writes with separately labeled transport/storage fault boundaries",
+  "frozenBeforeCandidate": true,
+  "dataPolicy": "Disposable profiles, synthetic records and no system clipboard. Observe stored identity, full versions, usage and state invalidations; do not infer a commit solely from status text.",
+  "cases": [
+    {
+      "id": "expect-absent-existing-id",
+      "setup": "Persist a synthetic owner. Submit the same ID with a different free command, body and metadata through PROMPTS_SAVE expectedPrompt:null.",
+      "expected": ["A supported guard rejection, not invalid-message rejection", "All persisted records, versions, timestamps and usage remain structurally identical", "Zero new chrome.storage.onChanged invalidations after prior setup has settled"]
+    },
+    {
+      "id": "expect-absent-case-command-conflict",
+      "setup": "Submit a fresh independent ID whose command differs from the owner's primary only in case or optional leading slash.",
+      "expected": ["Case-normalized token collision rejects", "No record, version or owner data changes", "Zero new invalidations"]
+    },
+    {
+      "id": "expect-absent-case-alias-conflict",
+      "setup": "Submit a fresh ID with a free primary and an alias matching a local primary or alias with mixed case and optional leading slash.",
+      "expected": ["Token collision rejects within the create transaction", "The existing owner and all unrelated records remain exact", "Zero new invalidations"]
+    },
+    {
+      "id": "known-native-commit-invalidation-rejected",
+      "setup": "Create a staged draft through New and Save. Inject a one-shot rejection only at the service worker's chrome.storage.local.set state-signal boundary; forward the actual IndexedDB write unchanged.",
+      "classification": "Injected invalidation failure after a real durable database commit, not evidence of a spontaneous native storage failure",
+      "expected": ["Exactly one expect-absent request and one stored v1 containing the submitted body", "The response/UI distinguish known saved content with a refresh problem from unknown or uncommitted creation", "No automatic create replay", "A later explicit ordinary edit extends the same saved ID with v2 rather than retrying null or creating another row"]
+    },
+    {
+      "id": "unknown-reply-same-id-explicit-choice",
+      "setup": "Forward the first Save to a real commit, then expose a transient runtime lastError instead of its reply. Retain later local edits. Change the same saved ID externally before the user's saved-state check.",
+      "classification": "Injected lost reply; the database is inspected independently, while the renderer must treat its result as unknown",
+      "expected": ["Exactly one creation request; no automatic replay", "Local later fields are not silently adopted as saved or replaced", "Checking saved state performs no write and finds the exact original ID", "A differing saved row is not treated as the submitted acknowledgement or silent overwrite permission", "Only an explicit named choice to load the saved row may discard local fields; it loads the latest exact record without any save or version creation"]
+    },
+    {
+      "id": "unknown-reply-wrong-id-same-command",
+      "setup": "After a committed-but-unconfirmed create, remove that ID and persist a different synthetic ID owning the same command. Invoke the renderer's explicit reconciliation action.",
+      "expected": ["No command/title fallback misadopts the other record as this draft's saved identity", "The local staged draft remains available unless explicitly discarded", "No automatic save or authoring overwrite", "Any explicit retry still enforces absent identity and current token ownership, preserving the different owner"]
+    },
+    {
+      "id": "late-ack-after-new-stage",
+      "setup": "Hold the callback after the first staged Save has really committed. Intentionally leave via New and accept the local discard decision, create and edit another tab-local stage, then release the old acknowledgement.",
+      "expected": ["The newer stage stays selected with every edited field and its independent identity", "The old acknowledgement cannot clear, retarget or mark the newer stage saved", "Only the first record is persisted before the second stage's explicit Save", "The newer stage's explicit Save uses expect-absent for its own ID and creates its own single v1"]
+    },
+    {
+      "id": "post-submit-edits-after-real-commit-before-ack",
+      "setup": "Hold the first Save callback after its real commit and native invalidation, then alter the current stage's form fields before releasing the acknowledgement.",
+      "expected": ["Persisted v1 equals only the submitted snapshot", "Later title/body/default/variant/note/minor choices remain the local draft rather than being reset by invalidation or acknowledgement", "The editor remains visibly unsaved for those later changes", "The next explicit major Save uses the acknowledged saved baseline, creates exactly v2 and preserves the original v1 and current usage"]
+    }
+  ],
+  "observerControls": [
+    "Fault wrappers support the production callback call shape and are positively checked before being used as an oracle",
+    "A real successful first create demonstrates supported null semantics; a validator refusing all null requests cannot pass the negative guard checks",
+    "Reset counters once after setup settles and before the action; preserve raw observations rather than resetting after a tested action",
+    "Keep native successful writes, injected postcommit failures and renderer-unknown replies classified separately",
+    "Read-only preparation only until an audited candidate and browser slot are provided"
+  ]
+}

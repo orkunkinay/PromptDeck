@@ -1,0 +1,1176 @@
+{
+  "sourceRevision": "606b68d74ec535b1ae6c16fc2f86ea55bbb2dcc1",
+  "sourceHashes": {
+    "src/shared/storage/promptRepository.ts": "fead275b48f1aa357c614109f228684b6f95f9f3a2ed8d97d76d4fcab317075c",
+    "src/shared/runtime/sendMessage.ts": "24f765edbba8d4a67cb429cbd625a31740f6509ddc6b97ce45038983fc8d3b42",
+    "src/background/index.ts": "beaadd67122f6512f0ac199e3c8acb0573ebe8d56c199dfc99d8997d5fa33685",
+    "src/options/main.tsx": "bb344bfa71b7d8d592fb8f77a57df3de8f8825b5275464a42a6032ddbfbaa781",
+    "src/options/PromptEditor.tsx": "d016b31b023d1cd9357f40551f0e9d4b7a53e2d9452497e5d04967a46815d0ac"
+  },
+  "driverSha256": "b93cb71c3ea45713f0f92ff9fb807cd54f9ffc4fde026922d4b8414890c82a85",
+  "browserVersion": "149.0.7827.55",
+  "evidenceType": "Synthetic actual extension runtime and IndexedDB, with explicit injected postcommit notification boundary",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "real null create positive control",
+      "passed": true,
+      "observed": {
+        "positiveReply": {
+          "ok": true,
+          "data": {
+            "prompt": {
+              "id": "independent-positive",
+              "title": "Independent independent-positi",
+              "command": "/positive",
+              "aliases": [],
+              "tags": [
+                "reading",
+                "summary"
+              ],
+              "description": "Summarize a book chapter into notes and reusable takeaways.",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "independent-positive",
+                  "label": "Original",
+                  "content": "Submitted Ω\n",
+                  "changelog": "First authored body",
+                  "createdAt": "2026-01-02T00:00:00Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-01-02T00:00:00Z",
+              "updatedAt": "2026-12-01T14:06:17.288Z",
+              "usageCount": 7,
+              "body": "Submitted Ω\n",
+              "useCount": 7,
+              "lastUsedAt": "2026-01-02T00:00:00Z",
+              "hostUseStats": {
+                "synthetic.invalid": {
+                  "useCount": 7,
+                  "lastUsedAt": "2026-01-02T00:00:00Z"
+                }
+              }
+            },
+            "refreshNeeded": false
+          }
+        },
+        "positiveSaved": {
+          "id": "independent-positive",
+          "title": "Independent independent-positi",
+          "command": "/positive",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-positive",
+              "label": "Original",
+              "content": "Submitted Ω\n",
+              "changelog": "First authored body",
+              "createdAt": "2026-01-02T00:00:00Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-02T00:00:00Z",
+          "updatedAt": "2026-12-01T14:06:17.288Z",
+          "usageCount": 7,
+          "body": "Submitted Ω\n",
+          "useCount": 7,
+          "lastUsedAt": "2026-01-02T00:00:00Z",
+          "hostUseStats": {
+            "synthetic.invalid": {
+              "useCount": 7,
+              "lastUsedAt": "2026-01-02T00:00:00Z"
+            }
+          }
+        },
+        "positiveSignals": [
+          {
+            "changedAt": "2026-12-01T14:06:17.288Z",
+            "nonce": "jwjwlmkufb",
+            "reason": "prompts"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expect absent rejects existing ID with free command",
+      "passed": true,
+      "observed": {
+        "before": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "reply": {
+          "ok": false,
+          "error": "Save failed: this prompt identity is already saved. Check the saved library before creating it again."
+        },
+        "after": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "signals": []
+      }
+    },
+    {
+      "name": "expect absent rejects mixed-case command without slash",
+      "passed": true,
+      "observed": {
+        "before": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "reply": {
+          "ok": false,
+          "error": "Command collision with \"Independent independent-owner\". Choose a different command or alias."
+        },
+        "after": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "signals": []
+      }
+    },
+    {
+      "name": "expect absent rejects mixed-case alias without slash",
+      "passed": true,
+      "observed": {
+        "before": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "reply": {
+          "ok": false,
+          "error": "Command collision with \"Independent independent-owner\". Choose a different command or alias."
+        },
+        "after": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "signals": []
+      }
+    },
+    {
+      "name": "native commit plus injected invalidation rejection remains known saved",
+      "classification": "Injected worker storage-signal failure after actual IndexedDB write; not a spontaneous native error",
+      "passed": true,
+      "observed": {
+        "knownReply": {
+          "ok": true,
+          "data": {
+            "prompt": {
+              "id": "independent-postcommit",
+              "title": "Independent independent-postco",
+              "command": "/postcommit",
+              "aliases": [],
+              "tags": [
+                "reading",
+                "summary"
+              ],
+              "description": "Summarize a book chapter into notes and reusable takeaways.",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "independent-postcommit",
+                  "label": "Original",
+                  "content": "Submitted Ω\n",
+                  "changelog": "First authored body",
+                  "createdAt": "2026-01-02T00:00:00Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-01-02T00:00:00Z",
+              "updatedAt": "2026-12-01T14:06:18.733Z",
+              "usageCount": 7,
+              "body": "Submitted Ω\n",
+              "useCount": 7,
+              "lastUsedAt": "2026-01-02T00:00:00Z",
+              "hostUseStats": {
+                "synthetic.invalid": {
+                  "useCount": 7,
+                  "lastUsedAt": "2026-01-02T00:00:00Z"
+                }
+              }
+            },
+            "refreshNeeded": true
+          }
+        },
+        "persisted": {
+          "id": "independent-postcommit",
+          "title": "Independent independent-postco",
+          "command": "/postcommit",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-postcommit",
+              "label": "Original",
+              "content": "Submitted Ω\n",
+              "changelog": "First authored body",
+              "createdAt": "2026-01-02T00:00:00Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-02T00:00:00Z",
+          "updatedAt": "2026-12-01T14:06:18.733Z",
+          "usageCount": 7,
+          "body": "Submitted Ω\n",
+          "useCount": 7,
+          "lastUsedAt": "2026-01-02T00:00:00Z",
+          "hostUseStats": {
+            "synthetic.invalid": {
+              "useCount": 7,
+              "lastUsedAt": "2026-01-02T00:00:00Z"
+            }
+          }
+        },
+        "rejections": 1,
+        "signalsKnown": [],
+        "beforeKnown": [
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ],
+        "afterKnown": [
+          {
+            "id": "independent-postcommit",
+            "title": "Independent independent-postco",
+            "command": "/postcommit",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-postcommit",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "First authored body",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-12-01T14:06:18.733Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-sentinel",
+            "title": "Independent independent-sentin",
+            "command": "/sentinel",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-sentinel",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          },
+          {
+            "id": "independent-owner",
+            "title": "Independent independent-owner",
+            "command": "/owned",
+            "aliases": [
+              "/OwnerAlias"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-owner",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-01-02T00:00:00Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "known committed identity extends via ordinary expected baseline",
+      "passed": true,
+      "observed": {
+        "secondReply": {
+          "ok": true,
+          "data": {
+            "id": "independent-postcommit",
+            "title": "Explicit second save",
+            "command": "/postcommit",
+            "aliases": [],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-postcommit",
+                "label": "Original",
+                "content": "Submitted Ω\n",
+                "changelog": "First authored body",
+                "createdAt": "2026-01-02T00:00:00Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "independent-postcommit",
+                "label": "Current default",
+                "content": "Second body",
+                "changelog": "Saved edit",
+                "createdAt": "2026-12-01T14:06:18.890Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-02T00:00:00Z",
+            "updatedAt": "2026-12-01T14:06:18.890Z",
+            "usageCount": 7,
+            "body": "Submitted Ω\n",
+            "useCount": 7,
+            "lastUsedAt": "2026-01-02T00:00:00Z",
+            "hostUseStats": {
+              "synthetic.invalid": {
+                "useCount": 7,
+                "lastUsedAt": "2026-01-02T00:00:00Z"
+              }
+            }
+          }
+        },
+        "final": {
+          "id": "independent-postcommit",
+          "title": "Explicit second save",
+          "command": "/postcommit",
+          "aliases": [],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-postcommit",
+              "label": "Original",
+              "content": "Submitted Ω\n",
+              "changelog": "First authored body",
+              "createdAt": "2026-01-02T00:00:00Z",
+              "createdBy": "local user",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "independent-postcommit",
+              "label": "Current default",
+              "content": "Second body",
+              "changelog": "Saved edit",
+              "createdAt": "2026-12-01T14:06:18.890Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-02T00:00:00Z",
+          "updatedAt": "2026-12-01T14:06:18.890Z",
+          "usageCount": 7,
+          "body": "Submitted Ω\n",
+          "useCount": 7,
+          "lastUsedAt": "2026-01-02T00:00:00Z",
+          "hostUseStats": {
+            "synthetic.invalid": {
+              "useCount": 7,
+              "lastUsedAt": "2026-01-02T00:00:00Z"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "productionArtifact": {
+    "sha256": "cf3bc7f2e3695fa2fca512d6c1dab07d7094a0dd50f0b0dcdd0d34974076084f",
+    "entries": [
+      {
+        "file": "assets/fuzzySearch-CcG2y_2a.js",
+        "bytes": 2454,
+        "mode": 420,
+        "sha256": "fe91bf63e73ade8b4ebb4c9a607559d71a0ea9edb42451b72aa1a8c3c1b6023d"
+      },
+      {
+        "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "bytes": 25960,
+        "mode": 420,
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+      },
+      {
+        "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "bytes": 18748,
+        "mode": 420,
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+      },
+      {
+        "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "bytes": 11232,
+        "mode": 420,
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+      },
+      {
+        "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "bytes": 18996,
+        "mode": 420,
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+      },
+      {
+        "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "bytes": 85068,
+        "mode": 420,
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+      },
+      {
+        "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "bytes": 48256,
+        "mode": 420,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "bytes": 10252,
+        "mode": 420,
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+      },
+      {
+        "file": "assets/options-BNXd-eH6.js",
+        "bytes": 68034,
+        "mode": 420,
+        "sha256": "88c4ef0a4fe67d9927fb65a5e7227ea76459b1dbb7adaa272a2f583aa177b3e2"
+      },
+      {
+        "file": "assets/popup-BK6weZtM.js",
+        "bytes": 1757,
+        "mode": 420,
+        "sha256": "adc05c2a8ef72523800dbc068b45696647cc375d6f1966189d7f2f78ece17f37"
+      },
+      {
+        "file": "assets/promptRepository-g08NTRoE.js",
+        "bytes": 107032,
+        "mode": 420,
+        "sha256": "22c6dde93f40e0c33522487a042be8479f997e5433660fa3c21a7ab474b1b88e"
+      },
+      {
+        "file": "assets/settingsService-AsBFZRKD.js",
+        "bytes": 708,
+        "mode": 420,
+        "sha256": "6b80d0f44a08c248bc4787e7ad818be409cecca6b02d01ecff46d19a004f93ca"
+      },
+      {
+        "file": "assets/styles-CtWOXnmN.js",
+        "bytes": 143655,
+        "mode": 420,
+        "sha256": "3de5034057bfae28382aa602a6631a8313101c83b38024cf7da0a6dfab387261"
+      },
+      {
+        "file": "assets/styles-D1EZvCcj.css",
+        "bytes": 33618,
+        "mode": 420,
+        "sha256": "cb4c5caf6afb01e474a6658dc68083c23166ed0e48bd4fabbaecc7a47db70dca"
+      },
+      {
+        "file": "assets/versionService-DTCKTey8.js",
+        "bytes": 3363,
+        "mode": 420,
+        "sha256": "b099c0ca41419a6ae242713d937a3a82bf72a39eb06dd5379587f57b4ce46a2d"
+      },
+      {
+        "file": "background/index.js",
+        "bytes": 5733,
+        "mode": 420,
+        "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+      },
+      {
+        "file": "content/index.js",
+        "bytes": 32575,
+        "mode": 420,
+        "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+      },
+      {
+        "file": "icons/icon-128.png",
+        "bytes": 16728,
+        "mode": 420,
+        "sha256": "4253cc1387af67d4d94929615638ce8fa6534701ccb7a7e4c63b6fe866d24966"
+      },
+      {
+        "file": "icons/icon-16.png",
+        "bytes": 820,
+        "mode": 420,
+        "sha256": "5495ee6f7b18fbcbc7f018cf02791c2bad3cf22cbc1a36cbfb4b035efa7fdea6"
+      },
+      {
+        "file": "icons/icon-32.png",
+        "bytes": 1981,
+        "mode": 420,
+        "sha256": "aae052244837fd358bf99e6d297e5854129022a046c9679617092e6825a6bb70"
+      },
+      {
+        "file": "icons/icon-48.png",
+        "bytes": 3503,
+        "mode": 420,
+        "sha256": "3a95287a7df942d69012df0b1abc6f914d8f40050c6ec0cdb5cd0d43142d31c0"
+      },
+      {
+        "file": "logo.png",
+        "bytes": 1152064,
+        "mode": 420,
+        "sha256": "407d206bef29b92936a54d16c6c74cee63d74a2fb40851697c9c3022127939e4"
+      },
+      {
+        "file": "manifest.json",
+        "bytes": 1239,
+        "mode": 420,
+        "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+      },
+      {
+        "file": "src/options/index.html",
+        "bytes": 823,
+        "mode": 420,
+        "sha256": "ba22e9d138590cedcf72369fa39e5c5e6c73d9449a2e9104c603cba409ec67ff"
+      },
+      {
+        "file": "src/popup/index.html",
+        "bytes": 645,
+        "mode": 420,
+        "sha256": "c14df18fab6b7f0c472bfa545254f36b01b9d71ed2bec560d7f81a9205852586"
+      }
+    ]
+  },
+  "portableDriverSha256": "b93cb71c3ea45713f0f92ff9fb807cd54f9ffc4fde026922d4b8414890c82a85",
+  "provenanceNote": "Original observations and original driverSha256 preserved. Production artifact hashes added from the exact audited archive. The portable UI driver changes only its protocol-file lookup from a temporary absolute path to the adjacent frozen file."
+}
