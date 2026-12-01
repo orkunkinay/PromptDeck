@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "searchCases": [
+    {
+      "id": "exact-command",
+      "query": "/review",
+      "expectedFirst": "review"
+    },
+    {
+      "id": "alias",
+      "query": "inspect",
+      "expectedFirst": "review"
+    },
+    {
+      "id": "title-prefix",
+      "query": "Review code",
+      "expectedFirst": "review"
+    },
+    {
+      "id": "tag",
+      "query": "literature",
+      "expectedFirst": "paper"
+    },
+    {
+      "id": "description",
+      "query": "meeting",
+      "expectedFirst": "notes"
+    },
+    {
+      "id": "subsequence",
+      "query": "rvw",
+      "expectedFirst": "review"
+    },
+    {
+      "id": "body-memory",
+      "query": "counterarguments",
+      "expectedFirst": "paper"
+    },
+    {
+      "id": "zero-match",
+      "query": "zzzxxyyqq",
+      "expectedCount": 0
+    },
+    {
+      "id": "ambiguous-review",
+      "query": "review",
+      "expectedFirst": "review"
+    },
+    {
+      "id": "slash-normalizes-empty",
+      "query": "/",
+      "expectedFirst": "popular",
+      "expectedCount": 100
+    }
+  ],
+  "sizes": [
+    100,
+    1000,
+    5000
+  ],
+  "performanceRepeats": 30,
+  "interfaceTasks": [
+    "textarea-insertion",
+    "rich-editor-insertion",
+    "manager-zero-match",
+    "manager-size-search",
+    "cli-create-print",
+    "cli-export-import",
+    "cli-missing-token",
+    "cli-boosted-zero-match"
+  ]
+}
