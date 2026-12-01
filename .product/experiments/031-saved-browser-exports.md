@@ -52,6 +52,8 @@ the viewport while the draft and export-button focus stay in place.
 Independent checks improved **1/8 to 5/8 to 8/8** across baseline, first
 candidate and final. Additional desktop and 390-pixel feedback checks passed
 **2/2**, including persistence, keyboard dismissal and a successful retry.
+[Independent review](../evaluations/saved-export-v1/independent-comparison.md) ·
+[390-pixel feedback screenshot](../evaluations/saved-export-v1/independent-feedback-390.png)
 
 The final build passed 225 unit tests, 12 Chromium smoke tests, both
 typechecks, production browser build, package policy, and CLI and VS Code
