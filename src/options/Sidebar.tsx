@@ -33,7 +33,7 @@ export function Sidebar({
   onCreate(): void;
   onSettings(patch: Partial<PromptDeckSettings>): void;
   onExportBackup(): void;
-  onExportMarkdown(): void;
+  onExportMarkdown?(): void;
   onImport(file: File): void;
   onDeleteAll(): void;
 }) {
@@ -156,9 +156,11 @@ export function Sidebar({
                 if (file) onImport(file);
               }}
             />
-            <Button onClick={onExportMarkdown} disabled={!selected} className="w-full">
-              <Download size={14} /> Export selected Markdown
-            </Button>
+            {onExportMarkdown ? (
+              <Button onClick={onExportMarkdown} disabled={!selected} className="w-full">
+                <Download size={14} /> Export selected Markdown
+              </Button>
+            ) : null}
           </div>
           <p className="mt-3 text-xs leading-5 text-[var(--pd-text-muted)]">Backup files contain saved prompt text and settings. Store them somewhere safe.</p>
           <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/80 p-3 text-xs leading-5 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100">

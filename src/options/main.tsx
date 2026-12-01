@@ -39,6 +39,8 @@ export function App() {
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
   const [selectedId, setSelectedId] = useState<string>("");
+  const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean }>();
+  const editorSelectionRef = useRef(editorSelection);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
@@ -49,21 +51,52 @@ export function App() {
   const creatingPromptRef = useRef(false);
   const applyingImportRef = useRef(false);
 
-  const selected = prompts.find((prompt) => prompt.id === selectedId) || prompts[0];
+  const selected = prompts.find((prompt) => prompt.id === selectedId) ||
+    ((editorSelection?.dirty || editorSelection?.detached) && editorSelection.prompt.id === selectedId ? editorSelection.prompt : prompts[0]);
+  const selectedMissing = Boolean(selected && !persistedPrompts.some((prompt) => prompt.id === selected.id));
   const results = useMemo(() => searchPrompts(prompts, query), [prompts, query]);
+
+  const updateEditorSelection = useCallback((prompt: Prompt, dirty: boolean) => {
+    const previous = editorSelectionRef.current;
+    if (previous?.prompt === prompt && previous.dirty === dirty) return;
+    const next = { prompt, dirty, detached: previous?.prompt.id === prompt.id && previous.detached };
+    editorSelectionRef.current = next;
+    setEditorSelection(next);
+  }, []);
+
+  const forgetEditorSelection = (id: string) => {
+    railDrafts.current.delete(id);
+    if (editorSelectionRef.current?.prompt.id !== id) return;
+    editorSelectionRef.current = undefined;
+    setEditorSelection(undefined);
+  };
 
   const load = useCallback(async () => {
     const [nextPrompts, nextSettings] = await Promise.all([
       sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
     ]);
+    const editing = editorSelectionRef.current;
+    if (editing) {
+      const missing = !nextPrompts.some((prompt) => prompt.id === editing.prompt.id);
+      const detached = missing && (editing.dirty || Boolean(editing.detached));
+      if (Boolean(editing.detached) !== detached) {
+        const next = { ...editing, detached };
+        editorSelectionRef.current = next;
+        setEditorSelection(next);
+      }
+    }
     setPersistedPrompts(nextPrompts);
     setPrompts(nextPrompts.map((item) => {
       const local = railDrafts.current.get(item.id);
       return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
     }));
     setSettings(nextSettings);
-    setSelectedId((current) => (current && nextPrompts.some((prompt) => prompt.id === current) ? current : nextPrompts[0]?.id || ""));
+    setSelectedId((current) => {
+      const editing = editorSelectionRef.current;
+      const retainDraft = (editing?.dirty || editing?.detached) && editing.prompt.id === current;
+      return current && (nextPrompts.some((prompt) => prompt.id === current) || retainDraft) ? current : nextPrompts[0]?.id || "";
+    });
     return nextPrompts;
   }, []);
 
@@ -111,6 +144,7 @@ export function App() {
 
   const createPrompt = async () => {
     if (creatingPromptRef.current) return;
+    if (!leaveMissingDraft()) return;
 
     creatingPromptRef.current = true;
     setCreatingPrompt(true);
@@ -136,7 +170,37 @@ export function App() {
   const deletePrompt = async (id: string) => {
     if (!confirm("Delete this prompt and all versions locally?")) return;
     await sendRuntimeMessage<void>({ type: "PROMPTS_DELETE", id });
-    await load();
+    const latest = await load();
+    forgetEditorSelection(id);
+    setSelectedId((current) => current === id ? latest[0]?.id || "" : current);
+  };
+
+  const leaveMissingDraft = () => {
+    if (!selectedMissing || !selected) return true;
+    if (!confirm("Discard this deleted prompt's draft and continue? Copy any text you want to reuse first.")) return false;
+    forgetEditorSelection(selected.id);
+    setStatus("");
+    return true;
+  };
+
+  const selectPrompt = (id: string) => {
+    if (!leaveMissingDraft()) return;
+    setSelectedId(id);
+  };
+
+  const discardDeletedDraft = async () => {
+    if (!selectedMissing || !selected) return;
+    const id = selected.id;
+    try {
+      const latest = await load();
+      if (editorSelectionRef.current?.prompt.id !== id) return;
+      forgetEditorSelection(id);
+      setSelectedId((current) => current === id ? latest[0]?.id || "" : current);
+      setStatus("");
+      return latest[0];
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "The saved library could not be loaded. Your draft is still in this tab.");
+    }
   };
 
   const exportBackup = () => {
@@ -264,30 +328,32 @@ export function App() {
         <Sidebar
           prompts={prompts}
           results={results}
-          selected={selected}
+          selected={selectedMissing ? undefined : selected}
           query={query}
           settings={settings}
           status={status}
           onQuery={setQuery}
-          onSelect={setSelectedId}
+          onSelect={selectPrompt}
           onCreate={createPrompt}
           creatingPrompt={creatingPrompt}
           onSettings={(patch) => void updateSettings(patch)}
           onExportBackup={exportBackup}
-          onExportMarkdown={() => selected && download(selected.id + ".md", promptToMarkdown(selected))}
+          onExportMarkdown={selectedMissing ? undefined : () => selected && download(selected.id + ".md", promptToMarkdown(selected))}
           onImport={(file) => void previewBackupImport(file)}
           onDeleteAll={async () => {
             if (confirm("Delete all PromptDeck data from this browser?")) {
               await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [] });
               await load();
+              if (selected) forgetEditorSelection(selected.id);
+              setSelectedId("");
             }
           }}
         />
       }
-      rail={selected ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
+      rail={selected && !selectedMissing ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} status={status} railProposal={railProposal} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {pendingImport ? (
         <ImportPreviewModal
           fileName={pendingImport.fileName}

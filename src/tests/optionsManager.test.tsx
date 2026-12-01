@@ -236,6 +236,82 @@ describe("options manager", () => {
     expect(container.textContent).toContain("Summary Prompt");
   });
 
+  it("retains a deleted dirty editor separately until a fresh-read discard", async () => {
+    vi.useFakeTimers();
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    item.versions[0].content = "Original {{subject}}";
+    item.variables = { subject: { name: "subject", required: true } };
+    item.variants = [{
+      id: "brief", promptId: item.id, name: "Brief", suffix: "brief", content: "Brief body",
+      createdAt: item.createdAt, updatedAt: item.updatedAt
+    }];
+    let prompts = [item, prompt("summary", "Summary Prompt", "/summary")];
+    const chromeMock = installChromeMock(() => prompts);
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<App />);
+      await flushPromises();
+    });
+    const changeInput = async (selector: string, value: string) => {
+      await act(async () => {
+        const input = container.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")!.set!.call(input, value);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    };
+    await changeInput("[aria-label='Prompt title']", "Unsaved title");
+    await changeInput("[aria-label='Prompt content']", "Unsaved {{subject}}");
+    await changeInput("[aria-label='Default value for subject']", "Unsaved default");
+    await changeInput("[aria-label='Variant name']", "Unsaved variant");
+    await changeInput("[aria-label='Changelog']", "Unsaved note");
+    await act(async () => { container.querySelector<HTMLInputElement>("input[type='checkbox']")!.click(); });
+    const invalidate = async () => {
+      chromeMock.emitStorageChange({ [PROMPTDECK_STATE_KEY]: { newValue: { reason: "prompts" } } });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(100);
+        await flushPromises();
+      });
+    };
+    prompts = prompts.filter((candidate) => candidate.id !== item.id);
+    await invalidate();
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Unsaved title");
+    expect(container.querySelector<HTMLTextAreaElement>("[aria-label='Prompt content']")!.value).toBe("Unsaved {{subject}}");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Default value for subject']")!.value).toBe("Unsaved default");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Variant name']")!.value).toBe("Unsaved variant");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Changelog']")!.value).toBe("Unsaved note");
+    expect(container.querySelector<HTMLInputElement>("input[type='checkbox']")!.checked).toBe(true);
+    expect(container.textContent).toContain("Your draft is still in this tab");
+    expect(container.querySelector("[aria-label='Version diff']")).toBeNull();
+    const button = (text: string) => Array.from(container.querySelectorAll("button")).find((candidate) => candidate.textContent?.trim() === text)!;
+    expect(button("Save").disabled).toBe(true);
+    expect(button("Export selected Markdown")).toBeUndefined();
+    await act(async () => {
+      button("Summary Prompt/summary").click();
+      container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+      await flushPromises();
+    });
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Unsaved title");
+    await changeInput("[aria-label='Prompt title']", item.title);
+    await changeInput("[aria-label='Prompt content']", item.versions[0].content);
+    await changeInput("[aria-label='Default value for subject']", "");
+    await changeInput("[aria-label='Variant name']", "Brief");
+    await changeInput("[aria-label='Changelog']", "Saved edit");
+    await act(async () => { container.querySelector<HTMLInputElement>("input[type='checkbox']")!.click(); });
+    await invalidate();
+    expect(container.textContent).toContain("Your draft is still in this tab");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe(item.title);
+    prompts = [prompt("latest", "Latest Prompt", "/latest"), ...prompts];
+    await act(async () => {
+      button("Discard deleted draft and continue").click();
+      await flushPromises();
+    });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Latest Prompt");
+    expect(container.textContent).not.toContain("Your draft is still in this tab");
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_SAVE" || message.type === "PROMPTS_DELETE" || message.type === "PROMPTS_REPLACE_ALL")).toHaveLength(0);
+  });
+
   it("creates prompts from the latest runtime list and clears active search", async () => {
     let prompts = [prompt("paper", "Paper Prompt", "/paper")];
     const savedCommands: string[] = [];

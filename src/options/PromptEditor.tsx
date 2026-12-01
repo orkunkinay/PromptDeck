@@ -29,7 +29,10 @@ export function PromptEditor({
   prompt,
   status,
   persistedPrompt = prompt,
+  missing = false,
   railProposal,
+  onDraftStateChange,
+  onDiscardDeleted,
   onReadLatest,
   onSave,
   onDelete
@@ -37,7 +40,10 @@ export function PromptEditor({
   prompt: Prompt;
   status: string;
   persistedPrompt?: Prompt;
+  missing?: boolean;
   railProposal?: { prompt: Prompt; replaceContent: boolean };
+  onDraftStateChange?(baseline: Prompt, dirty: boolean): void;
+  onDiscardDeleted?(): Promise<Prompt | undefined>;
   onReadLatest?(id: string): Promise<Prompt | undefined>;
   onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<Prompt | void>;
   onDelete(id: string): Promise<void>;
@@ -67,6 +73,10 @@ export function PromptEditor({
     candidate.defaultVersionId !== baseline.defaultVersionId;
   const dirty = differs(draft, content, draftBaseline.current) || minorEdit || changelog !== "Saved edit";
 
+  useLayoutEffect(() => {
+    onDraftStateChange?.(draftBaseline.current, dirty);
+  });
+
   const adopt = (saved: Prompt) => {
     draftBaseline.current = saved;
     setDraft(saved);
@@ -82,7 +92,7 @@ export function PromptEditor({
       adopt(persistedPrompt);
       return;
     }
-    if (pending.current) return;
+    if (pending.current || missing) return;
     if (authoringSnapshot(persistedPrompt) === authoringSnapshot(draftBaseline.current)) return;
     const current = local.current;
     if (differs(current.draft, current.content, draftBaseline.current) || current.minorEdit || current.changelog !== "Saved edit") {
@@ -90,11 +100,11 @@ export function PromptEditor({
     } else {
       adopt(persistedPrompt);
     }
-  }, [prompt.id, persistedPrompt, saving]);
+  }, [prompt.id, persistedPrompt, saving, missing]);
 
   useLayoutEffect(() => {
     const notice = conflictNotice.current;
-    if (!conflict || !notice) return;
+    if ((!conflict && !missing) || !notice) return;
     let scroller = notice.parentElement;
     while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
       scroller = scroller.parentElement;
@@ -111,7 +121,7 @@ export function PromptEditor({
       }
     }
     return () => { scroller.style.scrollPaddingTop = previousPadding; };
-  }, [conflict]);
+  }, [conflict, missing]);
 
   useEffect(() => {
     if (!railProposal || railProposal.prompt.id !== local.current.draft.id) return;
@@ -126,7 +136,7 @@ export function PromptEditor({
   const aliasesInvalid = invalidAlias !== undefined;
 
   const save = async () => {
-    if (pending.current || conflict) return;
+    if (pending.current || conflict || missing) return;
     const submitted = local.current;
     const expected = draftBaseline.current;
     pending.current = true;
@@ -164,6 +174,12 @@ export function PromptEditor({
   const discardAndReadLatest = async () => {
     const id = local.current.draft.id;
     const latest = onReadLatest ? await onReadLatest(id) : persistedPrompt;
+    if (latest && local.current.draft.id === id) adopt(latest);
+  };
+
+  const discardDeleted = async () => {
+    const id = local.current.draft.id;
+    const latest = await onDiscardDeleted?.();
     if (latest && local.current.draft.id === id) adopt(latest);
   };
 
@@ -212,13 +228,13 @@ export function PromptEditor({
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <SaveState status={status} dirty={dirty} />
-          <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)}>
+          <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
             <Trash2 size={15} /> Delete
           </Button>
           <Button
             variant="primary"
             onClick={save}
-            disabled={commandInvalid || aliasesInvalid || conflict || saving}
+            disabled={commandInvalid || aliasesInvalid || conflict || saving || missing}
             title={
               commandInvalid
                 ? "Enter a command name after the / before saving."
@@ -232,7 +248,12 @@ export function PromptEditor({
         </div>
       </header>
 
-      {conflict ? (
+      {missing ? (
+        <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" data-pd-editor-deleted="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+          <p>This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.</p>
+          <Button className="mt-3" onClick={discardDeleted}>Discard deleted draft and continue</Button>
+        </div>
+      ) : conflict ? (
         <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <p>This prompt was saved elsewhere. Your draft is kept here. Discard it and load the saved prompt before saving again.</p>
           <Button className="mt-3" onClick={discardAndReadLatest}>Discard draft and load saved</Button>
