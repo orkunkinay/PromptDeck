@@ -203,10 +203,32 @@ export function App() {
     }
   };
 
-  const exportBackup = () => {
-    download(backupFilename(), stringifyBackup(createBackup(prompts, settings)));
-    setStatus("Backup exported");
-    window.setTimeout(() => setStatus(""), 1800);
+  const exportBackup = async () => {
+    try {
+      const [savedPrompts, savedSettings] = await Promise.all([
+        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
+        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+      ]);
+      download(backupFilename(), stringifyBackup(createBackup(savedPrompts, savedSettings)));
+      setStatus("Backup exported");
+      window.setTimeout(() => setStatus((current) => current === "Backup exported" ? "" : current), 1800);
+    } catch {
+      setStatus("Backup export failed. Try again.");
+    }
+  };
+
+  const exportMarkdown = async (id: string) => {
+    try {
+      const savedPrompts = await sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
+      const saved = savedPrompts.find((prompt) => prompt.id === id);
+      if (!saved) {
+        setStatus("Markdown export failed. Select a saved prompt.");
+        return;
+      }
+      download(saved.id + ".md", promptToMarkdown(saved));
+    } catch {
+      setStatus("Markdown export failed. Try again.");
+    }
   };
 
   const previewBackupImport = async (file: File) => {
@@ -337,8 +359,8 @@ export function App() {
           onCreate={createPrompt}
           creatingPrompt={creatingPrompt}
           onSettings={(patch) => void updateSettings(patch)}
-          onExportBackup={exportBackup}
-          onExportMarkdown={selectedMissing ? undefined : () => selected && download(selected.id + ".md", promptToMarkdown(selected))}
+          onExportBackup={() => void exportBackup()}
+          onExportMarkdown={selectedMissing ? undefined : () => { if (selected) void exportMarkdown(selected.id); }}
           onImport={(file) => void previewBackupImport(file)}
           onDeleteAll={async () => {
             if (confirm("Delete all PromptDeck data from this browser?")) {
