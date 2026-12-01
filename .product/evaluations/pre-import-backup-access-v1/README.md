@@ -13,3 +13,9 @@ The removed-key control holds one actual action's storage get before dispatch, r
 Recovery uses only the ordinary import route: cancel first, then explicitly choose Replace and enter REPLACE. Current B remains intact until acknowledgement; recovery retains B as the next one-slot copy. The cross-tab/stale case confirms availability updates and the existing semantics where an attempted stale import may replace the snapshot before rejecting replacement. This suite does not redefine that policy or promise that a safety copy always precedes a successful import.
 
 All cases are correctness observations, not benchmarks of speed, discoverability, satisfaction, screen-reader behavior or real-user adoption. No clipboard, user profile, external data, direct restoration or new storage writes belong to the proposed product action. Product management owns design, acceptance and the ledger.
+
+## Feedback-location observer correction
+
+[First candidate observation](candidate-first-observation.json), exact `3d5526643852529ab5f46df80e0e8ae342bf0c8e`, reports **5/7**. Malformed/removed copies create no file and do not mutate data, but the driver looks only inside `.pd-sidebar` for feedback. The existing 031 export-feedback pattern and this candidate render the actual viewport alert in the manager's main pane. Missing sidebar text is not evidence that an alert was absent.
+
+The corrected observer reads the visible `role=alert` describing the pre-import copy, records its exact text/bounds/viewport and requires those bounds to remain within the viewport. It does not change import, storage, download or application behavior. Seven scenarios and their goals remain fixed, and the original preregistration/scenario bytes and 5/7 raw result remain unchanged. Both exact old `606b68d` and new `3d55266` builds must be replayed with this same corrected driver before concluding whether the errors are merely an observer mismatch or a product regression.

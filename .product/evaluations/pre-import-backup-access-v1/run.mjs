@@ -134,7 +134,16 @@ try {
     await page.reload(); await page.getByLabel('Prompt title', { exact: true }).waitFor(); await pause(250);
   }
   const equalBytes = (files, raw) => files.length === 1 && files[0].bytesBase64 === Buffer.from(raw).toString('base64');
-  const feedback = () => page.locator('.pd-sidebar').innerText();
+  const feedback = async () => {
+    const alerts = page.getByRole('alert').filter({ hasText: /pre-import/i });
+    for (const alert of await alerts.all()) {
+      if (!await alert.isVisible()) continue;
+      const bounds = await alert.boundingBox(), viewport = page.viewportSize();
+      return { text: await alert.innerText(), visible: true, bounds, viewport,
+        withinViewport: Boolean(bounds && viewport && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= viewport.width + 0.5 && bounds.y + bounds.height <= viewport.height + 0.5) };
+    }
+    return { text: '', visible: false, bounds: null, viewport: page.viewportSize(), withinViewport: false };
+  };
   for (const scenario of scenarios) {
     await reset(); const checks = {}, detail = { id: scenario.id, syntheticRace: scenario.kind === 'removed' };
     detail.startup = await metrics(page); checks.noStartupPayloadRead = detail.startup.payloadReads.length === 0;
@@ -178,8 +187,8 @@ try {
       detail.variants = [];
       for (const raw of variants) {
         await setSlot(raw); await pause(200); const before = await state(); const actionAvailable = await available(page);
-        const files = await downloadAction(); const text = await feedback();
-        detail.variants.push({ raw, actionAvailable, files, text, pass: actionAvailable && files.length === 0 && /invalid|corrupt|unsupported|cannot|could not|failed/i.test(text) && isDeepStrictEqual(await slot(page), raw) && isDeepStrictEqual(await state(), before) });
+        const files = await downloadAction(); const alert = await feedback(); const text = alert.text;
+        detail.variants.push({ raw, actionAvailable, files, text, alert, pass: actionAvailable && alert.visible && alert.withinViewport && files.length === 0 && /invalid|corrupt|unsupported|cannot|could not|failed/i.test(text) && isDeepStrictEqual(await slot(page), raw) && isDeepStrictEqual(await state(), before) });
       }
       checks.malformedNeverDownloadedOrMutated = detail.variants.every(item => item.pass);
     } else if (scenario.kind === 'removed') {
@@ -192,7 +201,7 @@ try {
         await removeSlot(); await page.evaluate(() => window.backupAccessProbe.release?.()); await pause(300);
         detail.files = await collect(start); detail.feedback = await feedback();
         checks.heldActivationObserved = detail.held === 1; checks.noMissingCopyDownload = detail.files.length === 0;
-        checks.actionableMissing = /missing|removed|no longer|not available|no.*backup|could not|failed|retry/i.test(detail.feedback);
+        checks.actionableMissing = detail.feedback.visible && detail.feedback.withinViewport && /missing|removed|no longer|not available|no.*backup|could not|failed|retry/i.test(detail.feedback.text);
       } else { checks.heldActivationObserved = false; checks.noMissingCopyDownload = false; checks.actionableMissing = false; }
       checks.missingReadNonmutating = await slot(page) === null && isDeepStrictEqual(before, await state());
     } else if (scenario.kind === 'cross-tab') {
