@@ -26,3 +26,5 @@ For capture and import, inspect exact persisted IDs and output. A successful rec
 For native editor probes, record the observed view identity, document, pane and edit result at the action boundary. An API that opens a split may preserve earlier focus, and a successful edit reply may leave a read-only document unchanged.
 
 For CLI output contracts, capture actual subprocess bytes and verify a receiving command's stored result. Compare pipes and a private PTY with post-processing disabled. Drain the PTY concurrently. Mocked stdout and shell substitutions can hide newline differences.
+
+Before using an instrumented performance trace for attribution, preregister a reference-sampling and stopping rule. Short fixed-order reference pairs can drift enough to block larger measurements. Preserve stopped runs and report warmed compute separately from browser costs.

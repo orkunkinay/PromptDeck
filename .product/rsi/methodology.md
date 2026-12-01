@@ -152,3 +152,22 @@ disabled and a concurrent reader. Compare legacy controls in both modes.
 For a newly recognized flag, test its position against mocked mutating
 commands so parser changes cannot enable an unintended action.
 [Print experiment](../experiments/028-cli-exact-output.md)
+
+## 029. Test the editor when its saved record disappears
+
+An atomic write rejection can coexist with total loss of the visible draft.
+Delete the edited record in a second manager tab and verify both the exact local
+fields and the authoritative library. Include a sole record, a new record and
+a clean automatic fallback. Exercise Cancel and explicit discard, including
+typing during the latest-read request. Restoring all fields to their former
+values must still leave a detached draft visibly unsaved.
+[Deleted draft experiment](../experiments/029-deleted-editor-draft.md)
+
+## 030. Establish a stable reference before attributing trace costs
+
+One fixed-order trace had 24.638 and 64.740 ms untraced neighbors in the same
+100-row fixture. The registered variance gate stopped the larger trace. Retain
+the raw result and treat attribution as unresolved. A future repeat should
+preregister a balanced reference-sampling method and its uncertainty rule.
+Warm Node search timings are separate from browser task and rendering costs.
+[Trace observation](../experiments/030-sidebar-cost-attribution.md)
