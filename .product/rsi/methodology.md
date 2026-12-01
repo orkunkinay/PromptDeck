@@ -89,3 +89,7 @@ The first rich-editor guard stopped the mutation and restored the range in its a
 ## 017. Check ownership after an apparently successful operation
 
 The CLI's import report and a successful subsequent execution hid the fact that two prompts owned the same token. Verify dry-run bytes, final prompt identities, resolved body and the on-screen import receipt. Challenge command and alias symmetry and include a matching primary command or compatible history control. Separate an existing ambiguous snapshot from a merge that introduces a new conflicting owner. [Backup ownership experiment](../experiments/017-backup-token-ownership.md)
+
+## 018. Check notification order and delayed completion
+
+The initial clipboard correction passed its isolated cases while the existing native fallback smoke failed. At document capture, PromptDeck read its own insertion notification before the host restored the original command. That transient snapshot dismissed the palette and invalidated the in-flight attempt. Preserve normal host notification and separately identify the adapter's own event. Independently test a true user edit while the clipboard remains pending. Verify visible feedback, command retention and usage only after the copy outcome resolves. [Clipboard experiment](../experiments/018-clipboard-outcomes.md)
