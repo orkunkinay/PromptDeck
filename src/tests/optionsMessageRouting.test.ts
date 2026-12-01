@@ -74,6 +74,21 @@ describe("options message routing", () => {
     expect(mocks.save).not.toHaveBeenCalled();
   });
 
+  it("routes expected absence separately and preserves the first-save acknowledgement", async () => {
+    const { handleMessage } = await import("../background");
+    const prompt = seedPrompts[0];
+    const acknowledgement = { prompt, refreshNeeded: true };
+    mocks.save.mockResolvedValue(acknowledgement);
+    await expect(handleMessage({ type: "PROMPTS_SAVE", prompt, content: "", expectedPrompt: null })).resolves.toEqual({
+      ok: true, data: acknowledgement
+    });
+    expect(mocks.save).toHaveBeenCalledWith(prompt, { content: "", expectedPrompt: null });
+
+    mocks.save.mockClear();
+    await expect(handleMessage({ type: "PROMPTS_SAVE", prompt, expectedPrompt: false })).resolves.toMatchObject({ ok: false });
+    expect(mocks.save).not.toHaveBeenCalled();
+  });
+
   it("passes a validated expected library to guarded replacements", async () => {
     const { handleMessage } = await import("../background");
     const prompt = seedPrompts[0];

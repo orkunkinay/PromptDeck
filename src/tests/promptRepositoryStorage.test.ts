@@ -99,4 +99,35 @@ describeWithIndexedDb("prompt repository storage hardening", () => {
     expect(saved).toMatchObject({ title: "Edited", usageCount: before!.usageCount, useCount: before!.useCount, lastUsedAt: before!.lastUsedAt, hostUseStats: before!.hostUseStats });
   });
 
+  it("creates exactly once under expected absence and keeps committed acknowledgements after notification failure", async () => {
+    const prompt = testPrompt("first-create", "/first-create");
+    const created = await promptRepository.save(prompt, { expectedPrompt: null, content: "" });
+    expect(created).toMatchObject({ refreshNeeded: false, prompt: { id: prompt.id, versions: [{ id: "v1", content: "" }] } });
+    const before = await promptRepository.get(prompt.id);
+    vi.mocked(chrome.storage.local.set).mockClear();
+    await expect(promptRepository.save({ ...prompt, title: "Overwrite" }, { expectedPrompt: null, content: "Changed" })).rejects.toThrow("identity is already saved");
+    expect(await promptRepository.get(prompt.id)).toEqual(before);
+    expect(chrome.storage.local.set).not.toHaveBeenCalled();
+
+    vi.mocked(chrome.storage.local.set).mockRejectedValueOnce(new Error("Notification failed"));
+    const second = await promptRepository.save(testPrompt("second-create", "/second-create"), { expectedPrompt: null, content: "Committed" });
+    expect(second).toMatchObject({ refreshNeeded: true, prompt: { id: "second-create", versions: [{ id: "v1", content: "Committed" }] } });
+    expect(await promptRepository.get("second-create")).toEqual(second.prompt);
+  });
+
+  it("checks command and alias ownership in the first-save transaction", async () => {
+    const first = testPrompt("one", "/competing", ["/shared-create"]);
+    const second = testPrompt("two", "/competing");
+    const results = await Promise.allSettled([
+      promptRepository.save(first, { expectedPrompt: null, content: "One" }),
+      promptRepository.save(second, { expectedPrompt: null, content: "Two" })
+    ]);
+    expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    expect(results.filter((result) => result.status === "rejected")).toHaveLength(1);
+    const winner = await db.prompts.toArray();
+    const occupied = winner[0].command;
+    await expect(promptRepository.save(testPrompt("three", "/other", [occupied.toUpperCase()]), { expectedPrompt: null })).rejects.toThrow("Command collision");
+    expect(await db.prompts.count()).toBe(1);
+  });
+
 });

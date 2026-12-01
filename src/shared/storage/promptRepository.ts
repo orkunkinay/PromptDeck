@@ -1,4 +1,5 @@
 import type { Prompt } from "../models/prompt";
+import type { FirstSaveResult } from "../models/messages";
 import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../backup/types";
 import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { seedPrompts } from "../seedPrompts";
@@ -11,6 +12,7 @@ export interface PromptRepository {
   list(): Promise<Prompt[]>;
   get(id: string): Promise<Prompt | undefined>;
   save(prompt: Prompt, options?: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt }): Promise<Prompt>;
+  save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt: null }): Promise<FirstSaveResult>;
   delete(id: string): Promise<void>;
   duplicate(id: string): Promise<Prompt>;
   recordUsage(id: string, host?: string): Promise<void>;
@@ -82,11 +84,16 @@ export class DexiePromptRepository implements PromptRepository {
     return prompt ? fromStoredPrompt(prompt) : undefined;
   }
 
-  async save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt } = {}): Promise<Prompt> {
+  async save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt: null }): Promise<FirstSaveResult>;
+  async save(prompt: Prompt, options?: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt }): Promise<Prompt>;
+  async save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt | null } = {}): Promise<Prompt | FirstSaveResult> {
     let saved: Prompt | undefined;
 
     await db.transaction("rw", db.prompts, async () => {
       const existing = await db.prompts.get(prompt.id);
+      if (options.expectedPrompt === null && existing) {
+        throw new Error("Save failed: this prompt identity is already saved. Check the saved library before creating it again.");
+      }
       if (options.expectedPrompt && (options.expectedPrompt.id !== prompt.id || !existing || authoringSnapshot(fromStoredPrompt(existing)) !== authoringSnapshot(options.expectedPrompt))) {
         throw new Error("Save failed: this prompt changed since editing began. Reload it before saving again.");
       }
@@ -120,6 +127,14 @@ export class DexiePromptRepository implements PromptRepository {
       saved = next;
     });
 
+    if (options.expectedPrompt === null) {
+      try {
+        await notifyPromptDeckStateChanged("prompts");
+        return { prompt: saved!, refreshNeeded: false };
+      } catch {
+        return { prompt: saved!, refreshNeeded: true };
+      }
+    }
     await notifyPromptDeckStateChanged("prompts");
     return saved!;
   }

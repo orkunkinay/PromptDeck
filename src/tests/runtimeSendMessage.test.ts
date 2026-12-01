@@ -92,4 +92,11 @@ describe("sendRuntimeMessage", () => {
     expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
   });
 
+  it("does not replay first creation after an uncertain transport failure", async () => {
+    installRuntimeMock((_message, callback) => callback(), () => ({ message: "The message port closed before a response was received." }));
+    const prompt = createPromptFromCommand("/first-save");
+    await expect(sendRuntimeMessage({ type: "PROMPTS_SAVE", prompt, expectedPrompt: null })).rejects.toThrow("Save could not be confirmed");
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
+  });
+
 });
