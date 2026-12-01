@@ -1,0 +1,242 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  closeSync,
+  existsSync,
+  lstatSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync
+} from "node:fs";
+import { resolve, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const statePath = resolve(root, ".product/rsi/state.json");
+const phases = [
+  "remember", "observe", "hypothesise", "prioritise", "challenge", "experiment",
+  "evaluate", "independent-review", "decide", "learn", "improve-loop", "repeat"
+];
+const outcomes = ["accept", "revise", "reject", "revert", "observe"];
+
+const help = `PromptDeck product improvement ledger
+
+  status [--json]                    Current phase, history and budgets
+  check                              Check recorded phase order and evidence files
+  open [minutes] [iterations]        Open a bounded session
+  start <id>                         Start an iteration
+  advance <phase> <evidence> [result]  Complete the current phase
+  close <reason> [tokens] [usd]       Close the session and retain its checkpoint
+
+Evidence is a file under .product. Decide also requires one of:
+${outcomes.join(", ")}. Use "-" for unavailable token or cost accounting.
+`;
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function git(...args) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+}
+
+function evidencePath(path) {
+  if (!path) fail("Provide an evidence file under .product.");
+  const absolute = resolve(root, path);
+  const local = relative(root, absolute);
+  if (!local.startsWith(".product/") || !existsSync(absolute) || !lstatSync(absolute).isFile()) {
+    fail(`Evidence is not a file under .product: ${path}`);
+  }
+  return { absolute, local };
+}
+
+function readState() {
+  const state = JSON.parse(readFileSync(statePath, "utf8"));
+  if (state.version !== 1) fail("Unsupported ledger version.");
+  return state;
+}
+
+function sessionOf(state) {
+  return state.sessions.at(-1);
+}
+
+function nextPhase(iteration) {
+  return iteration ? phases[iteration.checkpoints.length] : null;
+}
+
+function positiveInteger(value, label) {
+  const number = Number(value);
+  if (!Number.isSafeInteger(number) || number <= 0) fail(`${label} must be a positive integer.`);
+  return number;
+}
+
+function readAccounting(value, label) {
+  if (value === undefined || value === "-") return null;
+  const number = Number(value);
+  if (!value.trim() || !Number.isFinite(number) || number < 0) fail(`Invalid ${label}.`);
+  return number;
+}
+
+function activeSession(state) {
+  const session = sessionOf(state);
+  if (!session || session.closedAt) fail("Open a session first.");
+  if (Date.now() >= Date.parse(session.deadline)) fail("Session time limit reached. Close it to save the checkpoint.");
+  return session;
+}
+
+function verify(state) {
+  const iterations = [...state.completed, ...(state.active ? [state.active] : [])];
+  const ids = new Set();
+  for (const iteration of iterations) {
+    if (ids.has(iteration.id)) fail(`Duplicate iteration: ${iteration.id}`);
+    ids.add(iteration.id);
+    if (state.completed.includes(iteration) && nextPhase(iteration)) fail(`Incomplete iteration: ${iteration.id}`);
+    iteration.checkpoints.forEach((checkpoint, index) => {
+      if (checkpoint.phase !== phases[index]) fail(`Out-of-order checkpoint in ${iteration.id}.`);
+      if (checkpoint.phase === "decide" && !outcomes.includes(checkpoint.result)) fail(`Missing decision in ${iteration.id}.`);
+      evidencePath(checkpoint.evidence);
+    });
+  }
+}
+
+function show(state, json) {
+  const session = sessionOf(state);
+  const phase = nextPhase(state.active);
+  if (json) {
+    console.log(JSON.stringify({ ...state, nextPhase: phase }, null, 2));
+    return;
+  }
+  console.log(state.active ? `Iteration ${state.active.id} · next: ${phase}` : "No active iteration.");
+  if (session) {
+    const elapsed = Math.round((Date.parse(session.closedAt ?? new Date().toISOString()) - Date.parse(session.openedAt)) / 1000);
+    console.log(`Session ${state.sessions.length} · ${session.closedAt ? "closed" : "open"} · ${elapsed}s elapsed · ${session.iterations.length}/${session.maxIterations} iterations`);
+    console.log(session.closedAt
+      ? `Stop reason: ${session.reason}`
+      : `Deadline: ${session.deadline}`);
+  }
+  for (const iteration of state.completed.slice(-5)) {
+    const decision = iteration.checkpoints.find(({ phase }) => phase === "decide");
+    console.log(`${iteration.id} · ${decision.result} · ${decision.evidence}`);
+  }
+}
+
+function update(change) {
+  const lockPath = resolve(root, git("rev-parse", "--git-path", "promptdeck-rsi.lock"));
+  let lock;
+  try {
+    lock = openSync(lockPath, "wx");
+  } catch (error) {
+    if (error.code === "EEXIST") fail(`Ledger is locked at ${lockPath}. Check its owner before recovering it.`);
+    throw error;
+  }
+  const temporary = `${statePath}.${process.pid}.tmp`;
+  try {
+    writeFileSync(lock, `${process.pid}\n`);
+    const state = readState();
+    verify(state);
+    change(state);
+    verify(state);
+    writeFileSync(temporary, `${JSON.stringify(state, null, 2)}\n`, { flag: "wx" });
+    renameSync(temporary, statePath);
+    show(state, false);
+  } finally {
+    rmSync(temporary, { force: true });
+    closeSync(lock);
+    rmSync(lockPath);
+  }
+}
+
+function main([command, ...args]) {
+  if (!command || command === "--help") {
+    console.log(help);
+    return;
+  }
+  if (command === "status") {
+    if (args.length && (args.length !== 1 || args[0] !== "--json")) fail("Use status or status --json.");
+    show(readState(), args[0] === "--json");
+    return;
+  }
+  if (command === "check") {
+    if (args.length) fail("Check takes no arguments.");
+    verify(readState());
+    console.log("Ledger checks passed.");
+    return;
+  }
+  if (command === "open") {
+    if (args.length > 2) fail("Use open [minutes] [iterations].");
+    update((state) => {
+      const previous = sessionOf(state);
+      if (previous && !previous.closedAt) fail("The existing session is still open.");
+      const minutes = positiveInteger(args[0] ?? state.defaults.minutes, "Minutes");
+      const maxIterations = positiveInteger(args[1] ?? state.defaults.iterations, "Iterations");
+      const now = Date.now();
+      state.sessions.push({
+        openedAt: new Date(now).toISOString(),
+        deadline: new Date(now + minutes * 60_000).toISOString(),
+        maxIterations,
+        iterations: state.active ? [state.active.id] : []
+      });
+    });
+    return;
+  }
+  if (command === "start") {
+    const [id] = args;
+    if (args.length !== 1 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail("Provide a lowercase iteration ID.");
+    update((state) => {
+      const session = activeSession(state);
+      if (state.active) fail(`Finish or resume ${state.active.id} first.`);
+      if (session.iterations.length >= session.maxIterations) fail("Session iteration limit reached.");
+      if (state.completed.some((iteration) => iteration.id === id)) fail(`Iteration ${id} already exists.`);
+      state.active = { id, startedAt: new Date().toISOString(), checkpoints: [] };
+      session.iterations.push(id);
+    });
+    return;
+  }
+  if (command === "advance") {
+    const [phase, path, result] = args;
+    if (args.length < 2 || args.length > 3) fail("Use advance <phase> <evidence> [result].");
+    if (phase === "decide" ? !outcomes.includes(result) : result !== undefined) {
+      fail("Only decide takes a result, and it requires a valid outcome.");
+    }
+    update((state) => {
+      activeSession(state);
+      const expected = nextPhase(state.active);
+      if (!expected || phase !== expected) fail(`Expected phase: ${expected ?? "start an iteration"}.`);
+      const { absolute, local } = evidencePath(path);
+      state.active.checkpoints.push({
+        phase, time: new Date().toISOString(), evidence: local,
+        revision: git("rev-parse", "HEAD"),
+        sha256: createHash("sha256").update(readFileSync(absolute)).digest("hex"),
+        ...(result ? { result } : {})
+      });
+      if (phase === "repeat") {
+        state.completed.push(state.active);
+        state.active = null;
+      }
+    });
+    return;
+  }
+  if (command === "close") {
+    const [reason, tokens, usd] = args;
+    if (args.length > 3 || !reason?.trim()) fail("Use close <reason> [tokens] [usd].");
+    update((state) => {
+      const session = sessionOf(state);
+      if (!session || session.closedAt) fail("There is no open session.");
+      session.closedAt = new Date().toISOString();
+      session.reason = reason;
+      session.tokens = readAccounting(tokens, "token count");
+      session.costUsd = readAccounting(usd, "cost in USD");
+    });
+    return;
+  }
+  fail(`Unknown command: ${command}. Use --help.`);
+}
+
+try {
+  main(process.argv.slice(2));
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
