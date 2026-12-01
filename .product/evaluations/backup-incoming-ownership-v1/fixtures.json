@@ -1,0 +1,596 @@
+[
+  {
+    "name": "primary-primary",
+    "token": "/shared",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/shared",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/shared",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "primary-alias",
+    "token": "/shared",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/alpha",
+            "aliases": [
+              "/shared"
+            ],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/shared",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "alias-alias-case",
+    "token": "/shared",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/alpha",
+            "aliases": [
+              "/SHARED"
+            ],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/beta",
+            "aliases": [
+              "/shared"
+            ],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same-id-different-content",
+    "token": "/alpha",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "same",
+            "title": "same",
+            "command": "/alpha",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "FIRST",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "same",
+                "label": "Original",
+                "content": "FIRST",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "same",
+            "title": "same",
+            "command": "/beta",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "SECOND",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "same",
+                "label": "Original",
+                "content": "SECOND",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same-id-identical",
+    "token": "/alpha",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "same",
+            "title": "same",
+            "command": "/alpha",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "SAME",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "same",
+                "label": "Original",
+                "content": "SAME",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "same",
+            "title": "same",
+            "command": "/alpha",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "SAME",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "same",
+                "label": "Original",
+                "content": "SAME",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same-record-repeated-token",
+    "token": "/alpha",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/alpha",
+            "aliases": [
+              "/alpha",
+              "/ALPHA"
+            ],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unique-control",
+    "token": "/alpha",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/alpha",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/beta",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "legacy-unique",
+    "token": "/alpha",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 0,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/alpha",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/beta",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "legacy-ambiguous",
+    "token": "/shared",
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 0,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-01-01T00:00:00.000Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "a",
+            "title": "a",
+            "command": "/shared",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "A",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "a",
+                "label": "Original",
+                "content": "A",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          },
+          {
+            "id": "b",
+            "title": "b",
+            "command": "/shared",
+            "aliases": [],
+            "tags": [],
+            "description": "",
+            "body": "B",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "b",
+                "label": "Original",
+                "content": "B",
+                "changelog": "Fixture",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0
+          }
+        ]
+      }
+    }
+  }
+]
