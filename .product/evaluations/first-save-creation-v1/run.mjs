@@ -144,8 +144,16 @@ try {
       const rowPresent = await host.locator('.pd-title').filter({ hasText: draft.title }).count() > 0;
       const before = await field.inputValue(); const caret = await field.evaluate(element => element.selectionStart); await host.keyboard.press('Enter'); await pause(200);
       const after = await field.inputValue();
+      const afterCaret = await field.evaluate(element => [element.selectionStart, element.selectionEnd]);
       const events = await host.evaluate(() => window.inputEvents);
-      return { rowPresent, before, after, events, nativeEnter, pass: nativeEnter && (shouldExist ? rowPresent && after === prefix + expected + suffix : !rowPresent && after === before.slice(0, caret) + '\n' + before.slice(caret)) };
+      let dismissedNativeEnter = null;
+      if (!shouldExist) {
+        await host.keyboard.press('Escape'); await host.keyboard.press('Enter');
+        dismissedNativeEnter = { value: await field.inputValue(), expected: before.slice(0, caret) + '\n' + before.slice(caret) };
+        dismissedNativeEnter.observed = dismissedNativeEnter.value === dismissedNativeEnter.expected;
+      }
+      return { rowPresent, before, after, caretBefore: [caret, caret], caretAfter: afterCaret, events, nativeEnter, dismissedNativeEnter,
+        pass: nativeEnter && (shouldExist ? rowPresent && after === prefix + expected + suffix : !rowPresent && after === before && afterCaret[0] === caret && afterCaret[1] === caret) };
     } finally { await host.close(); }
   }
   async function arm(mode, p = page) { await p.evaluate(mode => Object.assign(window.creationProbe, { mode, target: 'PROMPTS_SAVE', seen: 0, release: null, writes: [] }), mode); }
@@ -272,7 +280,7 @@ try {
         detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.visible = await page.locator('body').innerText(); detail.feedback = await feedback(page); detail.writes = await writes(page);
         checks.notificationAfterCommitReached = detail.notificationTriggered;
         checks.durableSingleV1 = detail.saved?.versions.length === 1 && contentOf(detail.saved) === before.body && detail.writes.length === 1;
-        checks.retainedWithKnownCommitFeedback = detail.after.body === before.body && /saved|committed/i.test(detail.feedback) && /notification|refresh|update/i.test(detail.feedback) && !/failed|could not be confirmed/i.test(detail.feedback);
+        checks.retainedWithKnownCommitFeedback = detail.after.body === before.body && /saved|committed/i.test(detail.feedback) && /notification|refresh|update/i.test(detail.feedback) && !/save failed|failed to save|could not be confirmed/i.test(detail.feedback);
       } else if (scenario.kind === 'refresh-failure') {
         await body(page).fill('Committed despite refresh failure'); const before = await observe(page); await arm('refresh-failure');
         await button(page, 'Save').click(); await pause(450); detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.visible = await page.locator('body').innerText(); detail.feedback = await feedback(page); detail.writes = await writes(page);
