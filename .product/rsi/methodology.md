@@ -220,3 +220,16 @@ stored version, settings and the raw recovery file. Wording can change while
 the observed mutation checks pass on both builds. Keep those counts distinct
 from estimates of how often people understand or use the action.
 [Library deletion experiment](../experiments/035-library-delete-scope.md)
+
+## 036. Measure confirmation scope and late completion separately
+
+Freeze the saved state already available for review when confirmation opens.
+Hold the mutation before dispatch and change that state independently. Then
+hold its reply after a verified durable commit and start or edit a local draft.
+These boundaries distinguish stale approval from late cleanup ownership. Capture
+the exact draft fields and the originating editor, because the same record ID
+can still have new unsaved text. For a lost reply, save another record after the
+first commit and count destructive requests. Checking an empty library alone
+can miss a second destructive write. Verify committed failure and unconfirmed
+outcome feedback as distinct rendered statements.
+[Guarded library deletion experiment](../experiments/036-bulk-delete-ownership.md)
