@@ -1,0 +1,19 @@
+# 035. State the actual scope of library deletion
+
+Status: preregistered wording-only proposal; no product edits. Product management owns design, acceptance and the ledger.
+
+## Evidence and hypothesis
+
+O35's preserved discovery at `3d5526643852529ab5f46df80e0e8ae342bf0c8e` records eight structural observations from actual import, native confirm/cancel, deletion, reload and safety-copy download. `Delete all data`/`Delete all PromptDeck data from this browser?` actually clears library prompts while retaining exact settings, seeded metadata and the downloadable pre-import copy. Existing recovery value should remain; expanding physical deletion merely to fit broad copy is outside scope. The original discovery's eight observations stay unchanged and are not the new suite's score.
+
+Supplementary [actual draft-discard discovery](../evaluations/library-delete-scope-v1/draft-discard-discovery.json) confirms that accepting the existing action discards both an edited saved-prompt form and an edited tab-local new prompt. Both become an empty editor/library after reload, retaining settings and exact copy bytes. A clean no-copy control stays empty without creating a copy. These are synthetic observations, not human privacy expectations or frequency estimates.
+
+Hypothesis: label the existing action `Delete all library prompts`; clean confirmation is exactly `Delete every prompt and version in the current library?`. If the current tab has an edited draft that this action will discard, use exactly `Delete every prompt and version in the current library and discard this tab’s draft?`. No separate draft confirmation, data-store deletion, migration, reset or recovery policy is introduced. Untouched forms retain ordinary wording. Existing saved/staged draft detection must describe the actual pending loss, not imply every draft is persisted.
+
+## Fixed scope and validation
+
+The [six fixed journeys](../evaluations/library-delete-scope-v1/) separately score clean cancel, clean confirm with recovery copy, no-copy confirm/reload, 390px keyboard cancel, saved-dirty cancel/confirm and staged-dirty cancel/confirm. Each captures genuine before/after records/settings, exact stored copy and read-only seeded metadata. Confirmed deletion must remove every current prompt/version immediately and after reload; cancellation must retain exact data and edited fields. Settings, seeded marker and pre-import bytes remain independent and unchanged; a retained copy must still download exactly. A no-copy state must remain absent and not reseed examples.
+
+All six named cases must pass, using actual native dialogs and downloaded bytes. Wording checks are separate from behavior checks, so baseline can exhibit correct narrow deletion while failing truthful copy. The driver may activate the old accessible label to observe baseline behavior, but scores only the new exact label/confirmation. Dirty disclosure is required only for the two empirically verified edited-form cases. No source mutation or fault injection drives deletion. Use disposable synthetic profiles only; no system clipboard or user data. Preserve original discovery and every failed candidate; do not compare six journeys with eight discovery observations as a pass-rate improvement.
+
+Independent review must challenge clean-vs-dirty wording, cancel, all-version removal and retained data. Run focused tests, typecheck/build/package/browser smoke and 029/033 current-tab ownership controls as appropriate. Revert scoped strings/conditional disclosure if rejected. This is library deletion, not physical sanitization: no secure-erasure, exported-file deletion, full extension reset, cross-tab draft wiping, adoption or discoverability claim is made.
