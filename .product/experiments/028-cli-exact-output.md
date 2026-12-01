@@ -29,6 +29,39 @@ Use direct subprocess byte buffers and a disposable local library. Do not trim o
 
 Stop after one scoped framing experiment and its independent byte holdouts. A failing experiment can fall back to correcting documentation while preserving the baseline; it cannot justify silently changing default framing.
 
+## Results and decision
+
+**Accepted** at `10cc103d66902d94965ef51d0ce76d9d22e9d6b5`. `print --exact`
+preserves resolved or compiled text when redirected or passed to another
+command. Ordinary print still appends one LF. The CLI only treats the option
+as boolean after identifying `print`, preserving legacy parsing on other
+commands. The existing library format and compiler are untouched.
+
+Fixed packaged checks improved **24/43 to 43/43** with identical scenarios
+and runners. The capture round trip preserves the stored body byte for byte.
+Default framing, JSON, errors and unmodified library bytes passed throughout.
+Independent checks improved **7/17 to 17/17**, including NUL, combining marks,
+strict variable values, empty output, and a private PTY with post-processing
+disabled. Five non-print parser controls also passed before and after.
+[Fixed evidence](../evaluations/cli-exact-output-v1/) ·
+[Independent evidence](../evaluations/cli-exact-output-v1/independent/)
+
+The isolated tracked build passed 224 unit tests, both typechecks, CLI and
+VS Code builds, production browser build, package policy and 12 Chromium
+smoke tests. Six optional IndexedDB unit tests were skipped. Fixed v1 held
+at search 9/10, CLI 4/4 and browser 6/6. Native PTY checks ran on macOS.
+Windows terminal translation and human task time were outside the sample.
+
+## Learning
+
+Mocked output strings conceal framing. Compare subprocess bytes, then
+verify a receiving command stores the same content. PTY readers need to
+drain while the writer is active. When adding an option to a shared parser,
+exercise mutating commands with mocked side effects to rule out accidentally
+enabling them through different positional parsing. The distinction between
+raw content and delimiter-free output also appears in jq's documented flags.
+[jq manual](https://jqlang.org/manual/#invoking-jq)
+
 ## Frozen packaged baseline
 
 The isolated normal CLI build at `164ccc6` satisfies **24/43** fixed expectations. Default output remains payload plus one LF in both pipe and private-PTY controls. Error cases produce zero stdout and preserve their expected exit status. The requested exact mode is absent, so nineteen opt-in byte and round-trip expectations fail. Print and inspection leave the synthetic library checksum unchanged.
