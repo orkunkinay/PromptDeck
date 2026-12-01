@@ -16,3 +16,5 @@ The nine fixed cases cover insertion at a cursor, selected text and multiple cur
 The baseline at `df671fd` passes 6/9. Both ordinary and Search Insert write into document B when the command began in document A and the active document changes during placeholder entry. Usage increments once. Closing A triggers the existing clipboard fallback. Positive controls and explicit no-editor fallback pass.
 
 These are synthetic actual-host outcomes. They do not measure human discoverability or task time, third-party editor integration, real clipboard paste, or remote workspace behavior. The source-level question about handling a false `editor.edit` result remains separate.
+
+Candidate `0385148` passed all nine fixed cases with the same scenario hash. Its shared insertion path checks the captured editor before writing. Both target-drift cases and the closed-target case now produce retry feedback with zero copies and usage changes. The first archive run omitted `PROMPTDECK_EVAL_COMMIT` and failed while recording provenance after the host completed. The completed candidate artifact comes from a rerun with the exact revision supplied.
