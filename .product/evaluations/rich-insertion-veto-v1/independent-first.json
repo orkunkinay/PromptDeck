@@ -1,0 +1,666 @@
+{
+  "kind": "independent-rich-veto-v1",
+  "source": "/tmp/promptdeck-cycle-015-016-EJFs2z",
+  "passed": 14,
+  "total": 18,
+  "results": [
+    {
+      "name": "generic allow insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "generic-contenteditable"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before EXPECTED CONTENT",
+          "anchorOffset": 23,
+          "focus": "Before EXPECTED CONTENT",
+          "focusOffset": 23,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 2,
+        "change": 1,
+        "execInsert": 1,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": "direct",
+        "clipboard": 0
+      }
+    },
+    {
+      "name": "generic allow explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before ",
+          "anchorOffset": 7,
+          "focus": "Before ",
+          "focusOffset": 7,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 2,
+        "change": 1,
+        "execInsert": 1,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic veto insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before ;;choice after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 0,
+        "change": 0,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before ;;choice after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic veto explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before ;;choice after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 0,
+        "change": 0,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before ;;choice after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic handled insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "generic-contenteditable"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before EXPECTED CONTENT after",
+          "anchorOffset": 0,
+          "focus": "Before EXPECTED CONTENT after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": "direct",
+        "clipboard": 0
+      }
+    },
+    {
+      "name": "generic handled explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before  after",
+          "anchorOffset": 0,
+          "focus": "Before  after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "Before  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic nonexact insertion",
+      "passed": false,
+      "observed": {
+        "value": "CORRUPTED PREFIX EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "generic-contenteditable"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "CORRUPTED PREFIX EXPECTED CONTENT after",
+          "anchorOffset": 0,
+          "focus": "CORRUPTED PREFIX EXPECTED CONTENT after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "CORRUPTED PREFIX EXPECTED CONTENT after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic nonexact explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "CORRUPTED PREFIX  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "CORRUPTED PREFIX  after",
+          "anchorOffset": 0,
+          "focus": "CORRUPTED PREFIX  after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "CORRUPTED PREFIX  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich allow insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "prosemirror"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before EXPECTED CONTENT",
+          "anchorOffset": 23,
+          "focus": "Before EXPECTED CONTENT",
+          "focusOffset": 23,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 2,
+        "change": 1,
+        "execInsert": 1,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": "direct",
+        "clipboard": 0
+      }
+    },
+    {
+      "name": "rich allow explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before ",
+          "anchorOffset": 7,
+          "focus": "Before ",
+          "focusOffset": 7,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 2,
+        "change": 1,
+        "execInsert": 1,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich veto insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before ;;choice after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 0,
+        "change": 0,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before ;;choice after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich veto explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before ;;choice after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 0,
+        "change": 0,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 0
+      },
+      "expected": {
+        "value": "Before ;;choice after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich handled insertion",
+      "passed": true,
+      "observed": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "prosemirror"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before EXPECTED CONTENT after",
+          "anchorOffset": 0,
+          "focus": "Before EXPECTED CONTENT after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "Before EXPECTED CONTENT after",
+        "result": "direct",
+        "clipboard": 0
+      }
+    },
+    {
+      "name": "rich handled explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "Before  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "Before  after",
+          "anchorOffset": 0,
+          "focus": "Before  after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "Before  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich nonexact insertion",
+      "passed": false,
+      "observed": {
+        "value": "CORRUPTED PREFIX EXPECTED CONTENT after",
+        "result": {
+          "mode": "direct",
+          "ok": true,
+          "message": "Inserted",
+          "adapterId": "prosemirror"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "CORRUPTED PREFIX EXPECTED CONTENT after",
+          "anchorOffset": 0,
+          "focus": "CORRUPTED PREFIX EXPECTED CONTENT after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 0,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "CORRUPTED PREFIX EXPECTED CONTENT after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "rich nonexact explicit-copy",
+      "passed": true,
+      "observed": {
+        "value": "CORRUPTED PREFIX  after",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "initialSelection": {
+          "anchor": " after",
+          "anchorOffset": 4,
+          "focus": "Before ",
+          "focusOffset": 2,
+          "inside": true
+        },
+        "afterSelection": {
+          "anchor": "CORRUPTED PREFIX  after",
+          "anchorOffset": 0,
+          "focus": "CORRUPTED PREFIX  after",
+          "focusOffset": 0,
+          "inside": true
+        },
+        "beforeinput": 1,
+        "input": 1,
+        "change": 1,
+        "execInsert": 0,
+        "execCopy": 0,
+        "clipboard": 1,
+        "hostWrites": 1
+      },
+      "expected": {
+        "value": "CORRUPTED PREFIX  after",
+        "result": "clipboard",
+        "clipboard": 1
+      }
+    },
+    {
+      "name": "generic veto with writeText fallback preserves selection",
+      "passed": false,
+      "observed": {
+        "initial": {
+          "anchor": 20,
+          "focus": 17
+        },
+        "after": {
+          "anchor": 0,
+          "focus": 0,
+          "inside": false
+        },
+        "copies": 1,
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "value": "Before ;;choice after"
+      }
+    },
+    {
+      "name": "rich veto with writeText fallback preserves selection",
+      "passed": false,
+      "observed": {
+        "initial": {
+          "anchor": 20,
+          "focus": 17
+        },
+        "after": {
+          "anchor": 0,
+          "focus": 0,
+          "inside": false
+        },
+        "copies": 1,
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "value": "Before ;;choice after"
+      }
+    }
+  ]
+}
