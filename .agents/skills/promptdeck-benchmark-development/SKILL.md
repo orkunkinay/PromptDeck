@@ -14,3 +14,5 @@ Treat a suite change as an evaluation experiment with an independent comparison 
 Repository lesson — The existing smoke suite tests insertion and editor boundaries, while product benchmarks also need manager creation, backup recovery, retrieval quality, and scale.
 
 Review lesson — A search case that specifies both result count and first result must assert both. Introduce an intentionally wrong rank with the right count when checking the evaluator itself. Use a history-bearing fixture for zero-result CLI checks so a fresh library cannot hide a preference-boost regression.
+
+When an experiment guards a side effect, add a positive control that reaches the same observer. On a palette miss, verify that Enter leaves the draft intact and the host submit count stays zero. Then dismiss the palette, press Enter and verify that the counter increments.

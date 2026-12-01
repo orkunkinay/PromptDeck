@@ -12,3 +12,5 @@ Example — Ask a first-time synthetic persona to save a reusable prompt, find i
 Evaluate completion and effort with the raw interaction record. A simulated persona is a heuristic lens and supplies no actual user satisfaction evidence. Avoid treating automation timing as human task time.
 
 Repository lesson — Insertion tests include multi-block and opaque editors. Extend evaluation to their visible fallback feedback and preservation of existing text.
+
+For manager controls, exercise the actual focus sequence on both sides of relevant layout breakpoints. Backup import was skipped by Tab above 900 pixels. At 900 pixels the backup controls disappeared entirely, so a desktop focus fix alone cannot establish access at narrower widths.
