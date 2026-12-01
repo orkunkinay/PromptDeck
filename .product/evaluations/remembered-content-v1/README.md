@@ -17,3 +17,13 @@ The fixtures include duplicate prose and 100, 1,000 and 5,000 prompts with defau
 baseline.json records source a403aab. Source hashes identify the actual measured files. The baseline finds the correct content additions in none of the eight development cases, while nine existing/negative manager cases pass. The unindexed reference scan is substantially more expensive than metadata search at 5,000 prompts. Its measured cost motivates an explicit responsiveness guard before implementation.
 
 The [independent holdout protocol](reviewer-protocol.md) requires separately authored and frozen reviewer queries. The development corpus does not serve as its own independent holdout. Both sets must retain any difficult or failed cases.
+
+The candidate component probe is separate from the frozen baseline runner. Run it with garbage collection exposed to measure the actual manager helper, metadata object parity and retained heap after collection.
+
+```sh
+node --expose-gc .product/evaluations/remembered-content-v1/measure-manager-search.mjs /path/to/source /tmp/manager-component.json
+```
+
+The component does no one-time content-index preparation and keeps no content cache. The measured implementation scans lowercased effective content with an escaped literal token expression joined by whitespace runs. This avoids allocating a normalized whitespace copy for every record.
+
+The recorded Chromium input observation shows why input methods belong in evaluation evidence. Playwright fill turns the newline in the frozen query into a space. Direct assignment to the same HTML input value removes the newline and joins two tokens. The candidate does not special-case either query. [Input observation](input-normalization.json)

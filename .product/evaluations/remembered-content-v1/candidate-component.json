@@ -1,0 +1,501 @@
+{
+  "evidenceType": "synthetic",
+  "scope": "Node component validation, excluding browser rendering and human task time.",
+  "sourceHashes": {
+    "src/options/searchManagerPrompts.ts": "cc392bf4e21182a111a34931887e494935feea3b9d0dca62ac42b4523f1105c2",
+    "src/shared/search/fuzzySearch.ts": "5948fc893f4c6c93a27689f602f1e4a321d0a71c82a30b3b43aebb23234dc9f8"
+  },
+  "cases": [
+    {
+      "id": "remembered-paper",
+      "actualIds": [
+        "paper"
+      ],
+      "expectedIds": [
+        "paper"
+      ],
+      "passed": true
+    },
+    {
+      "id": "remembered-engineering",
+      "actualIds": [
+        "review"
+      ],
+      "expectedIds": [
+        "review"
+      ],
+      "passed": true
+    },
+    {
+      "id": "remembered-meeting",
+      "actualIds": [
+        "notes"
+      ],
+      "expectedIds": [
+        "notes"
+      ],
+      "passed": true
+    },
+    {
+      "id": "case-and-whitespace",
+      "actualIds": [
+        "experiment"
+      ],
+      "expectedIds": [
+        "experiment"
+      ],
+      "passed": true
+    },
+    {
+      "id": "linebreak-in-body",
+      "actualIds": [
+        "release"
+      ],
+      "expectedIds": [
+        "release"
+      ],
+      "passed": true
+    },
+    {
+      "id": "duplicate-content",
+      "actualIds": [
+        "duplicate-a",
+        "duplicate-b"
+      ],
+      "expectedIds": [
+        "duplicate-a",
+        "duplicate-b"
+      ],
+      "passed": true
+    },
+    {
+      "id": "mixed-metadata-and-content",
+      "actualIds": [
+        "risk-title",
+        "risk-body"
+      ],
+      "expectedIds": [
+        "risk-title",
+        "risk-body"
+      ],
+      "passed": true
+    },
+    {
+      "id": "old-version-only",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "variant-only",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "stale-body-only",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "fallback-default",
+      "actualIds": [
+        "fallback"
+      ],
+      "expectedIds": [
+        "fallback"
+      ],
+      "passed": true
+    },
+    {
+      "id": "separated-words",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "guaranteed-miss",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "single-word-command-scope",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "slash-command-intent",
+      "actualIds": [],
+      "expectedIds": [],
+      "passed": true
+    },
+    {
+      "id": "exact-command",
+      "actualIds": [
+        "review",
+        "risk-title"
+      ],
+      "expectedIds": [
+        "review",
+        "risk-title"
+      ],
+      "passed": true
+    },
+    {
+      "id": "alias",
+      "actualIds": [
+        "review"
+      ],
+      "expectedIds": [
+        "review"
+      ],
+      "passed": true
+    },
+    {
+      "id": "empty-query",
+      "actualIds": [
+        "popular",
+        "notes",
+        "archive",
+        "duplicate-a",
+        "duplicate-b",
+        "fallback",
+        "risk-body",
+        "paper",
+        "release",
+        "review",
+        "risk-title",
+        "synthetic-00000",
+        "synthetic-00001",
+        "synthetic-00010",
+        "synthetic-00011",
+        "synthetic-00012",
+        "synthetic-00013",
+        "synthetic-00014",
+        "synthetic-00015",
+        "synthetic-00016",
+        "synthetic-00017",
+        "synthetic-00018",
+        "synthetic-00019",
+        "synthetic-00002",
+        "synthetic-00020",
+        "synthetic-00021",
+        "synthetic-00022",
+        "synthetic-00023",
+        "synthetic-00024",
+        "synthetic-00025",
+        "synthetic-00026",
+        "synthetic-00027",
+        "synthetic-00028",
+        "synthetic-00029",
+        "synthetic-00003",
+        "synthetic-00030",
+        "synthetic-00031",
+        "synthetic-00032",
+        "synthetic-00033",
+        "synthetic-00034",
+        "synthetic-00035",
+        "synthetic-00036",
+        "synthetic-00037",
+        "synthetic-00038",
+        "synthetic-00039",
+        "synthetic-00004",
+        "synthetic-00040",
+        "synthetic-00041",
+        "synthetic-00042",
+        "synthetic-00043",
+        "synthetic-00044",
+        "synthetic-00045",
+        "synthetic-00046",
+        "synthetic-00047",
+        "synthetic-00048",
+        "synthetic-00049",
+        "synthetic-00005",
+        "synthetic-00050",
+        "synthetic-00051",
+        "synthetic-00052",
+        "synthetic-00053",
+        "synthetic-00054",
+        "synthetic-00055",
+        "synthetic-00056",
+        "synthetic-00057",
+        "synthetic-00058",
+        "synthetic-00059",
+        "synthetic-00006",
+        "synthetic-00060",
+        "synthetic-00061",
+        "synthetic-00062",
+        "synthetic-00063",
+        "synthetic-00064",
+        "synthetic-00065",
+        "synthetic-00066",
+        "synthetic-00067",
+        "synthetic-00068",
+        "synthetic-00069",
+        "synthetic-00007",
+        "synthetic-00070",
+        "synthetic-00071",
+        "synthetic-00072",
+        "synthetic-00073",
+        "synthetic-00074",
+        "synthetic-00075",
+        "synthetic-00076",
+        "synthetic-00077",
+        "synthetic-00078",
+        "synthetic-00079",
+        "synthetic-00008",
+        "synthetic-00080",
+        "synthetic-00081",
+        "synthetic-00082",
+        "synthetic-00083",
+        "synthetic-00084",
+        "synthetic-00085",
+        "synthetic-00086",
+        "synthetic-00087",
+        "synthetic-00009",
+        "experiment"
+      ],
+      "expectedIds": [
+        "popular",
+        "notes",
+        "archive",
+        "duplicate-a",
+        "duplicate-b",
+        "fallback",
+        "risk-body",
+        "paper",
+        "release",
+        "review",
+        "risk-title",
+        "synthetic-00000",
+        "synthetic-00001",
+        "synthetic-00010",
+        "synthetic-00011",
+        "synthetic-00012",
+        "synthetic-00013",
+        "synthetic-00014",
+        "synthetic-00015",
+        "synthetic-00016",
+        "synthetic-00017",
+        "synthetic-00018",
+        "synthetic-00019",
+        "synthetic-00002",
+        "synthetic-00020",
+        "synthetic-00021",
+        "synthetic-00022",
+        "synthetic-00023",
+        "synthetic-00024",
+        "synthetic-00025",
+        "synthetic-00026",
+        "synthetic-00027",
+        "synthetic-00028",
+        "synthetic-00029",
+        "synthetic-00003",
+        "synthetic-00030",
+        "synthetic-00031",
+        "synthetic-00032",
+        "synthetic-00033",
+        "synthetic-00034",
+        "synthetic-00035",
+        "synthetic-00036",
+        "synthetic-00037",
+        "synthetic-00038",
+        "synthetic-00039",
+        "synthetic-00004",
+        "synthetic-00040",
+        "synthetic-00041",
+        "synthetic-00042",
+        "synthetic-00043",
+        "synthetic-00044",
+        "synthetic-00045",
+        "synthetic-00046",
+        "synthetic-00047",
+        "synthetic-00048",
+        "synthetic-00049",
+        "synthetic-00005",
+        "synthetic-00050",
+        "synthetic-00051",
+        "synthetic-00052",
+        "synthetic-00053",
+        "synthetic-00054",
+        "synthetic-00055",
+        "synthetic-00056",
+        "synthetic-00057",
+        "synthetic-00058",
+        "synthetic-00059",
+        "synthetic-00006",
+        "synthetic-00060",
+        "synthetic-00061",
+        "synthetic-00062",
+        "synthetic-00063",
+        "synthetic-00064",
+        "synthetic-00065",
+        "synthetic-00066",
+        "synthetic-00067",
+        "synthetic-00068",
+        "synthetic-00069",
+        "synthetic-00007",
+        "synthetic-00070",
+        "synthetic-00071",
+        "synthetic-00072",
+        "synthetic-00073",
+        "synthetic-00074",
+        "synthetic-00075",
+        "synthetic-00076",
+        "synthetic-00077",
+        "synthetic-00078",
+        "synthetic-00079",
+        "synthetic-00008",
+        "synthetic-00080",
+        "synthetic-00081",
+        "synthetic-00082",
+        "synthetic-00083",
+        "synthetic-00084",
+        "synthetic-00085",
+        "synthetic-00086",
+        "synthetic-00087",
+        "synthetic-00009",
+        "experiment"
+      ],
+      "passed": true
+    }
+  ],
+  "performance": [
+    {
+      "size": 100,
+      "query": "hidden dependencies",
+      "resultCount": 1,
+      "medianMs": 0.181,
+      "p95Ms": 0.221,
+      "cpuMs": 6.057,
+      "retainedHeapChangeBytes": -17320,
+      "forcedGc": true,
+      "totalDefaultCharacters": 468852
+    },
+    {
+      "size": 100,
+      "query": "irreversible rollout risks",
+      "resultCount": 1,
+      "medianMs": 0.131,
+      "p95Ms": 0.174,
+      "cpuMs": 3.466,
+      "retainedHeapChangeBytes": 5640,
+      "forcedGc": true,
+      "totalDefaultCharacters": 468852
+    },
+    {
+      "size": 100,
+      "query": "qqzzxxyy missing phrase",
+      "resultCount": 0,
+      "medianMs": 0.102,
+      "p95Ms": 0.136,
+      "cpuMs": 2.797,
+      "retainedHeapChangeBytes": 5608,
+      "forcedGc": true,
+      "totalDefaultCharacters": 468852
+    },
+    {
+      "size": 100,
+      "query": "return clear next steps",
+      "resultCount": 88,
+      "medianMs": 0.121,
+      "p95Ms": 0.192,
+      "cpuMs": 3.774,
+      "retainedHeapChangeBytes": 5680,
+      "forcedGc": true,
+      "totalDefaultCharacters": 468852
+    },
+    {
+      "size": 1000,
+      "query": "hidden dependencies",
+      "resultCount": 1,
+      "medianMs": 1.243,
+      "p95Ms": 1.478,
+      "cpuMs": 35.075,
+      "retainedHeapChangeBytes": 29752,
+      "forcedGc": true,
+      "totalDefaultCharacters": 4810752
+    },
+    {
+      "size": 1000,
+      "query": "irreversible rollout risks",
+      "resultCount": 1,
+      "medianMs": 1.325,
+      "p95Ms": 1.46,
+      "cpuMs": 30.124,
+      "retainedHeapChangeBytes": 6848,
+      "forcedGc": true,
+      "totalDefaultCharacters": 4810752
+    },
+    {
+      "size": 1000,
+      "query": "qqzzxxyy missing phrase",
+      "resultCount": 0,
+      "medianMs": 1.012,
+      "p95Ms": 1.2,
+      "cpuMs": 24.566,
+      "retainedHeapChangeBytes": 6632,
+      "forcedGc": true,
+      "totalDefaultCharacters": 4810752
+    },
+    {
+      "size": 1000,
+      "query": "return clear next steps",
+      "resultCount": 988,
+      "medianMs": 1.022,
+      "p95Ms": 1.193,
+      "cpuMs": 24.768,
+      "retainedHeapChangeBytes": 5808,
+      "forcedGc": true,
+      "totalDefaultCharacters": 4810752
+    },
+    {
+      "size": 5000,
+      "query": "hidden dependencies",
+      "resultCount": 1,
+      "medianMs": 6.007,
+      "p95Ms": 6.473,
+      "cpuMs": 127.239,
+      "retainedHeapChangeBytes": -16440,
+      "forcedGc": true,
+      "totalDefaultCharacters": 24310152
+    },
+    {
+      "size": 5000,
+      "query": "irreversible rollout risks",
+      "resultCount": 1,
+      "medianMs": 6.291,
+      "p95Ms": 6.904,
+      "cpuMs": 139.96,
+      "retainedHeapChangeBytes": 5720,
+      "forcedGc": true,
+      "totalDefaultCharacters": 24310152
+    },
+    {
+      "size": 5000,
+      "query": "qqzzxxyy missing phrase",
+      "resultCount": 0,
+      "medianMs": 5.073,
+      "p95Ms": 5.602,
+      "cpuMs": 117.489,
+      "retainedHeapChangeBytes": 8664,
+      "forcedGc": true,
+      "totalDefaultCharacters": 24310152
+    },
+    {
+      "size": 5000,
+      "query": "return clear next steps",
+      "resultCount": 4988,
+      "medianMs": 4.911,
+      "p95Ms": 5.951,
+      "cpuMs": 123.222,
+      "retainedHeapChangeBytes": -4632,
+      "forcedGc": true,
+      "totalDefaultCharacters": 24310152
+    }
+  ],
+  "passed": true
+}
