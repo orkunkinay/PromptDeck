@@ -1,0 +1,149 @@
+{
+  "kind": "promptdeck-cli-variable-key-holdouts-v1",
+  "evidenceType": "synthetic",
+  "sourceSha256": "5979acd7bb18689258b195bd7d0db6e771411ed504a96f248be6bc8a3f1a532e",
+  "scenariosSha256": "e91eaa8cb111189a6e5366a51090cb43a534c9899577cd24d84e3432f9ae2399",
+  "measuredAt": "2026-12-01T10:34:45.810Z",
+  "node": "v24.18.0",
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "name": "constructor missing",
+      "args": [
+        "print",
+        "/key-constructor",
+        "--strict"
+      ],
+      "expected": {
+        "code": 1,
+        "stdout": "",
+        "error": "constructor"
+      },
+      "actual": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: constructor"
+      },
+      "passed": true
+    },
+    {
+      "name": "constructor explicit flag",
+      "args": [
+        "print",
+        "/key-constructor",
+        "--strict",
+        "--var",
+        "constructor=safe"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "Value safe\n"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "Value safe\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "toString missing",
+      "args": [
+        "print",
+        "/key-tostring",
+        "--strict"
+      ],
+      "expected": {
+        "code": 1,
+        "stdout": "",
+        "error": "toString"
+      },
+      "actual": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: toString"
+      },
+      "passed": true
+    },
+    {
+      "name": "toString explicit flag",
+      "args": [
+        "print",
+        "/key-tostring",
+        "--strict",
+        "--var",
+        "toString=safe"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "Value safe\n"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "Value safe\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "__proto__ missing",
+      "args": [
+        "print",
+        "/key---proto--",
+        "--strict"
+      ],
+      "expected": {
+        "code": 1,
+        "stdout": "",
+        "error": "__proto__"
+      },
+      "actual": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: __proto__"
+      },
+      "passed": true
+    },
+    {
+      "name": "__proto__ explicit flag",
+      "args": [
+        "print",
+        "/key---proto--",
+        "--strict",
+        "--var",
+        "__proto__=safe"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "Value safe\n"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "Value safe\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "all explicit JSON keys",
+      "args": [
+        "print",
+        "/all-keys",
+        "--strict",
+        "--vars",
+        "{valuesFile}"
+      ],
+      "expected": {
+        "code": 0,
+        "stdout": "ctor/text/proto\n"
+      },
+      "actual": {
+        "code": 0,
+        "stdout": "ctor/text/proto\n",
+        "stderr": ""
+      },
+      "passed": true
+    }
+  ]
+}

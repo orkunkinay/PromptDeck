@@ -1,0 +1,309 @@
+{
+  "kind": "promptdeck-cli-strict-v1",
+  "evidenceType": "synthetic",
+  "sourceRevision": "4cc2dc13e7556a8b8493ee119107d48b9589c94e",
+  "sourceSha256": "1f040f14e7d621b0963870aec16bb9e15a3783b549df73c0291aba2384374c13",
+  "scenariosSha256": "4ed180984c1ed8c08485af79653f2b5594f0f9e9258df6ba62b62f790bdb218f",
+  "node": "v24.18.0",
+  "measuredAt": "2026-12-01T10:31:47.021Z",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "name": "missing values print",
+      "args": [
+        "print",
+        "/required",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: needed, second",
+      "copies": [],
+      "usageBefore": 0,
+      "usageAfter": 0
+    },
+    {
+      "name": "missing values copy",
+      "args": [
+        "copy",
+        "/required",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: needed, second",
+      "copies": [],
+      "usageBefore": 0,
+      "usageAfter": 0
+    },
+    {
+      "name": "raw print",
+      "args": [
+        "print",
+        "/required"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Required {{needed}} and {{second}}",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 0,
+      "usageAfter": 0
+    },
+    {
+      "name": "raw copy",
+      "args": [
+        "copy",
+        "/required"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Required {{needed}} and {{second}}",
+      "errors": "Copied /required to the clipboard.",
+      "copies": [
+        "Required {{needed}} and {{second}}"
+      ],
+      "usageBefore": 0,
+      "usageAfter": 1
+    },
+    {
+      "name": "partial values",
+      "args": [
+        "print",
+        "/required",
+        "--var",
+        "needed=given",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: second",
+      "copies": [],
+      "usageBefore": 1,
+      "usageAfter": 1
+    },
+    {
+      "name": "complete values print",
+      "args": [
+        "print",
+        "/required",
+        "--var",
+        "needed=given",
+        "--var",
+        "second=two",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Required given and two",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 1,
+      "usageAfter": 1
+    },
+    {
+      "name": "complete values copy",
+      "args": [
+        "copy",
+        "/required",
+        "--var",
+        "needed=given",
+        "--var",
+        "second=two",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Required given and two",
+      "errors": "Copied /required to the clipboard.",
+      "copies": [
+        "Required given and two"
+      ],
+      "usageBefore": 1,
+      "usageAfter": 2
+    },
+    {
+      "name": "explicit empty required value",
+      "args": [
+        "print",
+        "/required",
+        "--var",
+        "needed=",
+        "--var",
+        "second=two",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: needed",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "empty vars object",
+      "args": [
+        "print",
+        "/required",
+        "--vars",
+        "{emptyVars}",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: needed, second",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "plain strict",
+      "args": [
+        "print",
+        "/plain",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "No variables.",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "variant missing values",
+      "args": [
+        "print",
+        "/required:other",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: fresh",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "variant complete values",
+      "args": [
+        "print",
+        "/required:other",
+        "--var",
+        "fresh=new",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Variant new",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "historical version missing values",
+      "args": [
+        "print",
+        "/required:v2",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Missing required variables: historical",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "default print",
+      "args": [
+        "print",
+        "/default",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Default preset value",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 2,
+      "usageAfter": 2
+    },
+    {
+      "name": "default copy",
+      "args": [
+        "copy",
+        "/default",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Default preset value",
+      "errors": "Copied /default to the clipboard.",
+      "copies": [
+        "Default preset value"
+      ],
+      "usageBefore": 2,
+      "usageAfter": 3
+    },
+    {
+      "name": "optional print",
+      "args": [
+        "print",
+        "/optional",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Optional ",
+      "errors": "",
+      "copies": [],
+      "usageBefore": 3,
+      "usageAfter": 3
+    },
+    {
+      "name": "optional copy",
+      "args": [
+        "copy",
+        "/optional",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 0,
+      "output": "Optional ",
+      "errors": "Copied /optional to the clipboard.",
+      "copies": [
+        "Optional "
+      ],
+      "usageBefore": 3,
+      "usageAfter": 4
+    },
+    {
+      "name": "malformed variable",
+      "args": [
+        "print",
+        "/required",
+        "--var",
+        "invalid",
+        "--strict"
+      ],
+      "passed": true,
+      "code": 1,
+      "output": "",
+      "errors": "Invalid --var \"invalid\". Use --var name=value.",
+      "copies": [],
+      "usageBefore": 4,
+      "usageAfter": 4
+    }
+  ]
+}
