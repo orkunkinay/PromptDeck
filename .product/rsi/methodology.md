@@ -211,3 +211,12 @@ and library intact. Use the existing import review to prove recovery. Look for
 an actionable alert in the viewport through its role, including when the
 download action disappears during a read.
 [Pre-import backup experiment](../experiments/034-pre-import-backup-access.md)
+
+## 035. Test deletion wording against exact state
+
+Observe the action label, native confirmation and actual saved state separately.
+Check an edited form and a staged new draft, cancellation and reload, each
+stored version, settings and the raw recovery file. Wording can change while
+the observed mutation checks pass on both builds. Keep those counts distinct
+from estimates of how often people understand or use the action.
+[Library deletion experiment](../experiments/035-library-delete-scope.md)

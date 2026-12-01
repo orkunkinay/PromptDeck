@@ -1,6 +1,6 @@
 # 035. State the actual scope of library deletion
 
-Status: preregistered wording-only proposal; no product edits. Product management owns design, acceptance and the ledger.
+Status **Accepted** at `8b3da012eabe32f79240e96b98b1d88a4e7a1e87`.
 
 ## Evidence and hypothesis
 
@@ -21,3 +21,28 @@ Independent review must challenge clean-vs-dirty wording, cancel, all-version re
 ## Frozen baseline
 
 [Actual six-case baseline](../evaluations/library-delete-scope-v1/baseline.json), audited `3d5526643852529ab5f46df80e0e8ae342bf0c8e`: **0/6** because only the required new wording checks fail. Current deletion, cancellation, no-reseed, exact settings/meta/copy retention and download checks all pass, including saved/staged draft discard and narrow keyboard activation. No observer error or product edit occurred. The raw genuine before/after records are independent of the original eight-observation discovery, which remains unchanged.
+
+## Results and decision
+
+**Delete all library prompts** names the saved library as the target. The
+native confirmation names its prompts and versions and discloses the active
+draft when the action would discard it. This uses one existing confirmation.
+Apple's alert guidance favors specific, succinct text for destructive actions.
+W3C's error-prevention guidance includes reviewing and confirming actions that
+can cause mass data loss. [Apple alert guidance](https://developer.apple.com/design/human-interface-guidelines/alerts) ·
+[W3C data error prevention](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html)
+
+The exact paired run improved **0/6 to 6/6** journeys and **31/47 to 47/47**
+assertions. All 31 existing deletion, cancellation, retained-state and keyboard
+checks passed on both builds. The new 16 checks verify the wording. Independent
+Chromium passed **4/4**, including metadata-only edits, a staged draft, exact
+download of the pre-import copy after deletion, and keyboard access at 390 pixels.
+[Fixed results](../evaluations/library-delete-scope-v1/candidate.json) ·
+[Independent review](../evaluations/library-delete-scope-v1/independent-review.md)
+
+The exact build passed 230 unit tests, 12 Chromium smoke tests, both typechecks,
+production browser build, package policy and CLI and VS Code builds. Eight
+optional IndexedDB cases were skipped. Backup access passed 4/4 and the
+pre-import recovery suite passed 7/7. Fixed v1 remained search 9/10, CLI 4/4
+and browser 6/6. These synthetic measurements establish the stated scope.
+Human comprehension and assistive-technology task completion remain unmeasured.
