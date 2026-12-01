@@ -19,3 +19,15 @@ This experiment intentionally targets focus recovery. Allowing Enter through on 
 - Targeted controller regressions, typecheck, production build and browser smoke tests pass. An independent reviewer must reproduce focus and host behavior before acceptance.
 
 Validation uses an isolated local HTML fixture with controls immediately before and after a textarea, a host key handler that counts Enter submissions and fresh synthetic extension storage. Record raw events and state, then check the same fixed fixture against baseline and candidate. The source change can be reversed independently if a focus or submission regression appears.
+
+## Decision
+
+**Accepted** at `cdcd80c`. One Tab or Shift+Tab on a settled miss dismisses the palette, preserves the query and passes focus handling to the browser. The hint identifies Escape and Tab recovery. While the miss is visible, Enter still blocks the host submit path. Pressing Escape then Enter reached the local host handler exactly once in the independent fixture.
+
+Independent Chromium checks improved from **12/20 to 20/20** across textarea and contenteditable fixtures, both Tab directions, matching insertion, ask and clipboard miss modes, and an empty library. Four mocked controller checks covering pending load and error handling passed on both builds. Typecheck, package policy, 15 focused tests and 12 browser smoke tests passed. Composition used a synthesized composing key event. Native IMEs, screen-reader announcements and third-party rich-editor focus handlers need further verification. [Probe and results](../evaluations/keyboard-recovery-v1/) · [Independent observations](../evaluations/keyboard-recovery-v1/independent.json)
+
+W3C keyboard guidance identifies Tab and Shift+Tab as focus navigation between components. Its combobox guidance describes Escape as a way to close suggestions without changing text. PromptDeck applies this guidance to empty results while keeping its host submission guard. [W3C keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) · [W3C combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+
+## Learning
+
+Test input ownership with a live host event observer. A zero submit count is meaningful when explicit dismissal followed by Enter proves the same handler is reachable. Run the focus journey both ways and keep focus movement, literal draft preservation and host side effects as separate assertions.

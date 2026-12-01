@@ -1,0 +1,541 @@
+{
+  "evidenceType": "synthetic",
+  "baseline": "c231d5c",
+  "candidate": "cdcd80c",
+  "chromium": {
+    "beforePassed": 12,
+    "afterPassed": 20,
+    "total": 20,
+    "before": [
+      {
+        "name": "textarea miss Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea miss Shift+Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea miss Enter prevents literal host submission",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea Escape restores explicit host Enter",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz\n",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 1,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea composition Enter remains available",
+        "passed": true,
+        "observed": {
+          "prevented": false,
+          "text": ";;zzzzzz"
+        }
+      },
+      {
+        "name": "textarea matching Tab inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea matching Enter inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich miss Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich miss Shift+Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich miss Enter prevents literal host submission",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich Escape restores explicit host Enter",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 1,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich composition Enter remains available",
+        "passed": true,
+        "observed": {
+          "prevented": false,
+          "text": ";;zzzzzz"
+        }
+      },
+      {
+        "name": "rich matching Tab inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.Paper text:{{paper_text}}Focus area: {{project_context}}Citation style: {{citation_style}}Return sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich matching Enter inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.Paper text:{{paper_text}}Focus area: {{project_context}}Citation style: {{citation_style}}Return sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "miss hint explains focus and dismissal",
+        "passed": false,
+        "observed": {
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "ask miss Enter remains guarded",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter choose"
+        }
+      },
+      {
+        "name": "ask miss Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter choose"
+        }
+      },
+      {
+        "name": "clipboard miss Enter remains guarded",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter copy"
+        }
+      },
+      {
+        "name": "clipboard miss Tab recovers focus",
+        "passed": false,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter copy"
+        }
+      },
+      {
+        "name": "empty library can recover with Tab",
+        "passed": false,
+        "observed": {
+          "text": ";;",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter copy"
+        }
+      }
+    ],
+    "after": [
+      {
+        "name": "textarea miss Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "after",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "textarea miss Shift+Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "before",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "textarea miss Enter prevents literal host submission",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "textarea Escape restores explicit host Enter",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz\n",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 1,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "textarea composition Enter remains available",
+        "passed": true,
+        "observed": {
+          "prevented": false,
+          "text": ";;zzzzzz"
+        }
+      },
+      {
+        "name": "textarea matching Tab inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "textarea matching Enter inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "textarea",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich miss Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich-after",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "rich miss Shift+Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich-before",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "rich miss Enter prevents literal host submission",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "rich Escape restores explicit host Enter",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 1,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "rich composition Enter remains available",
+        "passed": true,
+        "observed": {
+          "prevented": false,
+          "text": ";;zzzzzz"
+        }
+      },
+      {
+        "name": "rich matching Tab inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.Paper text:{{paper_text}}Focus area: {{project_context}}Citation style: {{citation_style}}Return sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "rich matching Enter inserts",
+        "passed": true,
+        "observed": {
+          "text": "Read the following paper text and produce a structured research brief.Paper text:{{paper_text}}Focus area: {{project_context}}Citation style: {{citation_style}}Return sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "focus": "rich",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Enter insert"
+        }
+      },
+      {
+        "name": "miss hint explains focus and dismissal",
+        "passed": true,
+        "observed": {
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "ask miss Enter remains guarded",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "ask miss Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "after",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "clipboard miss Enter remains guarded",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "textarea",
+          "hidden": false,
+          "hostEnter": 0,
+          "hostTab": 0,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "clipboard miss Tab recovers focus",
+        "passed": true,
+        "observed": {
+          "text": ";;zzzzzz",
+          "focus": "after",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      },
+      {
+        "name": "empty library can recover with Tab",
+        "passed": true,
+        "observed": {
+          "text": ";;",
+          "focus": "after",
+          "hidden": true,
+          "hostEnter": 0,
+          "hostTab": 1,
+          "hint": "Esc dismiss · Tab next"
+        }
+      }
+    ]
+  },
+  "mockedController": {
+    "beforePassed": 4,
+    "afterPassed": 4,
+    "total": 4,
+    "before": [
+      {
+        "scenario": "pending",
+        "key": "Tab",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "pending",
+        "key": "Enter",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "loaded-error",
+        "key": "Tab",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "loaded-error",
+        "key": "Enter",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      }
+    ],
+    "after": [
+      {
+        "scenario": "pending",
+        "key": "Tab",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "pending",
+        "key": "Enter",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "loaded-error",
+        "key": "Tab",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      },
+      {
+        "scenario": "loaded-error",
+        "key": "Enter",
+        "prevented": true,
+        "hidden": false,
+        "text": ";;zzzzzz",
+        "passed": true
+      }
+    ]
+  }
+}
