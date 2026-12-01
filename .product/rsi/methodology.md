@@ -85,3 +85,7 @@ A visible palette guard can pass while the controller still reads an excluded fi
 ## 016. Observe the final result through every fallback
 
 The first rich-editor guard stopped the mutation and restored the range in its adapter. The clipboard helper subsequently moved focus to its temporary textarea and lost that selection. An independent counterexample also proved that checking for a substring could misclassify a host's different edit as success. Compare exact text after a veto, then verify focus, direction, events and the reported result after the last fallback. Run the same holdout inside an open shadow tree to challenge focus capture. [Rich insertion experiment](../experiments/016-rich-insertion-veto.md)
+
+## 017. Check ownership after an apparently successful operation
+
+The CLI's import report and a successful subsequent execution hid the fact that two prompts owned the same token. Verify dry-run bytes, final prompt identities, resolved body and the on-screen import receipt. Challenge command and alias symmetry and include a matching primary command or compatible history control. Separate an existing ambiguous snapshot from a merge that introduces a new conflicting owner. [Backup ownership experiment](../experiments/017-backup-token-ownership.md)

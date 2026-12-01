@@ -27,3 +27,9 @@ revision IDs to `planner-cost.mjs <baseline.mjs> <candidate.mjs> <baseline-revis
 The fixed mix is half unchanged records and half distinct additions. It
 measures only planner work and excludes import preview rendering and persistence.
 [Planner samples](planner-cost.json)
+
+Run `node independent.mjs <built-source-root> <output-json>` from the repository,
+using the script's full path. It compares raw planning with packaged CLI
+application and exact resolution. Run `independent-browser.mjs <extension-dist> <output-json>`
+likewise for the separate Chromium scenarios. [Independent baseline](independent-baseline.json) ·
+[Independent candidate](independent-candidate.json) · [Independent browser](independent-browser.json)
