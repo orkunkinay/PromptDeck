@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "revision": "8b3da012eabe32f79240e96b98b1d88a4e7a1e87",
+      "outcome": "setup-only fixture timeout before first observation",
+      "cause": "Fixture title exceeded existing30-character cap and was normalized by replacement; exact sidebar locator used untruncated fixture title.",
+      "repair": "Fixture construction applies the existing30-character title cap. Actual long status uses a valid30-character owner title. No production changes.",
+      "profileClosed": true,
+      "originalProbeSha256": "69109602ea1769f274a9e9c615ab44ebc32c6f3823e9a362c2349ae8d9ac67d2"
+    },
+    {
+      "revision": "8b3da012eabe32f79240e96b98b1d88a4e7a1e87",
+      "outcome": "seven native observations completed before duplicate-status-locator timeout",
+      "cause": "At640px the first getByText collision match was the hidden Sidebar status rather than the actual visible header status.",
+      "repair": "Scope collision wait to main header. Preserve partial raw and screenshots. Also record two native Tab steps from title to distinguish initial viewport visibility from keyboard reach.",
+      "profileClosed": true,
+      "originalProbeSha256": "ac34d13b6502d066656968ea2a8523d10fcb91abb9ce4249d3294c4c4ee4bb28"
+    },
+    {
+      "revision": "8b3da012eabe32f79240e96b98b1d88a4e7a1e87",
+      "outcome": "eleven observations complete;375 staged title cannot be natively filled",
+      "classification": "actual zero-width control visibility blockage, distinct from observer/setup faults",
+      "message": "locator.fill: Timeout5000ms exceeded; Prompt title resolved, element is not visible.",
+      "resolution": "Preserve eleven observations; create real collision at1280 then resize to375 for the missing condition. Do not force a DOM value into a nonvisible control.",
+      "profileClosed": true,
+      "originalProbeSha256": "c2b9ef1fcca9a1e62cbc69ea67714fa4df4b7bd356fbcd96629a18e8bddd36ed"
+    }
+  ],
+  "bounds": "Four disposable profiles total; all closed and removed. First cap failure before observations, second hidden-status duplicate locator failure after seven, third actual visibility block after eleven, fourth one-case resize supplement complete."
+}
