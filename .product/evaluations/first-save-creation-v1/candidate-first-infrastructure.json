@@ -1,0 +1,8 @@
+{
+  "revision": "5511284719b299f926b11d9b4de3174496368531",
+  "outcome": "infrastructure-timeout-after-two-complete-scenarios",
+  "cause": "Generic draft observer unconditionally waited for Minor edit without version. That control is intentionally absent before first Save.",
+  "repair": "Record minor:null when absent, preserve checkbox reading when present, and require it after first Save in the saved-then-dirty remote-delete case. Compare an absent minor and newly exposed unchecked minor as the same untouched false authoring value only across a held first-Save acknowledgement. Raw snapshots preserve absence.",
+  "criteria": "All 24 scenarios and their acceptance goals remain unchanged. Baseline rerun with corrected driver before candidate comparison.",
+  "consoleArtifact": "The supplied /tmp/pd-033-fixed-first-console.json is empty; no diagnostic stderr was available. Timeout cause is reported by the parent run; raw two-scenario checkpoint is preserved."
+}

@@ -115,7 +115,7 @@ try {
   const observe = async p => ({ title: await title(p).inputValue(), body: await body(p).inputValue(), command: token(await command(p).inputValue()),
     variables: await p.locator('input[aria-label^="Default value for"]').evaluateAll(inputs => inputs.map(input => [input.getAttribute('aria-label'), input.value])),
     variants: await p.getByLabel('Variant name', { exact: true }).evaluateAll(inputs => inputs.map(input => input.value)),
-    note: await p.getByLabel('Changelog', { exact: true }).inputValue(), minor: await p.getByLabel('Minor edit without version', { exact: true }).isChecked() });
+    note: await p.getByLabel('Changelog', { exact: true }).inputValue(), minor: await p.getByLabel('Minor edit without version', { exact: true }).count() ? await p.getByLabel('Minor edit without version', { exact: true }).isChecked() : null });
   async function save(p = page) {
     await button(p, 'Save').click();
     await p.getByText('Saved locally', { exact: true }).first().waitFor();
@@ -208,7 +208,10 @@ try {
           await body(page).fill('Real second body Ω\n'); await save(); detail.secondSaved = await recordByCommand(draft.command);
           checks.exactRealHistory = detail.secondSaved?.versions.length === 2 && detail.secondSaved.versions[0].content === text && contentOf(detail.secondSaved) === 'Real second body Ω\n';
         } else if (scenario.kind === 'delete') {
-          const target = detail.firstSaved; await metadata(page, 'Later'); await page.getByLabel('Minor edit without version', { exact: true }).check();
+          const target = detail.firstSaved; await metadata(page, 'Later');
+          detail.savedMinorControlPresent = await page.getByLabel('Minor edit without version', { exact: true }).count() === 1;
+          if (!detail.savedMinorControlPresent) throw Error('Saved-first deletion control requires the existing saved-editor minor checkbox');
+          await page.getByLabel('Minor edit without version', { exact: true }).check();
           detail.before = await observe(page); const peer = await newManager(); await select(peer, target);
           peer.once('dialog', dialog => dialog.accept()); await button(peer, 'Delete').click(); await pause(350); await peer.close(); await pause(350);
           detail.after = await observe(page); detail.visible = await page.locator('body').innerText();
@@ -238,7 +241,7 @@ try {
         await page.evaluate(() => window.creationProbe.release()); await page.getByText('Saved locally', { exact: true }).first().waitFor(); await pause(300);
         detail.after = await observe(page); detail.saved = await recordByCommand(draft.command); detail.writes = await writes(page);
         checks.submittedOnlyCommitted = detail.saved?.versions.length === 1 && contentOf(detail.saved) === detail.submitted.body && detail.saved.title === detail.submitted.title;
-        checks.laterDraftRetained = isDeepStrictEqual(detail.later, detail.after);
+        checks.laterDraftRetained = isDeepStrictEqual({ ...detail.later, minor: detail.later.minor ?? false }, { ...detail.after, minor: detail.after.minor ?? false });
         await save(); detail.nextSaved = await recordByCommand(draft.command); checks.nextSaveRealV2 = detail.nextSaved?.versions.length === 2 && contentOf(detail.nextSaved) === detail.later.body;
       } else if (scenario.kind === 'late') {
         await body(page).fill('Late submitted first body'); await arm('hold'); await button(page, 'Save').click();
