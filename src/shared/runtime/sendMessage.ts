@@ -17,14 +17,17 @@ export function sendRuntimeMessage<T>(message: RuntimeMessage): Promise<T> {
         const lastError = chrome.runtime.lastError;
         if (lastError) {
           const errorMessage = lastError.message || "Runtime request failed.";
-          const guardedReplacement = message.type === "PROMPTS_REPLACE_ALL" && message.expectedPrompts !== undefined;
+          const guardedReplacement = (message.type === "PROMPTS_REPLACE_ALL" && message.expectedPrompts !== undefined) ||
+            (message.type === "PROMPTS_SAVE" && message.expectedPrompt !== undefined);
           if (attempt === 0 && !guardedReplacement && isTransientRuntimeError(errorMessage)) {
             void delay(RETRY_BACKOFF_MS)
               .then(() => send(1))
               .then(resolve, reject);
             return;
           }
-          reject(new Error(errorMessage));
+          reject(new Error(message.type === "PROMPTS_SAVE" && message.expectedPrompt !== undefined
+            ? "Save could not be confirmed. Reload to check the saved prompt before trying again."
+            : errorMessage));
           return;
         }
         if (!response?.ok) {

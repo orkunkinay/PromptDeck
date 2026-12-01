@@ -78,4 +78,25 @@ describeWithIndexedDb("prompt repository storage hardening", () => {
     expect(saved?.useCount).toBe(25);
     expect(saved?.hostUseStats?.["example.com"].useCount).toBe(25);
   });
+  it("rejects stale and deleted guarded saves without mutating the remote record", async () => {
+    const original = await promptRepository.save(testPrompt("guard", "/guard"), { minorEdit: true });
+    await promptRepository.save({ ...original, title: "Remote" }, { content: "Remote v2" });
+    const remote = await promptRepository.get(original.id);
+    vi.mocked(chrome.storage.local.set).mockClear();
+    await expect(promptRepository.save({ ...original, title: "Local" }, { expectedPrompt: original, content: "Local v2" })).rejects.toThrow("changed since editing began");
+    expect(await promptRepository.get(original.id)).toEqual(remote);
+    expect(chrome.storage.local.set).not.toHaveBeenCalled();
+    await promptRepository.delete(original.id);
+    await expect(promptRepository.save(original, { expectedPrompt: original })).rejects.toThrow("changed since editing began");
+    expect(await promptRepository.get(original.id)).toBeUndefined();
+  });
+
+  it("allows guarded authoring after usage and preserves live usage", async () => {
+    const original = await promptRepository.save(testPrompt("guard-usage", "/guard-usage"), { minorEdit: true });
+    await promptRepository.recordUsage(original.id, "example.com");
+    const before = await promptRepository.get(original.id);
+    const saved = await promptRepository.save({ ...original, title: "Edited" }, { expectedPrompt: original, content: "Edited body" });
+    expect(saved).toMatchObject({ title: "Edited", usageCount: before!.usageCount, useCount: before!.useCount, lastUsedAt: before!.lastUsedAt, hostUseStats: before!.hostUseStats });
+  });
+
 });

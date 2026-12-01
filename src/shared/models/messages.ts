@@ -2,7 +2,7 @@ import type { Prompt, PromptDeckSettings } from "./prompt";
 
 export type RuntimeMessage =
   | { type: "PROMPTS_LIST" }
-  | { type: "PROMPTS_SAVE"; prompt: Prompt; minorEdit?: boolean; changelog?: string; content?: string }
+  | { type: "PROMPTS_SAVE"; prompt: Prompt; minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt }
   | { type: "PROMPTS_DELETE"; id: string }
   | { type: "PROMPTS_DUPLICATE"; id: string }
   | { type: "PROMPTS_RECORD_USAGE"; id: string; host?: string }

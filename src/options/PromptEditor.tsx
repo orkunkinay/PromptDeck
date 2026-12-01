@@ -27,12 +27,14 @@ function editableVariables(variables: Prompt["variables"]): string {
 export function PromptEditor({
   prompt,
   status,
+  persistedPrompt = prompt,
   onSave,
   onDelete
 }: {
   prompt: Prompt;
   status: string;
-  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string): Promise<void>;
+  persistedPrompt?: Prompt;
+  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<void>;
   onDelete(id: string): Promise<void>;
 }) {
   const [draft, setDraft] = useState(prompt);
@@ -48,17 +50,19 @@ export function PromptEditor({
     hostUseStats: undefined
   }), [prompt]);
   const previousAuthoringSnapshot = useRef(authoringSnapshot);
+  const draftBaseline = useRef(persistedPrompt);
 
   // Runtime reloads return new objects even when the saved authoring data is identical.
   useEffect(() => {
     if (previousAuthoringSnapshot.current === authoringSnapshot) return;
     previousAuthoringSnapshot.current = authoringSnapshot;
+    draftBaseline.current = persistedPrompt;
     setDraft(prompt);
     setContent(currentContent(prompt));
     setAliasesText(prompt.aliases.join(", "));
     setMinorEdit(false);
     setChangelog("Saved edit");
-  }, [prompt, authoringSnapshot]);
+  }, [prompt, authoringSnapshot, persistedPrompt]);
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
   const commandInvalid = draft.command.replace(/^\//, "").length === 0;
@@ -85,7 +89,7 @@ export function PromptEditor({
       variables: ensureVariableDefinitions(content, draft.variables),
       updatedAt: nowIso()
     };
-    await onSave(next, content, minorEdit, changelog);
+    await onSave(next, content, minorEdit, changelog, draftBaseline.current);
   };
 
   const addVariant = () => {

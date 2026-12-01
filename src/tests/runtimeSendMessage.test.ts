@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createPromptFromCommand } from "../shared/storage/promptRepository";
 import { sendRuntimeMessage } from "../shared/runtime/sendMessage";
 
 describe("sendRuntimeMessage", () => {
@@ -84,4 +85,11 @@ describe("sendRuntimeMessage", () => {
     );
     expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
   });
+  it("does not replay a guarded editor save after an uncertain transport failure", async () => {
+    installRuntimeMock((_message, callback) => callback(), () => ({ message: "The message port closed before a response was received." }));
+    const prompt = createPromptFromCommand("/guarded");
+    await expect(sendRuntimeMessage({ type: "PROMPTS_SAVE", prompt, expectedPrompt: prompt })).rejects.toThrow("Save could not be confirmed");
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
+  });
+
 });

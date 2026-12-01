@@ -164,6 +164,7 @@ function validateRuntimeMessage(message: unknown): ValidationResult {
       return { ok: true, message: { type: message.type } };
     case "PROMPTS_SAVE":
       if (!isPrompt(message.prompt)) return { ok: false, error: "Invalid PROMPTS_SAVE message: prompt must be a valid prompt." };
+      if (message.expectedPrompt !== undefined && (!isPrompt(message.expectedPrompt) || message.expectedPrompt.id !== message.prompt.id)) return { ok: false, error: "Invalid PROMPTS_SAVE message: expectedPrompt must match the prompt." };
       if (!isOptionalBoolean(message.minorEdit)) return { ok: false, error: "Invalid PROMPTS_SAVE message: minorEdit must be a boolean." };
       if (!isOptionalString(message.changelog)) return { ok: false, error: "Invalid PROMPTS_SAVE message: changelog must be a string." };
       if (!isOptionalString(message.content)) return { ok: false, error: "Invalid PROMPTS_SAVE message: content must be a string." };
@@ -174,7 +175,8 @@ function validateRuntimeMessage(message: unknown): ValidationResult {
           prompt: message.prompt,
           minorEdit: message.minorEdit as boolean | undefined,
           changelog: message.changelog as string | undefined,
-          content: message.content as string | undefined
+          content: message.content as string | undefined,
+          expectedPrompt: message.expectedPrompt as Prompt | undefined
         }
       };
     case "PROMPTS_DELETE":
@@ -216,7 +218,8 @@ export async function handleMessage(rawMessage: unknown): Promise<RuntimeRespons
           data: await promptRepository.save(message.prompt, {
             minorEdit: message.minorEdit,
             changelog: message.changelog,
-            content: message.content
+            content: message.content,
+            expectedPrompt: message.expectedPrompt
           })
         };
       case "PROMPTS_DELETE":

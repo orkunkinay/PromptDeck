@@ -33,6 +33,7 @@ const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
 
 export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
+  const [persistedPrompts, setPersistedPrompts] = useState<Prompt[]>([]);
   const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
   const [selectedId, setSelectedId] = useState<string>("");
   const [query, setQuery] = useState("");
@@ -53,6 +54,7 @@ export function App() {
       sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
     ]);
+    setPersistedPrompts(nextPrompts);
     setPrompts(nextPrompts);
     setSettings(nextSettings);
     setSelectedId((current) => (current && nextPrompts.some((prompt) => prompt.id === current) ? current : nextPrompts[0]?.id || ""));
@@ -83,14 +85,14 @@ export function App() {
     };
   }, [load]);
 
-  const savePrompt = async (prompt: Prompt, content: string, minorEdit: boolean, changelog: string) => {
+  const savePrompt = async (prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt) => {
     setStatus("Saving...");
     try {
-      const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog });
+      const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt });
       await load();
       setSelectedId(saved.id);
       setStatus("Saved locally");
-      window.setTimeout(() => setStatus(""), 1800);
+      window.setTimeout(() => setStatus((current) => current === "Saved locally" ? "" : current), 1800);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Save failed");
     }
@@ -257,7 +259,7 @@ export function App() {
       rail={selected ? <VersionRail prompt={selected} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor prompt={selected} status={status} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} status={status} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {pendingImport ? (
         <ImportPreviewModal
           fileName={pendingImport.fileName}

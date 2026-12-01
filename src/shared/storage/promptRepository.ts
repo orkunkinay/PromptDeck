@@ -10,7 +10,7 @@ import { limitPromptTitle, nowIso, titleFromCommand } from "../utils/id";
 export interface PromptRepository {
   list(): Promise<Prompt[]>;
   get(id: string): Promise<Prompt | undefined>;
-  save(prompt: Prompt, options?: { minorEdit?: boolean; changelog?: string; content?: string }): Promise<Prompt>;
+  save(prompt: Prompt, options?: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt }): Promise<Prompt>;
   delete(id: string): Promise<void>;
   duplicate(id: string): Promise<Prompt>;
   recordUsage(id: string, host?: string): Promise<void>;
@@ -63,6 +63,12 @@ function promptSnapshot(prompts: Prompt[]): string {
   });
 }
 
+// Authoring timestamps are not revision tokens; structural edits can share a timestamp.
+export function authoringSnapshot(prompt: Prompt): string {
+  const { usageCount, useCount, lastUsedAt, hostUseStats, updatedAt, ...authored } = prompt;
+  return promptSnapshot([authored as Prompt]);
+}
+
 export class DexiePromptRepository implements PromptRepository {
   async list(): Promise<Prompt[]> {
     await this.ensureSeeded();
@@ -76,12 +82,21 @@ export class DexiePromptRepository implements PromptRepository {
     return prompt ? fromStoredPrompt(prompt) : undefined;
   }
 
-  async save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string } = {}): Promise<Prompt> {
+  async save(prompt: Prompt, options: { minorEdit?: boolean; changelog?: string; content?: string; expectedPrompt?: Prompt } = {}): Promise<Prompt> {
     let saved: Prompt | undefined;
 
     await db.transaction("rw", db.prompts, async () => {
       const existing = await db.prompts.get(prompt.id);
-      let next = normalizePrompt({ ...prompt, updatedAt: nowIso() });
+      if (options.expectedPrompt && (options.expectedPrompt.id !== prompt.id || !existing || authoringSnapshot(fromStoredPrompt(existing)) !== authoringSnapshot(options.expectedPrompt))) {
+        throw new Error("This prompt changed since editing began. Reload it before saving again.");
+      }
+      const usage = options.expectedPrompt && existing ? {
+        usageCount: existing.usageCount,
+        useCount: existing.useCount,
+        lastUsedAt: existing.lastUsedAt,
+        hostUseStats: existing.hostUseStats
+      } : {};
+      let next = normalizePrompt({ ...prompt, ...usage, updatedAt: nowIso() });
 
       const content = options.content;
       if (existing && !options.minorEdit && content !== undefined) {
