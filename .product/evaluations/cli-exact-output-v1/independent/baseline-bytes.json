@@ -1,0 +1,185 @@
+{
+  "sourceRevision": "164ccc663d2425de585993e6f383ee6f7f805d0c",
+  "sourceHashes": {
+    "src/cli/run.ts": "15152d74c276c614178a7362c78751913f2213f0374d64500b665a54fc09fd3f",
+    "src/cli/args.ts": "512929bd24ed6f581b21aa21be24b927e977f709ad78ae87fc43c1fa5163b249",
+    "src/core/library.ts": "dec5bb43ed47d2ac2be510573f231a38f7fd8008c088dee12b99bd697747506f",
+    "src/core/resolve.ts": "56ae1c682882bcc39e3144f0c7b6a0e71d9be6726d6e2094d7844ddf4b520638",
+    "bin/promptdeck.mjs": "d10d99202d72cd2689d68dacd808aeb78ca8d26e9d1ddbe716693c5d4fb00604"
+  },
+  "node": "v24.18.0",
+  "driverSha256": "d61c34c45976ec73f88c52c05424831217c627e80362e8374220ed9d3e53fc95",
+  "ptyDriverSha256": "760a77047a6d59c7504359186ef678efae73611621e6e184972e9dd3f649cbcb",
+  "sourceProvenance": "Caller-specified tracked archive; content hashes recorded independently.",
+  "kind": "independent-cli-print-exact-bytes-v1",
+  "passed": 7,
+  "total": 17,
+  "results": [
+    {
+      "name": "exact before token binary unicode",
+      "passed": false,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgo="
+    },
+    {
+      "name": "exact after token binary unicode",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "stdoutBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK",
+        "stderr": ""
+      },
+      "expectedBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgo="
+    },
+    {
+      "name": "default framing pipe preserved",
+      "passed": true,
+      "observed": {
+        "status": 0,
+        "stdoutBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK",
+        "stderr": ""
+      },
+      "expectedBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK"
+    },
+    {
+      "name": "explicit boolean false keeps framing",
+      "passed": true,
+      "observed": {
+        "status": 0,
+        "stdoutBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK",
+        "stderr": ""
+      },
+      "expectedBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK"
+    },
+    {
+      "name": "empty exact zero bytes",
+      "passed": false,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": ""
+    },
+    {
+      "name": "exact version",
+      "passed": false,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": "VkVSU0lPTg0K"
+    },
+    {
+      "name": "exact variant",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "stdoutBase64": "VkFSSUFOVAkgCg==",
+        "stderr": ""
+      },
+      "expectedBase64": "VkFSSUFOVAkg"
+    },
+    {
+      "name": "strict defaults and optional empty",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "stdoutBase64": "QXzOoApaDQoK",
+        "stderr": ""
+      },
+      "expectedBase64": "QXzOoApaDQo="
+    },
+    {
+      "name": "strict explicit vars preserve bytes",
+      "passed": false,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": "QXwgWAkgWg0K"
+    },
+    {
+      "name": "strict missing zero stdout",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": ""
+    },
+    {
+      "name": "malformed vars zero stdout",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": ""
+    },
+    {
+      "name": "absent token zero stdout",
+      "passed": false,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": ""
+    },
+    {
+      "name": "absent positional token zero stdout",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "stdoutBase64": "",
+        "stderr": "Usage: promptdeck print <command-or-id>[:variant-or-version]\n"
+      },
+      "expectedBase64": ""
+    },
+    {
+      "name": "all print operations exact library bytes read-only",
+      "passed": true,
+      "observed": {
+        "beforeBytes": 2465,
+        "afterBytes": 2465
+      }
+    },
+    {
+      "name": "exact print into real stdin capture roundtrip",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "storedBase64": ""
+      }
+    },
+    {
+      "name": "actual PTY default OPOST disabled",
+      "passed": true,
+      "observed": {
+        "exact": false,
+        "status": 0,
+        "stdoutBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "actual PTY exact OPOST disabled",
+      "passed": false,
+      "observed": {
+        "exact": true,
+        "status": 0,
+        "stdoutBase64": "ICDOlc67zrvOt869zrnOus6sIPCfkanwn4+94oCN8J+SuyBlzIEJAA0K5bC+CSAgCgoK",
+        "stderr": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "sourceRevision": "10cc103d66902d94965ef51d0ce76d9d22e9d6b5",
+  "sourceHashes": {
+    "src/cli/run.ts": "9b28c3a4d0b9675a0977751e825f4e29c805e956c12880f2160b120a576fca42",
+    "src/cli/args.ts": "512929bd24ed6f581b21aa21be24b927e977f709ad78ae87fc43c1fa5163b249",
+    "src/core/library.ts": "dec5bb43ed47d2ac2be510573f231a38f7fd8008c088dee12b99bd697747506f",
+    "src/core/resolve.ts": "56ae1c682882bcc39e3144f0c7b6a0e71d9be6726d6e2094d7844ddf4b520638",
+    "bin/promptdeck.mjs": "59516940f3cff38b063a975d6948db9a07d911b05cb6c0e9c76840befc57ddd5"
+  },
+  "node": "v24.18.0",
+  "driverSha256": "756fd36ff3eac4e750e55717b9d0fc0b0025d5f7a06c7866820f2cf906a54ef7",
+  "sourceProvenance": "Caller-specified tracked archive; content hashes recorded independently.",
+  "evidenceType": "synthetic-CliIO-real-disposable-library-mocked-clipboard",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "nonprint beforetoken remains non-effect copy",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "copies": 0,
+        "reads": 0,
+        "creates": 0,
+        "errors": [
+          "Usage: promptdeck copy <command-or-id>[:variant-or-version]",
+          "Copied /owned to the clipboard."
+        ],
+        "out": []
+      }
+    },
+    {
+      "name": "nonprint aftertoken remains existing ignored flag (mockedcopy)",
+      "passed": true,
+      "observed": {
+        "appendStatus": 0,
+        "copies": 1,
+        "errors": [
+          "Usage: promptdeck copy <command-or-id>[:variant-or-version]",
+          "Copied /owned to the clipboard."
+        ]
+      }
+    },
+    {
+      "name": "nonprint beforetoken remains non-effect add",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "copies": 0,
+        "reads": 0,
+        "creates": 0,
+        "errors": [
+          "Usage: promptdeck add <command> [--content <text> | --file <path>] [--title] [--tags a,b] [--alias x] [--desc]"
+        ],
+        "out": []
+      }
+    },
+    {
+      "name": "nonprint beforetoken remains non-effect rm",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "copies": 0,
+        "reads": 0,
+        "creates": 0,
+        "errors": [
+          "Usage: promptdeck rm <command-or-id>"
+        ],
+        "out": []
+      }
+    },
+    {
+      "name": "nonprint beforetoken remains non-effect edit",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "copies": 0,
+        "reads": 0,
+        "creates": 0,
+        "errors": [
+          "Usage: promptdeck edit <command-or-id> [--content <text> | --file <path>] [--title] [--tags] [--alias] [--desc] [--minor]"
+        ],
+        "out": []
+      }
+    }
+  ]
+}
