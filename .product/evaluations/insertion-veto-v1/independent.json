@@ -1,0 +1,1163 @@
+{
+  "evidenceType": "synthetic",
+  "revision": "977dba0",
+  "comparable": {
+    "beforePassed": 4,
+    "afterPassed": 16,
+    "total": 16
+  },
+  "before": {
+    "kind": "independent-native-veto-v1",
+    "passed": 4,
+    "total": 16,
+    "results": [
+      {
+        "name": "area allow insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 1,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "area allow explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 1,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area veto insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area veto explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area handled insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 0,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "area handled explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area other insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area other explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single allow insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 1,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "single allow explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 1,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single veto insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single veto explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single handled insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 0,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "single handled explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single other insertion",
+        "passed": false,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single other explicit copy",
+        "passed": false,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 2,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      }
+    ]
+  },
+  "after": {
+    "kind": "independent-native-veto-v1",
+    "passed": 16,
+    "total": 16,
+    "results": [
+      {
+        "name": "area allow insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 1,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "area allow explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 1,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area veto insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before ;;choice after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 0,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area veto explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before ;;choice after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 0,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area handled insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 0,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "area handled explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area other insertion",
+        "passed": true,
+        "observed": {
+          "value": "HOST CHANGED VALUE",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "area other explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "HOST CHANGED VALUE",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single allow insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 1,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "single allow explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 1,
+          "changes": 1,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": false,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 1,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single veto insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before ;;choice after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 0,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single veto explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before ;;choice after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 0,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before ;;choice after",
+          "clipboard": 1,
+          "writes": 0,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single handled insertion",
+        "passed": true,
+        "observed": {
+          "value": "Before EXPECTED CONTENT after",
+          "result": {
+            "mode": "direct",
+            "ok": true,
+            "message": "Inserted",
+            "adapterId": "text-input"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before EXPECTED CONTENT after",
+          "clipboard": 0,
+          "writes": 1,
+          "input": 0,
+          "mode": "direct"
+        }
+      },
+      {
+        "name": "single handled explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "Before  after",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "Before  after",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single other insertion",
+        "passed": true,
+        "observed": {
+          "value": "HOST CHANGED VALUE",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": "EXPECTED CONTENT"
+            }
+          ],
+          "expected": "Before EXPECTED CONTENT after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      },
+      {
+        "name": "single other explicit copy",
+        "passed": true,
+        "observed": {
+          "value": "HOST CHANGED VALUE",
+          "result": {
+            "mode": "clipboard",
+            "ok": true,
+            "message": "Copied — press Cmd+V"
+          },
+          "beforeinputs": 1,
+          "inputs": 0,
+          "changes": 0,
+          "writes": 1,
+          "clipboard": [
+            "EXPECTED CONTENT"
+          ],
+          "events": [
+            {
+              "type": "beforeinput",
+              "cancelable": true,
+              "prevented": true,
+              "data": ""
+            }
+          ],
+          "expected": "Before  after",
+          "original": "Before ;;choice after"
+        },
+        "expected": {
+          "value": "HOST CHANGED VALUE",
+          "clipboard": 1,
+          "writes": 1,
+          "input": 0,
+          "mode": "clipboard"
+        }
+      }
+    ]
+  }
+}

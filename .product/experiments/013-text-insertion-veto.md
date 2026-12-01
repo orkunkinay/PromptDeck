@@ -18,3 +18,13 @@ A host can cancel the default edit after applying the expected insertion itself.
 - A host that cancels and writes the expected value succeeds directly, with no second value write or clipboard fallback. Check the value and surrounding text in a browser fixture.
 - Ordinary direct insertion still replaces the intended token and preserves surrounding text. An explicit copy operation respects the host's cancellation of command cleanup.
 - Browser fixtures and focused insertion tests verify outcomes independently. Isolate profiles and mock clipboard writes where necessary. Package build and existing browser smoke checks pass. Revert the implementation if the criteria fail.
+
+## Results and decision
+
+**Accepted** at `977dba0`. The text adapter now inspects the proposed edit's cancellation. It recognizes an exact host-applied result as direct success and avoids a second set. A canceled edit that left the draft unchanged takes the existing clipboard fallback.
+
+In the actual Chromium palette, the blocked case kept the trigger, prefix and suffix and made one mocked clipboard write. The allowed and host-applied cases both inserted and made zero clipboard writes. Independent Chromium adapter cases improved from **4/16 to 16/16** across textarea and input, veto, host handled, changed host value and explicit-copy command cleanup. Independent probes counted one beforeinput per action and verified there was no extra write or edit event. Typecheck, 28 targeted tests, build and package checks passed. [Palette outcomes](../evaluations/insertion-veto-v1/candidate.json) · [Independent outcomes](../evaluations/insertion-veto-v1/independent.json)
+
+## Learning and boundary
+
+Default prevention can signal either a refusal or host ownership of the edit. Verify the actual value and count writes and notifications before choosing direct success or fallback. Rich editors and clipboard failure reporting retain their existing behavior and need separate experiments.
