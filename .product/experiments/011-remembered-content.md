@@ -44,7 +44,7 @@ Use the original frozen source archive and a separate candidate build with ident
 | 5,000-prompt warm manager p95 | 39.357 ms | 40.422 ms |
 | First measured recalled phrase | No content result | 45.863 ms |
 | Fixed warmed 4,988-result common phrase | No content result | 482.558 ms |
-| Independent fixed warmed common phrase | No content result | 483.548 ms |
+| Independent fixed warmed common phrase | No content result | 483.500 ms |
 | Independent fresh common phrase at 1,280 × 900 | No content result | 699.045 / 461.315 / 494.691 ms |
 
 The 699 ms fresh trial fails the preregistered 500 ms cap at the registered viewport. Additional trials at 720 pixels high were 625.719, 592.432 and 600.338 ms. Each returned all 4,988 expected rows. Correct result count does not satisfy the latency guard. The candidate's actual helper cost was about 5.6–6.9 ms p95 at 5,000 prompts, without a cache or one-time preparation. The remaining bottleneck is consistent with rendering a large result list. These synthetic measurements cannot establish user demand or satisfaction. [Development results](../evaluations/remembered-content-v1/candidate.json) · [Component costs](../evaluations/remembered-content-v1/candidate-component.json) · [Independent correctness](../evaluations/remembered-content-v1/independent.json) · [All cost observations](../evaluations/remembered-content-v1/cost-review.json)
