@@ -29,3 +29,25 @@ Apply version creation or modification before the existing normalization call, t
 The first implementation moved all normalization after editing versions. Independent source review identified a compatibility risk: minor saves with an invalid default-version reference previously selected the first available version before applying content. Preserve that normalization behavior. Revise only the metadata source used after content takes effect, using the submitted definitions rather than the already-pruned intermediate definitions. This keeps fallback selection and collision behavior on the established path.
 
 The first fixed probe also exposed a transport issue in the test harness for the `__proto__` property. Pass runtime fixture messages across Playwright as JSON text and parse them inside the browser before calling the extension API. Regenerate the baseline and candidate with unchanged expectations so serialization cannot hide metadata from the repository.
+
+## Results and decision
+
+**Accepted after revision.** Implementation `31e0393` uses the submitted variable definitions when normalizing the edited content after either a major or minor save. The existing initial normalization still repairs a missing default-version reference before applying the edit. Only two operands changed in the repository save path.
+
+| Synthetic evaluation | Before | After |
+| --- | ---: | ---: |
+| Fixed browser and runtime cases | 3/9 | 9/9 |
+| Independent UI cases | 12/18 | 18/18 |
+| Independent saved-data contract holdouts | — | 4/4 |
+
+The fixed suite drove a first save through the manager, reloaded the page and checked the saved default. Runtime cases checked complete definitions, old and new version content, removed placeholders, direct creation, no-content saves and object-property names. The independent review added ordinary and object-property names through actual major and minor UI saves, and checked the existing invalid-default fallback. The active content still determines the current definition set.
+
+The isolated tracked build passed typecheck, 165 unit tests, package validation and 12 Chromium smoke tests. Four existing optional IndexedDB unit tests skipped. No dependency, migration or permission change was introduced. [Fixed browser evidence](../evaluations/placeholder-metadata-v1/)
+
+## Learning and limits
+
+The first implementation passed the common authoring cases and changed a separate normalization fallback. Independent review rejected that breadth before acceptance. Reusing the submitted definitions at the final content boundary preserves the same user outcome with a smaller compatibility surface.
+
+For special object-property names, transport fixture input and observations as JSON text across the browser automation boundary. An automation object serializer dropped the `__proto__` key and initially made working stored metadata look missing. Baseline and candidate were rerun with the same case expectations after correcting transport.
+
+These are synthetic local-library results. They do not measure user satisfaction, human completion time, screen-reader behavior or concurrent conflicting edits.
