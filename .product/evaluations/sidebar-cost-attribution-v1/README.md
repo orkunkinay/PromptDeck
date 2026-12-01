@@ -19,3 +19,5 @@ Frozen qualification: an actionable diagnosis requires consistent plurality cate
 ## Frozen result
 
 [Core baseline](core-baseline.json), [trace summary](trace-results.json), [raw100trace](trace-100.json). The registered absolute20%overhead/drift gate failed at100rows (−47.98%); automatic stop meant5000browser attribution was NOT measured. Do not derive component shares from this confounded run. Detailed resource/provenance/decision is in experiment030. No original014files were edited.
+
+Sampling limit: each size has a single fixed-order sequence (untraced-before → traced broad/empty → untraced-after), not balanced repeated controls. Repeated DOM mounts, warm cache, background scheduling and post-trace work could influence neighbors; no measured cause distinguishes them here. The negative ratio is ambiguous, not proof of tracing speedup or impairment. Balanced AB/BA repeats or another reference floor belong only in a separately preregistered evaluation-method follow-up. Do not repeat030 or change its criteria to obtain5000samples. Root owns final opportunity decision and ledger.
