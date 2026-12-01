@@ -14,6 +14,7 @@ export interface InsertionResult {
   ok: boolean;
   message: string;
   adapterId?: string;
+  stale?: boolean;
 }
 
 function createTextInputEvent(type: "beforeinput" | "input", text: string, inputType = "insertText"): InputEvent {
@@ -339,14 +340,18 @@ function copyWithClipboardEvent(text: string, html: string): boolean {
   if (typeof document.execCommand !== "function") return false;
   const active = getDeepActiveElement();
   const previousSelection = active instanceof HTMLElement ? captureEditorSelection(active) : null;
-  let copied = false;
+  let eventDataFailed = false;
   const textarea = document.createElement("textarea");
   const onCopy = (event: ClipboardEvent): void => {
     if (!event.clipboardData) return;
-    event.preventDefault();
-    event.clipboardData.setData("text/plain", text);
-    event.clipboardData.setData("text/html", html);
-    copied = true;
+    try {
+      event.clipboardData.setData("text/plain", text);
+      event.clipboardData.setData("text/html", html);
+      event.preventDefault();
+    } catch {
+      event.preventDefault();
+      eventDataFailed = true;
+    }
   };
 
   textarea.value = text;
@@ -357,7 +362,7 @@ function copyWithClipboardEvent(text: string, html: string): boolean {
   textarea.select();
   document.addEventListener("copy", onCopy, true);
   try {
-    document.execCommand("copy");
+    return document.execCommand("copy") && !eventDataFailed;
   } finally {
     document.removeEventListener("copy", onCopy, true);
     textarea.remove();
@@ -366,56 +371,58 @@ function copyWithClipboardEvent(text: string, html: string): boolean {
       restoreEditorSelection(active, previousSelection);
     }
   }
-  return copied;
 }
 
-export async function copyToClipboard(text: string): Promise<void> {
+export async function copyToClipboard(text: string): Promise<boolean> {
   const normalizedText = text.replace(/\r\n?/g, "\n");
   const clipboardPlainText = normalizedText.replace(/\n/g, "\r\n");
   const html = plainTextToClipboardHtml(normalizedText);
-  if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
-    try {
+  try {
+    if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
       await navigator.clipboard.write([
         new ClipboardItem({
           "text/plain": new Blob([clipboardPlainText], { type: "text/plain" }),
           "text/html": new Blob([html], { type: "text/html" })
         })
       ]);
-      return;
-    } catch {
-      // Some pages/browsers expose structured clipboard APIs but block them.
+      return true;
     }
+  } catch {
+    // Continue through the supported fallback methods.
   }
 
-  if (copyWithClipboardEvent(clipboardPlainText, html)) return;
-
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(clipboardPlainText);
-    return;
+  try {
+    if (copyWithClipboardEvent(clipboardPlainText, html)) return true;
+  } catch {
+    // A blocked legacy command can still permit the plain clipboard API.
   }
-  const textarea = document.createElement("textarea");
-  textarea.value = clipboardPlainText;
-  textarea.style.position = "fixed";
-  textarea.style.left = "-9999px";
-  document.body.append(textarea);
-  textarea.select();
-  document.execCommand("copy");
-  textarea.remove();
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(clipboardPlainText);
+      return true;
+    }
+  } catch {
+    // No clipboard method succeeded.
+  }
+  return false;
 }
 
-export async function insertOrCopy(request: InsertionRequest, preferClipboard = false): Promise<InsertionResult> {
+export async function insertOrCopy(request: InsertionRequest, preferClipboard = false, isCurrent?: () => boolean): Promise<InsertionResult> {
   const modifier = navigator.platform.toLowerCase().includes("mac") ? "Cmd+V" : "Ctrl+V";
-  if (preferClipboard) {
-    await copyToClipboard(request.text);
-    if (request.replaceRange && !request.preserveCommand) {
-      await tryDirectInsertion({ ...request, text: "" });
-    }
-    return { mode: "clipboard", ok: true, message: `Copied — press ${modifier}` };
+  if (!preferClipboard) {
+    const inserted = await tryDirectInsertion(request);
+    if (inserted.ok) return inserted;
   }
 
-  const inserted = await tryDirectInsertion(request);
-  if (inserted.ok) return inserted;
-
-  await copyToClipboard(request.text);
-  return { mode: "clipboard", ok: true, message: `Copied — press ${modifier}` };
+  const target = request.target ?? getActiveEditable();
+  const beforeCopy = target ? readElementText(target) : null;
+  const focusBeforeCopy = getDeepActiveElement();
+  const copied = await copyToClipboard(request.text);
+  const stale = isCurrent?.() === false || getDeepActiveElement() !== focusBeforeCopy ||
+    Boolean(target && (!target.isConnected || readElementText(target) !== beforeCopy));
+  if (copied && !stale && preferClipboard && request.replaceRange && !request.preserveCommand) {
+    await tryDirectInsertion({ ...request, text: "" });
+  }
+  return { mode: "clipboard", ok: copied, stale, message: copied ? `Copied — press ${modifier}` : "Couldn't copy. Try again." };
 }

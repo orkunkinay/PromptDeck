@@ -154,6 +154,63 @@ describe("PaletteController", () => {
     expect(root.querySelector(".pd-title")?.textContent).toBe("Summary Prompt");
   });
 
+  it("keeps a failed copy retryable and records usage only after success", async () => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
+    const writeText = vi.fn().mockRejectedValue(new Error("Synthetic clipboard denial"));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+    const textarea = openPalette();
+    const root = document.getElementById("promptdeck-root")!.shadowRoot!.querySelector(".pd-root") as HTMLDivElement;
+    const copy = () => textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true, cancelable: true }));
+
+    copy();
+    await vi.waitFor(() => expect(root.querySelector(".pd-title")?.textContent).toMatch(/couldn't copy/i));
+    textarea.dispatchEvent(new KeyboardEvent("keyup", { key: "Control", bubbles: true }));
+    expect(root.querySelector(".pd-title")?.textContent).toMatch(/couldn't copy/i);
+    expect(textarea.value).toBe(";;paper");
+    expect(root.hidden).toBe(false);
+    expect(document.activeElement).toBe(textarea);
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_RECORD_USAGE")).toHaveLength(0);
+
+    writeText.mockResolvedValue(undefined);
+    copy();
+    await vi.waitFor(() => expect(root.hidden).toBe(true));
+    expect(textarea.value).toBe("");
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_RECORD_USAGE")).toHaveLength(1);
+  });
+
+  it.each(["success", "failure"])("leaves a newer palette alone after a pending copy %s", async (outcome) => {
+    const chromeMock = installChromeMock([prompt("paper", "Paper Prompt", "/paper"), prompt("summary", "Summary Prompt", "/summary")]);
+    let finish: () => void = () => {};
+    const writeText = vi.fn(() => new Promise<void>((resolve, reject) => {
+      finish = outcome === "success" ? resolve : () => reject(new Error("Synthetic clipboard denial"));
+    }));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
+    const textarea = openPalette();
+    const root = document.getElementById("promptdeck-root")!.shadowRoot!.querySelector(".pd-root") as HTMLDivElement;
+    textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledOnce());
+
+    textarea.value = ";;summary";
+    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    textarea.dispatchEvent(new InputEvent("input", { bubbles: true, data: "summary", inputType: "insertText" }));
+    finish();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(textarea.value).toBe(";;summary");
+    expect(root.hidden).toBe(false);
+    expect(root.querySelector(".pd-title")?.textContent).toBe("Summary Prompt");
+    expect(chromeMock.sendMessage.mock.calls.filter(([message]) => message.type === "PROMPTS_RECORD_USAGE")).toHaveLength(0);
+  });
+
   it("opens for an editable inside an open shadow root", async () => {
     installChromeMock([prompt("paper", "Paper Prompt", "/paper")]);
     controller = new PaletteController();

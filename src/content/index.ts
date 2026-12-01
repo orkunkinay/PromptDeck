@@ -71,6 +71,7 @@ export class PaletteController {
   private opaqueInputTarget: Element | null = null;
   private readonly opaqueInputText = new InputTextTracker();
   private refreshTimer: number | undefined;
+  private insertionAttempt = 0;
   private state: State = { open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false };
 
   constructor() {
@@ -238,7 +239,7 @@ export class PaletteController {
 
   private onKeyup = (event: KeyboardEvent): void => {
     if (this.ignoreProtectedInput(event)) return;
-    if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab"].includes(event.key)) this.updateFromCaret();
+    if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Control", "Meta", "Alt", "Shift"].includes(event.key)) this.updateFromCaret();
   };
 
   private onKeydown = (event: KeyboardEvent): void => {
@@ -356,6 +357,14 @@ export class PaletteController {
     }
     const resolved = resolvePromptContent(selected, this.state.command.suffix);
     const explicitClipboard = options.copy || askChoice === "clipboard" || this.settings.insertionMode === "clipboard";
+    const command = this.state.command;
+    const editable = this.activeEditable;
+    const opaqueTarget = this.opaqueInputTarget;
+    const attempt = ++this.insertionAttempt;
+    const isCurrent = () =>
+      attempt === this.insertionAttempt && this.state.open && this.state.command === command &&
+      this.activeEditable === editable && this.opaqueInputTarget === opaqueTarget &&
+      this.state.results[this.state.selectedIndex]?.prompt.id === selected.id;
     const result = await insertOrCopy(
       {
         text: resolved.content,
@@ -363,9 +372,16 @@ export class PaletteController {
         preserveCommand: options.preserveCommand,
         target: this.activeEditable ?? undefined
       },
-      explicitClipboard
+      explicitClipboard,
+      isCurrent
     );
+    if (result.stale) return;
+    if (!result.ok) {
+      this.setState({ message: result.message, askPending: false });
+      return;
+    }
     await sendRuntimeMessage<void>({ type: "PROMPTS_RECORD_USAGE", id: selected.id, host: location.hostname });
+    if (this.state.open && !isCurrent()) return;
     if (result.mode === "direct" || explicitClipboard) {
       this.resetOpaqueInput();
       this.dismiss();

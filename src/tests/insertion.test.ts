@@ -531,6 +531,80 @@ describe("insertionService", () => {
       '<meta charset="utf-8"><!--StartFragment--><p style="margin: 0; white-space: pre-wrap;">First</p><p style="margin: 0; white-space: pre-wrap;">&nbsp;</p><p style="margin: 0; white-space: pre-wrap;">Second</p><!--EndFragment-->'
     );
   });
+
+  it.each(["unavailable", "denied", "throwing legacy"])("reports %s clipboard failure without deleting the command", async (outcome) => {
+    const field = document.createElement("textarea");
+    field.value = "Use ;;paper later";
+    document.body.append(field);
+    field.focus();
+    field.setSelectionRange(11, 11);
+    const writeText = vi.fn().mockRejectedValue(new Error("Synthetic denial"));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: outcome === "unavailable" ? undefined : { writeText } });
+    const execCommand = vi.fn(() => {
+      if (outcome === "throwing legacy") throw new Error("Synthetic legacy failure");
+      return false;
+    });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+
+    const result = await insertOrCopy({ text: "compiled", replaceRange: { start: 4, end: 11 }, target: field }, true);
+
+    expect(result.ok).toBe(false);
+    expect(result.message).toMatch(/couldn't copy/i);
+    expect(field.value).toBe("Use ;;paper later");
+    expect(document.activeElement).toBe(field);
+    expect(field.selectionStart).toBe(11);
+    expect(execCommand).toHaveBeenCalledOnce();
+    field.remove();
+  });
+
+  it("requires the legacy command to succeed even when its copy event was prepared", async () => {
+    const data = { setData: vi.fn() };
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn(() => {
+      const event = new Event("copy", { cancelable: true });
+      Object.defineProperty(event, "clipboardData", { value: data });
+      document.dispatchEvent(event);
+      return false;
+    }) });
+
+    await expect(copyToClipboard("compiled")).resolves.toBe(false);
+    expect(data.setData).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls through a throwing legacy command to a successful plain write", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn(() => { throw new Error("Synthetic legacy failure"); }) });
+
+    await expect(copyToClipboard("First\nSecond")).resolves.toBe(true);
+    expect(writeText).toHaveBeenCalledWith("First\r\nSecond");
+  });
+
+  it.each(["draft", "focus"])("does not clean up changed %s ownership after a pending successful copy", async (change) => {
+    const field = document.createElement("textarea");
+    field.value = "Use ;;paper later";
+    document.body.append(field);
+    field.focus();
+    let finish: () => void = () => {};
+    const writeText = vi.fn(() => new Promise<void>((resolve) => { finish = resolve; }));
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn().mockReturnValue(false) });
+    const pending = insertOrCopy({ text: "compiled", replaceRange: { start: 4, end: 11 }, target: field }, true);
+    const nextField = document.createElement("textarea");
+    document.body.append(nextField);
+    if (change === "draft") field.value = "A newer draft";
+    else nextField.focus();
+    finish();
+
+    const result = await pending;
+
+    expect(result.ok).toBe(true);
+    expect(result.stale).toBe(true);
+    expect(field.value).toBe(change === "draft" ? "A newer draft" : "Use ;;paper later");
+    if (change === "focus") expect(document.activeElement).toBe(nextField);
+    field.remove();
+    nextField.remove();
+  });
 });
 
 function readBlobText(blob: Blob): Promise<string> {
