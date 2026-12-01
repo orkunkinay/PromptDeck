@@ -16,7 +16,6 @@ import {
 import { promptToMarkdown } from "../shared/importExport/markdown";
 import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../shared/backup/types";
 import { sendRuntimeMessage } from "../shared/runtime/sendMessage";
-import { searchPrompts } from "../shared/search/fuzzySearch";
 import { defaultSettings } from "../shared/settings/defaultSettings";
 import { SETTINGS_KEY } from "../shared/settings/settingsService";
 import { createPromptFromCommand } from "../shared/storage/promptRepository";
@@ -28,6 +27,7 @@ import { PromptEditor } from "./PromptEditor";
 import { Sidebar } from "./Sidebar";
 import { VersionRail } from "./VersionRail";
 import { download, nextBlankPromptCommand, savePreImportSnapshot } from "./promptUtils";
+import { searchManagerPrompts } from "./searchManagerPrompts";
 
 const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
 
@@ -46,7 +46,7 @@ export function App() {
   const applyingImportRef = useRef(false);
 
   const selected = prompts.find((prompt) => prompt.id === selectedId) || prompts[0];
-  const results = useMemo(() => searchPrompts(prompts, query), [prompts, query]);
+  const results = useMemo(() => searchManagerPrompts(prompts, query), [prompts, query]);
 
   const load = useCallback(async () => {
     const [nextPrompts, nextSettings] = await Promise.all([
