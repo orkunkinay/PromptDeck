@@ -16,3 +16,5 @@ Repository lesson — Insertion tests include multi-block and opaque editors. Ex
 For manager controls, exercise the actual focus sequence on both sides of relevant layout breakpoints. Backup import was skipped by Tab above 900 pixels. At 900 pixels the backup controls disappeared entirely, so a desktop focus fix alone cannot establish access at narrower widths.
 
 For editor and clipboard journeys, verify the draft, focused element, directional selection, visible outcome and operation count after the final fallback. Use isolated clipboard observers with positive controls. Check normal and same-shadow focus transitions separately because a document listener can miss a move between fields that share a shadow host.
+
+Locate feedback by its accessible role and action, then record its bounds, scroll owner and overlap with focused controls. An offscreen message can make an otherwise correct export failure hard to recover from. A sidebar-only observer can also miss a visible alert. Preserve the initial observation and replay both builds after repairing the observer.
