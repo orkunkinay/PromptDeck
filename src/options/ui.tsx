@@ -163,7 +163,7 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
 }
 
 export function SaveState({ status, dirty }: { status: string; dirty: boolean }) {
-  if (status) {
+  if (status && !(dirty && status === "Saved locally")) {
     const error = /fail|collision|error|missing/i.test(status);
     return (
       <span className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", error ? "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200")}>

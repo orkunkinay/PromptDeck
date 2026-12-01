@@ -6,6 +6,7 @@ import { AppShell } from "../options/AppShell";
 import { PromptEditor } from "../options/PromptEditor";
 import { Sidebar } from "../options/Sidebar";
 import { VersionRail } from "../options/VersionRail";
+import { SaveState } from "../options/ui";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import { searchPrompts } from "../shared/search/fuzzySearch";
 import { defaultSettings } from "../shared/settings/defaultSettings";
@@ -367,5 +368,65 @@ describe("options manager", () => {
     await renderEditor(prompt("summary", "Summary Prompt", "/summary"));
     expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Summary Prompt");
     expect(container.querySelector<HTMLTextAreaElement>("textarea")!.value).toBe("Summary Prompt body");
+  });
+
+  it("tracks metadata edits and clears the indicator when authored values are restored", async () => {
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    item.versions[0].content = "Review {{subject}}";
+    item.variables = { subject: { name: "subject", required: true } };
+    item.variants = [{
+      id: "brief", promptId: item.id, name: "Brief", suffix: "brief", content: "Brief body",
+      createdAt: item.createdAt, updatedAt: item.updatedAt
+    }];
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<PromptEditor prompt={item} status="" onSave={vi.fn()} onDelete={vi.fn()} />);
+    });
+    const changeInput = async (selector: string, value: string) => {
+      await act(async () => {
+        const input = container.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(selector)!;
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")!.set!.call(input, value);
+        input.dispatchEvent(new Event(input instanceof HTMLSelectElement ? "change" : "input", { bubbles: true }));
+      });
+    };
+    const status = () => Array.from(container.querySelectorAll("header span")).find((span) =>
+      span.textContent === "Saved" || span.textContent === "Unsaved changes"
+    )?.textContent;
+    expect(status()).toBe("Saved");
+    for (const [selector, edited, original] of [
+      ["[aria-label='Variant name']", "Changed brief", "Brief"],
+      ["[aria-label='Variant suffix']", "changed", "brief"],
+      ["textarea.mt-3", "Changed variant body", "Brief body"],
+      ["[placeholder='Default value metadata']", "Default subject", ""],
+      ["select", "select", "text"]
+    ]) {
+      await changeInput(selector, edited);
+      expect(status()).toBe("Unsaved changes");
+      await changeInput(selector, original);
+      expect(status()).toBe("Saved");
+    }
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.includes("Add variant"))!.click();
+    });
+    expect(status()).toBe("Unsaved changes");
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).filter((button) => button.textContent?.trim() === "Remove").at(-1)!.click();
+    });
+    expect(status()).toBe("Saved");
+  });
+
+  it("shows fresh unsaved edits over a recent save while retaining pending and error feedback", async () => {
+    root = createRoot(container);
+    for (const [status, dirty, expected] of [
+      ["Saved locally", false, "Saved locally"],
+      ["Saved locally", true, "Unsaved changes"],
+      ["Saving...", true, "Saving..."],
+      ["Command collision", true, "Command collision"]
+    ] as const) {
+      await act(async () => {
+        root?.render(<SaveState status={status} dirty={dirty} />);
+      });
+      expect(container.textContent).toBe(expected);
+    }
   });
 });

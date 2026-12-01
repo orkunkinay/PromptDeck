@@ -7,6 +7,23 @@ import { removeVariant, upsertVariant } from "../shared/versioning/variantServic
 import { Badge, Button, Card, CommandInput, Field, SaveState, SectionHeader, Select, TextArea, TextInput } from "./ui";
 import { currentContent } from "./promptUtils";
 
+function editableVariants(variants: PromptVariant[]): string {
+  return JSON.stringify(variants.map(({ id, name, suffix, content, description }) => ({
+    id, name, suffix, content, description: description || ""
+  })));
+}
+
+function editableVariables(variables: Prompt["variables"]): string {
+  return JSON.stringify(Object.entries(variables).sort(([left], [right]) => left.localeCompare(right)).map(([name, definition]) => ({
+    name,
+    required: definition.required !== false,
+    inputKind: definition.inputKind || "text",
+    defaultValue: definition.defaultValue || "",
+    options: definition.options || [],
+    recentValues: definition.recentValues || []
+  })));
+}
+
 export function PromptEditor({
   prompt,
   status,
@@ -53,7 +70,9 @@ export function PromptEditor({
     draft.description !== prompt.description ||
     draft.aliases.join(",") !== prompt.aliases.join(",") ||
     draft.tags.join(",") !== prompt.tags.join(",") ||
-    content !== currentContent(prompt);
+    content !== currentContent(prompt) ||
+    editableVariants(draft.variants) !== editableVariants(prompt.variants) ||
+    editableVariables(draft.variables) !== editableVariables(prompt.variables);
 
   const save = async () => {
     const next = {
