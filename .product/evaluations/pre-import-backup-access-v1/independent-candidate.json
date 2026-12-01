@@ -1,0 +1,336 @@
+{
+  "kind": "synthetic independent pre-import download checks",
+  "revision": "3d5526643852529ab5f46df80e0e8ae342bf0c8e",
+  "dist": "/tmp/promptdeck-034-integrated-UVnyVy/dist",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "name": "Large existing slot startup uses presence only",
+      "passed": true,
+      "observed": {
+        "metrics": {
+          "reads": [],
+          "sizes": [
+            "promptdeck:last-pre-import-backup"
+          ],
+          "messages": [
+            "PROMPTS_LIST",
+            "SETTINGS_GET"
+          ],
+          "writes": []
+        },
+        "storedUtf8Bytes": 800861
+      }
+    },
+    {
+      "name": "Noncanonical UTF8 exact download is read-only",
+      "passed": true,
+      "observed": {
+        "files": [
+          {
+            "filename": "promptdeck-pre-import-backup.json",
+            "bytesBase64": "IAp7CiAgICJraW5kIjogInByb21wdGRlY2suYmFja3VwIiwKICAgInNjaGVtYVZlcnNpb24iOiAxLAogICAiYXBwVmVyc2lvbiI6ICIwLjEuMCIsCiAgICJleHBvcnRlZEF0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiIsCiAgICJkYXRhIjogewogICAgICAicHJvbXB0cyI6IFsKICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAicmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJ0aXRsZSI6ICJTeW50aGV0aWMgcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJjb21tYW5kIjogIi9yZWNvdmVyeS1hIiwKICAgICAgICAgICAgImFsaWFzZXMiOiBbXSwKICAgICAgICAgICAgInRhZ3MiOiBbXSwKICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIlN1bW1hcml6ZSBhIGJvb2sgY2hhcHRlciBpbnRvIG5vdGVzIGFuZCByZXVzYWJsZSB0YWtlYXdheXMuIiwKICAgICAgICAgICAgImRlZmF1bHRWZXJzaW9uSWQiOiAidjEiLAogICAgICAgICAgICAidmVyc2lvbnMiOiBbCiAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgImlkIjogInYxIiwKICAgICAgICAgICAgICAgICAgInByb21wdElkIjogInJlY292ZXJ5LWEiLAogICAgICAgICAgICAgICAgICAibGFiZWwiOiAiT3JpZ2luYWwiLAogICAgICAgICAgICAgICAgICAiY29udGVudCI6ICJBIM6pIPCfp6pcbnRyYWlsaW5nIFx0XG4iLAogICAgICAgICAgICAgICAgICAiY2hhbmdlbG9nIjogIlNlZWQgcHJvbXB0IiwKICAgICAgICAgICAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTEyLTAxVDE0OjE2OjEzLjUyOFoiLAogICAgICAgICAgICAgICAgICAiY3JlYXRlZEJ5IjogImxvY2FsIHVzZXIiLAogICAgICAgICAgICAgICAgICAiaXNEZWZhdWx0IjogdHJ1ZQogICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJ2YXJpYW50cyI6IFtdLAogICAgICAgICAgICAidmFyaWFibGVzIjoge30sCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0xMi0wMVQxNDoxNjoxMy41MjhaIiwKICAgICAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTAxVDE0OjE2OjEzLjUyOFoiLAogICAgICAgICAgICAidXNhZ2VDb3VudCI6IDAsCiAgICAgICAgICAgICJib2R5IjogIkEgzqkg8J+nqlxudHJhaWxpbmcgXHRcbiIsCiAgICAgICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgICAgICJob3N0VXNlU3RhdHMiOiB7fQogICAgICAgICB9CiAgICAgIF0sCiAgICAgICJzZXR0aW5ncyI6IHsKICAgICAgICAgInNjaGVtYVZlcnNpb24iOiAxLAogICAgICAgICAidGhlbWUiOiAiZGFyayIsCiAgICAgICAgICJ0cmlnZ2VyIjogIjs7IiwKICAgICAgICAgImluc2VydGlvbk1vZGUiOiAicHJlZmVyLWRpcmVjdCIsCiAgICAgICAgICJkaXNhYmxlZEhvc3RzIjogW10sCiAgICAgICAgICJmYXZvcml0ZVByb21wdElkc0J5SG9zdCI6IHt9LAogICAgICAgICAicmVtZW1iZXJWYXJpYWJsZVZhbHVlcyI6IHRydWUsCiAgICAgICAgICJ0ZWxlbWV0cnlFbmFibGVkIjogZmFsc2UKICAgICAgfQogICB9Cn0KCSA=",
+            "sha256": "d669647325dab3f03940e1c74d8a7d4186b598103f517ee3e26351c845bcc199"
+          }
+        ],
+        "before": {
+          "prompts": [
+            {
+              "id": "recovery-b",
+              "title": "Synthetic recovery-b",
+              "command": "/recovery-b",
+              "aliases": [],
+              "tags": [],
+              "description": "Summarize a book chapter into notes and reusable takeaways.",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "recovery-b",
+                  "label": "Original",
+                  "content": "B stays saved",
+                  "changelog": "Seed prompt",
+                  "createdAt": "2026-12-01T14:16:13.528Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-12-01T14:16:13.528Z",
+              "updatedAt": "2026-12-01T14:16:13.528Z",
+              "usageCount": 0,
+              "body": "B stays saved",
+              "useCount": 0,
+              "hostUseStats": {}
+            }
+          ],
+          "settings": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "!!",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        "after": {
+          "prompts": [
+            {
+              "id": "recovery-b",
+              "title": "Synthetic recovery-b",
+              "command": "/recovery-b",
+              "aliases": [],
+              "tags": [],
+              "description": "Summarize a book chapter into notes and reusable takeaways.",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "recovery-b",
+                  "label": "Original",
+                  "content": "B stays saved",
+                  "changelog": "Seed prompt",
+                  "createdAt": "2026-12-01T14:16:13.528Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-12-01T14:16:13.528Z",
+              "updatedAt": "2026-12-01T14:16:13.528Z",
+              "usageCount": 0,
+              "body": "B stays saved",
+              "useCount": 0,
+              "hostUseStats": {}
+            }
+          ],
+          "settings": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "!!",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        "slotSha256": "d669647325dab3f03940e1c74d8a7d4186b598103f517ee3e26351c845bcc199"
+      }
+    },
+    {
+      "name": "Supported legacy envelope preserves original bytes",
+      "passed": true,
+      "observed": {
+        "files": [
+          {
+            "filename": "promptdeck-pre-import-backup.json",
+            "bytesBase64": "CiB7CiAgImtpbmQiOiAicHJvbXB0ZGVjay5iYWNrdXAiLAogICJzY2hlbWFWZXJzaW9uIjogMCwKICAiYXBwVmVyc2lvbiI6ICIwLjEuMCIsCiAgImV4cG9ydGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAiZGF0YSI6IHsKICAgICJwcm9tcHRzIjogWwogICAgICB7CiAgICAgICAgImlkIjogInJlY292ZXJ5LWEiLAogICAgICAgICJ0aXRsZSI6ICJTeW50aGV0aWMgcmVjb3ZlcnktYSIsCiAgICAgICAgImNvbW1hbmQiOiAiL3JlY292ZXJ5LWEiLAogICAgICAgICJhbGlhc2VzIjogW10sCiAgICAgICAgInRhZ3MiOiBbXSwKICAgICAgICAiZGVzY3JpcHRpb24iOiAiU3VtbWFyaXplIGEgYm9vayBjaGFwdGVyIGludG8gbm90ZXMgYW5kIHJldXNhYmxlIHRha2Vhd2F5cy4iLAogICAgICAgICJkZWZhdWx0VmVyc2lvbklkIjogInYxIiwKICAgICAgICAidmVyc2lvbnMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJ2MSIsCiAgICAgICAgICAgICJwcm9tcHRJZCI6ICJyZWNvdmVyeS1hIiwKICAgICAgICAgICAgImxhYmVsIjogIk9yaWdpbmFsIiwKICAgICAgICAgICAgImNvbnRlbnQiOiAiQSDOqSDwn6eqXG50cmFpbGluZyBcdFxuIiwKICAgICAgICAgICAgImNoYW5nZWxvZyI6ICJTZWVkIHByb21wdCIsCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0xMi0wMVQxNDoxNjoxMy41MjhaIiwKICAgICAgICAgICAgImNyZWF0ZWRCeSI6ICJsb2NhbCB1c2VyIiwKICAgICAgICAgICAgImlzRGVmYXVsdCI6IHRydWUKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJ2YXJpYW50cyI6IFtdLAogICAgICAgICJ2YXJpYWJsZXMiOiB7fSwKICAgICAgICAiY3JlYXRlZEF0IjogIjIwMjYtMTItMDFUMTQ6MTY6MTMuNTI4WiIsCiAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTAxVDE0OjE2OjEzLjUyOFoiLAogICAgICAgICJ1c2FnZUNvdW50IjogMCwKICAgICAgICAiYm9keSI6ICJBIM6pIPCfp6pcbnRyYWlsaW5nIFx0XG4iLAogICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgImhvc3RVc2VTdGF0cyI6IHt9CiAgICAgIH0KICAgIF0sCiAgICAic2V0dGluZ3MiOiB7CiAgICAgICJzY2hlbWFWZXJzaW9uIjogMSwKICAgICAgInRoZW1lIjogImRhcmsiLAogICAgICAidHJpZ2dlciI6ICI7OyIsCiAgICAgICJpbnNlcnRpb25Nb2RlIjogInByZWZlci1kaXJlY3QiLAogICAgICAiZGlzYWJsZWRIb3N0cyI6IFtdLAogICAgICAiZmF2b3JpdGVQcm9tcHRJZHNCeUhvc3QiOiB7fSwKICAgICAgInJlbWVtYmVyVmFyaWFibGVWYWx1ZXMiOiB0cnVlLAogICAgICAidGVsZW1ldHJ5RW5hYmxlZCI6IGZhbHNlCiAgICB9CiAgfQp9IAo=",
+            "sha256": "a934237ee48feb52efb1f9a1df9c383d587a1c223eaefe85629cacf1e6f8cf25"
+          }
+        ],
+        "slotUnchanged": true
+      }
+    },
+    {
+      "name": "Late startup presence cannot override newer storage change",
+      "passed": true,
+      "observed": {
+        "capturedAbsent": 0,
+        "capturedPresent": 1735,
+        "creationVisible": true,
+        "removalHidden": true,
+        "removalMetrics": {
+          "reads": [],
+          "sizes": [
+            "promptdeck:last-pre-import-backup"
+          ],
+          "messages": [
+            "PROMPTS_LIST",
+            "SETTINGS_GET"
+          ],
+          "writes": []
+        }
+      }
+    },
+    {
+      "name": "Removed during activation produces no file and actionable alert",
+      "passed": true,
+      "observed": {
+        "files": [],
+        "alerts": [
+          "The pre-import backup is no longer available."
+        ]
+      }
+    },
+    {
+      "name": "Invalid and unsupported slots create no file or mutation",
+      "passed": true,
+      "observed": [
+        {
+          "available": true,
+          "activationReads": 1,
+          "noFile": true,
+          "slotUnchanged": true,
+          "stateUnchanged": true,
+          "alerts": [
+            "The stored pre-import backup is invalid."
+          ]
+        },
+        {
+          "available": true,
+          "activationReads": 1,
+          "noFile": true,
+          "slotUnchanged": true,
+          "stateUnchanged": true,
+          "alerts": [
+            "The stored pre-import backup is invalid."
+          ]
+        },
+        {
+          "available": true,
+          "activationReads": 1,
+          "noFile": true,
+          "slotUnchanged": true,
+          "stateUnchanged": true,
+          "alerts": [
+            "The stored pre-import backup is invalid."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Explicit reimport restores A through existing confirmation",
+      "passed": true,
+      "observed": {
+        "confirmationRequired": true,
+        "cancelUnchanged": true,
+        "restored": {
+          "prompts": [
+            {
+              "id": "recovery-a",
+              "title": "Synthetic recovery-a",
+              "command": "/recovery-a",
+              "aliases": [],
+              "tags": [],
+              "description": "Summarize a book chapter into notes and reusable takeaways.",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "recovery-a",
+                  "label": "Original",
+                  "content": "A Ω 🧪\ntrailing \t\n",
+                  "changelog": "Seed prompt",
+                  "createdAt": "2026-12-01T14:16:13.528Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-12-01T14:16:13.528Z",
+              "updatedAt": "2026-12-01T14:16:13.528Z",
+              "usageCount": 0,
+              "body": "A Ω 🧪\ntrailing \t\n",
+              "useCount": 0,
+              "hostUseStats": {}
+            }
+          ],
+          "settings": {
+            "schemaVersion": 1,
+            "theme": "dark",
+            "trigger": ";;",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        "retainedB": {
+          "kind": "promptdeck.backup",
+          "schemaVersion": 1,
+          "appVersion": "0.1.0",
+          "exportedAt": "2026-12-01T14:16:20.100Z",
+          "data": {
+            "prompts": [
+              {
+                "id": "recovery-b",
+                "title": "Synthetic recovery-b",
+                "command": "/recovery-b",
+                "aliases": [],
+                "tags": [],
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "recovery-b",
+                    "label": "Original",
+                    "content": "B stays saved",
+                    "changelog": "Seed prompt",
+                    "createdAt": "2026-12-01T14:16:13.528Z",
+                    "createdBy": "local user",
+                    "isDefault": true
+                  }
+                ],
+                "variants": [],
+                "variables": {},
+                "createdAt": "2026-12-01T14:16:13.528Z",
+                "updatedAt": "2026-12-01T14:16:13.528Z",
+                "usageCount": 0,
+                "body": "B stays saved",
+                "useCount": 0,
+                "hostUseStats": {}
+              }
+            ],
+            "settings": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "!!",
+              "insertionMode": "prefer-direct",
+              "disabledHosts": [],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": true,
+              "telemetryEnabled": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "390px keyboard discovery, exact download and visible failure",
+      "passed": true,
+      "observed": {
+        "reached": true,
+        "box": {
+          "x": 33,
+          "y": 536,
+          "width": 324,
+          "height": 36
+        },
+        "files": [
+          {
+            "filename": "promptdeck-pre-import-backup.json",
+            "bytesBase64": "IAp7CiAgICJraW5kIjogInByb21wdGRlY2suYmFja3VwIiwKICAgInNjaGVtYVZlcnNpb24iOiAxLAogICAiYXBwVmVyc2lvbiI6ICIwLjEuMCIsCiAgICJleHBvcnRlZEF0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiIsCiAgICJkYXRhIjogewogICAgICAicHJvbXB0cyI6IFsKICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAicmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJ0aXRsZSI6ICJTeW50aGV0aWMgcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJjb21tYW5kIjogIi9yZWNvdmVyeS1hIiwKICAgICAgICAgICAgImFsaWFzZXMiOiBbXSwKICAgICAgICAgICAgInRhZ3MiOiBbXSwKICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIlN1bW1hcml6ZSBhIGJvb2sgY2hhcHRlciBpbnRvIG5vdGVzIGFuZCByZXVzYWJsZSB0YWtlYXdheXMuIiwKICAgICAgICAgICAgImRlZmF1bHRWZXJzaW9uSWQiOiAidjEiLAogICAgICAgICAgICAidmVyc2lvbnMiOiBbCiAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgImlkIjogInYxIiwKICAgICAgICAgICAgICAgICAgInByb21wdElkIjogInJlY292ZXJ5LWEiLAogICAgICAgICAgICAgICAgICAibGFiZWwiOiAiT3JpZ2luYWwiLAogICAgICAgICAgICAgICAgICAiY29udGVudCI6ICJBIM6pIPCfp6pcbnRyYWlsaW5nIFx0XG4iLAogICAgICAgICAgICAgICAgICAiY2hhbmdlbG9nIjogIlNlZWQgcHJvbXB0IiwKICAgICAgICAgICAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTEyLTAxVDE0OjE2OjEzLjUyOFoiLAogICAgICAgICAgICAgICAgICAiY3JlYXRlZEJ5IjogImxvY2FsIHVzZXIiLAogICAgICAgICAgICAgICAgICAiaXNEZWZhdWx0IjogdHJ1ZQogICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJ2YXJpYW50cyI6IFtdLAogICAgICAgICAgICAidmFyaWFibGVzIjoge30sCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0xMi0wMVQxNDoxNjoxMy41MjhaIiwKICAgICAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTAxVDE0OjE2OjEzLjUyOFoiLAogICAgICAgICAgICAidXNhZ2VDb3VudCI6IDAsCiAgICAgICAgICAgICJib2R5IjogIkEgzqkg8J+nqlxudHJhaWxpbmcgXHRcbiIsCiAgICAgICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgICAgICJob3N0VXNlU3RhdHMiOiB7fQogICAgICAgICB9CiAgICAgIF0sCiAgICAgICJzZXR0aW5ncyI6IHsKICAgICAgICAgInNjaGVtYVZlcnNpb24iOiAxLAogICAgICAgICAidGhlbWUiOiAiZGFyayIsCiAgICAgICAgICJ0cmlnZ2VyIjogIjs7IiwKICAgICAgICAgImluc2VydGlvbk1vZGUiOiAicHJlZmVyLWRpcmVjdCIsCiAgICAgICAgICJkaXNhYmxlZEhvc3RzIjogW10sCiAgICAgICAgICJmYXZvcml0ZVByb21wdElkc0J5SG9zdCI6IHt9LAogICAgICAgICAicmVtZW1iZXJWYXJpYWJsZVZhbHVlcyI6IHRydWUsCiAgICAgICAgICJ0ZWxlbWV0cnlFbmFibGVkIjogZmFsc2UKICAgICAgfQogICB9Cn0KCSA=",
+            "sha256": "d669647325dab3f03940e1c74d8a7d4186b598103f517ee3e26351c845bcc199"
+          }
+        ],
+        "alertBox": {
+          "x": 29,
+          "y": 29,
+          "width": 240.671875,
+          "height": 40
+        },
+        "alertText": "The stored pre-import backup is invalid.",
+        "noInvalidFile": true
+      }
+    }
+  ]
+}
