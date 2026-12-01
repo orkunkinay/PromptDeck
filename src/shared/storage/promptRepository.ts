@@ -75,12 +75,12 @@ export class DexiePromptRepository implements PromptRepository {
       const content = options.content;
       if (existing && !options.minorEdit && content !== undefined) {
         next = createVersion(next, content, options.changelog || "Saved edit");
-        next.variables = ensureVariableDefinitions(content, next.variables);
+        next.variables = ensureVariableDefinitions(content, prompt.variables);
       } else if (content !== undefined) {
         next.versions = next.versions.map((version) =>
           version.id === next.defaultVersionId ? { ...version, content, changelog: options.changelog || version.changelog } : version
         );
-        next.variables = ensureVariableDefinitions(content, next.variables);
+        next.variables = ensureVariableDefinitions(content, prompt.variables);
       }
 
       const nextCommands = [...normalizedCommandSet(next)];
