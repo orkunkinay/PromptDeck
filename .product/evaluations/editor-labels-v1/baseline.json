@@ -1,0 +1,30 @@
+{
+  "sourceRevision": "31e039393f6adb4c85ff93a61cad7adc25eeba17",
+  "evidenceType": "synthetic",
+  "promptContent": "- textbox: \"Read the following paper text and produce a structured research brief. Paper text: {{paper_text}} Focus area: {{project_context}} Citation style: {{citation_style}} Return sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.\"",
+  "placeholders": [
+    {
+      "token": "{{paper_text}}",
+      "inputType": "- combobox:",
+      "defaultValue": "- textbox \"Default value metadata\""
+    },
+    {
+      "token": "{{project_context}}",
+      "inputType": "- combobox:",
+      "defaultValue": "- textbox \"Default value metadata\""
+    },
+    {
+      "token": "{{citation_style}}",
+      "inputType": "- combobox:",
+      "defaultValue": "- textbox \"Default value metadata\""
+    }
+  ],
+  "variantContent": [
+    "- textbox: \"Summarize this paper in 8 bullets for a busy researcher. Paper text: {{paper_text}} Mention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.\""
+  ],
+  "controls": {
+    "tags": 1,
+    "description": 1,
+    "promptTitle": 1
+  }
+}
