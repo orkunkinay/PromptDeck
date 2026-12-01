@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
@@ -70,7 +70,7 @@ try {
   const title = page.getByLabel("Prompt title", { exact: true });
   await title.waitFor();
   const runtime = async (message) => {
-    const response = await page.evaluate((payload) => chrome.runtime.sendMessage(payload), message);
+    const response = JSON.parse(await page.evaluate(async (payload) => JSON.stringify(await chrome.runtime.sendMessage(JSON.parse(payload))), JSON.stringify(message)));
     assert.equal(response.ok, true, response.error);
     return response.data;
   };
@@ -156,6 +156,11 @@ try {
     kind: "placeholder-metadata-v1",
     evidenceType: "synthetic",
     dist,
+    sourceRevision: process.env.PROMPTDECK_EVAL_COMMIT ?? null,
+    repositorySourceSha256: createHash("sha256")
+      .update(await readFile(resolve(dist, "../src/shared/storage/promptRepository.ts")))
+      .digest("hex"),
+    browser: await page.evaluate(() => navigator.userAgent),
     scenariosSha256: createHash("sha256").update(JSON.stringify(cases)).digest("hex"),
     passed: results.filter((result) => result.passed).length,
     total: results.length,

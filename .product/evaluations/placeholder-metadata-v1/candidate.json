@@ -1,0 +1,233 @@
+{
+  "kind": "placeholder-metadata-v1",
+  "evidenceType": "synthetic",
+  "dist": "/tmp/promptdeck-metadata-candidate-5Gvoc8/dist",
+  "sourceRevision": "31e0393",
+  "repositorySourceSha256": "436f765af33916caeaf7f8c4768431e067b45dfa0e5a46f5dc338d522bb12d2f",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+  "scenariosSha256": "802d2745059058c868d550390dedad486cc2ab312b87b85c916b05b52d465550",
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "manager first save retains new default",
+      "passed": true,
+      "observed": {
+        "body": "Review {{subject}}",
+        "defaultValue": "the saved subject"
+      }
+    },
+    {
+      "name": "major save retains submitted definitions",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "existing": {
+            "name": "existing",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "existing fallback"
+          },
+          "new_value": {
+            "name": "new_value",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "new_value fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "major save retains prior version and selects new default",
+      "passed": true,
+      "observed": {
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "metadata-major",
+            "label": "Original",
+            "content": "Saved {{existing}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "metadata-major",
+            "label": "Current default",
+            "content": "Saved {{existing}} with {{new_value}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T10:53:07.118Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "minor save retains submitted definitions",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "existing": {
+            "name": "existing",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "existing fallback"
+          },
+          "new_value": {
+            "name": "new_value",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "new_value fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "minor save updates default without adding a version",
+      "passed": true,
+      "observed": {
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "metadata-minor",
+            "label": "Original",
+            "content": "Saved {{existing}} with {{new_value}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "removed definitions follow effective content",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "replacement": {
+            "name": "replacement",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "replacement fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "no-content save uses selected default",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "replacement": {
+            "name": "replacement",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "replacement fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "new repository record retains supplied metadata",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "created": {
+            "name": "created",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "created fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "object-property names retain supplied metadata",
+      "passed": true,
+      "observed": {
+        "variables": {
+          "constructor": {
+            "name": "constructor",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "constructor fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          },
+          "toString": {
+            "name": "toString",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "toString fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          },
+          "__proto__": {
+            "name": "__proto__",
+            "required": false,
+            "inputKind": "select",
+            "defaultValue": "__proto__ fallback",
+            "options": [
+              "one",
+              "two"
+            ],
+            "recentValues": [
+              "recent"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
