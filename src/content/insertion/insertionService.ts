@@ -1,4 +1,4 @@
-import { getActiveEditable, isTextInput, type EditableElement } from "./editable";
+import { getActiveEditable, getDeepActiveElement, isTextInput, type EditableElement } from "./editable";
 import { domPointForOffset, serializeEditable } from "./serialize";
 import { createEditorAdapters, resolveEditorAdapter } from "../adapters/siteAdapter";
 
@@ -337,7 +337,7 @@ function plainTextToClipboardHtml(text: string): string {
 
 function copyWithClipboardEvent(text: string, html: string): boolean {
   if (typeof document.execCommand !== "function") return false;
-  const active = document.activeElement;
+  const active = getDeepActiveElement();
   const previousSelection = active instanceof HTMLElement ? captureEditorSelection(active) : null;
   let copied = false;
   const textarea = document.createElement("textarea");
