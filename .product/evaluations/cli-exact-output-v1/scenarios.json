@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "prompts": [
+    {
+      "id": "no-lf",
+      "body": "alpha"
+    },
+    {
+      "id": "one-lf",
+      "body": "alpha\n"
+    },
+    {
+      "id": "two-lf",
+      "body": "alpha\n\n"
+    },
+    {
+      "id": "crlf",
+      "body": "first\r\nsecond\r\n"
+    },
+    {
+      "id": "whitespace",
+      "body": " \t \n"
+    },
+    {
+      "id": "empty",
+      "body": ""
+    },
+    {
+      "id": "unicode",
+      "body": "İstanbul 😀 café 漢字"
+    },
+    {
+      "id": "trailing-space",
+      "body": "line \t "
+    },
+    {
+      "id": "versions",
+      "body": "DEFAULT \n",
+      "defaultVersionId": "v2",
+      "versions": [
+        {
+          "id": "v1",
+          "content": "HISTORICAL\r\n"
+        },
+        {
+          "id": "v2",
+          "content": "DEFAULT \n"
+        }
+      ],
+      "variants": [
+        {
+          "id": "short",
+          "name": "Short",
+          "suffix": "short",
+          "content": "VARIANT 😀\n\n"
+        }
+      ]
+    },
+    {
+      "id": "strict-default",
+      "body": "Review {{name}}\r\n",
+      "variables": {
+        "name": {
+          "name": "name",
+          "required": true,
+          "inputKind": "text",
+          "defaultValue": "saved Δ"
+        }
+      }
+    },
+    {
+      "id": "strict-required",
+      "body": "Required {{value}}",
+      "variables": {
+        "value": {
+          "name": "value",
+          "required": true,
+          "inputKind": "text"
+        }
+      }
+    },
+    {
+      "id": "strict-optional",
+      "body": "{{optional}}",
+      "variables": {
+        "optional": {
+          "name": "optional",
+          "required": false,
+          "inputKind": "text"
+        }
+      }
+    },
+    {
+      "id": "tty",
+      "body": "TTY VALUE"
+    }
+  ],
+  "cases": [
+    {
+      "id": "default-no-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/no-lf"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-no-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/no-lf",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-one-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/one-lf"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha\n\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-one-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/one-lf",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha\n",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-two-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/two-lf"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha\n\n\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-two-lf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/two-lf",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha\n\n",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-crlf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/crlf"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "first\r\nsecond\r\n\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-crlf",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/crlf",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "first\r\nsecond\r\n",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-whitespace",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/whitespace"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": " \t \n\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-whitespace",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/whitespace",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": " \t \n",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-empty",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/empty"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-empty",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/empty",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-unicode",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/unicode"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "İstanbul 😀 café 漢字\n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-unicode",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/unicode",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "İstanbul 😀 café 漢字",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-trailing-space",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/trailing-space"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "line \t \n",
+      "category": "default compatibility"
+    },
+    {
+      "id": "exact-trailing-space",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/trailing-space",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "line \t ",
+      "category": "exact bytes"
+    },
+    {
+      "id": "default-version-default",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "DEFAULT \n\n",
+      "category": "default resolution compatibility"
+    },
+    {
+      "id": "exact-version-default",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "DEFAULT \n",
+      "category": "exact resolution"
+    },
+    {
+      "id": "default-version-v1",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions:v1"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "HISTORICAL\r\n\n",
+      "category": "default resolution compatibility"
+    },
+    {
+      "id": "exact-version-v1",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions:v1",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "HISTORICAL\r\n",
+      "category": "exact resolution"
+    },
+    {
+      "id": "default-version-short",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions:short"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "VARIANT 😀\n\n\n",
+      "category": "default resolution compatibility"
+    },
+    {
+      "id": "exact-version-short",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/versions:short",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "VARIANT 😀\n\n",
+      "category": "exact resolution"
+    },
+    {
+      "id": "exact-before-token",
+      "type": "bytes",
+      "args": [
+        "print",
+        "--exact",
+        "/no-lf"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "alpha",
+      "category": "boolean parser"
+    },
+    {
+      "id": "exact-raw-template",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-default",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "Review {{name}}\r\n",
+      "category": "raw template"
+    },
+    {
+      "id": "exact-strict-default",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-default",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "Review saved Δ\r\n",
+      "category": "compiled bytes"
+    },
+    {
+      "id": "default-strict-default",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-default",
+        "--strict"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "Review saved Δ\r\n\n",
+      "category": "default compilation compatibility"
+    },
+    {
+      "id": "exact-strict-value",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-default",
+        "--var",
+        "name=Arun \t",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "Review Arun \t\r\n",
+      "category": "compiled bytes"
+    },
+    {
+      "id": "exact-strict-json",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-default",
+        "--vars",
+        "$valuesFile",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "Review JSON 😀\n\r\n",
+      "category": "compiled bytes"
+    },
+    {
+      "id": "exact-optional-empty",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-optional",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "",
+      "category": "compiled empty"
+    },
+    {
+      "id": "strict-missing",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-required",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "strict-empty",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-required",
+        "--var",
+        "value=",
+        "--strict",
+        "--exact"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "invalid-variable",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-required",
+        "--var",
+        "no-equals",
+        "--exact"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "invalid-json",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/strict-required",
+        "--vars",
+        "$invalidFile",
+        "--exact"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "not-found",
+      "type": "bytes",
+      "args": [
+        "print",
+        "/qqzx-no-such-prompt",
+        "--exact"
+      ],
+      "expectedStatus": 2,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "missing-token",
+      "type": "bytes",
+      "args": [
+        "print",
+        "--exact"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "stderrRequired": true,
+      "category": "error stdout"
+    },
+    {
+      "id": "list-json-compatibility",
+      "type": "json",
+      "args": [
+        "list",
+        "--json"
+      ],
+      "expectedStatus": 0,
+      "assertion": "list fixtures",
+      "expectedStdoutSha256": "3f1502e82e9ead5ec221da78f9aed4813b94ac601df9673188dc357379f68e13"
+    },
+    {
+      "id": "show-json-compatibility",
+      "type": "json",
+      "args": [
+        "show",
+        "/versions:short",
+        "--json"
+      ],
+      "expectedStatus": 0,
+      "assertion": "variant content",
+      "expectedStdoutSha256": "2e5ecad8a32d948246e1c3583d7dad3ca5ac00eb40c087dbaf6c5a0f41ad7635"
+    },
+    {
+      "id": "list-json-compatibility-exact-ignored",
+      "type": "json",
+      "args": [
+        "list",
+        "--json",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "assertion": "list fixtures",
+      "expectedStdoutSha256": "3f1502e82e9ead5ec221da78f9aed4813b94ac601df9673188dc357379f68e13"
+    },
+    {
+      "id": "show-json-compatibility-exact-ignored",
+      "type": "json",
+      "args": [
+        "show",
+        "/versions:short",
+        "--json",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "assertion": "variant content",
+      "expectedStdoutSha256": "2e5ecad8a32d948246e1c3583d7dad3ca5ac00eb40c087dbaf6c5a0f41ad7635"
+    },
+    {
+      "id": "default-pty",
+      "type": "pty",
+      "args": [
+        "print",
+        "/tty"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "TTY VALUE\n"
+    },
+    {
+      "id": "exact-pty",
+      "type": "pty",
+      "args": [
+        "print",
+        "/tty",
+        "--exact"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "TTY VALUE"
+    },
+    {
+      "id": "exact-authoring-roundtrip",
+      "type": "roundtrip",
+      "body": "Round trip 😀\r\n \t\n"
+    },
+    {
+      "id": "inspection-library-unchanged",
+      "type": "library integrity"
+    }
+  ]
+}
