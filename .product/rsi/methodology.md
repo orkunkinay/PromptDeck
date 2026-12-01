@@ -171,3 +171,13 @@ the raw result and treat attribution as unresolved. A future repeat should
 preregister a balanced reference-sampling method and its uncertainty rule.
 Warm Node search timings are separate from browser task and rendering costs.
 [Trace observation](../experiments/030-sidebar-cost-attribution.md)
+
+## 031. Verify file fidelity and the error the user can see
+
+Successful CLI import can faithfully retain an incomplete backup. Compare the
+download to authoritative saved data before testing reimport. Hold the read
+to challenge which record and settings the file uses, and preflight fault
+observers in the runtime's callback and Promise modes. Check recovery feedback
+in the viewport after editing a lower field. A visible retry path needs more
+than matching DOM text or a correctly colored offscreen indicator.
+[Saved export experiment](../experiments/031-saved-browser-exports.md)
