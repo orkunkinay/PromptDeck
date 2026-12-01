@@ -24,3 +24,5 @@ The keyboard supplement installs its library through the runtime repository and 
 Candidate9fb1e70 was reverted after its latency guard failed at every large-library viewport. The full row-order, geometry and keyboard checks passed. Run review.mjs to recompute threshold results from the frozen baseline and candidate files. It uses the arithmetic mean of the middle pair for an even-size warm sample set. The result reports failure without replacing raw observations or changing the fixture.
 
 The candidate screenshots preserve the focused tail row after all measured queries. They document visual continuity in this synthetic fixture. The rejected performance outcome remains the decision criterion.
+
+Independent basic checks passed 27/27 on both builds. Raw larger-font ranges reveal a cross-build discrepancy that those per-build dimension checks did not assert: 24,055 pixels before containment versus 23,345 or 23,405 pixels after it. Preserve both the basic outcomes and this failed range comparison when designing another experiment. [Independent observations](independent.json)

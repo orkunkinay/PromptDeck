@@ -58,3 +58,9 @@ A native rendering hint produced some timing improvement, but the original accep
 The comparison script uses the mean of the two middle values for each six-sample warm median. An initial temporary summary used the upper middle value. The committed comparison corrected that calculation before decision recording. Every large condition fails either calculation.
 
 Cycle 011's remembered-content candidate remains reverted. Future work should preserve these measured failures and require a separately registered experiment before changing rendering structure or retrieval behavior.
+
+## Independent geometry challenge
+
+A separate 300-row library passed 27 basic assertions on both builds, including repeated/long names, accessible offscreen controls and sequential selection. Those per-build assertions checked the visible larger-font row size and preserved their raw range measurements. Comparing the builds exposed another limitation. With a 20-pixel root font, visible rows measured the intended 75-pixel outer and 50-pixel content heights, but the candidate's total scroll range was 23,345 pixels at desktop and 23,405 pixels at narrow width. The baseline was 24,055 pixels in both conditions. At the original font size, both builds had the same 19,244-pixel range.
+
+The 650–710-pixel larger-font discrepancy adds a geometry reason to defer the remembered-size approach. Stale remembered offscreen dimensions after a font change are a plausible mechanism. The experiment did not isolate that mechanism. Preserve the raw range observation alongside the basic pass counts. [Independent evidence](../evaluations/sidebar-rendering-v1/independent.json)
