@@ -16,3 +16,7 @@ The embedded fixture is frozen: one selected prompt with a subject variable and 
 - Edit during pending own Save: later title/body are lost after delivery completes. This scenario delays callback-aware runtime delivery in the isolated page only. It is not native network timing; the remote-write race remains in 024.
 
 Raw records preserve before/after six-field snapshots, remote/saved records and visible text. Baseline screenshot is `/tmp/pd-025-baseline.png` (diagnostic only, not required by evaluator). The fixed harness does not yet exercise a discard action because baseline has none; candidate/independent harness must add that observer separately without changing these source fixtures or results. Existing passive nine controls, pending/error indicator checks and 024 race suite remain unchanged guards. Rail label is a positive sample, not comprehensive rail proof; require independent default/restore/delete checks before acceptance.
+
+The unchanged probe reproduced both draft-loss cases against accepted guarded
+Save `17b999a`. The atomic guard protects persistence and provides the starting
+point for measuring editor draft ownership. [Guarded baseline](guarded-baseline.json)

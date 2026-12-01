@@ -113,3 +113,7 @@ The VS Code request returned true in four fixed read-only cases even though text
 ## 023. Measure the exact stored output of a capture
 
 The packaged CLI printed Added while its new prompt had an empty version. A fuzzy lookup is an insufficient observer for creation. Find the stored record by exact command, then compare complete text including trailing whitespace. Use an actual PTY as a positive control for terminal behavior and a held-open pipe to verify an explicit source completes independently of stdin. [CLI capture experiment](../experiments/023-cli-piped-capture.md)
+
+## 024. Separate the persisted baseline from local editor proposals
+
+The version rail changes the visible prompt before Save, so that local object cannot establish the transaction's expected state. Compare authored data against the baseline captured with the draft. Independently test equal timestamps with different fields, incidental usage, a missing record, and competing guarded requests. After a lost response, verify persisted version count and runtime delivery count. Inspect the visual state as well as the error text because the first candidate displayed a success marker with the correct rejection message. [Guarded Save experiment](../experiments/024-guarded-editor-save.md)
