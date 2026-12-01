@@ -3,6 +3,7 @@ import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } fr
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
 import { compilePrompt, ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { COMMAND_SLUG_PATTERN, limitPromptTitle, MAX_PROMPT_TITLE_LENGTH, nowIso } from "../shared/utils/id";
+import { authoringSnapshot } from "../shared/storage/promptRepository";
 import { removeVariant, upsertVariant } from "../shared/versioning/variantService";
 import { Badge, Button, Card, CommandInput, Field, SaveState, SectionHeader, Select, TextArea, TextInput } from "./ui";
 import { currentContent } from "./promptUtils";
@@ -28,13 +29,17 @@ export function PromptEditor({
   prompt,
   status,
   persistedPrompt = prompt,
+  railProposal,
+  onReadLatest,
   onSave,
   onDelete
 }: {
   prompt: Prompt;
   status: string;
   persistedPrompt?: Prompt;
-  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<void>;
+  railProposal?: { prompt: Prompt; replaceContent: boolean };
+  onReadLatest?(id: string): Promise<Prompt | undefined>;
+  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<Prompt | void>;
   onDelete(id: string): Promise<void>;
 }) {
   const [draft, setDraft] = useState(prompt);
@@ -42,54 +47,102 @@ export function PromptEditor({
   const [aliasesText, setAliasesText] = useState(prompt.aliases.join(", "));
   const [minorEdit, setMinorEdit] = useState(false);
   const [changelog, setChangelog] = useState("Saved edit");
-  const authoringSnapshot = useMemo(() => JSON.stringify({
-    ...prompt,
-    usageCount: undefined,
-    useCount: undefined,
-    lastUsedAt: undefined,
-    hostUseStats: undefined
-  }), [prompt]);
-  const previousAuthoringSnapshot = useRef(authoringSnapshot);
   const draftBaseline = useRef(persistedPrompt);
+  const [conflict, setConflict] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const pending = useRef(false);
+  const local = useRef({ draft, content, aliasesText, minorEdit, changelog });
+  local.current = { draft, content, aliasesText, minorEdit, changelog };
 
-  // Runtime reloads return new objects even when the saved authoring data is identical.
-  useEffect(() => {
-    if (previousAuthoringSnapshot.current === authoringSnapshot) return;
-    previousAuthoringSnapshot.current = authoringSnapshot;
-    draftBaseline.current = persistedPrompt;
-    setDraft(prompt);
-    setContent(currentContent(prompt));
-    setAliasesText(prompt.aliases.join(", "));
+  const differs = (candidate: Prompt, text: string, baseline: Prompt) =>
+    candidate.title !== baseline.title || candidate.command !== baseline.command ||
+    candidate.description !== baseline.description ||
+    JSON.stringify(candidate.aliases) !== JSON.stringify(baseline.aliases) ||
+    JSON.stringify(candidate.tags) !== JSON.stringify(baseline.tags) ||
+    text !== currentContent(baseline) ||
+    editableVariants(candidate.variants) !== editableVariants(baseline.variants) ||
+    editableVariables(candidate.variables) !== editableVariables(baseline.variables) ||
+    JSON.stringify(candidate.versions) !== JSON.stringify(baseline.versions) ||
+    candidate.defaultVersionId !== baseline.defaultVersionId;
+  const dirty = differs(draft, content, draftBaseline.current) || minorEdit || changelog !== "Saved edit";
+
+  const adopt = (saved: Prompt) => {
+    draftBaseline.current = saved;
+    setDraft(saved);
+    setContent(currentContent(saved));
+    setAliasesText(saved.aliases.join(", "));
     setMinorEdit(false);
     setChangelog("Saved edit");
-  }, [prompt, authoringSnapshot, persistedPrompt]);
+    setConflict(false);
+  };
+
+  useEffect(() => {
+    if (local.current.draft.id !== prompt.id) {
+      adopt(persistedPrompt);
+      return;
+    }
+    if (pending.current) return;
+    if (authoringSnapshot(persistedPrompt) === authoringSnapshot(draftBaseline.current)) return;
+    const current = local.current;
+    if (differs(current.draft, current.content, draftBaseline.current) || current.minorEdit || current.changelog !== "Saved edit") {
+      setConflict(true);
+    } else {
+      adopt(persistedPrompt);
+    }
+  }, [prompt.id, persistedPrompt, saving]);
+
+  useEffect(() => {
+    if (!railProposal || railProposal.prompt.id !== local.current.draft.id) return;
+    const proposed = railProposal.prompt;
+    setDraft((current) => ({ ...current, versions: proposed.versions, defaultVersionId: proposed.defaultVersionId }));
+    if (railProposal.replaceContent) setContent(currentContent(proposed));
+  }, [railProposal]);
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
   const commandInvalid = draft.command.replace(/^\//, "").length === 0;
   const invalidAlias = draft.aliases.find((alias) => !COMMAND_SLUG_PATTERN.test(alias.replace(/^\//, "")));
   const aliasesInvalid = invalidAlias !== undefined;
-  const dirty =
-    draft.title !== prompt.title ||
-    draft.command !== prompt.command ||
-    draft.description !== prompt.description ||
-    draft.aliases.join(",") !== prompt.aliases.join(",") ||
-    draft.tags.join(",") !== prompt.tags.join(",") ||
-    content !== currentContent(prompt) ||
-    editableVariants(draft.variants) !== editableVariants(prompt.variants) ||
-    editableVariables(draft.variables) !== editableVariables(prompt.variables);
 
   const save = async () => {
+    if (pending.current || conflict) return;
+    const submitted = local.current;
+    const expected = draftBaseline.current;
+    pending.current = true;
+    setSaving(true);
     const next = {
-      ...draft,
+      ...submitted.draft,
       usageCount: prompt.usageCount,
       useCount: prompt.useCount,
       lastUsedAt: prompt.lastUsedAt,
       hostUseStats: prompt.hostUseStats,
-      body: content,
-      variables: ensureVariableDefinitions(content, draft.variables),
+      body: submitted.content,
+      variables: ensureVariableDefinitions(submitted.content, submitted.draft.variables),
       updatedAt: nowIso()
     };
-    await onSave(next, content, minorEdit, changelog, draftBaseline.current);
+    try {
+      const acknowledged = await onSave(next, submitted.content, submitted.minorEdit, submitted.changelog, expected);
+      if (!acknowledged || local.current.draft.id !== submitted.draft.id) return;
+      const current = local.current;
+      if (JSON.stringify(current) === JSON.stringify(submitted)) {
+        adopt(acknowledged);
+      } else {
+        // Later input is still a draft, but its next Save must extend the acknowledged history.
+        draftBaseline.current = acknowledged;
+        setDraft({ ...current.draft, versions: acknowledged.versions, defaultVersionId: acknowledged.defaultVersionId });
+        if (current.minorEdit === submitted.minorEdit) setMinorEdit(false);
+        if (current.changelog === submitted.changelog) setChangelog("Saved edit");
+        setConflict(false);
+      }
+    } finally {
+      pending.current = false;
+      setSaving(false);
+    }
+  };
+
+  const discardAndReadLatest = async () => {
+    const id = local.current.draft.id;
+    const latest = onReadLatest ? await onReadLatest(id) : persistedPrompt;
+    if (latest && local.current.draft.id === id) adopt(latest);
   };
 
   const addVariant = () => {
@@ -143,7 +196,7 @@ export function PromptEditor({
           <Button
             variant="primary"
             onClick={save}
-            disabled={commandInvalid || aliasesInvalid}
+            disabled={commandInvalid || aliasesInvalid || conflict || saving}
             title={
               commandInvalid
                 ? "Enter a command name after the / before saving."
@@ -156,6 +209,13 @@ export function PromptEditor({
           </Button>
         </div>
       </header>
+
+      {conflict ? (
+        <div role="alert" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+          <p>This prompt was saved elsewhere. Your draft is kept here. Discard it and load the saved prompt before saving again.</p>
+          <Button className="mt-3" onClick={discardAndReadLatest}>Discard draft and load saved</Button>
+        </div>
+      ) : null}
 
       <div className="space-y-5">
         <Card className="p-5">

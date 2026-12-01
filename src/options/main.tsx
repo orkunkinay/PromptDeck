@@ -34,6 +34,8 @@ const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
 export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
   const [persistedPrompts, setPersistedPrompts] = useState<Prompt[]>([]);
+  const [editorSaving, setEditorSaving] = useState(false);
+  const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
   const [selectedId, setSelectedId] = useState<string>("");
   const [query, setQuery] = useState("");
@@ -58,6 +60,7 @@ export function App() {
     setPrompts(nextPrompts);
     setSettings(nextSettings);
     setSelectedId((current) => (current && nextPrompts.some((prompt) => prompt.id === current) ? current : nextPrompts[0]?.id || ""));
+    return nextPrompts;
   }, []);
 
   useEffect(() => {
@@ -87,14 +90,17 @@ export function App() {
 
   const savePrompt = async (prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt) => {
     setStatus("Saving...");
+    setEditorSaving(true);
     try {
       const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt });
       await load();
-      setSelectedId(saved.id);
       setStatus("Saved locally");
       window.setTimeout(() => setStatus((current) => current === "Saved locally" ? "" : current), 1800);
+      return saved;
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Save failed");
+    } finally {
+      setEditorSaving(false);
     }
   };
 
@@ -226,8 +232,20 @@ export function App() {
     setSettings(next);
   };
 
-  const updateSelectedDraftFromRail = (prompt: Prompt) => {
+  const updateSelectedDraftFromRail = (prompt: Prompt, replaceContent = false) => {
+    setRailProposal({ prompt, replaceContent });
     setPrompts((items) => items.map((item) => (item.id === prompt.id ? prompt : item)));
+  };
+
+  const readLatestPrompt = async (id: string) => {
+    try {
+      const latest = (await load()).find((item) => item.id === id);
+      if (!latest) setStatus("Prompt missing. It may have been deleted elsewhere.");
+      return latest;
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Reload failed");
+      return undefined;
+    }
   };
 
   return (
@@ -256,10 +274,10 @@ export function App() {
           }}
         />
       }
-      rail={selected ? <VersionRail prompt={selected} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
+      rail={selected ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} status={status} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} status={status} railProposal={railProposal} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {pendingImport ? (
         <ImportPreviewModal
           fileName={pendingImport.fileName}

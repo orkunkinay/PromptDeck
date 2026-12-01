@@ -4,7 +4,7 @@ import type { Prompt } from "../shared/models/prompt";
 import { deleteVersion, diffLines, restoreVersionAsLatest, setDefaultVersion } from "../shared/versioning/versionService";
 import { Badge, Button, Card, Select, cx } from "./ui";
 
-export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraftChange(prompt: Prompt): void }) {
+export function VersionRail({ prompt, onDraftChange, saving = false }: { prompt: Prompt; saving?: boolean; onDraftChange(prompt: Prompt, replaceContent?: boolean): void }) {
   const [leftVersion, setLeftVersion] = useState(prompt.versions[0]?.id || "v1");
   const [rightVersion, setRightVersion] = useState(prompt.defaultVersionId);
 
@@ -24,7 +24,7 @@ export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraft
     const label = version?.label ? `${versionId} (${version.label})` : versionId;
     const defaultWarning = versionId === prompt.defaultVersionId ? " This is the current default, so the newest remaining version will become default." : "";
     if (!confirm(`Delete version ${label}? This only deletes this saved version history entry.${defaultWarning}`)) return;
-    onDraftChange(deleteVersion(prompt, versionId));
+    onDraftChange(deleteVersion(prompt, versionId), versionId === prompt.defaultVersionId);
   }
 
   return (
@@ -58,22 +58,23 @@ export function VersionRail({ prompt, onDraftChange }: { prompt: Prompt; onDraft
               </div>
               <input
                 className="mt-2 w-full border-0 bg-transparent p-0 text-sm font-medium text-[var(--pd-text)] outline-none focus:ring-0"
+                disabled={saving}
                 value={version.label}
                 onChange={(event) => onDraftChange({ ...prompt, versions: prompt.versions.map((item) => (item.id === version.id ? { ...item, label: event.target.value } : item)) })}
                 aria-label={`${version.id} label`}
               />
               <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--pd-text-muted)]">{version.changelog || "No changelog note."}</p>
               <div className="mt-3 flex gap-2">
-                <Button variant="ghost" className="h-8 px-2 text-xs" onClick={() => onDraftChange(setDefaultVersion(prompt, version.id))} aria-label={`Set ${version.id} as default version`}>
+                <Button variant="ghost" className="h-8 px-2 text-xs" disabled={saving} onClick={() => onDraftChange(setDefaultVersion(prompt, version.id), true)} aria-label={`Set ${version.id} as default version`}>
                   Default
                 </Button>
-                <Button variant="ghost" className="h-8 px-2 text-xs" onClick={() => onDraftChange(restoreVersionAsLatest(prompt, version.id))} aria-label={`Restore ${version.id} as latest version`}>
+                <Button variant="ghost" className="h-8 px-2 text-xs" disabled={saving} onClick={() => onDraftChange(restoreVersionAsLatest(prompt, version.id), true)} aria-label={`Restore ${version.id} as latest version`}>
                   <RotateCcw size={13} /> Restore
                 </Button>
                 <Button
                   variant="ghost"
                   className="ml-auto h-8 px-2 text-xs text-[var(--pd-danger)] hover:border-[var(--pd-danger)] hover:text-[var(--pd-danger)]"
-                  disabled={!canDeleteVersions}
+                  disabled={saving || !canDeleteVersions}
                   onClick={() => handleDeleteVersion(version.id)}
                   title={canDeleteVersions ? `Delete ${version.id}` : "A prompt must keep at least one version"}
                   aria-label={`Delete ${version.id}`}
