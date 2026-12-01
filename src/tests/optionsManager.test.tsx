@@ -303,8 +303,27 @@ describe("options manager", () => {
     expect(container.textContent).toContain("Your draft is still in this tab");
     expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe(item.title);
     prompts = [prompt("latest", "Latest Prompt", "/latest"), ...prompts];
+    const originalSend = chromeMock.sendMessage.getMockImplementation()!;
+    let completeRead: ((response: RuntimeTestResponse) => void) | undefined;
+    chromeMock.sendMessage.mockImplementation((message, callback) => {
+      if (message.type === "PROMPTS_LIST") completeRead = callback;
+      else originalSend(message, callback);
+    });
     await act(async () => {
-      button("Discard deleted draft and continue").click();
+      button("Discard draft and continue").click();
+      await flushPromises();
+    });
+    expect(button("Discard draft and continue").disabled).toBe(true);
+    await changeInput("[aria-label='Prompt title']", "New typing during discard read");
+    await act(async () => {
+      completeRead!({ ok: true, data: prompts });
+      await flushPromises();
+    });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("New typing during discard read");
+    expect(container.textContent).toContain("Your draft is still in this tab");
+    chromeMock.sendMessage.mockImplementation(originalSend);
+    await act(async () => {
+      button("Discard draft and continue").click();
       await flushPromises();
     });
     expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Latest Prompt");

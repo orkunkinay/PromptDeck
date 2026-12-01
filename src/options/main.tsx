@@ -61,7 +61,7 @@ export function App() {
     if (previous?.prompt === prompt && previous.dirty === dirty) return;
     const next = { prompt, dirty, detached: previous?.prompt.id === prompt.id && previous.detached };
     editorSelectionRef.current = next;
-    setEditorSelection(next);
+    if (previous?.detached) setEditorSelection(next);
   }, []);
 
   const forgetEditorSelection = (id: string) => {
@@ -188,12 +188,12 @@ export function App() {
     setSelectedId(id);
   };
 
-  const discardDeletedDraft = async () => {
+  const discardDeletedDraft = async (canDiscard: () => boolean) => {
     if (!selectedMissing || !selected) return;
     const id = selected.id;
     try {
       const latest = await load();
-      if (editorSelectionRef.current?.prompt.id !== id) return;
+      if (editorSelectionRef.current?.prompt.id !== id || !canDiscard()) return;
       forgetEditorSelection(id);
       setSelectedId((current) => current === id ? latest[0]?.id || "" : current);
       setStatus("");

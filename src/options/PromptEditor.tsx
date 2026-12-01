@@ -43,7 +43,7 @@ export function PromptEditor({
   missing?: boolean;
   railProposal?: { prompt: Prompt; replaceContent: boolean };
   onDraftStateChange?(baseline: Prompt, dirty: boolean): void;
-  onDiscardDeleted?(): Promise<Prompt | undefined>;
+  onDiscardDeleted?(canDiscard: () => boolean): Promise<Prompt | undefined>;
   onReadLatest?(id: string): Promise<Prompt | undefined>;
   onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<Prompt | void>;
   onDelete(id: string): Promise<void>;
@@ -57,6 +57,8 @@ export function PromptEditor({
   const [conflict, setConflict] = useState(false);
   const conflictNotice = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
+  const [readingDeleted, setReadingDeleted] = useState(false);
+  const deletedReadPending = useRef(false);
   const pending = useRef(false);
   const local = useRef({ draft, content, aliasesText, minorEdit, changelog });
   local.current = { draft, content, aliasesText, minorEdit, changelog };
@@ -178,9 +180,19 @@ export function PromptEditor({
   };
 
   const discardDeleted = async () => {
+    if (deletedReadPending.current) return;
     const id = local.current.draft.id;
-    const latest = await onDiscardDeleted?.();
-    if (latest && local.current.draft.id === id) adopt(latest);
+    const submitted = JSON.stringify(local.current);
+    const canDiscard = () => local.current.draft.id === id && JSON.stringify(local.current) === submitted;
+    deletedReadPending.current = true;
+    setReadingDeleted(true);
+    try {
+      const latest = await onDiscardDeleted?.(canDiscard);
+      if (latest && canDiscard()) adopt(latest);
+    } finally {
+      deletedReadPending.current = false;
+      setReadingDeleted(false);
+    }
   };
 
   const addVariant = () => {
@@ -251,7 +263,7 @@ export function PromptEditor({
       {missing ? (
         <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" data-pd-editor-deleted="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <p>This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.</p>
-          <Button className="mt-3" onClick={discardDeleted}>Discard deleted draft and continue</Button>
+          <Button className="mt-3" onClick={discardDeleted} disabled={readingDeleted}>Discard draft and continue</Button>
         </div>
       ) : conflict ? (
         <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
