@@ -189,7 +189,10 @@ function validateRuntimeMessage(message: unknown): ValidationResult {
       if (!Array.isArray(message.prompts) || !message.prompts.every(isPrompt)) {
         return { ok: false, error: "Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts." };
       }
-      return { ok: true, message: { type: "PROMPTS_REPLACE_ALL", prompts: message.prompts } };
+      if (message.expectedPrompts !== undefined && (!Array.isArray(message.expectedPrompts) || !message.expectedPrompts.every(isPrompt))) {
+        return { ok: false, error: "Invalid PROMPTS_REPLACE_ALL message: expectedPrompts must be valid prompts." };
+      }
+      return { ok: true, message: { type: "PROMPTS_REPLACE_ALL", prompts: message.prompts, expectedPrompts: message.expectedPrompts } };
     case "SETTINGS_SAVE":
       if (!isSettings(message.settings)) return { ok: false, error: "Invalid SETTINGS_SAVE message: settings must be valid settings." };
       return { ok: true, message: { type: "SETTINGS_SAVE", settings: message.settings } };
@@ -225,7 +228,8 @@ export async function handleMessage(rawMessage: unknown): Promise<RuntimeRespons
         await promptRepository.recordUsage(message.id, message.host);
         return { ok: true };
       case "PROMPTS_REPLACE_ALL":
-        await promptRepository.replaceAll(message.prompts);
+        if (message.expectedPrompts) await promptRepository.replaceAll(message.prompts, message.expectedPrompts);
+        else await promptRepository.replaceAll(message.prompts);
         return { ok: true };
       case "SETTINGS_GET":
         return { ok: true, data: await settingsService.get() };

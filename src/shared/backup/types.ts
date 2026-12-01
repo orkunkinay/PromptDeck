@@ -3,6 +3,7 @@ import type { Prompt, PromptDeckSettings } from "../models/prompt";
 export const BACKUP_KIND = "promptdeck.backup";
 export const BACKUP_SCHEMA_VERSION = 1;
 export const BACKUP_APP_VERSION = "0.1.0";
+export const IMPORT_STALE_ERROR = "The local prompt library changed. Review the refreshed import preview before applying.";
 
 export interface BackupData {
   prompts: Prompt[];

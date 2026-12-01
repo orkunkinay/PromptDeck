@@ -1,4 +1,5 @@
 import type { Prompt } from "../models/prompt";
+import { IMPORT_STALE_ERROR } from "../backup/types";
 import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { seedPrompts } from "../seedPrompts";
 import { notifyPromptDeckStateChanged } from "../state/stateInvalidation";
@@ -13,7 +14,7 @@ export interface PromptRepository {
   delete(id: string): Promise<void>;
   duplicate(id: string): Promise<Prompt>;
   recordUsage(id: string, host?: string): Promise<void>;
-  replaceAll(prompts: Prompt[]): Promise<void>;
+  replaceAll(prompts: Prompt[], expectedPrompts?: Prompt[]): Promise<void>;
   ensureSeeded(): Promise<void>;
 }
 
@@ -50,6 +51,15 @@ function toStoredPrompt(prompt: Prompt): StoredPrompt {
 function fromStoredPrompt(prompt: StoredPrompt): Prompt {
   const { commandTokens: _commandTokens, ...publicPrompt } = prompt;
   return publicPrompt;
+}
+
+function promptSnapshot(prompts: Prompt[]): string {
+  return JSON.stringify([...prompts].sort((first, second) => first.id.localeCompare(second.id)), (_key, value: unknown) => {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return Object.fromEntries(Object.entries(value).sort(([first], [second]) => first.localeCompare(second)));
+    }
+    return value;
+  });
 }
 
 export class DexiePromptRepository implements PromptRepository {
@@ -151,8 +161,12 @@ export class DexiePromptRepository implements PromptRepository {
     if (recorded) await notifyPromptDeckStateChanged("usage");
   }
 
-  async replaceAll(prompts: Prompt[]): Promise<void> {
+  async replaceAll(prompts: Prompt[], expectedPrompts?: Prompt[]): Promise<void> {
     await db.transaction("rw", db.prompts, async () => {
+      if (expectedPrompts) {
+        const current = (await db.prompts.toArray()).map(fromStoredPrompt);
+        if (promptSnapshot(current) !== promptSnapshot(expectedPrompts)) throw new Error(IMPORT_STALE_ERROR);
+      }
       await db.prompts.clear();
       await db.prompts.bulkPut(prompts.map((prompt) => toStoredPrompt(normalizePrompt(prompt))));
     });

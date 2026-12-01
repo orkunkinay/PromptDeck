@@ -74,6 +74,22 @@ describe("options message routing", () => {
     expect(mocks.save).not.toHaveBeenCalled();
   });
 
+  it("passes a validated expected library to guarded replacements", async () => {
+    const { handleMessage } = await import("../background");
+    const prompt = seedPrompts[0];
+    mocks.replaceAll.mockResolvedValue(undefined);
+
+    await expect(handleMessage({ type: "PROMPTS_REPLACE_ALL", prompts: [prompt], expectedPrompts: [] })).resolves.toEqual({ ok: true });
+    expect(mocks.replaceAll).toHaveBeenCalledWith([prompt], []);
+
+    mocks.replaceAll.mockClear();
+    await expect(handleMessage({ type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts: [{ id: "invalid" }] })).resolves.toEqual({
+      ok: false,
+      error: "Invalid PROMPTS_REPLACE_ALL message: expectedPrompts must be valid prompts."
+    });
+    expect(mocks.replaceAll).not.toHaveBeenCalled();
+  });
+
   it("keeps options-page writes on runtime messages instead of direct repositories", () => {
     const source = readFileSync(resolve(process.cwd(), "src/options/main.tsx"), "utf8");
 

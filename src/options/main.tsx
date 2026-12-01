@@ -14,6 +14,7 @@ import {
   validateBackup
 } from "../shared/backup";
 import { promptToMarkdown } from "../shared/importExport/markdown";
+import { IMPORT_STALE_ERROR } from "../shared/backup/types";
 import { sendRuntimeMessage } from "../shared/runtime/sendMessage";
 import { searchPrompts } from "../shared/search/fuzzySearch";
 import { defaultSettings } from "../shared/settings/defaultSettings";
@@ -36,11 +37,12 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string>("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
-  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan } | null>(null);
+  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
   const [creatingPrompt, setCreatingPrompt] = useState(false);
   const creatingPromptRef = useRef(false);
+  const applyingImportRef = useRef(false);
 
   const selected = prompts.find((prompt) => prompt.id === selectedId) || prompts[0];
   const results = useMemo(() => searchPrompts(prompts, query), [prompts, query]);
@@ -137,7 +139,11 @@ export function App() {
         setStatus(validation.errors.join(" "));
         return;
       }
-      setPendingImport({ fileName: file.name, plan: createImportPlan(prompts, settings, validation.backup) });
+      const [currentPrompts, currentSettings] = await Promise.all([
+        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
+        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+      ]);
+      setPendingImport({ fileName: file.name, plan: createImportPlan(currentPrompts, currentSettings, validation.backup) });
       setImportMode("merge-safe");
       setReplaceConfirmation("");
     } catch (error) {
@@ -146,14 +152,27 @@ export function App() {
   };
 
   const applyBackupImport = async () => {
-    if (!pendingImport) return;
+    if (!pendingImport || applyingImportRef.current) return;
     if (importMode === "replace" && replaceConfirmation !== "REPLACE") return;
 
+    applyingImportRef.current = true;
+    let promptsReplaced = false;
     try {
-      await savePreImportSnapshot(prompts, settings);
+      const [currentPrompts, currentSettings] = await Promise.all([
+        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
+        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+      ]);
+      await savePreImportSnapshot(currentPrompts, currentSettings);
       const result = applyImportPlanToState(pendingImport.plan, importMode);
-      await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: result.prompts });
-      await sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_SAVE", settings: result.settings });
+      await sendRuntimeMessage<void>({
+        type: "PROMPTS_REPLACE_ALL",
+        prompts: result.prompts,
+        expectedPrompts: pendingImport.plan.currentPrompts
+      });
+      promptsReplaced = true;
+      if (importMode !== "merge-safe") {
+        await sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_SAVE", settings: result.settings });
+      }
       await load();
       setPendingImport(null);
       setStatus(
@@ -162,7 +181,31 @@ export function App() {
           : "Import complete: " + result.importedPromptCount + " imported"
       );
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Import failed before changes could be saved.");
+      if (error instanceof Error && error.message === IMPORT_STALE_ERROR) {
+        setReplaceConfirmation("");
+        try {
+          const [currentPrompts, currentSettings] = await Promise.all([
+            sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
+            sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+          ]);
+          setPendingImport({
+            fileName: pendingImport.fileName,
+            plan: createImportPlan(currentPrompts, currentSettings, pendingImport.plan.backup),
+            notice: IMPORT_STALE_ERROR
+          });
+          setStatus(IMPORT_STALE_ERROR);
+        } catch {
+          setPendingImport({ ...pendingImport, notice: "The library changed and the preview could not be refreshed. Cancel and reopen the backup to review it." });
+          setStatus("Import failed while refreshing the changed library.");
+        }
+      } else if (promptsReplaced) {
+        setPendingImport(null);
+        setStatus(`Prompts were imported, but settings or the manager could not be refreshed. ${error instanceof Error ? error.message : "Try reloading the manager."}`);
+      } else {
+        setStatus(error instanceof Error ? error.message : "Import failed before changes could be saved.");
+      }
+    } finally {
+      applyingImportRef.current = false;
     }
   };
 
@@ -211,6 +254,7 @@ export function App() {
           plan={pendingImport.plan}
           mode={importMode}
           confirmation={replaceConfirmation}
+          notice={pendingImport.notice}
           onMode={setImportMode}
           onConfirmation={setReplaceConfirmation}
           onCancel={() => setPendingImport(null)}

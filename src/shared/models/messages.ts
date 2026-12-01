@@ -6,7 +6,7 @@ export type RuntimeMessage =
   | { type: "PROMPTS_DELETE"; id: string }
   | { type: "PROMPTS_DUPLICATE"; id: string }
   | { type: "PROMPTS_RECORD_USAGE"; id: string; host?: string }
-  | { type: "PROMPTS_REPLACE_ALL"; prompts: Prompt[] }
+  | { type: "PROMPTS_REPLACE_ALL"; prompts: Prompt[]; expectedPrompts?: Prompt[] }
   | { type: "SETTINGS_GET" }
   | { type: "SETTINGS_SAVE"; settings: PromptDeckSettings }
   // State refreshes intentionally use chrome.storage.onChanged via notifyPromptDeckStateChanged.

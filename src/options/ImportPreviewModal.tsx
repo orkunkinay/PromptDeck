@@ -7,6 +7,7 @@ export function ImportPreviewModal({
   plan,
   mode,
   confirmation,
+  notice,
   onMode,
   onConfirmation,
   onCancel,
@@ -16,6 +17,7 @@ export function ImportPreviewModal({
   plan: ImportPlan;
   mode: ImportMode;
   confirmation: string;
+  notice?: string;
   onMode(mode: ImportMode): void;
   onConfirmation(value: string): void;
   onCancel(): void;
@@ -53,6 +55,7 @@ export function ImportPreviewModal({
               <Badge tone="blue">Import preview</Badge>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)]">Backup & migration</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Importing changes only this browser’s local PromptDeck data. Nothing is uploaded.</p>
+              {notice ? <p role="status" className="mt-3 text-sm font-medium text-[var(--pd-text)]">{notice}</p> : null}
             </div>
             <Button variant="ghost" onClick={onCancel}>
               Cancel
