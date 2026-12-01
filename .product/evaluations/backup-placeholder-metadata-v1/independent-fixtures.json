@@ -1,0 +1,11 @@
+{
+  "protocol": "independent-placeholder-metadata-v1",
+  "frozenBeforeCandidate": true,
+  "cases": [
+    {"name":"generated-equivalent-text","body":"For {{audience}}","local":{},"incoming":{"audience":{"name":"audience","required":true,"inputKind":"text"}},"expect":"unchanged"},
+    {"name":"generated-equivalent-textarea","body":"For {{source_context}}","local":{},"incoming":{"source_context":{"name":"source_context","required":true,"inputKind":"textarea"}},"expect":"unchanged"},
+    {"name":"new-history-authored-select","body":"For {{audience}}","local":{"audience":{"name":"audience","required":true,"defaultValue":"reader","recentValues":["local-history"]}},"addedContent":"For {{audience}} in {{style}}","incoming":{"audience":{"name":"audience","required":true,"inputKind":"text","defaultValue":"reader","recentValues":["incoming-history"]},"style":{"name":"style","required":false,"inputKind":"select","options":["concise","expanded"],"defaultValue":"expanded"}},"expect":"compatible-merge","expectedPrint":"For reader in expanded","expectedNewDefault":"expanded"},
+    {"name":"recent-only-no-history-overwrite","body":"For {{audience}}","local":{"audience":{"name":"audience","required":true,"defaultValue":"reader","recentValues":["local-history"]}},"incoming":{"audience":{"name":"audience","required":true,"defaultValue":"reader","recentValues":["incoming-history"]}},"expect":"unchanged"},
+    {"name":"required-empty-versus-absent","body":"For {{audience}}","local":{"audience":{"name":"audience","required":true}},"incoming":{"audience":{"name":"audience","required":true,"defaultValue":""}},"expect":"unchanged-execution-required"}
+  ]
+}

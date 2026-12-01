@@ -93,3 +93,7 @@ The CLI's import report and a successful subsequent execution hid the fact that 
 ## 018. Check notification order and delayed completion
 
 The initial clipboard correction passed its isolated cases while the existing native fallback smoke failed. At document capture, PromptDeck read its own insertion notification before the host restored the original command. That transient snapshot dismissed the palette and invalidated the in-flight attempt. Preserve normal host notification and separately identify the adapter's own event. Independently test a true user edit while the clipboard remains pending. Verify visible feedback, command retention and usage only after the copy outcome resolves. [Clipboard experiment](../experiments/018-clipboard-outcomes.md)
+
+## 019. Compare effective configuration after storage normalization
+
+The backup plan and strict rendering caught lost defaults, while the saved browser field exposed missing authored configuration for a newly added history placeholder. The first candidate could still classify empty and absent defaults as different despite equivalent rendering. Freeze that holdout, revise the comparator and keep a nonempty whitespace case. Compare real execution and persisted form values for template portability. [Placeholder backup experiment](../experiments/019-backup-placeholder-metadata.md)

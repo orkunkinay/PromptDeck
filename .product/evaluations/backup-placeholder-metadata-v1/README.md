@@ -27,3 +27,12 @@ changing product source for this experiment.
 
 [Original trace](baseline.json) · [Asserted CLI baseline](baseline-asserted.json) ·
 [Browser baseline](browser-baseline.json)
+
+Run `independent.mjs <built-source-root> <output-json>` and
+`independent-browser.mjs <extension-dist> <output-json>` using each script's
+full path from the repository. Both load the frozen independent fixture.
+
+[First CLI candidate](candidate.json) · [Revised CLI](revised.json) ·
+[Revised browser](browser-revised.json) · [Independent baseline](independent-baseline.json) ·
+[First independent candidate](independent-first-candidate.json) ·
+[Revised independent candidate](independent-revised.json) · [Independent browser](independent-browser.json)

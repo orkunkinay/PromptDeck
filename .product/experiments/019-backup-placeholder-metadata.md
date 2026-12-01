@@ -38,3 +38,15 @@ The field's authored imported default becomes empty in both merge modes. Registe
 that field as a visible control for the same compatible-history guard. The added
 CLI assertion reads persisted data and records 10/26. The browser records 0/4
 with the same source. [Asserted measurements](../evaluations/backup-placeholder-metadata-v1/)
+
+## Results and decision
+
+**Accepted after revision** at `92833ab` and `b6def09`. Authored changes to a shared placeholder count as conflicts even when the versions are identical. Merge safely keeps local behavior, while Merge and update can apply the backup settings deliberately. Compatible history keeps local definitions for shared fields and carries along the authored definition of a new field in the resulting default.
+
+The fixed packaged CLI comparison improved from **10/26 to 26/26**. Chromium improved from **0/4 to 4/4** with the visible defaults and stored versions checked after reload. The first implementation passed those fixed checks, but independent coverage found two false conflicts for absent versus explicitly empty default values. The field and both renderer paths use equivalent behavior for those two forms. The revision treats them alike while retaining a meaningful difference such as a whitespace value. Independent CLI cases improved from **8/10 to 10/10**, and separate authored-select browser controls passed **2/2**. [Evaluation artifacts](../evaluations/backup-placeholder-metadata-v1/)
+
+The prior token ownership suite stayed at **12/12**, its independent subset stayed at **44/44**, and the browser import freshness checks stayed at **6/6**. The focused 66 tests, typecheck, builds, package policy, Chromium smoke and fixed product suite met their established gates. The planner is shared with VS Code, where this exact import change still lacks a dedicated native host scenario.
+
+## Learning and boundary
+
+A compatible version merge can carry the new text and silently lose its form definition. Read both the rendered field after reload and the actual strict execution. Compare effective renderer behavior, including legacy implicit defaults and negative controls. The accepted scope concerns definitions used by the resulting default version. Presets, version-specific inactive definitions and choosing a different default version warrant their own evidence.
