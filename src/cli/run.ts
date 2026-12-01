@@ -163,9 +163,9 @@ interface CompiledContent {
   missingRequired: string[];
 }
 
-/** Compile placeholders when values were provided; otherwise pass content through unchanged. */
-function compileResolved(resolution: TokenResolution, vars: VariableValues): CompiledContent {
-  if (!vars.provided) return { content: resolution.resolved.content, missingRequired: [] };
+/** Strict rendering validates placeholders even when no values were supplied. */
+function compileResolved(resolution: TokenResolution, vars: VariableValues, strict = false): CompiledContent {
+  if (!vars.provided && !strict) return { content: resolution.resolved.content, missingRequired: [] };
   const result = compilePrompt({
     content: resolution.resolved.content,
     values: vars.values,
@@ -487,8 +487,9 @@ function cmdPrint(
     io.stderr(vars.error);
     return EXIT_ERROR;
   }
-  const { content, missingRequired } = compileResolved(resolution, vars);
-  if (missingRequired.length && flagBool(flags, "strict")) {
+  const strict = flagBool(flags, "strict");
+  const { content, missingRequired } = compileResolved(resolution, vars, strict);
+  if (missingRequired.length && strict) {
     io.stderr(`Missing required variables: ${missingRequired.join(", ")}`);
     return EXIT_ERROR;
   }
@@ -503,7 +504,7 @@ function copyResolved(io: CliIO, library: PromptLibrary, token: string, vars?: V
     io.stderr(`No prompt found for "${token}".`);
     return EXIT_NOT_FOUND;
   }
-  const { content, missingRequired } = compileResolved(resolution, vars || { values: {}, provided: false });
+  const { content, missingRequired } = compileResolved(resolution, vars || { values: {}, provided: false }, strict);
   if (missingRequired.length && strict) {
     io.stderr(`Missing required variables: ${missingRequired.join(", ")}`);
     return EXIT_ERROR;

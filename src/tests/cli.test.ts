@@ -141,6 +141,36 @@ describe("cli run", () => {
     expect(h.err.join("\n")).toContain("Missing required variables");
   });
 
+  it.each(["print", "copy"])("rejects strict %s without supplied values before emitting content or recording usage", async (command) => {
+    const h = makeHarness();
+    const library = new PromptLibrary({ path: libPath });
+    const before = library.list().find((prompt) => prompt.id === "paper-reading")!.usageCount;
+
+    const code = await run([command, "paper:short", "--strict"], h.io);
+
+    expect(code).toBe(1);
+    expect(h.out).toEqual([]);
+    expect(h.clipboard.text).toBeUndefined();
+    expect(h.err.join("\n")).toContain("Missing required variables: paper_text");
+    expect(library.list().find((prompt) => prompt.id === "paper-reading")!.usageCount).toBe(before);
+  });
+
+  it.each(["print", "copy"])("resolves saved defaults and optional fields for strict %s without supplied values", async (command) => {
+    const library = new PromptLibrary({ path: libPath });
+    library.addPrompt({ command: "/strict-default", content: "Default {{preset}}; optional {{extra}}" });
+    const state = library.store.load();
+    const prompt = state.prompts.find((item) => item.command === "/strict-default")!;
+    prompt.variables.preset.defaultValue = "saved value";
+    prompt.variables.extra.required = false;
+    library.store.write(state);
+    const h = makeHarness();
+
+    const code = await run([command, "/strict-default", "--strict"], h.io);
+
+    expect(code).toBe(EXIT_OK);
+    expect(command === "print" ? h.out.join("\n") : h.clipboard.text).toBe("Default saved value; optional ");
+  });
+
   it("rejects a malformed --var", async () => {
     const h = makeHarness();
     const code = await run(["print", "paper:short", "--var", "noequals"], h.io);
