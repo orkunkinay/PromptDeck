@@ -53,3 +53,11 @@ The two-tab backup probe showed that checking freshness in the UI cannot protect
 ## 008. Test a return to the saved state
 
 The first save-state fixture proved that variants and placeholder metadata were omitted from dirty detection. Independent review added reversals and a new edit immediately after success. Restoring authored values cleared the indicator despite generated timestamps, while a second edit appeared unsaved even during the prior success message. Include positive, reversal and consecutive edit cases when evaluating state feedback. [Save-state experiment](../experiments/008-editor-save-state.md)
+
+## 009. Test focus when controls change availability
+
+The native modal kept manager controls inert. At Tab boundaries Chromium moved focus to the browser chrome, which failed the registered containment criterion. Local wrapping corrected ordinary traversal. An independent check then caught focus loss on the first key after Apply became disabled during a held operation. The final revision focuses the preview heading for that transition. Distinguish browser chrome focus from background application focus and probe the first key while a request is pending. [Modal preview experiment](../experiments/009-import-dialog.md)
+
+## 010. Read accessible names independently of visible values
+
+The Chromium tree displayed the textarea value after its textbox role even when no accessible name existed. The independent check queried names directly and exercised blank fields, repeated labels and duplicate variant names. Check actual role/name identity, keyboard reachability and a saved edit together. [Editor control names experiment](../experiments/010-editor-control-names.md)
