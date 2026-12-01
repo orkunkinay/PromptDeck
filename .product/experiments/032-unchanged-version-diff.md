@@ -34,3 +34,11 @@ Proceed to a separate implementation decision only if component observer demonst
 Product management owns go/no-go, final acceptance and the product ledger. Revert scoped memo change on failure if one is authorized later; keep original evidence. Preparation adds only new032files. No dependencies,accounts,telemetry,backend or data migrations. Token/monetary costs unavailable unless supplied externally. Report timings,callcounts,fullrowhashes,artifact identity,limits and inconclusive outcomes separately.
 
 A cache appears lower risk than replacing DP because it preserves computation results. It still needs harm evidence. Immediate first-time New Prompt persists a blank record before editing, which may deserve an observation cycle but is not proven friction here. Do not manufacture a memoization improvement simply because the code is easy to change.
+
+## Baseline result and implementation gate
+
+**Go criteria met; implementation still requires product-management decision.** Exact audited031final revision `72b6759686dc6d9ec6373357985b2fefbca7a6fb`, exclusive slot, browser closed/profile removed. [Frozen baseline records](../evaluations/version-diff-reuse-v1/README.md) retain all full rows losslessly. Initial activity bundling infrastructure failure is preserved; its runner dependency externalization was repaired without changing fixture or product. The production/browser and pure compute runs were not repeated.
+
+Activity observer confirms same contentpair diff calls on unrelated renders. Actual3000line unequal five-character search samples618.858/597.525ms versus repeated equal references78.001/53.970ms; all pairs/full rowhashes preserved. Both unequal>=50ms and median gap542.206ms clear registered harm gate. Pure unequal compute median133.353ms provides supporting mechanism, not subtractable browser attribution. Candidate must still demonstrate its own25%gain and exact parity independently.
+
+Artifact SHA256: options-B29LNZTO.js `e28a016ebf6a99249f871069795d9c9e76055f8e554aaf80ee045bdb84084716`; manifest `2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9`. Chromium149.0.7827.55/Node24.18.0. Small baseline completed within runner watchdog; precise wall/resource aggregates were not instrumented, and no monetary/token estimate is invented. No product change or ledger update in this baseline commit.

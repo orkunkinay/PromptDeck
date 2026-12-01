@@ -15,7 +15,7 @@ globalThis.pd032Calls = [];
 await symlink(resolve(process.cwd(), 'node_modules'), resolve(temporary, 'node_modules'));
 try {
   await build({ entryPoints: [resolve(source, 'src/options/VersionRail.tsx')], bundle: true, format: 'esm', platform: 'node',
-    outfile: resolve(temporary, 'rail.mjs'), external: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime'],
+    outfile: resolve(temporary, 'rail.mjs'), external: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'lucide-react'],
     plugins: [{ name: 'count-real-diff-only', setup(api) {
       api.onLoad({ filter: /versionService\.ts$/ }, async ({ path }) => {
         const original = await readFile(path, 'utf8');
