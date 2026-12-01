@@ -1,0 +1,45 @@
+# 029. Preserve the draft when its saved prompt is deleted elsewhere
+
+Status: preregistered, awaiting product-design review; no production edits.
+
+## Hypothesis and evidence
+
+When a saved refresh removes the actively edited record, an unsaved draft should remain recoverable until an explicit discard. Preserving that editor as a visibly deleted draft, while preventing ordinary Save, should stop silent loss without resurrecting the deleted record or weakening 024's atomic guard.
+
+Frozen source `c2699c031a910bfc74755a74b78e36ba498ddc90`. Two actual manager tabs in an isolated Chromium extension; the second uses Delete and accepts the native confirmation. Three cases lose all six observed unsaved fields: selected saved prompt with a sibling, newly created prompt with siblings, and the only remaining prompt. The first two silently display a sibling; the last removes the editor entirely. No deletion notice appears. Clean sibling/sole controls produce the expected fallback/empty state. A fresh draft typed on the selected sibling survives usage refresh. [Fixed runner and raw baseline](../evaluations/deleted-editor-draft-v1/).
+
+These are synthetic observations, not real-user feedback or a frequency estimate. The selected record's deletion is legitimate; silently discarding a different tab's unsaved work is the problem.
+
+## Proposed bounded behavior
+
+- Keep a dirty, deleted selected draft visibly mounted with title, body, placeholder definition, variant, version note and minor choice unchanged. Explain that its saved prompt was deleted elsewhere and that its local draft remains here.
+- Block ordinary Save. Preserve the original expected baseline and 024's missing-record rejection. Do not recreate a record automatically, add the draft to authoritative search/export lists or substitute a sibling baseline.
+- Provide an explicitly named discard-and-continue action. It reads the latest saved list and chooses a real remaining prompt or empty state without writing. A canceled leave action retains the deleted draft.
+- A clean externally deleted editor continues the current automatic fallback/empty behavior. Own confirmed Delete remains intentional and must complete normally. Ordinary dirty editors retain current intentional navigation behavior.
+- An orphan-only leave guard should cover sidebar selection and New prompt, because the deleted dirty draft has no persisted recovery source. Native beforeunload warning for reload/close is proposed for the same state, subject to design review and actual browser support. Do not add a general unsaved-edit navigation policy.
+
+The design reviewer must settle the leave-guard scope before implementation. Changes to this preregistration before any candidate are design decisions, not retrospective success criteria.
+
+## Fixed acceptance criteria
+
+1. All six exact fields survive actual remote deletion in each of the three dirty fixtures. The selected editor does not silently change record or unmount. A deletion explanation and accessible explicit discard action remain visible at desktop and one narrow viewport; focused input remains usable and unobscured.
+2. Remote deletion remains committed: the deleted ID is absent, and all remaining records/settings are unchanged. Ordinary Save cannot resurrect it, either by a UI bypass or by a queued stale guarded request. 024 atomic checks and uncertain no-replay behavior remain unchanged.
+3. Explicit discard reads the latest list, including changes made after the deletion notice, then adopts an existing prompt or empty state. It performs no write. Keyboard activation works. Canceling an orphan leave keeps the same fields, selection and baseline. Guard scope must be finalized before source changes.
+4. Both clean deletion fixtures retain automatic fallback/empty behavior without a false dirty warning. Own confirmed dirty Delete works; ordinary intentional selection stays unchanged. The fresh sibling draft survives passive usage refresh. Existing 025 same-record saved-refresh, own acknowledgement/post-submit edits, rail proposals and recovery geometry remain intact.
+5. Independent review challenges selected-with-sibling, last-record, recent-creation, own-delete and leave/recovery controls. Focused tests, typecheck, package/build, existing Chromium smoke, 024 guards and 025 fixed suites pass. Preserve baseline and every failed candidate unchanged.
+
+## Ownership feasibility and alternatives
+
+App currently chooses `prompts.find(selectedId) || prompts[0]` and changes selectedId when a loaded record disappears. PromptEditor treats that as an intentional ID change and adopts the sibling; with no records it unmounts. This bypasses 025's same-ID authoring conflict. The atomic missing-record check in 024 protects persistence but cannot recover an unmounted local draft.
+
+A minimal implementation can retain a separate selected snapshot/tombstone for an unsaved missing record, outside authoritative prompts, search, export and collision data. The editor must receive explicit missing status, not a fallback persistedPrompt. Distinguish passive disappearance from acknowledged own Delete. Keep unrelated authoritative refresh and local rail proposal ownership separate. Avoid copying an orphan into the persisted list merely to keep the editor mounted.
+
+Automatic restoration is rejected: it reverses another tab's explicit deletion and weakens the missing-record guard. A new trash system cannot recover edits that were never saved. Full Save as new or structured draft export is a separate recovery workflow requiring explicit new identity, command-collision behavior and stronger product review; it is not bundled here.
+
+## Recovery limitations and decision gate
+
+Existing backups contain saved state, not the newly typed values. Deletion removes all saved versions; older backups cannot contain the latest unsaved fields. Keeping the form allows manual reuse of visible fields, but is not a durable backup and is not equivalent to a complete recovery workflow. Browser Undo is not established as a reliable multi-field recovery method and must not be promised.
+
+Before implementation, review whether retention plus explicit leave protection is a useful sufficient bounded experiment. If not, preregister the smallest explicit recovery action separately rather than presenting a trapped, unsaveable form as a complete solution. Browser crashes and forced termination remain outside native beforeunload guarantees. No adoption, satisfaction or screen-reader claim follows from the baseline.
+
+Rollback should revert scoped UI ownership/leave handling only. No migration, dependency, backend, account, telemetry or clipboard automation is required. Root owns product-design approval, acceptance and RSI ledger.
