@@ -1,0 +1,2619 @@
+{
+  "suiteVersion": 1,
+  "evidenceType": "synthetic",
+  "sourceRevision": "8ffc38ac814228e42c731bd0d099e04b4513dc74",
+  "node": "v24.18.0",
+  "directory": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH",
+  "results": [
+    {
+      "name": "default-only",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "updated",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/default-only.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/default-only.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "default-only",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "updated",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/default-only.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/default-only.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "required-only",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": false,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-only.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-only.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "required-only",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": false,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-only.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-only.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "textarea-kind",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "textarea",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/textarea-kind.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/textarea-kind.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "textarea-kind",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "textarea",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/textarea-kind.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/textarea-kind.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "select-kind-options",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "select",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ],
+            "options": [
+              "local",
+              "updated"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-kind-options.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-kind-options.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "select-kind-options",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "select",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ],
+            "options": [
+              "local",
+              "updated"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-kind-options.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-kind-options.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "select-option-order",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "select",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ],
+            "options": [
+              "updated",
+              "local"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order-local.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "select-option-order",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "select",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ],
+            "options": [
+              "updated",
+              "local"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order-local.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/select-option-order.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "recent-values-only",
+      "category": "ordinary-control",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "new"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/recent-values-only.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/recent-values-only.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "recent-values-only",
+      "category": "ordinary-control",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "new"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/recent-values-only.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/recent-values-only.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "definition-key-order",
+      "category": "ordinary-control",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "recentValues": [
+              "old"
+            ],
+            "defaultValue": "local",
+            "inputKind": "text",
+            "required": true,
+            "name": "audience"
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/definition-key-order.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/definition-key-order.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "definition-key-order",
+      "category": "ordinary-control",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "recentValues": [
+              "old"
+            ],
+            "defaultValue": "local",
+            "inputKind": "text",
+            "required": true,
+            "name": "audience"
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/definition-key-order.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/definition-key-order.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "implicit-text-kind",
+      "category": "ordinary-control",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/implicit-text-kind.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/implicit-text-kind.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "implicit-text-kind",
+      "category": "ordinary-control",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/implicit-text-kind.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/implicit-text-kind.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "generated-missing-definition",
+      "category": "generated-definition",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/generated-missing-definition.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/generated-missing-definition.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "generated-missing-definition",
+      "category": "generated-definition",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/generated-missing-definition.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/generated-missing-definition.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Hello local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "new-placeholder-history",
+      "category": "compatible-history",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}} at {{place}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}} at {{place}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          },
+          "place": {
+            "name": "place",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/new-placeholder-history.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/new-placeholder-history.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}} at {{place}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: place"
+      }
+    },
+    {
+      "name": "new-placeholder-history",
+      "category": "compatible-history",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}} at {{place}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}} at {{place}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          },
+          "place": {
+            "name": "place",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/new-placeholder-history.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/new-placeholder-history.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}} at {{place}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: place"
+      }
+    },
+    {
+      "name": "unchanged-placeholder-history",
+      "category": "compatible-history",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Welcome {{audience}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Welcome {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/unchanged-placeholder-history.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/unchanged-placeholder-history.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Welcome {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Welcome local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unchanged-placeholder-history",
+      "category": "compatible-history",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Welcome {{audience}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Welcome {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "local",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/unchanged-placeholder-history.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/unchanged-placeholder-history.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Welcome {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Welcome local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "existing-definition-change-with-history",
+      "category": "history-with-conflict",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Welcome {{audience}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Welcome {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "updated",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/existing-definition-change-with-history.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/existing-definition-change-with-history.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Welcome {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Welcome local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "existing-definition-change-with-history",
+      "category": "history-with-conflict",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Welcome {{audience}}",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Welcome {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": true,
+            "inputKind": "text",
+            "defaultValue": "updated",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/original.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/existing-definition-change-with-history.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/existing-definition-change-with-history.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 1 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Welcome {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 0,
+        "stdout": "Welcome local",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "required-no-default",
+      "category": "same-history-change",
+      "mode": "merge-safe",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": false,
+            "inputKind": "text",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default-local.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default.json",
+          "--mode",
+          "merge-safe",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: audience"
+      }
+    },
+    {
+      "name": "required-no-default",
+      "category": "same-history-change",
+      "mode": "merge-update",
+      "incoming": {
+        "id": "template",
+        "title": "Template",
+        "command": "/template",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "Hello {{audience}}",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "template",
+            "label": "Original",
+            "content": "Hello {{audience}}",
+            "changelog": "Fixture",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {
+          "audience": {
+            "name": "audience",
+            "required": false,
+            "inputKind": "text",
+            "recentValues": [
+              "old"
+            ]
+          }
+        },
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0
+      },
+      "seed": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default-local.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped."
+      },
+      "preview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default.json",
+          "--mode",
+          "merge-update",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"mode\": \"merge-update\",\n  \"promptCount\": 1,\n  \"versionCount\": 1,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 0,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 0\n}",
+        "stderr": ""
+      },
+      "dryRunUnchanged": true,
+      "apply": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-placeholder-backup-I3OBtH/required-no-default.json",
+          "--mode",
+          "merge-update"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 0 added, 0 merged, 0 replaced, 0 skipped."
+      },
+      "show": {
+        "args": [
+          "show",
+          "/template",
+          "--json"
+        ],
+        "status": 0,
+        "stdout": "{\n  \"id\": \"template\",\n  \"title\": \"Template\",\n  \"command\": \"/template\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v1\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"Hello {{audience}}\"\n  }\n}",
+        "stderr": ""
+      },
+      "print": {
+        "args": [
+          "print",
+          "/template",
+          "--strict"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Missing required variables: audience"
+      }
+    }
+  ]
+}
