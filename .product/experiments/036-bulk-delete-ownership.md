@@ -1,6 +1,18 @@
 # 036 — Keep bulk deletion within the confirmed operation
 
-Status: preregistered preparation; baseline awaits accepted035artifact, no product implementation. Product management owns scope and acceptance. Preserve035's exact selected button/confirmation copy; this experiment changes concurrency behavior, not wording or deletion breadth.
+Status: accepted. The guarded transaction and late draft ownership are in `3618763`. Committed-failure feedback was clarified in audited source `5d62453`. The button and confirmation wording from 035 stayed the same.
+
+## Decision and measured outcomes
+
+The [audited 035 baseline](../evaluations/bulk-delete-ownership-v1/baseline.json) passed 0/7 fixed synthetic Chromium journeys and 20/36 assertions after the recorded observer audit. Cancellation and uncontended deletion already worked. The checks that required scoped approval, draft retention and one-attempt failure handling exposed the differences. The lost-reply replay showed a second broad delete erasing a record saved after the real first commit.
+
+The [first guarded build](../evaluations/bulk-delete-ownership-v1/candidate-first.json) passed 6/7 journeys and 35/36 assertions. It correctly retained later work and sent one request on uncertain and committed failure, but its committed notification failure omitted an explicit explanation of the failure. The [final build](../evaluations/bulk-delete-ownership-v1/final.json) passed 7/7 and 36/36 with that copy clarified. False-positive baseline message recognition is documented against the original rendered text. The final check requires the outcome and follow-up in the same visible feedback.
+
+The [independent review](../evaluations/bulk-delete-ownership-v1/independent-review.md) ran five executable native holdout groups and two supplements successfully. Actual second-tab deletion and a minor Save with precisely the same timestamp each caused rejection. A native IndexedDB mutation while the real confirmation was open also rejected. Chromium blocked the attempted second-tab UI interaction during the open modal in this setup. That observer limit and the distinct worker mutation are recorded separately. Independent tests also verified scoped same-ID metadata edits, a changed stage, normal authorized cleanup and both failure stages with exact later records.
+
+The [verification](../evaluations/bulk-delete-ownership-v1/verification.json) records 237 unit passes, eight optional storage skips, all 12 Chromium smoke tests, browser and native build/type/package gates, and all eight scoped regression runs. Native IndexedDB was exercised in the repository and browser probes. The earlier general benchmark retained search 9/10, CLI 4/4 and Chromium 6/6. Results are controlled synthetic evidence. This cycle measured operation outcomes and request counts. Population frequency, human effort and timing effects remain unmeasured. Exact tokens and dollar cost were unavailable.
+
+The manager compares the saved set available for review and serializes the exact current draft for local cleanup ownership. It can refresh after rejection or uncertainty without sending another destructive request. Reload remains the recovery step if the confirmed commit cannot be reconciled by a read. No changes were needed to the underlying transaction, settings schema or recovery copy slot. The [methodology](../rsi/methodology.md) and independent criticism skill now distinguish held dispatch from held acknowledgement and require a later saved record when testing replay.
 
 ## Evidence and hypothesis
 
