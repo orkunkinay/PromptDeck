@@ -105,3 +105,7 @@ A native command can start in one document and complete in another after a picke
 ## 021. Check file ownership before applying an import mode
 
 An incoming backup with a repeated ID reported two additions while the keyed store kept one. The preflight fixes the issue before planning. The independent test compares existing library and original backup bytes on rejection. The browser test seeds an existing safety snapshot, checks it after the rejection and reload, and uses a real successful import as a positive observer. [Backup validation experiment](../experiments/021-backup-incoming-ownership.md)
+
+## 022. Verify native outcomes beyond the returned boolean
+
+The VS Code request returned true in four fixed read-only cases even though text and document version stayed unchanged at the promise and later. Verify observed state before usage, and preserve an exact-text replacement as an intentional positive control. Test line-ending normalization and multiple selected ranges in the real host. Keep an injected false response separate from actual host evidence. [Insertion outcome experiment](../experiments/022-vscode-insertion-outcome.md)

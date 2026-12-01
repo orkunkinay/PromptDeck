@@ -18,3 +18,8 @@ The baseline at `1c46d27` passes 7/11. Each of the four read-only cases sends th
 These are synthetic outcomes from actual VS Code 1.147. They do not establish prevalence, human discoverability, remote-workspace behavior or native clipboard paste. The recorded native return value and reflected document state must be interpreted together.
 
 Candidate `7d85dfa` passed 11/11 with the same scenario hash. The four read-only targets retained their original text, version and zero usage, with failure feedback naming an editable document or Copy Prompt. The native reply stayed true in these cases. The result check handled that observed no-effect state without a timer. Seven successful controls retained their expected document and usage behavior. Independent native boundary review passed 5/5, the separate injected false-return check passed 1/1, and the prior 020 target suite retained 9/9. Their raw classifications are preserved in independent.json and target-regression.json.
+
+Run the independent native probe using `independent/run.mjs` with the same
+source and output arguments. `independent/run-false.mjs` runs the separately
+labelled injected false-return boundary. The raw result includes the actual
+probe hash for these holdouts. [Independent evidence](independent.json)

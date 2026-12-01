@@ -46,7 +46,7 @@ Each of the four fixed read-only cases still returned true from the actual nativ
 
 Independent native checks added reversed Unicode selections, reverse-ordered nonempty multiple selections, a cross-line CRLF selection with LF content, and partial identical Unicode replacement. A separate generated-bundle wrapper returned false without forwarding the native edit. That injected boundary passed with no mutation, copy or usage and is labelled separately from the actual native observations.
 
-VS Code typecheck and build passed, along with ten existing adapter and manager bridge tests. The native suites used temporary profiles and libraries. Clipboard calls were redirected only in the temporary generated bundle. Combined session gates are recorded by the session owner.
+VS Code typecheck and build passed, along with ten existing adapter and manager bridge tests. The native suites used temporary profiles and libraries. Clipboard calls were redirected only in the temporary generated bundle. The integrated archive at `7d85dfa` passed 211 unit tests, with four optional IndexedDB skips, and all 12 Chromium smoke tests. Root and VS Code typechecks, CLI, Chromium and native builds, browser package policy and unchanged frozen product scores also passed.
 
 ## Learning and limits
 
