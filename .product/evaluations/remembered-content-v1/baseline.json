@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "measuredAt": "2026-12-01T11:09:04.463Z",
+  "sourceRevision": "a403aabf6d7c8ce2616ac2729685b1bc1ecf3e5e",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "chromium": "149.0.7827.55"
+  },
+  "scenariosSha256": "1ad37b5eefeb5d73da78aa5186b93f86c27ba10857cb12f3fa1fc43464621ced",
+  "fixturesSha256": "98e982654ba883df0e68854edcb91f23b3ccc9527cfc3a58b99ef1f356613035",
+  "sourceHashes": {
+    "src/shared/search/fuzzySearch.ts": "5948fc893f4c6c93a27689f602f1e4a321d0a71c82a30b3b43aebb23234dc9f8",
+    "src/options/main.tsx": "648e1c5b7a0d69fe2935406414a5309c4550f32537b5cfaec5d522fed9b3f148"
+  },
+  "cases": [
+    {
+      "id": "remembered-paper",
+      "query": "counterarguments and limitations",
+      "metadataIds": [],
+      "referenceIds": [
+        "paper"
+      ],
+      "expectedManagerIds": [
+        "paper"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "remembered-engineering",
+      "query": "hidden dependencies",
+      "metadataIds": [],
+      "referenceIds": [
+        "review"
+      ],
+      "expectedManagerIds": [
+        "review"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "remembered-meeting",
+      "query": "open questions",
+      "metadataIds": [],
+      "referenceIds": [
+        "notes"
+      ],
+      "expectedManagerIds": [
+        "notes"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "case-and-whitespace",
+      "query": "  SMALLEST   disconfirming\nexperiment  ",
+      "metadataIds": [],
+      "referenceIds": [
+        "experiment"
+      ],
+      "expectedManagerIds": [
+        "experiment"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "linebreak-in-body",
+      "query": "irreversible rollout risks",
+      "metadataIds": [],
+      "referenceIds": [
+        "release"
+      ],
+      "expectedManagerIds": [
+        "release"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "duplicate-content",
+      "query": "shared briefing checklist",
+      "metadataIds": [],
+      "referenceIds": [
+        "duplicate-a",
+        "duplicate-b"
+      ],
+      "expectedManagerIds": [
+        "duplicate-a",
+        "duplicate-b"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "mixed-metadata-and-content",
+      "query": "risk review",
+      "metadataIds": [
+        "risk-title"
+      ],
+      "referenceIds": [
+        "risk-body"
+      ],
+      "expectedManagerIds": [
+        "risk-title",
+        "risk-body"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "old-version-only",
+      "query": "archived cobalt instruction",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "variant-only",
+      "query": "variant amber instruction",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "stale-body-only",
+      "query": "stale violet instruction",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "fallback-default",
+      "query": "fallback silver instruction",
+      "metadataIds": [],
+      "referenceIds": [
+        "fallback"
+      ],
+      "expectedManagerIds": [
+        "fallback"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "separated-words",
+      "query": "hidden dependencies together",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "guaranteed-miss",
+      "query": "qqzzxxyy missing phrase",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "single-word-command-scope",
+      "query": "counterarguments",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "slash-command-intent",
+      "query": "/counterarguments and limitations",
+      "metadataIds": [],
+      "referenceIds": [],
+      "expectedManagerIds": [],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "exact-command",
+      "query": "/review",
+      "metadataIds": [
+        "review",
+        "risk-title"
+      ],
+      "referenceIds": [],
+      "expectedManagerIds": [
+        "review",
+        "risk-title"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "alias",
+      "query": "inspect",
+      "metadataIds": [
+        "review"
+      ],
+      "referenceIds": [],
+      "expectedManagerIds": [
+        "review"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    },
+    {
+      "id": "empty-query",
+      "query": "",
+      "metadataIds": [
+        "popular",
+        "notes",
+        "archive",
+        "duplicate-a",
+        "duplicate-b",
+        "fallback",
+        "risk-body",
+        "paper",
+        "release",
+        "review",
+        "risk-title",
+        "synthetic-00000",
+        "synthetic-00001",
+        "synthetic-00010",
+        "synthetic-00011",
+        "synthetic-00012",
+        "synthetic-00013",
+        "synthetic-00014",
+        "synthetic-00015",
+        "synthetic-00016",
+        "synthetic-00017",
+        "synthetic-00018",
+        "synthetic-00019",
+        "synthetic-00002",
+        "synthetic-00020",
+        "synthetic-00021",
+        "synthetic-00022",
+        "synthetic-00023",
+        "synthetic-00024",
+        "synthetic-00025",
+        "synthetic-00026",
+        "synthetic-00027",
+        "synthetic-00028",
+        "synthetic-00029",
+        "synthetic-00003",
+        "synthetic-00030",
+        "synthetic-00031",
+        "synthetic-00032",
+        "synthetic-00033",
+        "synthetic-00034",
+        "synthetic-00035",
+        "synthetic-00036",
+        "synthetic-00037",
+        "synthetic-00038",
+        "synthetic-00039",
+        "synthetic-00004",
+        "synthetic-00040",
+        "synthetic-00041",
+        "synthetic-00042",
+        "synthetic-00043",
+        "synthetic-00044",
+        "synthetic-00045",
+        "synthetic-00046",
+        "synthetic-00047",
+        "synthetic-00048",
+        "synthetic-00049",
+        "synthetic-00005",
+        "synthetic-00050",
+        "synthetic-00051",
+        "synthetic-00052",
+        "synthetic-00053",
+        "synthetic-00054",
+        "synthetic-00055",
+        "synthetic-00056",
+        "synthetic-00057",
+        "synthetic-00058",
+        "synthetic-00059",
+        "synthetic-00006",
+        "synthetic-00060",
+        "synthetic-00061",
+        "synthetic-00062",
+        "synthetic-00063",
+        "synthetic-00064",
+        "synthetic-00065",
+        "synthetic-00066",
+        "synthetic-00067",
+        "synthetic-00068",
+        "synthetic-00069",
+        "synthetic-00007",
+        "synthetic-00070",
+        "synthetic-00071",
+        "synthetic-00072",
+        "synthetic-00073",
+        "synthetic-00074",
+        "synthetic-00075",
+        "synthetic-00076",
+        "synthetic-00077",
+        "synthetic-00078",
+        "synthetic-00079",
+        "synthetic-00008",
+        "synthetic-00080",
+        "synthetic-00081",
+        "synthetic-00082",
+        "synthetic-00083",
+        "synthetic-00084",
+        "synthetic-00085",
+        "synthetic-00086",
+        "synthetic-00087",
+        "synthetic-00009",
+        "experiment"
+      ],
+      "referenceIds": [],
+      "expectedManagerIds": [
+        "popular",
+        "notes",
+        "archive",
+        "duplicate-a",
+        "duplicate-b",
+        "fallback",
+        "risk-body",
+        "paper",
+        "release",
+        "review",
+        "risk-title",
+        "synthetic-00000",
+        "synthetic-00001",
+        "synthetic-00010",
+        "synthetic-00011",
+        "synthetic-00012",
+        "synthetic-00013",
+        "synthetic-00014",
+        "synthetic-00015",
+        "synthetic-00016",
+        "synthetic-00017",
+        "synthetic-00018",
+        "synthetic-00019",
+        "synthetic-00002",
+        "synthetic-00020",
+        "synthetic-00021",
+        "synthetic-00022",
+        "synthetic-00023",
+        "synthetic-00024",
+        "synthetic-00025",
+        "synthetic-00026",
+        "synthetic-00027",
+        "synthetic-00028",
+        "synthetic-00029",
+        "synthetic-00003",
+        "synthetic-00030",
+        "synthetic-00031",
+        "synthetic-00032",
+        "synthetic-00033",
+        "synthetic-00034",
+        "synthetic-00035",
+        "synthetic-00036",
+        "synthetic-00037",
+        "synthetic-00038",
+        "synthetic-00039",
+        "synthetic-00004",
+        "synthetic-00040",
+        "synthetic-00041",
+        "synthetic-00042",
+        "synthetic-00043",
+        "synthetic-00044",
+        "synthetic-00045",
+        "synthetic-00046",
+        "synthetic-00047",
+        "synthetic-00048",
+        "synthetic-00049",
+        "synthetic-00005",
+        "synthetic-00050",
+        "synthetic-00051",
+        "synthetic-00052",
+        "synthetic-00053",
+        "synthetic-00054",
+        "synthetic-00055",
+        "synthetic-00056",
+        "synthetic-00057",
+        "synthetic-00058",
+        "synthetic-00059",
+        "synthetic-00006",
+        "synthetic-00060",
+        "synthetic-00061",
+        "synthetic-00062",
+        "synthetic-00063",
+        "synthetic-00064",
+        "synthetic-00065",
+        "synthetic-00066",
+        "synthetic-00067",
+        "synthetic-00068",
+        "synthetic-00069",
+        "synthetic-00007",
+        "synthetic-00070",
+        "synthetic-00071",
+        "synthetic-00072",
+        "synthetic-00073",
+        "synthetic-00074",
+        "synthetic-00075",
+        "synthetic-00076",
+        "synthetic-00077",
+        "synthetic-00078",
+        "synthetic-00079",
+        "synthetic-00008",
+        "synthetic-00080",
+        "synthetic-00081",
+        "synthetic-00082",
+        "synthetic-00083",
+        "synthetic-00084",
+        "synthetic-00085",
+        "synthetic-00086",
+        "synthetic-00087",
+        "synthetic-00009",
+        "experiment"
+      ],
+      "oracleMatchesDeclaredFixture": true,
+      "metadataFirstPassed": true
+    }
+  ],
+  "performance": [
+    {
+      "size": 100,
+      "query": "hidden dependencies",
+      "totalDefaultCharacters": 468852,
+      "metadata": {
+        "medianMs": 0.062,
+        "p95Ms": 0.077,
+        "cpuMs": 1.94,
+        "heapChangeBytes": 4044704
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 1.329,
+        "p95Ms": 1.412,
+        "cpuMs": 26.918,
+        "heapChangeBytes": -26924776
+      }
+    },
+    {
+      "size": 100,
+      "query": "irreversible rollout risks",
+      "totalDefaultCharacters": 468852,
+      "metadata": {
+        "medianMs": 0.034,
+        "p95Ms": 0.036,
+        "cpuMs": 0.706,
+        "heapChangeBytes": 3318504
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 1.401,
+        "p95Ms": 1.453,
+        "cpuMs": 28.286,
+        "heapChangeBytes": 5539328
+      }
+    },
+    {
+      "size": 100,
+      "query": "qqzzxxyy missing phrase",
+      "totalDefaultCharacters": 468852,
+      "metadata": {
+        "medianMs": 0.032,
+        "p95Ms": 0.035,
+        "cpuMs": 0.722,
+        "heapChangeBytes": 3279232
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 1.248,
+        "p95Ms": 1.349,
+        "cpuMs": 25.363,
+        "heapChangeBytes": 5546112
+      }
+    },
+    {
+      "size": 100,
+      "query": "return clear next steps",
+      "totalDefaultCharacters": 468852,
+      "metadata": {
+        "medianMs": 0.034,
+        "p95Ms": 0.038,
+        "cpuMs": 0.961,
+        "heapChangeBytes": 3269976
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 1.273,
+        "p95Ms": 1.325,
+        "cpuMs": 27.07,
+        "heapChangeBytes": -27995664
+      }
+    },
+    {
+      "size": 1000,
+      "query": "hidden dependencies",
+      "totalDefaultCharacters": 4810752,
+      "metadata": {
+        "medianMs": 0.395,
+        "p95Ms": 0.603,
+        "cpuMs": 17.273,
+        "heapChangeBytes": -83008
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 14.339,
+        "p95Ms": 14.55,
+        "cpuMs": 287.118,
+        "heapChangeBytes": 3928456
+      }
+    },
+    {
+      "size": 1000,
+      "query": "irreversible rollout risks",
+      "totalDefaultCharacters": 4810752,
+      "metadata": {
+        "medianMs": 0.338,
+        "p95Ms": 0.352,
+        "cpuMs": 8.886,
+        "heapChangeBytes": -553848
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 14.677,
+        "p95Ms": 18.132,
+        "cpuMs": 318.485,
+        "heapChangeBytes": 3930024
+      }
+    },
+    {
+      "size": 1000,
+      "query": "qqzzxxyy missing phrase",
+      "totalDefaultCharacters": 4810752,
+      "metadata": {
+        "medianMs": 0.28,
+        "p95Ms": 0.29,
+        "cpuMs": 5.684,
+        "heapChangeBytes": -1839456
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 13.466,
+        "p95Ms": 13.799,
+        "cpuMs": 270.584,
+        "heapChangeBytes": 3925416
+      }
+    },
+    {
+      "size": 1000,
+      "query": "return clear next steps",
+      "totalDefaultCharacters": 4810752,
+      "metadata": {
+        "medianMs": 0.292,
+        "p95Ms": 0.298,
+        "cpuMs": 5.904,
+        "heapChangeBytes": -1837208
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 13.271,
+        "p95Ms": 13.789,
+        "cpuMs": 266.958,
+        "heapChangeBytes": 5515864
+      }
+    },
+    {
+      "size": 5000,
+      "query": "hidden dependencies",
+      "totalDefaultCharacters": 24310152,
+      "metadata": {
+        "medianMs": 1.692,
+        "p95Ms": 1.804,
+        "cpuMs": 48.684,
+        "heapChangeBytes": 2057736
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 73.61,
+        "p95Ms": 80.277,
+        "cpuMs": 1491.835,
+        "heapChangeBytes": -40398624
+      }
+    },
+    {
+      "size": 5000,
+      "query": "irreversible rollout risks",
+      "totalDefaultCharacters": 24310152,
+      "metadata": {
+        "medianMs": 1.509,
+        "p95Ms": 1.583,
+        "cpuMs": 30.423,
+        "heapChangeBytes": -40406096
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 73.954,
+        "p95Ms": 86.881,
+        "cpuMs": 1506.814,
+        "heapChangeBytes": 26661792
+      }
+    },
+    {
+      "size": 5000,
+      "query": "qqzzxxyy missing phrase",
+      "totalDefaultCharacters": 24310152,
+      "metadata": {
+        "medianMs": 1.398,
+        "p95Ms": 1.459,
+        "cpuMs": 28.192,
+        "heapChangeBytes": 24368920
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 68.224,
+        "p95Ms": 75.04,
+        "cpuMs": 1391.561,
+        "heapChangeBytes": -40324704
+      }
+    },
+    {
+      "size": 5000,
+      "query": "return clear next steps",
+      "totalDefaultCharacters": 24310152,
+      "metadata": {
+        "medianMs": 1.487,
+        "p95Ms": 1.649,
+        "cpuMs": 30.275,
+        "heapChangeBytes": -42886392
+      },
+      "unindexedReferenceScan": {
+        "medianMs": 67.952,
+        "p95Ms": 80.66,
+        "cpuMs": 1406.961,
+        "heapChangeBytes": 35248192
+      }
+    }
+  ],
+  "manager": [
+    {
+      "id": "remembered-paper",
+      "query": "counterarguments and limitations",
+      "ids": [],
+      "expectedIds": [
+        "paper"
+      ],
+      "passed": false,
+      "elapsedMs": 51.984
+    },
+    {
+      "id": "remembered-engineering",
+      "query": "hidden dependencies",
+      "ids": [],
+      "expectedIds": [
+        "review"
+      ],
+      "passed": false,
+      "elapsedMs": 28.103
+    },
+    {
+      "id": "remembered-meeting",
+      "query": "open questions",
+      "ids": [],
+      "expectedIds": [
+        "notes"
+      ],
+      "passed": false,
+      "elapsedMs": 15.763
+    },
+    {
+      "id": "case-and-whitespace",
+      "query": "  SMALLEST   disconfirming\nexperiment  ",
+      "ids": [],
+      "expectedIds": [
+        "experiment"
+      ],
+      "passed": false,
+      "elapsedMs": 16.553
+    },
+    {
+      "id": "linebreak-in-body",
+      "query": "irreversible rollout risks",
+      "ids": [],
+      "expectedIds": [
+        "release"
+      ],
+      "passed": false,
+      "elapsedMs": 16.926
+    },
+    {
+      "id": "duplicate-content",
+      "query": "shared briefing checklist",
+      "ids": [],
+      "expectedIds": [
+        "duplicate-a",
+        "duplicate-b"
+      ],
+      "passed": false,
+      "elapsedMs": 16.464
+    },
+    {
+      "id": "mixed-metadata-and-content",
+      "query": "risk review",
+      "ids": [
+        "risk-title"
+      ],
+      "expectedIds": [
+        "risk-title",
+        "risk-body"
+      ],
+      "passed": false,
+      "elapsedMs": 16.768
+    },
+    {
+      "id": "old-version-only",
+      "query": "archived cobalt instruction",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 16.091
+    },
+    {
+      "id": "variant-only",
+      "query": "variant amber instruction",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 17.494
+    },
+    {
+      "id": "stale-body-only",
+      "query": "stale violet instruction",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 24.569
+    },
+    {
+      "id": "fallback-default",
+      "query": "fallback silver instruction",
+      "ids": [],
+      "expectedIds": [
+        "fallback"
+      ],
+      "passed": false,
+      "elapsedMs": 24.372
+    },
+    {
+      "id": "separated-words",
+      "query": "hidden dependencies together",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 24.726
+    },
+    {
+      "id": "guaranteed-miss",
+      "query": "qqzzxxyy missing phrase",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 16.816
+    },
+    {
+      "id": "single-word-command-scope",
+      "query": "counterarguments",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 17.16
+    },
+    {
+      "id": "slash-command-intent",
+      "query": "/counterarguments and limitations",
+      "ids": [],
+      "expectedIds": [],
+      "passed": true,
+      "elapsedMs": 24.725
+    },
+    {
+      "id": "exact-command",
+      "query": "/review",
+      "ids": [
+        "review",
+        "risk-title"
+      ],
+      "expectedIds": [
+        "review",
+        "risk-title"
+      ],
+      "passed": true,
+      "elapsedMs": 17.746
+    },
+    {
+      "id": "alias",
+      "query": "inspect",
+      "ids": [
+        "review"
+      ],
+      "expectedIds": [
+        "review"
+      ],
+      "passed": true,
+      "elapsedMs": 15.759
+    }
+  ],
+  "limits": [
+    "Synthetic phrase tasks measure capability. Demand and human discoverability are unmeasured.",
+    "The reference scan estimates unindexed content costs without changing product search.",
+    "Browser latency includes automation overhead. Node CPU and heap exclude browser process costs."
+  ],
+  "managerPerformance": [
+    {
+      "size": 100,
+      "medianMs": 16.672,
+      "p95Ms": 25.241,
+      "samples": [
+        25.240749999999025,
+        22.08587500000067,
+        16.687458000000333,
+        16.384417000001122,
+        16.586833000001207,
+        16.566208000000188,
+        17.03758299999936,
+        16.471083000000363,
+        17.03045800000109,
+        15.878833000000668,
+        16.66320900000028,
+        25.18616699999984,
+        17.01091599999927,
+        16.288249999999607,
+        25.896749999999884,
+        15.923624999999447,
+        16.671542000000045,
+        16.841749999999593,
+        16.368207999999868,
+        16.80279200000041
+      ]
+    },
+    {
+      "size": 1000,
+      "medianMs": 16.742,
+      "p95Ms": 24.956,
+      "samples": [
+        43.72724999999991,
+        23.401499999999942,
+        16.173917000000074,
+        16.74224999999933,
+        16.983749999999418,
+        16.19920899999852,
+        16.63154200000099,
+        16.753709000000526,
+        17.032290999999532,
+        16.028833000000304,
+        24.862832999999227,
+        16.861249999999927,
+        16.58100000000013,
+        16.719709000000876,
+        16.587000000001353,
+        16.781542000000627,
+        24.956082999999126,
+        16.700792000001456,
+        16.32954200000131,
+        17.054041999999754
+      ]
+    },
+    {
+      "size": 5000,
+      "medianMs": 24.324,
+      "p95Ms": 39.357,
+      "samples": [
+        200.0922499999997,
+        39.356958999998824,
+        25.636791999999332,
+        25.539166000000478,
+        24.28545800000029,
+        16.823874999998225,
+        24.738917000000583,
+        17.401625000000422,
+        16.8939160000009,
+        17.11516699999993,
+        24.324249999999665,
+        24.59466700000121,
+        17.051541000000725,
+        16.6702920000007,
+        25.164457999999286,
+        24.51941699999952,
+        25.353250000000116,
+        15.982708000001367,
+        16.471958000000086,
+        26.05224999999882
+      ]
+    }
+  ],
+  "managerCommonPhrase": [
+    {
+      "size": 100,
+      "query": "return clear next steps",
+      "count": 0,
+      "expectedCount": 88,
+      "passed": false,
+      "elapsedMs": 16.466
+    },
+    {
+      "size": 1000,
+      "query": "return clear next steps",
+      "count": 0,
+      "expectedCount": 988,
+      "passed": false,
+      "elapsedMs": 16.691
+    },
+    {
+      "size": 5000,
+      "query": "return clear next steps",
+      "count": 0,
+      "expectedCount": 4988,
+      "passed": false,
+      "elapsedMs": 24.668
+    }
+  ],
+  "summary": {
+    "declaredOraclePassed": 18,
+    "cases": 18,
+    "managerPassed": 9,
+    "managerTotal": 17
+  }
+}

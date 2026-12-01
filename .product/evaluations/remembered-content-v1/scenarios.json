@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "normalization": "Case-insensitive literal substring after trimming and collapsing consecutive whitespace in query and effective default content. Content additions require at least two nonempty whitespace-delimited query tokens. A leading slash keeps command intent and excludes content additions.",
+  "sizes": [100, 1000, 5000],
+  "minimumDefaultCharacters": 4096,
+  "warmup": 5,
+  "repeats": 20,
+  "cases": [
+    {"id":"remembered-paper","query":"counterarguments and limitations","contentIds":["paper"],"browser":true},
+    {"id":"remembered-engineering","query":"hidden dependencies","contentIds":["review"],"browser":true},
+    {"id":"remembered-meeting","query":"open questions","contentIds":["notes"],"browser":true},
+    {"id":"case-and-whitespace","query":"  SMALLEST   disconfirming\nexperiment  ","contentIds":["experiment"],"browser":true},
+    {"id":"linebreak-in-body","query":"irreversible rollout risks","contentIds":["release"],"browser":true},
+    {"id":"duplicate-content","query":"shared briefing checklist","contentIds":["duplicate-a","duplicate-b"],"browser":true},
+    {"id":"mixed-metadata-and-content","query":"risk review","contentIds":["risk-body"],"metadataFirst":"risk-title","browser":true},
+    {"id":"old-version-only","query":"archived cobalt instruction","contentIds":[],"browser":true},
+    {"id":"variant-only","query":"variant amber instruction","contentIds":[],"browser":true},
+    {"id":"stale-body-only","query":"stale violet instruction","contentIds":[],"browser":true},
+    {"id":"fallback-default","query":"fallback silver instruction","contentIds":["fallback"],"browser":true},
+    {"id":"separated-words","query":"hidden dependencies together","contentIds":[],"browser":true},
+    {"id":"guaranteed-miss","query":"qqzzxxyy missing phrase","contentIds":[],"browser":true},
+    {"id":"single-word-command-scope","query":"counterarguments","contentIds":[],"browser":true},
+    {"id":"slash-command-intent","query":"/counterarguments and limitations","contentIds":[],"browser":true},
+    {"id":"exact-command","query":"/review","contentIds":[],"metadataFirst":"review","browser":true},
+    {"id":"alias","query":"inspect","contentIds":[],"metadataFirst":"review","browser":true},
+    {"id":"empty-query","query":"","contentIds":[],"metadataFirst":"popular","browser":false}
+  ],
+  "performanceQueries": ["hidden dependencies","irreversible rollout risks","qqzzxxyy missing phrase","return clear next steps"]
+}
