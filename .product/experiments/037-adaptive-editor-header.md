@@ -1,6 +1,16 @@
 # 037. Keep editor authoring and actions visible as header content grows
 
-Status: preregistered fixed contract; baseline awaits accepted 036 artifact and coordinated browser slot. No product edit.
+Status: accepted. The pane-based layout is in `d6c976b`.
+
+## Decision and measured outcomes
+
+The [fixed baseline](../evaluations/editor-header-v1/baseline-settled-scroll.json) passed 0/6 synthetic Chromium journeys and 11/19 aggregate checks. The [candidate](../evaluations/editor-header-v1/candidate-settled-scroll.json) passed 6/6 and 19/19. A staged title had no usable width at 375 px in the baseline and 335 px in the candidate. A real collision left the title, complete feedback and actions visible at 375, 640 and 1280 px. Actual title typing, keyboard traversal, field retention and unchanged saved data passed.
+
+The [first candidate observation](../evaluations/editor-header-v1/candidate-before-scroll-settle.json) passed 5/6. In its narrow typing case, a late native End-key scroll moved the header above the viewport after the reveal. The [calibration](../evaluations/editor-header-v1/scroll-calibration.json) confirmed that the focused title and caret remained intact and that a vertical-only reveal after settling restored the header. Both revisions were remeasured after native scroll settled, using the original key sequence, reveal and acceptance thresholds. The original failure remains in the record. This product change leaves native End behavior intact.
+
+[Independent review](../evaluations/editor-header-v1/independent-review.md) passed 25/25 native header checks and 23/23 supplemental audits. The unchanged recovery controls passed 3/3 and 9/9. [Integration verification](../evaluations/editor-header-v1/verification.json) includes 237 passing unit tests, eight optional IndexedDB skips, 12 passing Chromium smoke tests, the 24 first-Save journeys and seven guarded bulk-delete journeys. Independent and audited browser packages matched byte for byte. The baseline and candidate visuals confirm complete wrapped feedback and the primary action's placement. Wrapping uses more header height in some cases. Shorter viewports, human discoverability and user adoption were outside these synthetic checks. Exact token and dollar figures were unavailable.
+
+New-draft focus remains a separate [observed opportunity](../evaluations/new-draft-focus-discovery-v1/). The next prepared cycle tests the [VS Code alias retrieval miss](../evaluations/cross-surface-retrieval-discovery-v1/). Its baseline and implementation are unstarted.
 
 ## Evidence and hypothesis
 

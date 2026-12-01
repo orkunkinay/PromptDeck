@@ -233,3 +233,14 @@ first commit and count destructive requests. Checking an empty library alone
 can miss a second destructive write. Verify committed failure and unconfirmed
 outcome feedback as distinct rendered statements.
 [Guarded library deletion experiment](../experiments/036-bulk-delete-ownership.md)
+
+## 037. Settle native scrolling before measuring a layout
+
+Measure controls against the editor pane and the viewport. Record a content
+width reference using the actual title typography. Verify real typing, pointer
+hit tests and keyboard traversal independently. A late native End-key scroll
+overtook the first vertical reveal, so the fixed evaluation captured an
+offscreen title with intact value and caret. Preserve the first observation and
+apply the same scroll settling step to baseline and candidate before the
+unchanged reveal and thresholds. Review full feedback visually and retain
+focused recovery controls. [Editor header experiment](../experiments/037-adaptive-editor-header.md)
