@@ -33,3 +33,30 @@ All 29 raw dist files and all 25 prepared files matched in names, modes, lengths
 Stop after the exploratory pair and one counterbalanced confirmatory pair. A gate failure, missing count, changed source input, altered scenario or byte mismatch rejects equivalence and requires investigation before adoption. Do not repeat timing until a favourable result appears. A documented infrastructure retry must preserve the failed attempt and its reason.
 
 Keep any accepted recommendation to the manual RSI validation order. Native VS Code host scenarios, targeted CLI behavior probes and other surface-specific evaluations remain separate checks selected for the product change. The frozen v1 runner does not cover those native workflows. This experiment does not replace them or change CI requirements.
+
+## Results and decision
+
+**Accepted for the manual integrated RSI workflow.** The existing v1 evaluation
+already builds the production manager and content script. The documented
+sequence keeps its explicit root typecheck and uses the resulting browser
+artifact for package policy and E2E. It removes one repeat TypeScript process
+and two repeat Vite builds. Packaged CLI, VS Code typecheck and build, full unit
+tests and fixed product checks stay in the workflow. [Integrated sequence](../evaluations/v1/README.md)
+
+The discovery and counterbalanced runs reproduced equivalent complete raw and
+prepared browser artifacts, standalone CLI bytes and mode, VS Code dist, source
+inputs and fixed product outcomes. Both arms in the confirmatory pair passed
+217 units with six optional skips and 12 Chromium smoke tests. Search remained
+9/10, CLI 4/4 and browser 6/6 at the same v1 scenario hash. The independent audit
+passed **7/7**, including rehashing the prepared artifacts on disk.
+[Counterbalanced pair](../evaluations/workflow-reuse-v1/counterbalanced.json) ·
+[Audit](../evaluations/workflow-reuse-v1/independent-audit.json)
+
+| Order | Full gates with repeat build | Full gates with reuse | Measured repeat build |
+| --- | ---: | ---: | ---: |
+| Reuse first | 19.963 s | 24.315 s | 2.949 s |
+| Control first | 23.859 s | 17.682 s | 2.738 s |
+
+Timing changed direction between pairs. The decision rests on the verified
+reduction in process count and equivalent artifacts and gates. Targeted
+behavior probes and native host journeys keep their own checks and evidence.

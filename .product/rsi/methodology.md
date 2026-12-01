@@ -117,3 +117,21 @@ The packaged CLI printed Added while its new prompt had an empty version. A fuzz
 ## 024. Separate the persisted baseline from local editor proposals
 
 The version rail changes the visible prompt before Save, so that local object cannot establish the transaction's expected state. Compare authored data against the baseline captured with the draft. Independently test equal timestamps with different fields, incidental usage, a missing record, and competing guarded requests. After a lost response, verify persisted version count and runtime delivery count. Inspect the visual state as well as the error text because the first candidate displayed a success marker with the correct rejection message. [Guarded Save experiment](../experiments/024-guarded-editor-save.md)
+
+## 025. Verify recovery and focused content in the actual viewport
+
+The first accepted-logic draft candidate showed the conflict control in the DOM,
+but a scrolled editor hid it. Making it sticky exposed a different compact failure
+where the banner covered a still-focused field. Confirm bounding rectangles for
+both controls and the focused input, retained data, and keyboard activation at
+representative widths. Focus identity alone misses visual obstruction. Also
+exercise rail changes across incidental refresh and a subsequent second edit.
+[Draft experiment](../experiments/025-concurrent-editor-draft.md)
+
+## 026. Verify product gates and artifact equivalence when removing work
+
+Two orders produced identical artifacts and frozen product results with the
+same eight gate kinds. They disagreed on wall-time direction. Count the
+verified duplicate processes removed and use elapsed time diagnostically.
+Rehash complete raw and prepared output trees and keep native journeys
+separate from browser smoke. [Workflow experiment](../experiments/026-validation-workflow-reuse.md)

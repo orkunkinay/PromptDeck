@@ -55,3 +55,27 @@ node .product/evaluations/v1/run-vscode-host.mjs "$PWD"
 Pass a VS Code CLI executable as the second positional argument and a result path as the third when needed. The default executable on macOS is the installed Visual Studio Code application. The launcher creates a temporary profile, extensions directory and prompt library. It verifies activation and required commands, executes Open Manager, creates a prompt document, edits it through the actual editor, saves through the extension filesystem provider and verifies persisted content. Temporary profile data is removed after the host exits. The result defaults to `vscode-latest.json` next to the runner.
 
 `vscode-host.json` records the initial successful synthetic host check. Opening Manager proves the command completed. Visual rendering, keyboard navigation, Quick Pick selection, insertion into an existing document and real-user usability require further evaluation. This separate probe supplies VS Code integration evidence beyond the main runner's recorded gaps.
+
+## Integrated RSI validation
+
+When an iteration calls for the full product suite and technical gates, run
+these commands from the PromptDeck checkout with `source` set to an isolated
+tracked-source archive, `revision` set to that archive's commit and
+`report` set to the desired JSON path. Link the existing root and VS Code
+dependency directories into the archive before the run.
+
+```sh
+npm --prefix "$source" run typecheck
+npm --prefix "$source" test
+npm --prefix "$source" run build:cli
+npm --prefix "$source/extensions/vscode" run typecheck
+npm --prefix "$source/extensions/vscode" run build
+PROMPTDECK_EVAL_COMMIT="$revision" node .product/evaluations/v1/run.mjs "$source" "$report"
+npm --prefix "$source" run validate:package
+npm --prefix "$source" run test:e2e
+```
+
+The v1 runner produces the production browser files that package validation
+and Chromium smoke consume. This sequence saves the duplicate browser build
+while retaining the explicit TypeScript gate. Choose native host and targeted
+behavior probes independently for the product change. [Workflow equivalence experiment](../../experiments/026-validation-workflow-reuse.md)
