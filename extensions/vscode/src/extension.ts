@@ -106,7 +106,14 @@ async function insertAtTarget(
     );
     return;
   }
-  await editor.edit((builder) => {
+  const document = editor.document;
+  const version = document.version;
+  const normalizedContent = content.replace(/\r\n|\r|\n/g, document.eol === vscode.EndOfLine.CRLF ? "\r\n" : "\n");
+  const changesContent = editor.selections.some((selection) => {
+    const selectedLength = document.offsetAt(selection.end) - document.offsetAt(selection.start);
+    return selectedLength !== normalizedContent.length || document.getText(selection) !== normalizedContent;
+  });
+  const applied = await editor.edit((builder) => {
     for (const selection of editor.selections) {
       if (selection.isEmpty) {
         builder.insert(selection.active, content);
@@ -115,6 +122,12 @@ async function insertAtTarget(
       }
     }
   });
+  if (!applied || (changesContent && document.version === version)) {
+    vscode.window.showWarningMessage(
+      "PromptDeck could not insert into this editor. Choose an editable document and try again, or use Copy Prompt."
+    );
+    return;
+  }
   library.recordUsage(promptId);
 }
 
