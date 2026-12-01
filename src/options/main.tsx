@@ -47,6 +47,7 @@ export function App() {
   const [unconfirmedCreation, setUnconfirmedCreation] = useState<string>();
   const [editorSession, setEditorSession] = useState(0);
   const latestSaveRequest = useRef(0);
+  const latestLoadRequest = useRef(0);
   const pendingCreations = useRef(new Set<string>());
   const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean }>();
   const editorSelectionRef = useRef(editorSelection);
@@ -83,10 +84,12 @@ export function App() {
   };
 
   const load = useCallback(async () => {
+    const request = ++latestLoadRequest.current;
     const [nextPrompts, nextSettings] = await Promise.all([
       sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
     ]);
+    if (request !== latestLoadRequest.current) return nextPrompts;
     const editing = editorSelectionRef.current;
     if (editing && editing.prompt.id !== stagedPromptRef.current?.id) {
       const missing = !nextPrompts.some((prompt) => prompt.id === editing.prompt.id);
@@ -154,6 +157,7 @@ export function App() {
       }
       railDrafts.current.delete(saved.id);
       if (firstSave) {
+        latestLoadRequest.current += 1;
         setPersistedPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
         setPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
         if (stagedPromptRef.current?.id === saved.id) {

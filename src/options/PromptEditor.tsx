@@ -256,7 +256,7 @@ export function PromptEditor({
             aria-label="Prompt title"
           />
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--pd-text-muted)]">{newPrompt
-            ? "Save this draft to add it to your local library."
+            ? creationUnconfirmed ? "Check the saved library before deciding how to continue." : "Save this draft to add it to your local library."
             : "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor."}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
@@ -295,7 +295,9 @@ export function PromptEditor({
             ? "sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100"
             : "mb-5 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-muted)] p-4 text-sm"}
         >
-          <p>This new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.</p>
+          <p>{creationUnconfirmed
+            ? "Your draft is still in this tab. Copy what you want to keep before reloading or closing this tab."
+            : "This new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab."}</p>
           {creationUnconfirmed ? (
             <div className="mt-3">
               <p>The Save outcome could not be confirmed. Check the saved library before deciding whether to save again.</p>
