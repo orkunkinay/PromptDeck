@@ -8,4 +8,6 @@ The result records the source revision, CLI source checksum, scenario checksum, 
 
 These are synthetic outcomes. They do not measure user adoption, discoverability, retention, clipboard integration with a native app, or human completion time.
 
+For the shared compiler's browser boundary, run `node .product/evaluations/cli-strict-v1/browser-metadata.mjs ./dist ordinary` against each built extension. It compares first-save and subsequent-save placeholder defaults after a reload. Run the revised build with `all` to include object-property names. [Session verification](../../rsi/session-002-verification.json)
+
 The [first candidate](first-candidate.json) passed the original cases before the separate supported-name challenge found a compiler issue. Run `node .product/evaluations/cli-strict-v1/prototype-holdouts.mjs "$PWD" /tmp/variable-keys.json` to check the seven added subprocess cases for `constructor`, `toString` and `__proto__`. Their baseline is the first candidate, with 2/7 passing. The final implementation passes 7/7 and retains 18/18 in the original suite. These additional cases preserve the original fixed scenarios and their hash.

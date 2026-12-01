@@ -47,10 +47,12 @@ The first candidate's original-suite pass was insufficient. The additional chall
 
 Independent review exercised real CLI subprocesses. It used a temporary PATH-provided clipboard command to capture copies in files, preserving the system clipboard. Missing required fields caused no output, clipboard writes or usage increments. Valid copies emitted exact substitutions and incremented usage once. Saved default metadata for `__proto__` survived CLI editing and library round trips.
 
-Typecheck, normal CLI packaging, the full worktree test suite and 45 focused compiler/CLI tests passed. The full worktree suite had 192 passing tests and four optional IndexedDB skips before two final parser regression cases were added. Final source-wide validation is recorded by the session owner. No dependencies or data migration were added.
+The clean tracked final build passed typecheck, 165 unit tests, 12 Chromium smoke tests, package policy and the CLI and VS Code builds. Four existing optional IndexedDB unit tests skipped. The unchanged product benchmark reported 9/10 search, 4/4 CLI and 6/6 browser scenarios. [Independent observations](../evaluations/cli-strict-v1/independent.json) · [Session verification](../rsi/session-002-verification.json)
 
 ## Learning and boundary
 
 Exercise the full accepted placeholder grammar when changing a rendering entry point. Plain JavaScript objects contain inherited names that can appear to satisfy a missing-value check. Check value lookup, explicit input collection and metadata generation together. A values-only fix would still discard saved `__proto__` definitions on normalization.
 
 These tests validate the supported placeholder grammar and synthetic local-file workflows. They do not establish native application paste behavior or user satisfaction. The protocol continues to reject required empty strings under the existing compiler rule, and non-strict no-value rendering retains literal templates.
+
+A separate Chromium save-and-reload probe found that both source revisions drop the default when an ordinary placeholder is first added to the body. Editing an existing placeholder's default persisted on both. The final build also retained defaults for the newly supported object-property names when editing their existing metadata. The first-save loss is a separate manager opportunity.
