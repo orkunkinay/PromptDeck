@@ -24,3 +24,9 @@ A smaller guard that only detects raw placeholders would ignore saved defaults, 
 ## Smallest experiment and rollback
 
 Pass strict mode into the existing compilation helper so it bypasses raw rendering only when values were supplied or strict mode was requested. Keep the changes within the tracked CLI and its regression tests. Revert the implementation commit if independent evidence fails the criteria. No storage migration or dependency is needed.
+
+## Post-challenge preregistration
+
+The first candidate `4cc2dc1` passed the frozen 18 cases and 17 independent subprocess cases. A separate product challenge found that the compiler reads inherited object properties as values for supported placeholder names `constructor`, `toString` and `__proto__`. The packaged first candidate emitted native function/object text with exit 0 under strict mode. Explicit `--var __proto__=safe` also emitted an object because assignment did not create an own value.
+
+Revise the candidate before acceptance. Require own-property access for values and variable definitions, safe storage of user-supplied value names, and safe generation of variable-definition maps. The new [prototype-name holdout](../evaluations/cli-strict-v1/prototype-holdouts.mjs) adds seven fixed subprocess cases without changing the original 18. Missing inherited-name values must exit 1 with empty stdout. Explicit flags and JSON files must render these names exactly. Shared compiler tests must also reject inherited definitions as defaults and round-trip these supported variable names through metadata generation. Compare the first candidate and revision on both fixed sets. Preserve raw non-strict output and existing explicit-value semantics.
