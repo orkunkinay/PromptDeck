@@ -21,3 +21,13 @@ Product management owns the hypothesis, score and final decision. Product resear
 Treat interface observations, source facts, public feedback, hypotheses and speculation as distinct evidence. Synthetic outcomes describe the tested setup. Frequency, adoption, satisfaction and retention require separate evidence. Keep original benchmarks and success criteria available for comparison when adding coverage. Record conflicting observations with the platform, tool version and revision needed to reproduce them.
 
 No background execution is implied by the ledger. A session has an explicit iteration and elapsed-time budget. Stop when a cutoff is reached, evidence is insufficient to justify the next change, or progress needs an external decision. Keep a resumable checkpoint. Record cost and token usage only when available. Review opportunity value against elapsed effort and distinguish additional confidence from user-facing improvement.
+
+```sh
+node scripts/product-rsi.mjs check
+node scripts/product-rsi.mjs open 45 2
+node scripts/product-rsi.mjs start 003-keyboard-recovery
+node scripts/product-rsi.mjs advance remember .product/intelligence.md
+node scripts/product-rsi.mjs status --json
+```
+
+Advance in the displayed order after completing each phase. Commit evidence before recording its checkpoint so the recorded revision can recover that version of the file. The decision phase also takes an outcome such as `accept` or `revise`. The repeat phase closes the iteration. Use `close "reason"` to end a session and retain any active phase. Resume it in a new explicitly opened session. See `--help` for usage accounting.
