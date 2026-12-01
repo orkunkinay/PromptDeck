@@ -13,6 +13,6 @@ The 43 fixed cases cover default versus exact output, both flag positions, versi
 
 Two actual pseudo-terminal controls run through Python's standard-library PTY support. Stdout is attached to a private terminal and output post-processing is disabled. The result records both settings so emitted LF bytes can be compared without terminal LF-to-CRLF transformation. These controls require a Unix PTY. They do not assert a screenshot or a normal terminal transcript.
 
-The baseline at 164ccc6 satisfies 24/43 expectations. Default pipe and terminal framing, errors, JSON output and library integrity pass. Nineteen requested exact-mode expectations are unmet. An unsupported exact flag after the token leaves the existing additional LF, while placing it before the token consumes the token as a flag value. The first-save and compiled payload comparisons use direct byte expectations, not mocked stdout strings.
+The baseline at 164ccc6 satisfies 24/43 expectations. Default pipe and terminal framing, errors, JSON output and library integrity pass. Nineteen requested exact-mode expectations are unmet. An unsupported exact flag after the token leaves the existing additional LF, while placing it before the token consumes the token as a flag value. Literal and compiled payload comparisons use direct byte expectations from fixture data.
 
 No system clipboard command is executed. Clipboard behavior remains a separate mocked CLI regression check. Windows terminal translation, real user task time and adoption are unmeasured.
