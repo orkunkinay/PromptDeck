@@ -18,3 +18,11 @@ The baseline at `df671fd` passes 6/9. Both ordinary and Search Insert write into
 These are synthetic actual-host outcomes. They do not measure human discoverability or task time, third-party editor integration, real clipboard paste, or remote workspace behavior. The source-level question about handling a false `editor.edit` result remains separate.
 
 Candidate `0385148` passed all nine fixed cases with the same scenario hash. Its shared insertion path checks the captured editor before writing. Both target-drift cases and the closed-target case now produce retry feedback with zero copies and usage changes. The first archive run omitted `PROMPTDECK_EVAL_COMMIT` and failed while recording provenance after the host completed. The completed candidate artifact comes from a rerun with the exact revision supplied.
+
+Use `independent/run.mjs` with the same arguments to check separate-pane
+identity, a return to the original pane while the input is still open, and
+initially having no editor. The first observation is retained with its
+original probe. That probe actually recreated an editor view in the
+same pane and failed to activate an intended split pane, so it did not
+establish the intended transitions. The final probe records the identity
+and pane at each transition. [Independent checks](independent/final.json)

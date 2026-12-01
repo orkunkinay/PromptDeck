@@ -97,3 +97,7 @@ The initial clipboard correction passed its isolated cases while the existing na
 ## 019. Compare effective configuration after storage normalization
 
 The backup plan and strict rendering caught lost defaults, while the saved browser field exposed missing authored configuration for a newly added history placeholder. The first candidate could still classify empty and absent defaults as different despite equivalent rendering. Freeze that holdout, revise the comparator and keep a nonempty whitespace case. Compare real execution and persisted form values for template portability. [Placeholder backup experiment](../experiments/019-backup-placeholder-metadata.md)
+
+## 020. Assert destination identity in native editor tests
+
+A native command can start in one document and complete in another after a picker. Assert the editor at the start and just before acceptance, plus both documents and usage after the command. The first holdout assumed that returning to a document restores its old view and that opening a split makes it active. Recording the editor instance and pane separated those preparation errors from accepted behavior. [Native targeting experiment](../experiments/020-vscode-insertion-target.md)

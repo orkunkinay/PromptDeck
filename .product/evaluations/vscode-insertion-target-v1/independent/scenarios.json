@@ -1,0 +1,11 @@
+[
+  {"id":"insert-cursor","intent":"Insert into the active editor at its cursor","expected":"first document receives SYNTHETIC VALUE, usage increments once"},
+  {"id":"insert-selection","intent":"Replace selected text in the same editor","expected":"only selected text changes, usage increments once"},
+  {"id":"insert-multicursor","intent":"Insert at two selections in the same editor","expected":"both positions receive exact text, usage increments once"},
+  {"id":"search-insert-cursor","intent":"Use Search Prompt then Insert in the active editor","expected":"first document receives exact text, usage increments once"},
+  {"id":"insert-target-drift","intent":"Stop after another editor becomes active during placeholder entry","expected":"both documents unchanged, no copy or usage, retry feedback"},
+  {"id":"search-insert-target-drift","intent":"Stop Search Insert after another editor becomes active during placeholder entry","expected":"both documents unchanged, no copy or usage, retry feedback"},
+  {"id":"insert-target-disappears","intent":"Stop if the intended editor closes during placeholder entry","expected":"no copy or usage, retry feedback"},
+  {"id":"insert-without-editor","intent":"Copy a prompt when the command begins without an editor","expected":"exact clipboard fallback and its message, legacy usage count unchanged"},
+  {"id":"insert-cancel-placeholder","intent":"Cancel placeholder entry","expected":"document unchanged, no copy or usage"}
+]

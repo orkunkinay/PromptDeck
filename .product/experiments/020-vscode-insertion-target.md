@@ -27,3 +27,15 @@ Prioritise target drift because the actual host reproduces a write into the wron
 Capture the target editor when the insertion action begins, before its prompt picker and placeholder input. Pass that target through the existing Insert Prompt and Search Insert paths. Before editing, require the intended editor to remain available and active. Keep the captured-absence path explicit so genuine no-editor use remains supported. On a stale target, report a clear retry message and return before an edit, copy or usage record. Keep edit-result handling as a separate follow-up unless a new native failure supports expanding this experiment.
 
 No library migration, dependency or permission change is proposed. Revert the implementation independently if the fixed normal insertion controls fail.
+
+## Results and decision
+
+**Accepted** at `0385148`. Insert Prompt and Search → Insert capture the editor before opening their pickers. An editor that remains the active target accepts the prompt through the shared write path. If the original view closed or a different view is active, the command leaves the documents alone and offers a retry from the intended editor. A command explicitly started without an editor retains its capture-time clipboard route.
+
+The fixed native VS Code 1.147 suite improved from **6/9 to 9/9**. Both target drift cases and the closed-target case preserved content, usage and the controlled clipboard state and showed the warning. All cursor, selection, multi-cursor, search, cancellation and no-editor controls passed. The separate native evaluation passed **4/4** for returning to the original pane, declining to write into a different pane showing the same document, and keeping the captured no-editor outcome after another editor appears. [Native measurements](../evaluations/vscode-insertion-target-v1/)
+
+The combined source passed 208 unit tests, 12 Chromium smoke tests, root and VS Code typechecks, browser and VS Code builds, package policy and unchanged frozen v1 scores of search 9/10, CLI 4/4 and browser 6/6. Four optional IndexedDB tests were skipped. The temporary native evaluation records clipboard calls and invokes real picker, editing and notification APIs. The separate false edit-result hypothesis remains open.
+
+## Learning and boundary
+
+VS Code can recreate an editor view while two documents visit the same pane, even if the same document later becomes visible again. The guard compares the actual editor view, which conservatively aborts if that original view was replaced. Returning to an original pane that kept its editor view works. Assert the actual selected view, document and pane along with the final text. The first holdout incorrectly inferred those transitions from API calls and is retained in the evidence.
