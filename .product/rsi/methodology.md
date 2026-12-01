@@ -77,3 +77,7 @@ Count the beforeinput proposal, draft and value changes, clipboard writes, and r
 ## 014. Test offscreen layout with a change in text size
 
 The sidebar containment candidate preserved ordinary row geometry and keyboard traversal, but a larger-font run shortened the scroll range by 650–710 pixels. Future rendering experiments should match total scroll range at both default and enlarged text sizes after scrolling and filtering. The candidate also missed every registered latency improvement target. Preserve the fresh, warm and small-library comparisons when considering another architecture. [Sidebar rendering experiment](../experiments/014-sidebar-rendering.md)
+
+## 015. Measure credential focus and reads separately
+
+A visible palette guard can pass while the controller still reads an excluded field. The independent Chromium probe instrumented the input value getter, runtime messages and clipboard in the isolated extension context. A second holdout moved focus between siblings inside one open shadow root and showed that the outer document did not see that transition. Test text, event paths and same-root focus separately, and preserve an ordinary or opaque positive control. [Credential experiment](../experiments/015-protected-fields.md)

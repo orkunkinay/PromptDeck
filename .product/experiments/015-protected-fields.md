@@ -16,3 +16,15 @@ Removing password from the text-input predicate alone is insufficient. The contr
 - Moving from an open ordinary palette into an observable credential control resets prior state. Enter, Escape and text editing follow the host's normal behavior there. When the user returns to an ordinary field, a fresh trigger works.
 - The exclusion runs before direct snapshot and opaque input tracking, including a password nested in a contenteditable ancestor. Ordinary text and existing opaque-editor control tests pass.
 - Record the unmarked closed-shadow result explicitly and keep the fixed baseline. Claim only the observed protected scope. Typecheck, focused tests, build, package policy and Chromium smoke pass, with independent review of actual event routing.
+
+## Results and decision
+
+**Accepted** at `8b4b574` and `d9a1650`. The controller excludes observable credential fields before command detection and key ownership. In the original six-field trace, all four observable credential fixtures stopped opening the palette. Ordinary and unmarked closed-shadow inputs retained their corresponding baseline behavior. [Fixed candidate](../evaluations/protected-fields-v1/candidate.json)
+
+Independent Chromium results improved from **4/12 to 12/12**. Observable fixtures recorded unchanged trigger text, zero extension value reads, additional library loads, usage records, clipboard calls and options opens. The host received Enter, Escape and Ctrl+K with default behavior available. An additional same-shadow focus transition exposed a stale palette in the first implementation. The revision passed the expanded **13/13** and a separate **2/2** verification using ordinary and host-keyboard focus moves. [Independent comparison](../evaluations/protected-fields-v1/) · [Same-shadow verification](../evaluations/protected-fields-v1/independent-shadow.json)
+
+The isolated integrated archive passed typecheck, 190 unit tests, 12 Chromium smoke tests, packaging and the unchanged frozen benchmarks. Four optional IndexedDB cases were skipped. No real credentials, library or clipboard were used.
+
+## Learning and boundary
+
+Composed events can expose an open-root field but omit a transition when the old and new targets share a retargeted host. Check focus separately from input and key routing. An unmarked closed-root password remained observable only as an opaque host. The synthetic fallback still opened and recorded usage for an accepted match there, as it did for the opaque text control. The accepted protection covers fields whose type or credential autocomplete is visible to the content script.
