@@ -1,0 +1,9 @@
+{
+  "revision": "da4fd043d63e500b324885ea39b074a67d937b99",
+  "outcome": "infrastructure-error-before-first-scenario",
+  "error": "worker.evaluate: Could not establish connection. Receiving end does not exist.",
+  "cause": "The setup driver sent chrome.runtime.sendMessage from the worker itself; its own runtime listener is not a receiving endpoint for that call.",
+  "mechanicalRepair": "Send setup/observation runtime requests from the options page through the captured original sendMessage function, bypassing only the page fault wrapper. Product handlers unchanged.",
+  "profileClosed": true,
+  "productOutcomes": []
+}

@@ -37,21 +37,27 @@ try {
   page.setDefaultTimeout(5000);
   await page.addInitScript(() => {
     const original = chrome.runtime.sendMessage.bind(chrome.runtime);
-    window.exportProbe = { mode: null, seen: 0, release: null };
+    window.exportProbe = { mode: null, seen: 0, release: null, nativeSend: original };
     chrome.runtime.sendMessage = (message, ...args) => {
       const probe = window.exportProbe;
       if (probe.mode && message.type === probe.type) {
         const mode = probe.mode;
         probe.mode = null;
         probe.seen++;
-        if (mode === 'error') return Promise.resolve({ ok: false, error: 'Synthetic saved-export read failure. Retry export.' });
+        const callback = typeof args.at(-1) === 'function' ? args.at(-1) : null;
+        if (mode === 'error') {
+          const reply = { ok: false, error: 'Synthetic saved-export read failure. Retry export.' };
+          if (callback) { queueMicrotask(() => callback(reply)); return undefined; }
+          return Promise.resolve(reply);
+        }
+        if (callback) { probe.release = () => original(message, ...args); return undefined; }
         return new Promise(resolve => { probe.release = () => resolve(original(message, ...args)); });
       }
       return original(message, ...args);
     };
   });
   const send = async message => {
-    const reply = await worker.evaluate(message => chrome.runtime.sendMessage(message), message);
+    const reply = await page.evaluate(message => window.exportProbe.nativeSend(message), message);
     if (!reply.ok) throw new Error(JSON.stringify(reply));
     return reply.data;
   };
@@ -59,6 +65,26 @@ try {
   const title = () => page.getByLabel('Prompt title', { exact: true });
   const body = () => page.getByLabel('Prompt content', { exact: true });
   await title().waitFor();
+  await sleep(250);
+  const transportControl = await page.evaluate(async () => {
+    const checks = {};
+    for (const mode of ['error', 'delay']) {
+      for (const callbackMode of [true, false]) {
+        Object.assign(window.exportProbe, { mode, type: 'PROMPTS_LIST', seen: 0, release: null });
+        let callbackCount = 0;
+        const pending = callbackMode
+          ? new Promise(resolve => chrome.runtime.sendMessage({ type: 'PROMPTS_LIST' }, response => { callbackCount++; resolve(response); }))
+          : chrome.runtime.sendMessage({ type: 'PROMPTS_LIST' });
+        if (mode === 'delay') window.exportProbe.release();
+        const reply = await pending;
+        checks[mode + (callbackMode ? 'Callback' : 'Promise')] = window.exportProbe.seen === 1 &&
+          (callbackMode ? callbackCount === 1 : callbackCount === 0) &&
+          (mode === 'error' ? reply.ok === false && reply.error.includes('Synthetic') : reply.ok === true && Array.isArray(reply.data));
+      }
+    }
+    return checks;
+  });
+  if (!Object.values(transportControl).every(Boolean)) throw new Error('Fault transport control failed: ' + JSON.stringify(transportControl));
   const seed = (await send({ type: 'PROMPTS_LIST' }))[0];
   const settings = await send({ type: 'SETTINGS_GET' });
   const stamp = '2026-01-01T00:00:00.000Z';
@@ -113,11 +139,18 @@ try {
     await send({ type: 'SETTINGS_SAVE', settings });
     await page.reload(); await title().waitFor();
     await page.getByRole('button', { name: 'Saved saved-a /saved-a', exact: true }).click();
+    await sleep(250); // Let fixture storage invalidation settle before arming export-only faults.
     const checks = {}, detail = { id: scenario.id, injectedTransport: ['error', 'race'].includes(scenario.kind) };
+    if (scenario.kind === 'keyboard') {
+      const disclosure = page.getByRole('button', { name: 'Workspace & backups', exact: true });
+      await disclosure.focus(); await page.keyboard.press('Enter');
+      checks.disclosureExpanded = await disclosure.getAttribute('aria-expanded') === 'true';
+    }
     if (scenario.id === 'draft-label-default' || scenario.id === 'draft-delete') {
       await title().fill('Unsaved title');
       await page.getByLabel('v1 label', { exact: true }).fill('Unsaved v1 label');
       await page.getByRole('button', { name: 'Set v1 as default version', exact: true }).click();
+      await page.waitForFunction(expected => document.querySelector('[aria-label="Prompt content"]')?.value === expected, fixture('saved-a').versions[0].content);
       if (scenario.id === 'draft-delete') {
         page.once('dialog', dialog => dialog.accept());
         await page.getByRole('button', { name: 'Delete v2', exact: true }).click();
@@ -148,6 +181,7 @@ try {
       checks.markdownHidden = await page.getByRole('button', { name: 'Export selected Markdown', exact: true }).count() === 0;
     }
     const before = await snapshot();
+    detail.before = before;
     if (scenario.kind === 'error' || scenario.kind === 'race') {
       const format = scenario.format ?? 'markdown', start = downloads.length;
       await page.evaluate(({ mode, type }) => Object.assign(window.exportProbe, { mode, type, seen: 0, release: null }), {
@@ -170,7 +204,8 @@ try {
         detail.visibleText = await page.locator('body').innerText();
         checks.actionableError = /retry|try again|could not|failed|no longer|not found|deleted/i.test(detail.visibleText);
         if (scenario.kind === 'error') {
-          checks.errorRetainsEditor = isDeepStrictEqual(before, await snapshot());
+          detail.afterError = await snapshot();
+          checks.errorRetainsEditor = isDeepStrictEqual(before, detail.afterError);
           await page.evaluate(() => { window.exportProbe.mode = null; });
           detail.retry = await exportFile(format);
           const saved = await state();
@@ -200,9 +235,10 @@ try {
       checks.savedUnchanged = isDeepStrictEqual(saved, await state());
     }
     results.push({ ...detail, checks, pass: Object.values(checks).every(Boolean) });
+    await writeFile(output, JSON.stringify({ revision, incomplete: true, results }, null, 2) + '\n');
   }
   const result = { revision, evidenceType: 'synthetic-actual-browser-download-and-packaged-cli',
-    browser: context.browser()?.version(), cliSha256: hash(await readFile(cli)), manifestSha256: hash(await readFile(resolve(extension, 'manifest.json'))),
+    browser: context.browser()?.version(), transportControl, cliSha256: hash(await readFile(cli)), manifestSha256: hash(await readFile(resolve(extension, 'manifest.json'))),
     scenarioSha256: hash(scenariosRaw), runnerSha256: hash(await readFile(fileURLToPath(import.meta.url))),
     results, passed: results.filter(result => result.pass).length, total: results.length };
   await writeFile(output, JSON.stringify(result, null, 2) + '\n');
