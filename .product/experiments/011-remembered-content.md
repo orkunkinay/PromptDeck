@@ -24,7 +24,7 @@ The existing v1 suite preserves a failed single-word body-memory case. The new f
 
 ## Cost baseline and rejection
 
-The registered fixture has about 24.3 million default characters at 5,000 prompts. In the first baseline run, metadata search p95 was about 1.7–2.0 ms, and an uncached normalization-plus-substring reference scan was about 75–82 ms per query. Rendered metadata search p95 was about 25 ms including automation. Raw samples are retained in baseline.json. The reference scan's cost is sufficient reason to reject an unbounded implementation even if retrieval cases pass.
+The registered fixture has about 24.3 million default characters at 5,000 prompts. In the recorded baseline, metadata search p95 was about 1.5–1.8 ms, and an uncached normalization-plus-substring reference scan was about 75–87 ms per query. Rendered metadata search p95 was about 39 ms at 5,000 prompts and about 25 ms at the smaller sizes, including automation. Raw samples are retained in baseline.json. The reference scan's cost is sufficient reason to reject an unbounded implementation even if retrieval cases pass.
 
 Reject or revise if any metadata order changes, a historical/variant/stale body becomes eligible, false matches appear, shared resolution changes, the independent holdout fails or the registered latency guard fails. If cache complexity exceeds a small scoped implementation, retain the knowledge and defer the feature. An alternative could improve descriptions or capture instead. There is no requirement to ship a feature.
 
