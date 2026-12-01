@@ -201,3 +201,13 @@ for transaction rejection, notification failure and transport uncertainty.
 When a lifecycle changes intentionally, preserve the original fixture and
 version the analogous journey. A newly saved record can still exercise the
 prior remote-deletion guard. [First Save experiment](../experiments/033-first-save-creation.md)
+
+## 034. Observe backup presence, download and recovery as separate actions
+
+Check presence without fetching the saved payload. Hold an initial presence
+reply through a newer storage event. Validate the exact downloaded bytes,
+including legacy format and whitespace, and verify the read leaves the slot
+and library intact. Use the existing import review to prove recovery. Look for
+an actionable alert in the viewport through its role, including when the
+download action disappears during a read.
+[Pre-import backup experiment](../experiments/034-pre-import-backup-access.md)

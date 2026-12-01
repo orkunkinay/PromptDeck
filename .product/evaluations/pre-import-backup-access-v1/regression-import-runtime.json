@@ -1,0 +1,105 @@
+{
+  "evidenceType": "synthetic",
+  "engine": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+  "nativeIndexedDb": true,
+  "passed": 11,
+  "total": 11,
+  "records": [
+    {
+      "name": "fresh unordered expected rows apply",
+      "passed": true,
+      "observed": {
+        "count": 3
+      }
+    },
+    {
+      "name": "stale addition rejects without write",
+      "passed": true,
+      "observed": {
+        "rejected": true,
+        "count": 3
+      }
+    },
+    {
+      "name": "stale edit rejects without write",
+      "passed": true,
+      "observed": {
+        "rejected": true,
+        "count": 2
+      }
+    },
+    {
+      "name": "stale deletion rejects without write",
+      "passed": true,
+      "observed": {
+        "rejected": true,
+        "count": 1
+      }
+    },
+    {
+      "name": "stale usage rejects without write",
+      "passed": true,
+      "observed": {
+        "rejected": true,
+        "count": 2
+      }
+    },
+    {
+      "name": "concurrent guarded changing replacements serialize",
+      "passed": true,
+      "observed": {
+        "statuses": [
+          "fulfilled",
+          "rejected"
+        ],
+        "ids": [
+          "first-winner",
+          "beta",
+          "alpha"
+        ]
+      }
+    },
+    {
+      "name": "legacy unguarded replacement retains contract",
+      "passed": true,
+      "observed": {
+        "count": 0
+      }
+    },
+    {
+      "name": "empty expected snapshot applies",
+      "passed": true,
+      "observed": {
+        "count": 1
+      }
+    },
+    {
+      "name": "Unicode-distinct IDs compare independently of input order",
+      "passed": true,
+      "observed": {
+        "ids": [
+          "é",
+          "é"
+        ]
+      }
+    },
+    {
+      "name": "notification failure reports committed replacement",
+      "passed": true,
+      "observed": {
+        "reportedCommitted": true,
+        "ids": [
+          "committed"
+        ]
+      }
+    },
+    {
+      "name": "five thousand records tolerate ordering differences",
+      "passed": true,
+      "observed": {
+        "count": 5000,
+        "elapsedMs": 1053.0999999642372
+      }
+    }
+  ]
+}

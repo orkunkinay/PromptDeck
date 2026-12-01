@@ -1,6 +1,6 @@
 # 034. Download the existing pre-import safety copy
 
-Status: preregistered bounded proposal; baseline pending exact 033 archive and coordinated browser slot. No product edit.
+Status **Accepted** at `3d5526643852529ab5f46df80e0e8ae342bf0c8e`.
 
 ## Evidence and hypothesis
 
@@ -24,3 +24,34 @@ All named assertions must pass. Use exact downloaded UTF-8 bytes and exact saved
 ## Review and decision
 
 Independent challenge must cover large payload startup behavior, invalid/removed copy, byte preservation, normal current export, cross-tab presence and recovery confirmation. Require focused tests, typecheck/build/package/browser smoke, existing 007 stale/uncertain import guards and 031 saved exports. Roll back scoped availability/download wiring if evidence fails; no user data or legacy safety copy is changed. Product management owns design, acceptance and the ledger. No prevalence, adoption, recovery guarantee after another import, latency or accessibility-compliance claim follows from seven synthetic cases.
+
+## Results and decision
+
+The manager shows **Download pre-import backup** when the existing safety slot
+is present. Startup queries its size. Activation reads and validates the saved
+string, then downloads its original bytes. Another browser tab can make the
+action available or remove it. The existing import review and typed Replace
+confirmation govern recovery. The next import attempt can replace the slot.
+[Chrome storage size API](https://developer.chrome.com/docs/extensions/reference/api/storage/StorageArea)
+
+The paired Chromium suite improved from **1/7 to 7/7** journeys and **28/48 to
+48/48** assertions. The first observer searched the sidebar, which excluded
+the actual export alert. The paired replay looked for the visible alert and
+kept the same acceptance criteria. Both invalid and removed snapshots produced
+an in-viewport message and zero files. The 256 KiB startup control read no
+snapshot payload. Downloaded recovery bytes restored the previous prompt
+history, variants, variables and settings through the normal import workflow.
+[Paired evidence](../evaluations/pre-import-backup-access-v1/)
+
+Independent checks passed **8/8**, including exact legacy schema-0 bytes,
+both directions of stale startup presence, read-only download and exact
+recovery. The 390-pixel route worked by keyboard and kept the failure alert in
+view. [Independent review](../evaluations/pre-import-backup-access-v1/independent-review.md)
+
+The exact build passed 230 unit tests, 12 Chromium smoke tests, both
+typechecks, production browser build and package policy, and CLI and VS Code
+builds. Eight optional IndexedDB unit cases were skipped. Native 007 guards
+passed 11/11 and its two-tab UI suite passed 6/6. Saved exports passed 12/12
+and backup access passed 4/4. Fixed v1 remained search 9/10, CLI 4/4 and
+browser 6/6. The measured browser was Chromium. User discovery and practical
+recovery frequency remain unmeasured.
