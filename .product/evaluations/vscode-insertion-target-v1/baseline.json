@@ -1,0 +1,139 @@
+{
+  "kind": "vscode-insertion-target-v1",
+  "evidenceType": "synthetic",
+  "version": "1.147.0",
+  "cases": [
+    {
+      "id": "insert-cursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEDOCUMENT A",
+        "expected": "SYNTHETIC VALUEDOCUMENT A"
+      }
+    },
+    {
+      "id": "insert-selection",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "DOCUMENT SYNTHETIC VALUE",
+        "expected": "DOCUMENT SYNTHETIC VALUE"
+      }
+    },
+    {
+      "id": "insert-multicursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEFIRST\nSYNTHETIC VALUESECOND",
+        "expected": "SYNTHETIC VALUEFIRST\nSYNTHETIC VALUESECOND"
+      }
+    },
+    {
+      "id": "search-insert-cursor",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "text": "SYNTHETIC VALUEDOCUMENT A",
+        "expected": "SYNTHETIC VALUEDOCUMENT A"
+      }
+    },
+    {
+      "id": "insert-target-drift",
+      "passed": false,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "firstClosed": false,
+        "firstText": "DOCUMENT A",
+        "secondText": "SYNTHETIC VALUEDOCUMENT B",
+        "activeUriDuringInput": "untitled:Untitled-2"
+      }
+    },
+    {
+      "id": "search-insert-target-drift",
+      "passed": false,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "firstClosed": false,
+        "firstText": "DOCUMENT A",
+        "secondText": "SYNTHETIC VALUEDOCUMENT B",
+        "activeUriDuringInput": "untitled:Untitled-2"
+      }
+    },
+    {
+      "id": "insert-target-disappears",
+      "passed": false,
+      "observed": {
+        "usageCount": 0,
+        "copies": [
+          "SYNTHETIC VALUE"
+        ],
+        "feedback": [
+          {
+            "kind": "showInformationMessage",
+            "message": "No active editor — prompt copied to the clipboard instead."
+          }
+        ],
+        "firstClosed": true,
+        "firstText": null,
+        "secondText": null,
+        "activeUriDuringInput": null
+      }
+    },
+    {
+      "id": "insert-without-editor",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [
+          "SYNTHETIC VALUE"
+        ],
+        "feedback": [
+          {
+            "kind": "showInformationMessage",
+            "message": "No active editor — prompt copied to the clipboard instead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insert-cancel-placeholder",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "text": "DOCUMENT A"
+      }
+    }
+  ],
+  "active": true,
+  "completed": true,
+  "passed": 6,
+  "total": 9,
+  "sourceRevision": "df671fd5c25e81d94ad51944436dd7bb512c85e6",
+  "sourceSha256": "173fef3986be33c391e16c98f17bbcd1683ee077ebab0d3059f97a467ffb8b76",
+  "originalBundleSha256": "a04865959eb60b71b18cb8c687b9eb6f48af5edb68b73cb78e0b22a9fd44abf3",
+  "scenariosSha256": "672ed5c6f2642ab355798efd263d239e4134e99d2d0003dfa7198e6afdcd4958",
+  "instrumentation": {
+    "temporaryGeneratedBundleOnly": true,
+    "nativeClipboardCallsReplaced": 4,
+    "feedbackCallsObserved": 20,
+    "nativeClipboard": "Replaced with a file recorder.",
+    "feedback": "Recorded and forwarded to VS Code.",
+    "input": "Native Quick Pick and input box accepted through VS Code commands."
+  }
+}
