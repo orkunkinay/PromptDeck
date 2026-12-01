@@ -1,0 +1,134 @@
+{
+  "kind": "synthetic-independent-refresh-holdouts-v1",
+  "extension": "/tmp/pd-authoring-024-m6QXHN/dist",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "name": "delayed UI save stale-write boundary",
+      "passed": false,
+      "storedBeforeRelease": {
+        "id": "independent-refresh",
+        "title": "Remote saved during pending lo",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Remote latest body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:21:17.737Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:21:16.208Z",
+        "updatedAt": "2026-12-01T12:21:17.737Z",
+        "usageCount": 0,
+        "body": "Remote latest body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "storedAfterRelease": {
+        "id": "independent-refresh",
+        "title": "Delayed local save",
+        "command": "/independent-refresh",
+        "aliases": [],
+        "tags": [],
+        "description": "Evaluation fixture",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-refresh",
+            "label": "Original",
+            "content": "Saved {{subject}}",
+            "changelog": "Fixture baseline",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "independent-refresh",
+            "label": "Current default",
+            "content": "Delayed local body {{subject}}",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-01T12:21:17.768Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [
+          {
+            "id": "holdout-variant",
+            "promptId": "independent-refresh",
+            "name": "Brief",
+            "suffix": "brief",
+            "description": "Fixture variant",
+            "content": "Saved variant",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "updatedAt": "2026-01-01T00:00:00Z"
+          }
+        ],
+        "variables": {
+          "subject": {
+            "name": "subject",
+            "required": true,
+            "inputKind": "text"
+          }
+        },
+        "createdAt": "2026-12-01T12:21:16.208Z",
+        "updatedAt": "2026-12-01T12:21:17.768Z",
+        "usageCount": 0,
+        "body": "Delayed local body {{subject}}",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      "observed": {
+        "title": "Delayed local save",
+        "body": "Delayed local body {{subject}}",
+        "variant": "Brief",
+        "variantBody": "Saved variant",
+        "defaultValue": "",
+        "note": "Saved edit",
+        "minor": false
+      },
+      "classification": "controlled transport delay, no real network"
+    }
+  ]
+}
