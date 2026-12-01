@@ -89,19 +89,21 @@ function promptUri(command: string): vscode.Uri {
   return vscode.Uri.parse(`promptdeck:/${promptResourceName(command)}`);
 }
 
-async function insertPromptToken(token: string): Promise<void> {
-  const library = openLibrary();
-  const resolution = library.resolve(token);
-  if (!resolution) {
-    vscode.window.showErrorMessage(`PromptDeck could not resolve "${token}".`);
-    return;
-  }
-  const content = await materializeContent(resolution);
-  if (content === undefined) return;
-  const editor = vscode.window.activeTextEditor;
+async function insertAtTarget(
+  editor: vscode.TextEditor | undefined,
+  content: string,
+  library: PromptLibrary,
+  promptId: string
+): Promise<void> {
   if (!editor) {
     await vscode.env.clipboard.writeText(content);
     vscode.window.showInformationMessage("No active editor — prompt copied to the clipboard instead.");
+    return;
+  }
+  if (editor.document.isClosed || editor !== vscode.window.activeTextEditor) {
+    vscode.window.showWarningMessage(
+      "PromptDeck insertion stopped because the target editor changed or closed. Return to the intended editor and try again."
+    );
     return;
   }
   await editor.edit((builder) => {
@@ -113,7 +115,19 @@ async function insertPromptToken(token: string): Promise<void> {
       }
     }
   });
-  library.recordUsage(resolution.prompt.id);
+  library.recordUsage(promptId);
+}
+
+async function insertPromptToken(token: string, editor: vscode.TextEditor | undefined): Promise<void> {
+  const library = openLibrary();
+  const resolution = library.resolve(token);
+  if (!resolution) {
+    vscode.window.showErrorMessage(`PromptDeck could not resolve "${token}".`);
+    return;
+  }
+  const content = await materializeContent(resolution);
+  if (content === undefined) return;
+  await insertAtTarget(editor, content, library, resolution.prompt.id);
 }
 
 async function copyPromptToken(token: string): Promise<void> {
@@ -131,10 +145,11 @@ async function copyPromptToken(token: string): Promise<void> {
 }
 
 async function insertPrompt(): Promise<void> {
+  const editor = vscode.window.activeTextEditor;
   const library = openLibrary();
   const picked = await pickPrompt(library, "Insert a prompt at the cursor");
   if (!picked) return;
-  await insertPromptToken(picked.token);
+  await insertPromptToken(picked.token, editor);
 }
 
 async function copyPrompt(): Promise<void> {
@@ -145,6 +160,7 @@ async function copyPrompt(): Promise<void> {
 }
 
 async function searchPrompt(): Promise<void> {
+  const editor = vscode.window.activeTextEditor;
   const library = openLibrary();
   const picked = await pickPrompt(library, "Search prompts — choose an action next");
   if (!picked) return;
@@ -171,19 +187,7 @@ async function searchPrompt(): Promise<void> {
     vscode.window.showInformationMessage(`Copied ${picked.label} to the clipboard.`);
     return;
   }
-  const editor = vscode.window.activeTextEditor;
-  if (!editor) {
-    await vscode.env.clipboard.writeText(content);
-    vscode.window.showInformationMessage("No active editor — prompt copied to the clipboard instead.");
-    return;
-  }
-  await editor.edit((builder) => {
-    for (const selection of editor.selections) {
-      if (selection.isEmpty) builder.insert(selection.active, content);
-      else builder.replace(selection, content);
-    }
-  });
-  library.recordUsage(resolution.prompt.id);
+  await insertAtTarget(editor, content, library, resolution.prompt.id);
 }
 
 async function importBackup(): Promise<void> {
@@ -293,7 +297,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const managerDependencies = {
     openLibrary,
     refreshTree: () => treeProvider.refresh(),
-    insertPrompt: insertPromptToken,
+    insertPrompt: (token: string) => insertPromptToken(token, vscode.window.activeTextEditor),
     copyPrompt: copyPromptToken,
     openLibraryFile
   };
