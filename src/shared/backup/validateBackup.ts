@@ -57,6 +57,12 @@ function normalizeSettings(raw: unknown): PromptDeckSettings | undefined {
   } as PromptDeckSettings;
 }
 
+function quoteIdentifier(value: string): string {
+  return JSON.stringify(value).replace(/[\u007f-\u009f\u2028\u2029]/gu, (character) =>
+    "\\u" + character.charCodeAt(0).toString(16).padStart(4, "0")
+  );
+}
+
 function findOwnershipErrors(prompts: Prompt[]): string[] {
   const recordById = new Map<string, number>();
   const recordByToken = new Map<string, number>();
@@ -66,12 +72,12 @@ function findOwnershipErrors(prompts: Prompt[]): string[] {
     const record = index + 1;
     const idOwner = recordById.get(prompt.id);
     if (idOwner === undefined) recordById.set(prompt.id, record);
-    else errors.push(`Prompt records ${idOwner} and ${record} share ID "${prompt.id}".`);
+    else errors.push(`Prompt records ${idOwner} and ${record} share ID ${quoteIdentifier(prompt.id)}.`);
 
     for (const token of backupCommandTokens(prompt)) {
       const tokenOwner = recordByToken.get(token);
       if (tokenOwner === undefined) recordByToken.set(token, record);
-      else errors.push(`Prompt records ${tokenOwner} and ${record} both use "/${token}".`);
+      else errors.push(`Prompt records ${tokenOwner} and ${record} both use ${quoteIdentifier("/" + token)}.`);
     }
   });
   return errors;

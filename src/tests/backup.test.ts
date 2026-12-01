@@ -64,6 +64,16 @@ describe("backup import/export", () => {
     }
   });
 
+  it("quotes control characters in ambiguous backup identifiers", () => {
+    const id = "synthetic" + String.fromCharCode(27, 155, 10);
+    const first = clonePrompt(seedPrompts[0], { id });
+    const second = clonePrompt(seedPrompts[1], { id });
+    const result = validateBackup(createBackup([first, second], settings));
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors[1]).toContain('"synthetic\\u001b\\u009b\\n"');
+  });
+
   it("detects cross-record aliases after migration and allows repeated aliases within a record", () => {
     const first = clonePrompt(seedPrompts[0], { aliases: ["/reserved", "RESERVED"] });
     const second = clonePrompt(seedPrompts[1], { command: "/Reserved" });
