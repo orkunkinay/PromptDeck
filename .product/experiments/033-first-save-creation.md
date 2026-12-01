@@ -31,6 +31,19 @@ Reviewed additions distinguish a confirmed native write followed by manager-list
 
 Independent review should challenge same-ID/command races, immediate empty Save, asynchronous first Save ownership and failed/uncertain recovery. Before acceptance require focused unit checks, typecheck/build/package/browser smoke, 024/025 saved-edit guards, 029 saved-then-dirty deletion, 031 saved-export suite, and CLI023/028 empty/exact compatibility. Avoid new dependencies, migrations or broad editor refactors. Roll back only scoped lifecycle/first-write guards if the hypothesis fails; no previously saved user data is removed. Product management owns design, acceptance and the ledger.
 
+## First candidate concurrency challenge
+
+The additive holdout in `1c85922` holds the response after the first real Save,
+opens a newer draft, then holds the first Save's list response. The newer draft
+saves before that older list is released. The selected editor and saved rows
+must reflect the newer save. Both stored records must remain intact.
+
+The first candidate at `5511284` switched from the newer saved prompt to the
+older one and removed the newer row from view after releasing the response.
+Both stored records were unchanged. This blocked acceptance and motivated
+ordering state publication by refresh request and confirmed save.
+[First result](../evaluations/first-save-creation-v1/ordered-refresh-first.json)
+
 ## Frozen baseline before candidate
 
 Exact `ae4a8b3b8195cc9c529ddeb52cc61b80e94f3ed3`: [24 actual UI scenarios](../evaluations/first-save-creation-v1/baseline.json), **1/24 scenarios, 33/95 checks**, plus [first-create runtime contract](../evaluations/first-save-creation-v1/runtime-baseline.json), **0/4**. Existing normal/empty/Unicode insertion, metadata, collision feedback, held acknowledgement ownership, unknown-response no-replay and saved-first dirty deletion subchecks pass; eager creation and blank history make the new lifecycle contract fail. Known commit followed by list/notification failure lacks truthful saved-with-refresh-failure feedback. Callback fault controls pass 3/3. Null expected-absence is currently rejected at message validation; negative schema rejections are not accepted as ownership proof.
