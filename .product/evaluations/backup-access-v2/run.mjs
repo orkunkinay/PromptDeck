@@ -17,6 +17,8 @@ try {
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
   const manager = `chrome-extension://${new URL(worker.url()).host}/src/options/index.html`;
   const page = await context.newPage();
+  // Enable file chooser interception before any keyboard activation.
+  page.on("filechooser", () => {});
   page.setDefaultTimeout(5000);
   const records = [];
   const runtime = async (message) => {
@@ -29,7 +31,6 @@ try {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(manager);
     await page.getByLabel("Prompt title", { exact: true }).waitFor();
-    await page.waitForTimeout(250);
     const disclosure = page.getByRole("button", { name: "Workspace & backups", exact: true });
     let disclosureOperated = false;
     if (await disclosure.isVisible()) {
@@ -60,6 +61,8 @@ try {
       await page.keyboard.press(key);
       await (await selected).setFiles(fixture);
     };
+    await choose("Enter", []);
+    const emptySelectionPreserved = beforeInvalid === JSON.stringify(await runtime({ type: "PROMPTS_LIST" }));
     await choose("Enter", { name: "same-backup.json", mimeType: "application/json", buffer: Buffer.from("{ invalid") });
     await page.getByText("This file is not valid JSON.", { exact: true }).first().waitFor();
     const invalidPreserved = beforeInvalid === JSON.stringify(await runtime({ type: "PROMPTS_LIST" }));
@@ -94,9 +97,9 @@ try {
     const editorReachable = await page.getByLabel("Prompt title", { exact: true }).isVisible();
     records.push({
       width, disclosureOperated, exportVisible, importVisible, forward, backward,
-      invalidPreserved, cancelPreserved, repeatPreview, replacementGuard, merged,
+      emptySelectionPreserved, invalidPreserved, cancelPreserved, repeatPreview, replacementGuard, merged,
       overflow, editorReachable,
-      passed: forward && backward && invalidPreserved && cancelPreserved && repeatPreview && replacementGuard && merged && !overflow && editorReachable,
+      passed: forward && backward && emptySelectionPreserved && invalidPreserved && cancelPreserved && repeatPreview && replacementGuard && merged && !overflow && editorReachable,
     });
     if (width === 640) await page.screenshot({ path: "/tmp/promptdeck-backup-640.png", fullPage: true });
   }
