@@ -466,4 +466,30 @@ describe("options manager", () => {
     }
   });
 
+  it("keeps visible rail proposals across usage refresh without losing mixed editor fields", async () => {
+    vi.useFakeTimers();
+    let items = [prompt("paper", "Paper Prompt", "/paper")];
+    const runtime = installChromeMock(() => items);
+    root = createRoot(container);
+    await act(async () => { root?.render(<App />); await flushPromises(); });
+    const setValue = (label: string, value: string) => {
+      const input = container.querySelector<HTMLInputElement>(`[aria-label='${label}']`)!;
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")!.set!.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    await act(async () => { setValue("Prompt title", "Mixed local title"); });
+    await act(async () => { setValue("v1 label", "Mixed local label"); });
+    items = items.map((item) => ({ ...item, usageCount: 1 }));
+    await act(async () => {
+      runtime.emitStorageChange({ [PROMPTDECK_STATE_KEY]: { oldValue: undefined, newValue: { reason: "usage" } } as chrome.storage.StorageChange });
+      await vi.advanceTimersByTimeAsync(100);
+      await flushPromises();
+    });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='v1 label']")!.value).toBe("Mixed local label");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Mixed local title");
+    expect(container.querySelector("[role='alert']")).toBeNull();
+    await act(async () => { setValue("v2 label", "Second local label"); });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='v1 label']")!.value).toBe("Mixed local label");
+  });
+
 });

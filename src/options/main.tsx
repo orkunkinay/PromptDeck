@@ -35,6 +35,7 @@ export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
   const [persistedPrompts, setPersistedPrompts] = useState<Prompt[]>([]);
   const [editorSaving, setEditorSaving] = useState(false);
+  const railDrafts = useRef(new Map<string, Prompt>());
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
   const [selectedId, setSelectedId] = useState<string>("");
@@ -57,7 +58,10 @@ export function App() {
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
     ]);
     setPersistedPrompts(nextPrompts);
-    setPrompts(nextPrompts);
+    setPrompts(nextPrompts.map((item) => {
+      const local = railDrafts.current.get(item.id);
+      return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
+    }));
     setSettings(nextSettings);
     setSelectedId((current) => (current && nextPrompts.some((prompt) => prompt.id === current) ? current : nextPrompts[0]?.id || ""));
     return nextPrompts;
@@ -93,6 +97,7 @@ export function App() {
     setEditorSaving(true);
     try {
       const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt });
+      railDrafts.current.delete(saved.id);
       await load();
       setStatus("Saved locally");
       window.setTimeout(() => setStatus((current) => current === "Saved locally" ? "" : current), 1800);
@@ -233,6 +238,7 @@ export function App() {
   };
 
   const updateSelectedDraftFromRail = (prompt: Prompt, replaceContent = false) => {
+    railDrafts.current.set(prompt.id, prompt);
     setRailProposal({ prompt, replaceContent });
     setPrompts((items) => items.map((item) => (item.id === prompt.id ? prompt : item)));
   };
@@ -240,6 +246,10 @@ export function App() {
   const readLatestPrompt = async (id: string) => {
     try {
       const latest = (await load()).find((item) => item.id === id);
+      if (latest) {
+        railDrafts.current.delete(id);
+        setPrompts((items) => items.map((item) => item.id === id ? latest : item));
+      }
       if (!latest) setStatus("Prompt missing. It may have been deleted elsewhere.");
       return latest;
     } catch (error) {
