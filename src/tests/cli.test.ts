@@ -171,6 +171,19 @@ describe("cli run", () => {
     expect(command === "print" ? h.out.join("\n") : h.clipboard.text).toBe("Default saved value; optional ");
   });
 
+  it.each(["print", "copy"])("renders prototype-named variables from JSON and flags during %s", async (command) => {
+    const library = new PromptLibrary({ path: libPath });
+    library.addPrompt({ command: "/variable-keys", content: "{{constructor}}/{{toString}}/{{__proto__}}" });
+    const varsPath = path.join(tmpDir, "variable-keys.json");
+    fs.writeFileSync(varsPath, '{"constructor":"ctor","toString":"text","__proto__":"json"}');
+    const h = makeHarness();
+
+    const code = await run([command, "/variable-keys", "--strict", "--vars", varsPath, "--var", "__proto__=flag"], h.io);
+
+    expect(code).toBe(EXIT_OK);
+    expect(command === "print" ? h.out.join("\n") : h.clipboard.text).toBe("ctor/text/flag");
+  });
+
   it("rejects a malformed --var", async () => {
     const h = makeHarness();
     const code = await run(["print", "paper:short", "--var", "noequals"], h.io);

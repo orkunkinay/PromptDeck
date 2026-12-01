@@ -126,7 +126,7 @@ interface VariableValues {
 
 /** Gather placeholder values from `--vars <file>` and repeated `--var name=value`. */
 function collectValues(io: CliIO, flags: Record<string, string | boolean>, lists: Record<string, string[]>): VariableValues {
-  const values: Record<string, string> = {};
+  const values: Record<string, string> = Object.create(null);
   let provided = false;
 
   const varsFile = flagString(flags, "vars");

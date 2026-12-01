@@ -28,10 +28,11 @@ export function ensureVariableDefinitions(
   existing: Record<string, PromptVariableDefinition> = {}
 ): Record<string, PromptVariableDefinition> {
   const variables = extractVariables(content);
-  const next: Record<string, PromptVariableDefinition> = {};
+  const next: Record<string, PromptVariableDefinition> = Object.create(null);
 
   for (const name of variables) {
-    next[name] = existing[name] || {
+    const definition = Object.prototype.hasOwnProperty.call(existing, name) ? existing[name] : undefined;
+    next[name] = definition || {
       name,
       required: true,
       inputKind: name.includes("text") || name.includes("context") ? "textarea" : "text"
@@ -48,8 +49,8 @@ export function compilePrompt(input: CompileInput): CompileResult {
   const missingRequired: string[] = [];
 
   const compiled = input.content.replace(VARIABLE_REGEX, (raw, name: string) => {
-    const value = values[name];
-    const definition = definitions[name];
+    const value = Object.prototype.hasOwnProperty.call(values, name) ? values[name] : undefined;
+    const definition = Object.prototype.hasOwnProperty.call(definitions, name) ? definitions[name] : undefined;
     const fallback = definition?.defaultValue;
     const resolved = value ?? fallback;
 
