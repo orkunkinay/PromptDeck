@@ -28,7 +28,15 @@ import { ImportPreviewModal } from "./ImportPreviewModal";
 import { PromptEditor } from "./PromptEditor";
 import { Sidebar } from "./Sidebar";
 import { VersionRail } from "./VersionRail";
-import { download, nextBlankPromptCommand, savePreImportSnapshot } from "./promptUtils";
+import {
+  download,
+  hasPreImportSnapshot,
+  isValidPreImportSnapshot,
+  nextBlankPromptCommand,
+  PRE_IMPORT_BACKUP_KEY,
+  readPreImportSnapshot,
+  savePreImportSnapshot
+} from "./promptUtils";
 import { Button, cx } from "./ui";
 import { createId } from "../shared/utils/id";
 
@@ -54,6 +62,7 @@ export function App() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [exportFeedback, setExportFeedback] = useState<{ message: string; error: boolean }>();
+  const [hasPreImportBackup, setHasPreImportBackup] = useState(false);
   const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
@@ -120,11 +129,21 @@ export function App() {
   }, [load]);
 
   useEffect(() => {
-    if (typeof chrome === "undefined" || !chrome.storage?.onChanged) return;
+    let snapshotChanged = false;
+    void hasPreImportSnapshot().then((available) => {
+      if (!snapshotChanged) setHasPreImportBackup(available);
+    }).catch(() => {});
+    if (typeof chrome === "undefined" || !chrome.storage?.onChanged) {
+      return () => { snapshotChanged = true; };
+    }
 
     let reloadTimer: number | undefined;
     const onChanged = (changes: Record<string, chrome.storage.StorageChange>, areaName: string) => {
       if (areaName !== "local") return;
+      if (PRE_IMPORT_BACKUP_KEY in changes) {
+        snapshotChanged = true;
+        setHasPreImportBackup(changes[PRE_IMPORT_BACKUP_KEY].newValue !== undefined);
+      }
       if (!(PROMPTDECK_STATE_KEY in changes) && !(SETTINGS_KEY in changes)) return;
       if (reloadTimer !== undefined) window.clearTimeout(reloadTimer);
       reloadTimer = window.setTimeout(() => {
@@ -135,6 +154,7 @@ export function App() {
 
     chrome.storage.onChanged.addListener(onChanged);
     return () => {
+      snapshotChanged = true;
       if (reloadTimer !== undefined) window.clearTimeout(reloadTimer);
       chrome.storage.onChanged.removeListener(onChanged);
     };
@@ -304,6 +324,12 @@ export function App() {
     }
   };
 
+  const showExportSuccess = (message: string) => {
+    const feedback = { message, error: false };
+    setExportFeedback(feedback);
+    window.setTimeout(() => setExportFeedback((current) => current === feedback ? undefined : current), 1800);
+  };
+
   const exportBackup = async () => {
     setExportFeedback(undefined);
     try {
@@ -312,11 +338,28 @@ export function App() {
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
       download(backupFilename(), stringifyBackup(createBackup(savedPrompts, savedSettings)));
-      const feedback = { message: "Backup exported", error: false };
-      setExportFeedback(feedback);
-      window.setTimeout(() => setExportFeedback((current) => current === feedback ? undefined : current), 1800);
+      showExportSuccess("Backup exported");
     } catch {
       setExportFeedback({ message: "Backup export failed. Try again.", error: true });
+    }
+  };
+
+  const downloadPreImportBackup = async () => {
+    setExportFeedback(undefined);
+    try {
+      const snapshot = await readPreImportSnapshot();
+      if (snapshot === undefined) {
+        setExportFeedback({ message: "The pre-import backup is no longer available.", error: true });
+        return;
+      }
+      if (!isValidPreImportSnapshot(snapshot)) {
+        setExportFeedback({ message: "The stored pre-import backup is invalid.", error: true });
+        return;
+      }
+      download("promptdeck-pre-import-backup.json", snapshot);
+      showExportSuccess("Pre-import backup downloaded");
+    } catch {
+      setExportFeedback({ message: "Pre-import backup download failed. Try again.", error: true });
     }
   };
 
@@ -465,6 +508,7 @@ export function App() {
           onSettings={(patch) => void updateSettings(patch)}
           onExportBackup={() => void exportBackup()}
           onExportMarkdown={selectedMissing || selectedNew ? undefined : () => { if (selected) void exportMarkdown(selected.id); }}
+          onDownloadPreImportBackup={hasPreImportBackup ? () => void downloadPreImportBackup() : undefined}
           onImport={(file) => void previewBackupImport(file)}
           onDeleteAll={async () => {
             if (confirm("Delete all PromptDeck data from this browser?")) {

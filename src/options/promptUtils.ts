@@ -1,7 +1,9 @@
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
-import { createBackup, stringifyBackup } from "../shared/backup";
+import { createBackup, stringifyBackup, validateBackup } from "../shared/backup";
 import { commandToId } from "../shared/utils/id";
 import { getDefaultVersion } from "../shared/versioning/versionService";
+
+export const PRE_IMPORT_BACKUP_KEY = "promptdeck:last-pre-import-backup";
 
 export function currentContent(prompt: Prompt): string {
   return getDefaultVersion(prompt)?.content || "";
@@ -19,12 +21,36 @@ export function download(filename: string, text: string): void {
 
 export async function savePreImportSnapshot(prompts: Prompt[], settings: PromptDeckSettings): Promise<void> {
   const snapshot = stringifyBackup(createBackup(prompts, settings));
-  const key = "promptdeck:last-pre-import-backup";
   if (typeof chrome !== "undefined" && chrome.storage?.local) {
-    await chrome.storage.local.set({ [key]: snapshot });
+    await chrome.storage.local.set({ [PRE_IMPORT_BACKUP_KEY]: snapshot });
     return;
   }
-  localStorage.setItem(key, snapshot);
+  localStorage.setItem(PRE_IMPORT_BACKUP_KEY, snapshot);
+}
+
+export async function hasPreImportSnapshot(): Promise<boolean> {
+  if (typeof chrome !== "undefined" && chrome.storage?.local) {
+    return typeof chrome.storage.local.getBytesInUse === "function" &&
+      (await chrome.storage.local.getBytesInUse(PRE_IMPORT_BACKUP_KEY)) > 0;
+  }
+  return localStorage.getItem(PRE_IMPORT_BACKUP_KEY) !== null;
+}
+
+export async function readPreImportSnapshot(): Promise<unknown> {
+  if (typeof chrome !== "undefined" && chrome.storage?.local) {
+    const stored = await chrome.storage.local.get(PRE_IMPORT_BACKUP_KEY);
+    return stored[PRE_IMPORT_BACKUP_KEY];
+  }
+  return localStorage.getItem(PRE_IMPORT_BACKUP_KEY) ?? undefined;
+}
+
+export function isValidPreImportSnapshot(snapshot: unknown): snapshot is string {
+  if (typeof snapshot !== "string") return false;
+  try {
+    return validateBackup(JSON.parse(snapshot)).ok;
+  } catch {
+    return false;
+  }
 }
 
 function commandExists(prompts: Prompt[], command: string): boolean {
