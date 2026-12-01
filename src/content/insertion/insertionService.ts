@@ -164,7 +164,10 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const after = element.value.slice(end);
   const spacer = request.preserveCommand && before && !/\s$/.test(before) ? " " : "";
   const nextValue = `${before}${spacer}${request.text}${after}`;
-  dispatchBeforeInputEvent(element, request.text);
+  if (!dispatchBeforeInputEvent(element, request.text)) {
+    const applied = element.value !== beforeText && normalizeEditorText(element.value) === normalizeEditorText(nextValue);
+    return directResult(applied, "text-input", applied ? "Inserted" : "Editor declined insertion");
+  }
   setTextInputValue(element, nextValue);
   const caret = before.length + spacer.length + request.text.length;
   element.setSelectionRange(caret, caret);

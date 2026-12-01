@@ -22,6 +22,64 @@ describe("insertionService", () => {
     textarea.remove();
   });
 
+  it.each(["input", "textarea"] as const)("keeps the draft when a %s cancels insertion", async (tag) => {
+    const field = document.createElement(tag);
+    field.value = "Use ;;paper later";
+    const input = vi.fn();
+    const clipboard = vi.mocked(navigator.clipboard.writeText);
+    clipboard.mockClear();
+    field.addEventListener("beforeinput", (event) => event.preventDefault());
+    field.addEventListener("input", input);
+    document.body.append(field);
+
+    const result = await insertOrCopy({ text: "compiled", replaceRange: { start: 4, end: 11 }, target: field });
+
+    expect(result.mode).toBe("clipboard");
+    expect(field.value).toBe("Use ;;paper later");
+    expect(input).not.toHaveBeenCalled();
+    expect(clipboard).toHaveBeenCalledTimes(1);
+    expect(clipboard).toHaveBeenCalledWith("compiled");
+    field.remove();
+  });
+
+  it("accepts a textarea edit applied by the host without writing it again", async () => {
+    const field = document.createElement("textarea");
+    field.value = "Use ;;paper later";
+    const valueSetter = vi.spyOn(HTMLTextAreaElement.prototype, "value", "set");
+    const clipboard = vi.mocked(navigator.clipboard.writeText);
+    clipboard.mockClear();
+    field.addEventListener("beforeinput", (event) => {
+      event.preventDefault();
+      field.value = "Use compiled later";
+    });
+    document.body.append(field);
+
+    const result = await insertOrCopy({ text: "compiled", replaceRange: { start: 4, end: 11 }, target: field });
+
+    expect(result.mode).toBe("direct");
+    expect(field.value).toBe("Use compiled later");
+    expect(valueSetter).toHaveBeenCalledTimes(1);
+    expect(clipboard).not.toHaveBeenCalled();
+    field.remove();
+  });
+
+  it("copies without removing a command when the host cancels that edit", async () => {
+    const field = document.createElement("input");
+    field.value = "Use ;;paper later";
+    const clipboard = vi.mocked(navigator.clipboard.writeText);
+    clipboard.mockClear();
+    field.addEventListener("beforeinput", (event) => event.preventDefault());
+    document.body.append(field);
+
+    const result = await insertOrCopy({ text: "compiled", replaceRange: { start: 4, end: 11 }, target: field }, true);
+
+    expect(result.mode).toBe("clipboard");
+    expect(field.value).toBe("Use ;;paper later");
+    expect(clipboard).toHaveBeenCalledTimes(1);
+    expect(clipboard).toHaveBeenCalledWith("compiled");
+    field.remove();
+  });
+
   it("can preserve command text on shift-enter style insertion", async () => {
     const input = document.createElement("input");
     input.value = ";;paper-reading";
