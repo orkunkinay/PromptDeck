@@ -1,0 +1,2090 @@
+{
+  "revision": "3d5526643852529ab5f46df80e0e8ae342bf0c8e",
+  "evidenceType": "synthetic-actual-library-delete-scope",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "runnerSha256": "34681db63b223c028e87cf1813425562506ba261f8d6097964b6c8c48ee87eeb",
+  "scenarioSha256": "4e2f3699edc5de90638d22dea5993aa6847b2515564c3a48afd5438e552fa80e",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/options-GJDNH5qe.js",
+      "sha256": "8767338c6840e8d59f29411f7b6ecf51dd77cfc0fc5d9468b6d0b3b4ae9ac749"
+    }
+  ],
+  "passed": 0,
+  "total": 6,
+  "results": [
+    {
+      "id": "clean-cancel-with-pre-import-copy",
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:50.955Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "cancel": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterCancel": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:50.955Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterCancel": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "checks": {
+        "cancelTruthfulLabel": false,
+        "cancelTruthfulConfirmation": false,
+        "cancelNoMutation": true
+      },
+      "pass": false
+    },
+    {
+      "id": "clean-confirm-with-pre-import-copy",
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:51.820Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "confirm": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterDelete": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:51.820Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterDelete": null,
+      "afterReload": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:51.820Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "copyDownload": {
+        "filename": "promptdeck-pre-import-backup.json",
+        "text": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:51.820Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "base64": "ewogICJraW5kIjogInByb21wdGRlY2suYmFja3VwIiwKICAic2NoZW1hVmVyc2lvbiI6IDEsCiAgImFwcFZlcnNpb24iOiAiMC4xLjAiLAogICJleHBvcnRlZEF0IjogIjIwMjYtMTItMDFUMTQ6MjQ6NTEuODIwWiIsCiAgImRhdGEiOiB7CiAgICAicHJvbXB0cyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAidGl0bGUiOiAiU3ludGhldGljIG9sZGVyLXJlY292ZXJ5LWEiLAogICAgICAgICJjb21tYW5kIjogIi9vbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAiYWxpYXNlcyI6IFtdLAogICAgICAgICJ0YWdzIjogWwogICAgICAgICAgInN5bnRoZXRpYyIKICAgICAgICBdLAogICAgICAgICJkZXNjcmlwdGlvbiI6ICJEZWxldGlvbiBzY29wZSBmaXh0dXJlIiwKICAgICAgICAiZGVmYXVsdFZlcnNpb25JZCI6ICJ2MiIsCiAgICAgICAgInZlcnNpb25zIjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAidjEiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJsYWJlbCI6ICJTYXZlZCB2ZXJzaW9uIDEiLAogICAgICAgICAgICAiY29udGVudCI6ICJvbGRlci1yZWNvdmVyeS1hIHNhdmVkIDEge3tzdWJqZWN0fX0gzqlcbiIsCiAgICAgICAgICAgICJjaGFuZ2Vsb2ciOiAiSGlzdG9yeSAwIiwKICAgICAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICAgICAiY3JlYXRlZEJ5IjogImxvY2FsIHVzZXIiLAogICAgICAgICAgICAiaXNEZWZhdWx0IjogZmFsc2UKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJ2MiIsCiAgICAgICAgICAgICJwcm9tcHRJZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAgICAgImxhYmVsIjogIlNhdmVkIHZlcnNpb24gMiIsCiAgICAgICAgICAgICJjb250ZW50IjogIm9sZGVyLXJlY292ZXJ5LWEgc2F2ZWQgMiB7e3N1YmplY3R9fSDOqVxuIiwKICAgICAgICAgICAgImNoYW5nZWxvZyI6ICJIaXN0b3J5IDEiLAogICAgICAgICAgICAiY3JlYXRlZEF0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiIsCiAgICAgICAgICAgICJjcmVhdGVkQnkiOiAibG9jYWwgdXNlciIsCiAgICAgICAgICAgICJpc0RlZmF1bHQiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFudHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hLXZhcmlhbnQiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJuYW1lIjogIlNob3J0IiwKICAgICAgICAgICAgInN1ZmZpeCI6ICJzaG9ydCIsCiAgICAgICAgICAgICJjb250ZW50IjogIlZhcmlhbnQgb2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFibGVzIjogewogICAgICAgICAgInN1YmplY3QiOiB7CiAgICAgICAgICAgICJuYW1lIjogInN1YmplY3QiLAogICAgICAgICAgICAicmVxdWlyZWQiOiB0cnVlLAogICAgICAgICAgICAiaW5wdXRLaW5kIjogInRleHRhcmVhIiwKICAgICAgICAgICAgImRlZmF1bHRWYWx1ZSI6ICJvbGRlci1yZWNvdmVyeS1hIgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICJ1cGRhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAidXNhZ2VDb3VudCI6IDAsCiAgICAgICAgImJvZHkiOiAib2xkZXItcmVjb3ZlcnktYSBzYXZlZCAyIHt7c3ViamVjdH19IM6pXG4iLAogICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgImhvc3RVc2VTdGF0cyI6IHt9CiAgICAgIH0KICAgIF0sCiAgICAic2V0dGluZ3MiOiB7CiAgICAgICJzY2hlbWFWZXJzaW9uIjogMSwKICAgICAgInRoZW1lIjogImRhcmsiLAogICAgICAidHJpZ2dlciI6ICI7OyIsCiAgICAgICJpbnNlcnRpb25Nb2RlIjogInByZWZlci1kaXJlY3QiLAogICAgICAiZGlzYWJsZWRIb3N0cyI6IFtdLAogICAgICAiZmF2b3JpdGVQcm9tcHRJZHNCeUhvc3QiOiB7fSwKICAgICAgInJlbWVtYmVyVmFyaWFibGVWYWx1ZXMiOiBmYWxzZSwKICAgICAgInRlbGVtZXRyeUVuYWJsZWQiOiBmYWxzZQogICAgfQogIH0KfQ==",
+        "sha256": "078b5cc77d3d876e890509482076f8adb1b9b06390b212fc10364805c9b642ca"
+      },
+      "checks": {
+        "confirmTruthfulLabel": false,
+        "confirmTruthfulConfirmation": false,
+        "allLibraryPromptsVersionsRemoved": true,
+        "remainsEmptyNoReseed": true,
+        "settingsRetainedIndependently": true,
+        "seedMetadataRetainedIndependently": true,
+        "preImportSlotRetainedIndependently": true,
+        "retainedCopyDownloadsExactBytes": true
+      },
+      "pass": false
+    },
+    {
+      "id": "clean-confirm-without-copy-no-reseed",
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": null,
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "confirm": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterDelete": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": null,
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterDelete": null,
+      "afterReload": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": null,
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "checks": {
+        "confirmTruthfulLabel": false,
+        "confirmTruthfulConfirmation": false,
+        "allLibraryPromptsVersionsRemoved": true,
+        "remainsEmptyNoReseed": true,
+        "settingsRetainedIndependently": true,
+        "seedMetadataRetainedIndependently": true,
+        "preImportSlotRetainedIndependently": true,
+        "noCopyFabricated": true
+      },
+      "pass": false
+    },
+    {
+      "id": "narrow-keyboard-clean-cancel",
+      "disclosureExpanded": true,
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:54.153Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "cancel": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterCancel": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:54.153Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterCancel": {
+        "title": "Synthetic current-library-b",
+        "body": "current-library-b saved 2 {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "current-library-b"
+          ]
+        ],
+        "variants": [
+          "Short"
+        ],
+        "note": "Saved edit",
+        "minor": false
+      },
+      "checks": {
+        "cancelTruthfulLabel": false,
+        "cancelTruthfulConfirmation": false,
+        "cancelNoMutation": true,
+        "keyboardDisclosure": true
+      },
+      "pass": false
+    },
+    {
+      "id": "saved-edited-draft-cancel-confirm",
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:55.049Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Unsaved deletion-scope title",
+        "body": "Unsaved deletion-scope {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "Unsaved default"
+          ]
+        ],
+        "variants": [
+          "Unsaved variant"
+        ],
+        "note": "Unsaved note",
+        "minor": true
+      },
+      "cancel": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterCancel": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:55.049Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterCancel": {
+        "title": "Unsaved deletion-scope title",
+        "body": "Unsaved deletion-scope {{subject}} Ω\n",
+        "command": "current-library-b",
+        "defaults": [
+          [
+            "Default value for subject",
+            "Unsaved default"
+          ]
+        ],
+        "variants": [
+          "Unsaved variant"
+        ],
+        "note": "Unsaved note",
+        "minor": true
+      },
+      "confirm": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterDelete": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:55.049Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterDelete": null,
+      "afterReload": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:55.049Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "copyDownload": {
+        "filename": "promptdeck-pre-import-backup.json",
+        "text": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:55.049Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "base64": "ewogICJraW5kIjogInByb21wdGRlY2suYmFja3VwIiwKICAic2NoZW1hVmVyc2lvbiI6IDEsCiAgImFwcFZlcnNpb24iOiAiMC4xLjAiLAogICJleHBvcnRlZEF0IjogIjIwMjYtMTItMDFUMTQ6MjQ6NTUuMDQ5WiIsCiAgImRhdGEiOiB7CiAgICAicHJvbXB0cyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAidGl0bGUiOiAiU3ludGhldGljIG9sZGVyLXJlY292ZXJ5LWEiLAogICAgICAgICJjb21tYW5kIjogIi9vbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAiYWxpYXNlcyI6IFtdLAogICAgICAgICJ0YWdzIjogWwogICAgICAgICAgInN5bnRoZXRpYyIKICAgICAgICBdLAogICAgICAgICJkZXNjcmlwdGlvbiI6ICJEZWxldGlvbiBzY29wZSBmaXh0dXJlIiwKICAgICAgICAiZGVmYXVsdFZlcnNpb25JZCI6ICJ2MiIsCiAgICAgICAgInZlcnNpb25zIjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAidjEiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJsYWJlbCI6ICJTYXZlZCB2ZXJzaW9uIDEiLAogICAgICAgICAgICAiY29udGVudCI6ICJvbGRlci1yZWNvdmVyeS1hIHNhdmVkIDEge3tzdWJqZWN0fX0gzqlcbiIsCiAgICAgICAgICAgICJjaGFuZ2Vsb2ciOiAiSGlzdG9yeSAwIiwKICAgICAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICAgICAiY3JlYXRlZEJ5IjogImxvY2FsIHVzZXIiLAogICAgICAgICAgICAiaXNEZWZhdWx0IjogZmFsc2UKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJ2MiIsCiAgICAgICAgICAgICJwcm9tcHRJZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAgICAgImxhYmVsIjogIlNhdmVkIHZlcnNpb24gMiIsCiAgICAgICAgICAgICJjb250ZW50IjogIm9sZGVyLXJlY292ZXJ5LWEgc2F2ZWQgMiB7e3N1YmplY3R9fSDOqVxuIiwKICAgICAgICAgICAgImNoYW5nZWxvZyI6ICJIaXN0b3J5IDEiLAogICAgICAgICAgICAiY3JlYXRlZEF0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiIsCiAgICAgICAgICAgICJjcmVhdGVkQnkiOiAibG9jYWwgdXNlciIsCiAgICAgICAgICAgICJpc0RlZmF1bHQiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFudHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hLXZhcmlhbnQiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJuYW1lIjogIlNob3J0IiwKICAgICAgICAgICAgInN1ZmZpeCI6ICJzaG9ydCIsCiAgICAgICAgICAgICJjb250ZW50IjogIlZhcmlhbnQgb2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFibGVzIjogewogICAgICAgICAgInN1YmplY3QiOiB7CiAgICAgICAgICAgICJuYW1lIjogInN1YmplY3QiLAogICAgICAgICAgICAicmVxdWlyZWQiOiB0cnVlLAogICAgICAgICAgICAiaW5wdXRLaW5kIjogInRleHRhcmVhIiwKICAgICAgICAgICAgImRlZmF1bHRWYWx1ZSI6ICJvbGRlci1yZWNvdmVyeS1hIgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICJ1cGRhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAidXNhZ2VDb3VudCI6IDAsCiAgICAgICAgImJvZHkiOiAib2xkZXItcmVjb3ZlcnktYSBzYXZlZCAyIHt7c3ViamVjdH19IM6pXG4iLAogICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgImhvc3RVc2VTdGF0cyI6IHt9CiAgICAgIH0KICAgIF0sCiAgICAic2V0dGluZ3MiOiB7CiAgICAgICJzY2hlbWFWZXJzaW9uIjogMSwKICAgICAgInRoZW1lIjogImRhcmsiLAogICAgICAidHJpZ2dlciI6ICI7OyIsCiAgICAgICJpbnNlcnRpb25Nb2RlIjogInByZWZlci1kaXJlY3QiLAogICAgICAiZGlzYWJsZWRIb3N0cyI6IFtdLAogICAgICAiZmF2b3JpdGVQcm9tcHRJZHNCeUhvc3QiOiB7fSwKICAgICAgInJlbWVtYmVyVmFyaWFibGVWYWx1ZXMiOiBmYWxzZSwKICAgICAgInRlbGVtZXRyeUVuYWJsZWQiOiBmYWxzZQogICAgfQogIH0KfQ==",
+        "sha256": "d80323ae203fa983cf016a7f6eee08a4d21d4d2f2dc45fbd3fa68d582caf0b0c"
+      },
+      "checks": {
+        "cancelTruthfulLabel": false,
+        "cancelTruthfulConfirmation": false,
+        "cancelNoMutation": true,
+        "confirmTruthfulLabel": false,
+        "confirmTruthfulConfirmation": false,
+        "allLibraryPromptsVersionsRemoved": true,
+        "disclosedDraftActuallyDiscarded": true,
+        "remainsEmptyNoReseed": true,
+        "settingsRetainedIndependently": true,
+        "seedMetadataRetainedIndependently": true,
+        "preImportSlotRetainedIndependently": true,
+        "retainedCopyDownloadsExactBytes": true
+      },
+      "pass": false
+    },
+    {
+      "id": "staged-edited-draft-cancel-confirm",
+      "before": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:56.482Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorBefore": {
+        "title": "Unsaved deletion-scope title",
+        "body": "Unsaved deletion-scope {{subject}} Ω\n",
+        "command": "new-prompt",
+        "defaults": [
+          [
+            "Default value for subject",
+            "Unsaved default"
+          ]
+        ],
+        "variants": [
+          "Unsaved variant"
+        ],
+        "note": "Unsaved note",
+        "minor": null
+      },
+      "cancel": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterCancel": {
+        "prompts": [
+          {
+            "id": "current-library-c",
+            "title": "Synthetic current-library-c",
+            "command": "/current-library-c",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v3",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-c",
+                "label": "Saved version 1",
+                "content": "current-library-c saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-c",
+                "label": "Saved version 2",
+                "content": "current-library-c saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v3",
+                "promptId": "current-library-c",
+                "label": "Saved version 3",
+                "content": "current-library-c saved 3 {{subject}} Ω\n",
+                "changelog": "History 2",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-c-variant",
+                "promptId": "current-library-c",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-c",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-c"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-c saved 3 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          },
+          {
+            "id": "current-library-b",
+            "title": "Synthetic current-library-b",
+            "command": "/current-library-b",
+            "aliases": [],
+            "tags": [
+              "synthetic"
+            ],
+            "description": "Deletion scope fixture",
+            "defaultVersionId": "v2",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "current-library-b",
+                "label": "Saved version 1",
+                "content": "current-library-b saved 1 {{subject}} Ω\n",
+                "changelog": "History 0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": false
+              },
+              {
+                "id": "v2",
+                "promptId": "current-library-b",
+                "label": "Saved version 2",
+                "content": "current-library-b saved 2 {{subject}} Ω\n",
+                "changelog": "History 1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "current-library-b-variant",
+                "promptId": "current-library-b",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Variant current-library-b",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ],
+            "variables": {
+              "subject": {
+                "name": "subject",
+                "required": true,
+                "inputKind": "textarea",
+                "defaultValue": "current-library-b"
+              }
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "updatedAt": "2026-01-01T00:00:00.000Z",
+            "usageCount": 0,
+            "body": "current-library-b saved 2 {{subject}} Ω\n",
+            "useCount": 0,
+            "hostUseStats": {}
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:56.482Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterCancel": {
+        "title": "Unsaved deletion-scope title",
+        "body": "Unsaved deletion-scope {{subject}} Ω\n",
+        "command": "new-prompt",
+        "defaults": [
+          [
+            "Default value for subject",
+            "Unsaved default"
+          ]
+        ],
+        "variants": [
+          "Unsaved variant"
+        ],
+        "note": "Unsaved note",
+        "minor": null
+      },
+      "confirm": {
+        "actualLabel": "Delete all data",
+        "confirmation": {
+          "type": "confirm",
+          "text": "Delete all PromptDeck data from this browser?"
+        }
+      },
+      "afterDelete": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:56.482Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "editorAfterDelete": null,
+      "afterReload": {
+        "prompts": [],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "light",
+          "trigger": "!!",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [
+            "disabled.synthetic.invalid"
+          ],
+          "favoritePromptIdsByHost": {
+            "favorite.synthetic.invalid": [
+              "current-library-b"
+            ]
+          },
+          "rememberVariableValues": false,
+          "telemetryEnabled": false
+        },
+        "snapshotRaw": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:56.482Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "meta": [
+          {
+            "key": "seeded",
+            "value": true
+          }
+        ]
+      },
+      "copyDownload": {
+        "filename": "promptdeck-pre-import-backup.json",
+        "text": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T14:24:56.482Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"older-recovery-a\",\n        \"title\": \"Synthetic older-recovery-a\",\n        \"command\": \"/older-recovery-a\",\n        \"aliases\": [],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Deletion scope fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 1\",\n            \"content\": \"older-recovery-a saved 1 {{subject}} Ω\\n\",\n            \"changelog\": \"History 0\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"older-recovery-a\",\n            \"label\": \"Saved version 2\",\n            \"content\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n            \"changelog\": \"History 1\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"older-recovery-a-variant\",\n            \"promptId\": \"older-recovery-a\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant older-recovery-a\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"textarea\",\n            \"defaultValue\": \"older-recovery-a\"\n          }\n        },\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 0,\n        \"body\": \"older-recovery-a saved 2 {{subject}} Ω\\n\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}",
+        "base64": "ewogICJraW5kIjogInByb21wdGRlY2suYmFja3VwIiwKICAic2NoZW1hVmVyc2lvbiI6IDEsCiAgImFwcFZlcnNpb24iOiAiMC4xLjAiLAogICJleHBvcnRlZEF0IjogIjIwMjYtMTItMDFUMTQ6MjQ6NTYuNDgyWiIsCiAgImRhdGEiOiB7CiAgICAicHJvbXB0cyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAidGl0bGUiOiAiU3ludGhldGljIG9sZGVyLXJlY292ZXJ5LWEiLAogICAgICAgICJjb21tYW5kIjogIi9vbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAiYWxpYXNlcyI6IFtdLAogICAgICAgICJ0YWdzIjogWwogICAgICAgICAgInN5bnRoZXRpYyIKICAgICAgICBdLAogICAgICAgICJkZXNjcmlwdGlvbiI6ICJEZWxldGlvbiBzY29wZSBmaXh0dXJlIiwKICAgICAgICAiZGVmYXVsdFZlcnNpb25JZCI6ICJ2MiIsCiAgICAgICAgInZlcnNpb25zIjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAidjEiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJsYWJlbCI6ICJTYXZlZCB2ZXJzaW9uIDEiLAogICAgICAgICAgICAiY29udGVudCI6ICJvbGRlci1yZWNvdmVyeS1hIHNhdmVkIDEge3tzdWJqZWN0fX0gzqlcbiIsCiAgICAgICAgICAgICJjaGFuZ2Vsb2ciOiAiSGlzdG9yeSAwIiwKICAgICAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICAgICAiY3JlYXRlZEJ5IjogImxvY2FsIHVzZXIiLAogICAgICAgICAgICAiaXNEZWZhdWx0IjogZmFsc2UKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJ2MiIsCiAgICAgICAgICAgICJwcm9tcHRJZCI6ICJvbGRlci1yZWNvdmVyeS1hIiwKICAgICAgICAgICAgImxhYmVsIjogIlNhdmVkIHZlcnNpb24gMiIsCiAgICAgICAgICAgICJjb250ZW50IjogIm9sZGVyLXJlY292ZXJ5LWEgc2F2ZWQgMiB7e3N1YmplY3R9fSDOqVxuIiwKICAgICAgICAgICAgImNoYW5nZWxvZyI6ICJIaXN0b3J5IDEiLAogICAgICAgICAgICAiY3JlYXRlZEF0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDAuMDAwWiIsCiAgICAgICAgICAgICJjcmVhdGVkQnkiOiAibG9jYWwgdXNlciIsCiAgICAgICAgICAgICJpc0RlZmF1bHQiOiB0cnVlCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFudHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJvbGRlci1yZWNvdmVyeS1hLXZhcmlhbnQiLAogICAgICAgICAgICAicHJvbXB0SWQiOiAib2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJuYW1lIjogIlNob3J0IiwKICAgICAgICAgICAgInN1ZmZpeCI6ICJzaG9ydCIsCiAgICAgICAgICAgICJjb250ZW50IjogIlZhcmlhbnQgb2xkZXItcmVjb3ZlcnktYSIsCiAgICAgICAgICAgICJjcmVhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAgICAgInVwZGF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAidmFyaWFibGVzIjogewogICAgICAgICAgInN1YmplY3QiOiB7CiAgICAgICAgICAgICJuYW1lIjogInN1YmplY3QiLAogICAgICAgICAgICAicmVxdWlyZWQiOiB0cnVlLAogICAgICAgICAgICAiaW5wdXRLaW5kIjogInRleHRhcmVhIiwKICAgICAgICAgICAgImRlZmF1bHRWYWx1ZSI6ICJvbGRlci1yZWNvdmVyeS1hIgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgImNyZWF0ZWRBdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICAgICAgICJ1cGRhdGVkQXQiOiAiMjAyNi0wMS0wMVQwMDowMDowMC4wMDBaIiwKICAgICAgICAidXNhZ2VDb3VudCI6IDAsCiAgICAgICAgImJvZHkiOiAib2xkZXItcmVjb3ZlcnktYSBzYXZlZCAyIHt7c3ViamVjdH19IM6pXG4iLAogICAgICAgICJ1c2VDb3VudCI6IDAsCiAgICAgICAgImhvc3RVc2VTdGF0cyI6IHt9CiAgICAgIH0KICAgIF0sCiAgICAic2V0dGluZ3MiOiB7CiAgICAgICJzY2hlbWFWZXJzaW9uIjogMSwKICAgICAgInRoZW1lIjogImRhcmsiLAogICAgICAidHJpZ2dlciI6ICI7OyIsCiAgICAgICJpbnNlcnRpb25Nb2RlIjogInByZWZlci1kaXJlY3QiLAogICAgICAiZGlzYWJsZWRIb3N0cyI6IFtdLAogICAgICAiZmF2b3JpdGVQcm9tcHRJZHNCeUhvc3QiOiB7fSwKICAgICAgInJlbWVtYmVyVmFyaWFibGVWYWx1ZXMiOiBmYWxzZSwKICAgICAgInRlbGVtZXRyeUVuYWJsZWQiOiBmYWxzZQogICAgfQogIH0KfQ==",
+        "sha256": "7c5cb75345b75562a91cac80f0e7d1c3ffd12e9a3c507394b6d481b85584699d"
+      },
+      "checks": {
+        "cancelTruthfulLabel": false,
+        "cancelTruthfulConfirmation": false,
+        "cancelNoMutation": true,
+        "confirmTruthfulLabel": false,
+        "confirmTruthfulConfirmation": false,
+        "allLibraryPromptsVersionsRemoved": true,
+        "disclosedDraftActuallyDiscarded": true,
+        "remainsEmptyNoReseed": true,
+        "settingsRetainedIndependently": true,
+        "seedMetadataRetainedIndependently": true,
+        "preImportSlotRetainedIndependently": true,
+        "retainedCopyDownloadsExactBytes": true
+      },
+      "pass": false
+    }
+  ]
+}
