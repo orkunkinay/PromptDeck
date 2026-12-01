@@ -1,0 +1,9 @@
+# CLI strict evaluation v1
+
+Run `node .product/evaluations/cli-strict-v1/run.mjs "$PWD" /tmp/strict-result.json` after installing the repository's existing dependencies. The runner bundles the tracked CLI entry point in a temporary directory, creates an isolated synthetic file library and removes it afterward. Print scenarios use real subprocesses. Copy scenarios invoke the same argument parser and command handler with a mocked clipboard, preserving the system clipboard.
+
+The 18 fixed cases cover missing, partial, complete and explicitly empty required values, an empty values object, default/optional metadata, plain prompts, raw output, malformed syntax, variants and historical versions. Each case checks exact output and exit code. Missing values check diagnostic text. Copy cases also check the number of clipboard writes and that usage changes only on success.
+
+The result records the source revision, CLI source checksum, scenario checksum, Node version and time. Keep the same scenario checksum for a before/after comparison. A successful runner exit means the infrastructure completed. Inspect per-scenario results, including documented baseline failures, before judging a product experiment.
+
+These are synthetic outcomes. They do not measure user adoption, discoverability, retention, clipboard integration with a native app, or human completion time.
