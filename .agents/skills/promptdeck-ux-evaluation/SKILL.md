@@ -14,3 +14,5 @@ Evaluate completion and effort with the raw interaction record. A simulated pers
 Repository lesson — Insertion tests include multi-block and opaque editors. Extend evaluation to their visible fallback feedback and preservation of existing text.
 
 For manager controls, exercise the actual focus sequence on both sides of relevant layout breakpoints. Backup import was skipped by Tab above 900 pixels. At 900 pixels the backup controls disappeared entirely, so a desktop focus fix alone cannot establish access at narrower widths.
+
+For editor and clipboard journeys, verify the draft, focused element, directional selection, visible outcome and operation count after the final fallback. Use isolated clipboard observers with positive controls. Check normal and same-shadow focus transitions separately because a document listener can miss a move between fields that share a shadow host.

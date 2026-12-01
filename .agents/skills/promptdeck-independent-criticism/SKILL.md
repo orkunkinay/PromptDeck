@@ -12,3 +12,5 @@ Example — A retrieval result improves on hand-picked queries. Test whether usa
 Evaluate user value, correctness, privacy, compatibility, performance, and evidence quality. Avoid manufactured agreement or accepting passing tests as the entire product argument. The implementer cannot be the sole acceptance authority.
 
 Repository lessons — Independently test zero-match queries with populated usage metadata. For template changes, challenge names across the accepted grammar. Test missing and explicitly supplied values through the real entry point, then check whether defaults survive persistence. The first strict CLI candidate passed the fixed suite and failed on inherited object names.
+
+For a canceled edit, challenge exact host ownership with a change that contains the proposed text but alters nearby content. Verify the final state after each fallback, including a reversed selection and an open-shadow editor with a legacy clipboard path.

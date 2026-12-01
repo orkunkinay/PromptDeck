@@ -81,3 +81,7 @@ The sidebar containment candidate preserved ordinary row geometry and keyboard t
 ## 015. Measure credential focus and reads separately
 
 A visible palette guard can pass while the controller still reads an excluded field. The independent Chromium probe instrumented the input value getter, runtime messages and clipboard in the isolated extension context. A second holdout moved focus between siblings inside one open shadow root and showed that the outer document did not see that transition. Test text, event paths and same-root focus separately, and preserve an ordinary or opaque positive control. [Credential experiment](../experiments/015-protected-fields.md)
+
+## 016. Observe the final result through every fallback
+
+The first rich-editor guard stopped the mutation and restored the range in its adapter. The clipboard helper subsequently moved focus to its temporary textarea and lost that selection. An independent counterexample also proved that checking for a substring could misclassify a host's different edit as success. Compare exact text after a veto, then verify focus, direction, events and the reported result after the last fallback. Run the same holdout inside an open shadow tree to challenge focus capture. [Rich insertion experiment](../experiments/016-rich-insertion-veto.md)
