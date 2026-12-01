@@ -1,0 +1,355 @@
+{
+  "source": "/tmp/promptdeck-clipboard-baseline-PInUe9",
+  "passed": 4,
+  "total": 11,
+  "results": [
+    {
+      "name": "none",
+      "passed": false,
+      "observed": {
+        "branch": "none",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 0,
+        "legacy": 2,
+        "beforeinputs": 1,
+        "inputs": 1
+      }
+    },
+    {
+      "name": "legacy-false",
+      "passed": false,
+      "observed": {
+        "branch": "legacy-false",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 0,
+        "legacy": 2,
+        "beforeinputs": 1,
+        "inputs": 1
+      }
+    },
+    {
+      "name": "legacy-throws",
+      "passed": false,
+      "observed": {
+        "branch": "legacy-throws",
+        "result": {
+          "ok": false,
+          "unhandledRejection": true,
+          "error": "Error: blocked"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before ;;pick after",
+          "start": 7,
+          "end": 13,
+          "direction": "backward",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 0,
+        "legacy": 1,
+        "beforeinputs": 0,
+        "inputs": 0
+      }
+    },
+    {
+      "name": "plain-denied",
+      "passed": false,
+      "observed": {
+        "branch": "plain-denied",
+        "result": {
+          "ok": false,
+          "unhandledRejection": true,
+          "error": "Error: denied"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before ;;pick after",
+          "start": 7,
+          "end": 13,
+          "direction": "backward",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 1,
+        "legacy": 1,
+        "beforeinputs": 0,
+        "inputs": 0
+      }
+    },
+    {
+      "name": "structured-ok",
+      "passed": true,
+      "observed": {
+        "branch": "structured-ok",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 1,
+        "plain": 0,
+        "legacy": 0,
+        "beforeinputs": 1,
+        "inputs": 1,
+        "formats": {
+          "plain": "first\r\n<&>last",
+          "html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">first</p><p style=\"margin: 0; white-space: pre-wrap;\">&lt;&amp;&gt;last</p><!--EndFragment-->"
+        }
+      }
+    },
+    {
+      "name": "structured-denied-legacy-ok",
+      "passed": true,
+      "observed": {
+        "branch": "structured-denied-legacy-ok",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 1,
+        "plain": 0,
+        "legacy": 2,
+        "beforeinputs": 1,
+        "inputs": 1,
+        "formats": {
+          "plain": "first\r\n<&>last",
+          "html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">first</p><p style=\"margin: 0; white-space: pre-wrap;\">&lt;&amp;&gt;last</p><!--EndFragment-->"
+        }
+      }
+    },
+    {
+      "name": "structured-denied-legacy-false-plain-ok",
+      "passed": true,
+      "observed": {
+        "branch": "structured-denied-legacy-false-plain-ok",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 1,
+        "plain": 1,
+        "legacy": 1,
+        "beforeinputs": 1,
+        "inputs": 1,
+        "formats": {
+          "plain": "first\r\n<&>last",
+          "html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">first</p><p style=\"margin: 0; white-space: pre-wrap;\">&lt;&amp;&gt;last</p><!--EndFragment-->"
+        }
+      }
+    },
+    {
+      "name": "event-data-throws",
+      "passed": false,
+      "observed": {
+        "branch": "event-data-throws",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 0,
+        "legacy": 2,
+        "beforeinputs": 1,
+        "inputs": 1
+      }
+    },
+    {
+      "name": "legacy-ok",
+      "passed": true,
+      "observed": {
+        "branch": "legacy-ok",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 0,
+        "plain": 0,
+        "legacy": 2,
+        "beforeinputs": 1,
+        "inputs": 1
+      }
+    },
+    {
+      "name": "delayed-focus",
+      "observed": {
+        "branch": "delayed-focus",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "Before  after",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 1,
+        "plain": 0,
+        "legacy": 0,
+        "beforeinputs": 1,
+        "inputs": 1,
+        "formats": {
+          "plain": "first\r\n<&>last",
+          "html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">first</p><p style=\"margin: 0; white-space: pre-wrap;\">&lt;&amp;&gt;last</p><!--EndFragment-->"
+        }
+      }
+    },
+    {
+      "name": "delayed-content",
+      "observed": {
+        "branch": "delayed-content",
+        "result": {
+          "mode": "clipboard",
+          "ok": true,
+          "message": "Copied — press Cmd+V"
+        },
+        "before": "Before ;;pick after",
+        "initial": {
+          "start": 7,
+          "end": 13,
+          "direction": "backward"
+        },
+        "after": {
+          "value": "User edhile awaiting",
+          "start": 7,
+          "end": 7,
+          "direction": "none",
+          "focused": "target"
+        },
+        "structured": 1,
+        "plain": 0,
+        "legacy": 0,
+        "beforeinputs": 1,
+        "inputs": 1,
+        "formats": {
+          "plain": "first\r\n<&>last",
+          "html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">first</p><p style=\"margin: 0; white-space: pre-wrap;\">&lt;&amp;&gt;last</p><!--EndFragment-->"
+        }
+      }
+    }
+  ]
+}
