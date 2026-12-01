@@ -39,3 +39,19 @@ Keep the existing pre-import snapshot mechanism. It runs before the guarded repl
 Use distinct baseline and candidate builds, fresh Chromium profiles and synthetic libraries. Keep the original baseline observation. Add fixed before/after cases for the registered freshness outcomes, recording persisted records and visible feedback separately. Use repository transaction tests for ordering and concurrency boundaries that UI timing cannot reliably force. Record the 5,000-prompt scan duration as an observation, with no speed claim from one run.
 
 Revert the guarded-import implementation commit if the criteria fail. No account, network service, dependency, database migration or new background execution is required. Concurrent prompt saves after a successfully committed import remain ordinary later writes. Settings failure after prompt replacement and global unsaved-editor conflict handling remain separate boundaries to disclose.
+
+## Results and decision
+
+**Accepted after independent review.** The guarded replacement is implemented in `923097a`, followed by `a403aab` for strict ordering and explicit asynchronous outcome handling. The expected prompt snapshot is compared to the current public records inside the IndexedDB replacement transaction. A mismatch aborts before writes. A stale UI attempt refreshes the preview, clears replacement confirmation and requires another Apply. Merge safely leaves settings intact.
+
+The original two-tab journey now retains all six prompts after the stale attempt and after the reviewed safe merge. Six UI acceptance cases passed. The identical native IndexedDB guard probe improved from 5/11 to 11/11, including two concurrent guarded imports with one changing winner. Independent review accepted 14 UI/runtime cases, four contract cases, two post-commit or uncertain-outcome cases and two transport mocks. The contract checks included unsaved rail drafts and 5,000 records. [Probes and recorded observations](../evaluations/import-staleness-v1/)
+
+The source challenge found that locale comparison can tie distinct Unicode identifiers. The revision uses strict code-unit sorting. Import controls stay disabled while an Apply is pending, preventing cancellation from being reversed by a late stale response. A guarded replacement transport failure is never automatically replayed. If an outcome cannot be confirmed, the preview closes and asks the user to reload and review the library. A failed change notification after a committed replacement produces a distinct committed-import message. A settings failure after prompt replacement also discloses that the prompts were already imported.
+
+Production build, typecheck, package policy, 169 tracked unit tests and 12 Chromium smoke tests passed in the isolated final archive. Four optional IndexedDB unit tests skipped. The native Chromium guard probe supplies separate real IndexedDB concurrency evidence.
+
+## Learning and remaining boundaries
+
+An import preview is a reviewed snapshot. Protect its assumptions at the transaction that writes the replacement, then show changed impact for another explicit decision. Test guards through the runtime boundary as well as the visible preview. A read-before-write check outside the transaction cannot establish that guarantee.
+
+The existing safety copy can refresh before a stale transaction rejects. Prompt and settings stores still do not form one transaction. Merge and update and Replace intentionally retain their imported-settings policy. A later successful prompt save can occur after an import commits. These boundaries remain explicit, and the experiment supplies no real-user incidence or satisfaction measurement.

@@ -1,0 +1,745 @@
+{
+  "evidenceType": "synthetic",
+  "candidateRevision": "a403aab",
+  "guardedRepository": {
+    "baselineRevision": "268a3d5",
+    "before": {
+      "evidenceType": "synthetic",
+      "engine": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+      "nativeIndexedDb": true,
+      "passed": 5,
+      "total": 11,
+      "records": [
+        {
+          "name": "fresh unordered expected rows apply",
+          "passed": true,
+          "observed": {
+            "count": 3
+          }
+        },
+        {
+          "name": "stale addition rejects without write",
+          "passed": false,
+          "observed": {
+            "rejected": false,
+            "count": 0
+          }
+        },
+        {
+          "name": "stale edit rejects without write",
+          "passed": false,
+          "observed": {
+            "rejected": false,
+            "count": 0
+          }
+        },
+        {
+          "name": "stale deletion rejects without write",
+          "passed": false,
+          "observed": {
+            "rejected": false,
+            "count": 0
+          }
+        },
+        {
+          "name": "stale usage rejects without write",
+          "passed": false,
+          "observed": {
+            "rejected": false,
+            "count": 0
+          }
+        },
+        {
+          "name": "concurrent guarded changing replacements serialize",
+          "passed": false,
+          "observed": {
+            "statuses": [
+              "fulfilled",
+              "fulfilled"
+            ],
+            "ids": [
+              "second-winner",
+              "beta",
+              "alpha"
+            ]
+          }
+        },
+        {
+          "name": "legacy unguarded replacement retains contract",
+          "passed": true,
+          "observed": {
+            "count": 0
+          }
+        },
+        {
+          "name": "empty expected snapshot applies",
+          "passed": true,
+          "observed": {
+            "count": 1
+          }
+        },
+        {
+          "name": "Unicode-distinct IDs compare independently of input order",
+          "passed": true,
+          "observed": {
+            "ids": [
+              "é",
+              "é"
+            ]
+          }
+        },
+        {
+          "name": "notification failure reports committed replacement",
+          "passed": false,
+          "observed": {
+            "reportedCommitted": false,
+            "ids": [
+              "committed"
+            ]
+          }
+        },
+        {
+          "name": "five thousand records tolerate ordering differences",
+          "passed": true,
+          "observed": {
+            "count": 5000,
+            "elapsedMs": 1026.6000000238419
+          }
+        }
+      ]
+    },
+    "after": {
+      "evidenceType": "synthetic",
+      "engine": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.0.0 Safari/537.36",
+      "nativeIndexedDb": true,
+      "passed": 11,
+      "total": 11,
+      "records": [
+        {
+          "name": "fresh unordered expected rows apply",
+          "passed": true,
+          "observed": {
+            "count": 3
+          }
+        },
+        {
+          "name": "stale addition rejects without write",
+          "passed": true,
+          "observed": {
+            "rejected": true,
+            "count": 3
+          }
+        },
+        {
+          "name": "stale edit rejects without write",
+          "passed": true,
+          "observed": {
+            "rejected": true,
+            "count": 2
+          }
+        },
+        {
+          "name": "stale deletion rejects without write",
+          "passed": true,
+          "observed": {
+            "rejected": true,
+            "count": 1
+          }
+        },
+        {
+          "name": "stale usage rejects without write",
+          "passed": true,
+          "observed": {
+            "rejected": true,
+            "count": 2
+          }
+        },
+        {
+          "name": "concurrent guarded changing replacements serialize",
+          "passed": true,
+          "observed": {
+            "statuses": [
+              "fulfilled",
+              "rejected"
+            ],
+            "ids": [
+              "first-winner",
+              "beta",
+              "alpha"
+            ]
+          }
+        },
+        {
+          "name": "legacy unguarded replacement retains contract",
+          "passed": true,
+          "observed": {
+            "count": 0
+          }
+        },
+        {
+          "name": "empty expected snapshot applies",
+          "passed": true,
+          "observed": {
+            "count": 1
+          }
+        },
+        {
+          "name": "Unicode-distinct IDs compare independently of input order",
+          "passed": true,
+          "observed": {
+            "ids": [
+              "é",
+              "é"
+            ]
+          }
+        },
+        {
+          "name": "notification failure reports committed replacement",
+          "passed": true,
+          "observed": {
+            "reportedCommitted": true,
+            "ids": [
+              "committed"
+            ]
+          }
+        },
+        {
+          "name": "five thousand records tolerate ordering differences",
+          "passed": true,
+          "observed": {
+            "count": 5000,
+            "elapsedMs": 1056.6000000238419
+          }
+        }
+      ]
+    }
+  },
+  "twoTabUi": {
+    "evidenceType": "synthetic",
+    "passed": 6,
+    "total": 6,
+    "initialCount": 5,
+    "beforeApplyCount": 6,
+    "afterRejectedCount": 6,
+    "afterReviewedCount": 6,
+    "cases": [
+      {
+        "name": "stale addition retains saved records",
+        "passed": true
+      },
+      {
+        "name": "reviewed safe merge retains concurrent prompt",
+        "passed": true
+      },
+      {
+        "name": "safe merge preserves newer settings",
+        "passed": true
+      },
+      {
+        "name": "safety copy captures committed state before attempt",
+        "passed": true
+      },
+      {
+        "name": "stale replacement clears confirmation",
+        "passed": true
+      },
+      {
+        "name": "cancelled refreshed preview retains records",
+        "passed": true
+      }
+    ]
+  },
+  "independent": {
+    "uiAndRuntime": {
+      "kind": "independent-import-v1",
+      "passed": 14,
+      "total": 14,
+      "results": [
+        {
+          "name": "stale add first apply preserves prompts and reopens review",
+          "passed": true,
+          "observed": {
+            "before": [
+              {
+                "id": "concurrent",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 0
+              },
+              {
+                "id": "summarize-chapter",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 0
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "after": [
+              {
+                "id": "concurrent",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 0
+              },
+              {
+                "id": "summarize-chapter",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 0
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "preview": true,
+            "feedback": [
+              "Review concurrent",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Keep commands short and memorable. Aliases and tags improve autocomplete ranking.",
+              "Import preview",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "review-backup.json",
+              "Review what will be added, skipped, updated, or replaced before applying.",
+              "unchanged"
+            ]
+          }
+        },
+        {
+          "name": "stale add explicit reapply retains committed data",
+          "passed": true,
+          "observed": {
+            "count": 6,
+            "reviewedRestoreOfDeleted": false
+          }
+        },
+        {
+          "name": "stale edit first apply preserves prompts and reopens review",
+          "passed": true,
+          "observed": {
+            "before": [
+              {
+                "id": "summarize-chapter",
+                "description": "Concurrent edit",
+                "usageCount": 0
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "after": [
+              {
+                "id": "summarize-chapter",
+                "description": "Concurrent edit",
+                "usageCount": 0
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "preview": true,
+            "feedback": [
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Keep commands short and memorable. Aliases and tags improve autocomplete ranking.",
+              "Import preview",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "review-backup.json",
+              "Review what will be added, skipped, updated, or replaced before applying.",
+              "unchanged"
+            ]
+          }
+        },
+        {
+          "name": "stale edit explicit reapply retains committed data",
+          "passed": true,
+          "observed": {
+            "count": 5,
+            "reviewedRestoreOfDeleted": false
+          }
+        },
+        {
+          "name": "stale delete first apply preserves prompts and reopens review",
+          "passed": true,
+          "observed": {
+            "before": [
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "after": [
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "preview": true,
+            "feedback": [
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Keep commands short and memorable. Aliases and tags improve autocomplete ranking.",
+              "Import preview",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "review-backup.json",
+              "Review what will be added, skipped, updated, or replaced before applying.",
+              "unchanged"
+            ]
+          }
+        },
+        {
+          "name": "stale delete explicit reapply retains committed data",
+          "passed": true,
+          "observed": {
+            "count": 5,
+            "reviewedRestoreOfDeleted": true
+          }
+        },
+        {
+          "name": "stale usage first apply preserves prompts and reopens review",
+          "passed": true,
+          "observed": {
+            "before": [
+              {
+                "id": "summarize-chapter",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 1
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "after": [
+              {
+                "id": "summarize-chapter",
+                "description": "Summarize a book chapter into notes and reusable takeaways.",
+                "usageCount": 1
+              },
+              {
+                "id": "research-critique",
+                "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+                "usageCount": 0
+              },
+              {
+                "id": "coding-agent-prod",
+                "description": "Brief a coding agent with production constraints and verification expectations.",
+                "usageCount": 0
+              },
+              {
+                "id": "blog-evolution",
+                "description": "Turn notes into a sharper blog outline and draft direction.",
+                "usageCount": 0
+              },
+              {
+                "id": "paper-reading",
+                "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+                "usageCount": 0
+              }
+            ],
+            "preview": true,
+            "feedback": [
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "Keep commands short and memorable. Aliases and tags improve autocomplete ranking.",
+              "Import preview",
+              "The local prompt library changed. Review the refreshed import preview before applying.",
+              "review-backup.json",
+              "Review what will be added, skipped, updated, or replaced before applying.",
+              "unchanged"
+            ]
+          }
+        },
+        {
+          "name": "stale usage explicit reapply retains committed data",
+          "passed": true,
+          "observed": {
+            "count": 5,
+            "reviewedRestoreOfDeleted": false
+          }
+        },
+        {
+          "name": "merge safe retains concurrent settings",
+          "passed": true,
+          "observed": {
+            "schemaVersion": 1,
+            "theme": "dark",
+            "trigger": "::",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "name": "stale replace clears confirmation",
+          "passed": true,
+          "observed": {
+            "stillPreview": true,
+            "disabled": true
+          }
+        },
+        {
+          "name": "direct stale guarded runtime rejects without mutation",
+          "passed": true,
+          "observed": {
+            "response": {
+              "ok": false,
+              "error": "The local prompt library changed. Review the refreshed import preview before applying."
+            },
+            "beforeCount": 6,
+            "afterCount": 6
+          }
+        },
+        {
+          "name": "concurrent guarded changes allow one winner",
+          "passed": true,
+          "observed": [
+            {
+              "ok": true
+            },
+            {
+              "ok": false,
+              "error": "The local prompt library changed. Review the refreshed import preview before applying."
+            }
+          ]
+        },
+        {
+          "name": "snapshot order is irrelevant",
+          "passed": true,
+          "observed": {
+            "ok": true
+          }
+        },
+        {
+          "name": "empty guarded replacement works",
+          "passed": true,
+          "observed": {
+            "ok": true
+          }
+        }
+      ]
+    },
+    "contract": {
+      "kind": "independent-import-contract-v1",
+      "passed": 4,
+      "total": 4,
+      "results": [
+        {
+          "name": "canonical-equivalent IDs reorder safely",
+          "passed": true,
+          "observed": {
+            "result": {
+              "ok": true
+            },
+            "elapsedMs": 3.30925000000002,
+            "count": 2
+          }
+        },
+        {
+          "name": "5000 duplicate-title snapshot reorders safely",
+          "passed": true,
+          "observed": {
+            "result": {
+              "ok": true
+            },
+            "elapsedMs": 449.40541699999994,
+            "count": 5000
+          }
+        },
+        {
+          "name": "unsaved rail draft excluded from preview snapshot",
+          "passed": true,
+          "observed": {
+            "label": "Original",
+            "complete": true
+          }
+        },
+        {
+          "name": "post replacement settings error discloses imported prompts",
+          "passed": true,
+          "observed": [
+            "Export your local library as a JSON backup. Import it on another browser or device to continue where you left off.",
+            "Import backup",
+            "Prompts were imported, but settings or the manager could not be refreshed. Synthetic settings failure",
+            "Prompts were imported, but settings or the manager could not be refreshed. Synthetic settings failure"
+          ]
+        }
+      ]
+    },
+    "partialAndUncertainOutcomes": {
+      "kind": "independent-import-error-v1",
+      "passed": 2,
+      "total": 2,
+      "results": [
+        {
+          "name": "committed replacement notification failure accurately reported",
+          "passed": true,
+          "observed": {
+            "count": 6,
+            "feedback": [
+              "Prompts were imported, but settings or the manager could not be refreshed. Prompts were imported, but local change notification failed. Reload the manager before another import.",
+              "Prompts were imported, but settings or the manager could not be refreshed. Prompts were imported, but local change notification failed. Reload the manager before another import."
+            ]
+          }
+        },
+        {
+          "name": "uncertain guarded replacement asks for library review",
+          "passed": true,
+          "observed": {
+            "feedback": [
+              "The import outcome could not be confirmed. Reload the manager and review the library before importing again. Synthetic uncertain reply",
+              "The import outcome could not be confirmed. Reload the manager and review the library before importing again. Synthetic uncertain reply"
+            ],
+            "guardedSends": 1
+          }
+        }
+      ]
+    },
+    "transport": {
+      "passed": 2,
+      "total": 2,
+      "results": [
+        {
+          "guarded": false,
+          "calls": 2,
+          "error": "The message port closed before a response was received.",
+          "passed": true
+        },
+        {
+          "guarded": true,
+          "calls": 1,
+          "error": "The message port closed before a response was received.",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "checks": {
+    "typecheck": true,
+    "trackedUnitPassed": 169,
+    "optionalIndexedDbSkipped": 4,
+    "chromiumSmokePassed": 12,
+    "build": true,
+    "packagePolicy": true
+  }
+}
