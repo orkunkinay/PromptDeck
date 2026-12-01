@@ -20,3 +20,13 @@ Adding visual labels everywhere would increase repeated copy in a dense editor. 
 ## Smallest experiment and rollback
 
 Change the missing browser editor names in place without reorganising the form or moving focus. Measure in an isolated extension profile using the original role/name observations and supplementary scopes for repeated rows. Reverse the label commit if it breaks authoring or the registered keyboard path.
+
+## Results and decision
+
+**Accepted** at `e1e84c9`. The main content field is announced as Prompt content in the browser accessibility representation. Each placeholder type and default field identifies its token, including blank defaults. Variant content identifies both name and suffix, so repeated names with different commands remain distinguishable.
+
+In the fixed seed, all eight previously unnamed or generic fields now expose context-specific names. Independent browser checks improved from **6/18 to 18/18** on comparable cases at 1,280 and 640 pixels. Ten supplementary checks passed, including keyboard sequence, duplicate variant names, prototype-named placeholders, empty defaults and saving through reload. The three existing control names still resolve. Typecheck, nine focused manager checks, build and package validation passed. [Candidate and independent evidence](../evaluations/editor-labels-v1/)
+
+## Learning and remaining boundary
+
+An accessibility snapshot can show textbox content after a colon even when the field has no name. Check the role and name directly, and use repeated rows and blank values to challenge addressability. The measured semantics are from Chromium and do not measure native screen-reader speech or real-user completion.
