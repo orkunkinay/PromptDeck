@@ -4,6 +4,7 @@ export const BACKUP_KIND = "promptdeck.backup";
 export const BACKUP_SCHEMA_VERSION = 1;
 export const BACKUP_APP_VERSION = "0.1.0";
 export const IMPORT_STALE_ERROR = "The local prompt library changed. Review the refreshed import preview before applying.";
+export const IMPORT_COMMITTED_ERROR = "Prompts were imported, but local change notification failed. Reload the manager before another import.";
 
 export interface BackupData {
   prompts: Prompt[];

@@ -14,7 +14,7 @@ import {
   validateBackup
 } from "../shared/backup";
 import { promptToMarkdown } from "../shared/importExport/markdown";
-import { IMPORT_STALE_ERROR } from "../shared/backup/types";
+import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../shared/backup/types";
 import { sendRuntimeMessage } from "../shared/runtime/sendMessage";
 import { searchPrompts } from "../shared/search/fuzzySearch";
 import { defaultSettings } from "../shared/settings/defaultSettings";
@@ -41,6 +41,7 @@ export function App() {
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
   const [creatingPrompt, setCreatingPrompt] = useState(false);
+  const [applyingImport, setApplyingImport] = useState(false);
   const creatingPromptRef = useRef(false);
   const applyingImportRef = useRef(false);
 
@@ -132,6 +133,7 @@ export function App() {
   };
 
   const previewBackupImport = async (file: File) => {
+    if (applyingImportRef.current) return;
     try {
       const raw = await parseBackupFile(file);
       const validation = validateBackup(raw);
@@ -156,7 +158,9 @@ export function App() {
     if (importMode === "replace" && replaceConfirmation !== "REPLACE") return;
 
     applyingImportRef.current = true;
+    setApplyingImport(true);
     let promptsReplaced = false;
+    let replacementRequested = false;
     try {
       const [currentPrompts, currentSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
@@ -164,6 +168,7 @@ export function App() {
       ]);
       await savePreImportSnapshot(currentPrompts, currentSettings);
       const result = applyImportPlanToState(pendingImport.plan, importMode);
+      replacementRequested = true;
       await sendRuntimeMessage<void>({
         type: "PROMPTS_REPLACE_ALL",
         prompts: result.prompts,
@@ -198,14 +203,18 @@ export function App() {
           setPendingImport({ ...pendingImport, notice: "The library changed and the preview could not be refreshed. Cancel and reopen the backup to review it." });
           setStatus("Import failed while refreshing the changed library.");
         }
-      } else if (promptsReplaced) {
+      } else if (promptsReplaced || (error instanceof Error && error.message === IMPORT_COMMITTED_ERROR)) {
         setPendingImport(null);
         setStatus(`Prompts were imported, but settings or the manager could not be refreshed. ${error instanceof Error ? error.message : "Try reloading the manager."}`);
+      } else if (replacementRequested) {
+        setPendingImport(null);
+        setStatus(`The import outcome could not be confirmed. Reload the manager and review the library before importing again. ${error instanceof Error ? error.message : ""}`);
       } else {
         setStatus(error instanceof Error ? error.message : "Import failed before changes could be saved.");
       }
     } finally {
       applyingImportRef.current = false;
+      setApplyingImport(false);
     }
   };
 
@@ -255,9 +264,10 @@ export function App() {
           mode={importMode}
           confirmation={replaceConfirmation}
           notice={pendingImport.notice}
+          busy={applyingImport}
           onMode={setImportMode}
           onConfirmation={setReplaceConfirmation}
-          onCancel={() => setPendingImport(null)}
+          onCancel={() => { if (!applyingImportRef.current) setPendingImport(null); }}
           onApply={() => void applyBackupImport()}
         />
       ) : null}

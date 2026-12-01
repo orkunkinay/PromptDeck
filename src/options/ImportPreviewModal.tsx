@@ -8,6 +8,7 @@ export function ImportPreviewModal({
   mode,
   confirmation,
   notice,
+  busy = false,
   onMode,
   onConfirmation,
   onCancel,
@@ -18,6 +19,7 @@ export function ImportPreviewModal({
   mode: ImportMode;
   confirmation: string;
   notice?: string;
+  busy?: boolean;
   onMode(mode: ImportMode): void;
   onConfirmation(value: string): void;
   onCancel(): void;
@@ -55,9 +57,9 @@ export function ImportPreviewModal({
               <Badge tone="blue">Import preview</Badge>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)]">Backup & migration</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Importing changes only this browser’s local PromptDeck data. Nothing is uploaded.</p>
-              {notice ? <p role="status" className="mt-3 text-sm font-medium text-[var(--pd-text)]">{notice}</p> : null}
+              {busy || notice ? <p role="status" className="mt-3 text-sm font-medium text-[var(--pd-text)]">{busy ? "Importing..." : notice}</p> : null}
             </div>
-            <Button variant="ghost" onClick={onCancel}>
+            <Button variant="ghost" onClick={onCancel} disabled={busy}>
               Cancel
             </Button>
           </div>
@@ -145,6 +147,7 @@ export function ImportPreviewModal({
                     : "border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] hover:bg-[var(--pd-surface-muted)]"
                 )}
                 onClick={() => onMode(strategy.mode)}
+                disabled={busy}
               >
                 <div className="flex items-center gap-2">
                   <strong className={cx("text-sm", strategy.danger ? "text-red-700 dark:text-red-300" : "text-[var(--pd-text)]")}>{strategy.title}</strong>
@@ -157,15 +160,15 @@ export function ImportPreviewModal({
 
           {destructive ? (
             <Field label="Confirm replace" hint="Type REPLACE to delete current local data and restore this backup. A safety snapshot is saved first." className="mt-4">
-              <TextInput value={confirmation} onChange={(event) => onConfirmation(event.target.value)} placeholder="REPLACE" />
+              <TextInput value={confirmation} onChange={(event) => onConfirmation(event.target.value)} placeholder="REPLACE" disabled={busy} />
             </Field>
           ) : null}
 
           <div className="mt-5 flex justify-end gap-2">
-            <Button variant="ghost" onClick={onCancel}>
+            <Button variant="ghost" onClick={onCancel} disabled={busy}>
               Cancel
             </Button>
-            <Button variant={destructive ? "danger" : "primary"} disabled={!canApply} onClick={onApply}>
+            <Button variant={destructive ? "danger" : "primary"} disabled={!canApply || busy} onClick={onApply}>
               Apply import
             </Button>
           </div>

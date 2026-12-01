@@ -1,5 +1,5 @@
 import type { Prompt } from "../models/prompt";
-import { IMPORT_STALE_ERROR } from "../backup/types";
+import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../backup/types";
 import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { seedPrompts } from "../seedPrompts";
 import { notifyPromptDeckStateChanged } from "../state/stateInvalidation";
@@ -54,9 +54,10 @@ function fromStoredPrompt(prompt: StoredPrompt): Prompt {
 }
 
 function promptSnapshot(prompts: Prompt[]): string {
-  return JSON.stringify([...prompts].sort((first, second) => first.id.localeCompare(second.id)), (_key, value: unknown) => {
+  return JSON.stringify([...prompts].sort((first, second) => first.id < second.id ? -1 : first.id > second.id ? 1 : 0), (_key, value: unknown) => {
     if (value && typeof value === "object" && !Array.isArray(value)) {
-      return Object.fromEntries(Object.entries(value).sort(([first], [second]) => first.localeCompare(second)));
+      const record = value as Record<string, unknown>;
+      return Object.fromEntries(Object.keys(record).sort().map((key) => [key, record[key]]));
     }
     return value;
   });
@@ -170,7 +171,11 @@ export class DexiePromptRepository implements PromptRepository {
       await db.prompts.clear();
       await db.prompts.bulkPut(prompts.map((prompt) => toStoredPrompt(normalizePrompt(prompt))));
     });
-    await notifyPromptDeckStateChanged("import");
+    try {
+      await notifyPromptDeckStateChanged("import");
+    } catch {
+      throw new Error(IMPORT_COMMITTED_ERROR);
+    }
   }
 
   async ensureSeeded(): Promise<void> {

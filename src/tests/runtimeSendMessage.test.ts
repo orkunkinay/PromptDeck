@@ -72,4 +72,16 @@ describe("sendRuntimeMessage", () => {
     await expect(sendRuntimeMessage<string>({ type: "PROMPTS_LIST" })).rejects.toThrow("Prompt was not found.");
     expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
   });
+
+  it("does not replay a guarded replacement after an uncertain transport failure", async () => {
+    installRuntimeMock(
+      (_message, callback) => callback(),
+      () => ({ message: "The message port closed before a response was received." })
+    );
+
+    await expect(sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts: [] })).rejects.toThrow(
+      "The message port closed"
+    );
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledTimes(1);
+  });
 });
