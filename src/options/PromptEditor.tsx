@@ -211,7 +211,7 @@ export function PromptEditor({
       </header>
 
       {conflict ? (
-        <div role="alert" className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+        <div role="alert" data-pd-editor-conflict="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <p>This prompt was saved elsewhere. Your draft is kept here. Discard it and load the saved prompt before saving again.</p>
           <Button className="mt-3" onClick={discardAndReadLatest}>Discard draft and load saved</Button>
         </div>
