@@ -1,6 +1,6 @@
 # 033. Create saved prompts on explicit first Save
 
-Status: preregistered journey; product design and independent challenge pending. No production edit.
+Status **Accepted** at `606b68d74ec535b1ae6c16fc2f86ea55bbb2dcc1`.
 
 ## Evidence and hypothesis
 
@@ -43,6 +43,44 @@ older one and removed the newer row from view after releasing the response.
 Both stored records were unchanged. This blocked acceptance and motivated
 ordering state publication by refresh request and confirmed save.
 [First result](../evaluations/first-save-creation-v1/ordered-refresh-first.json)
+
+## Results and decision
+
+New opens a draft in the current tab. The library and palette first see it
+after Save creates the submitted `v1`. Existing and explicitly saved empty
+prompts remain reusable. Leaving an edited new draft in the manager asks for
+an explicit decision. Confirmation is unnecessary when leaving an untouched
+draft. An uncertain save keeps the draft and offers a read-only check.
+
+The paired Chromium suite improved from **1/24 to 24/24** journeys and
+**33/95 to 95/95** assertions. The baseline includes new lifecycle expectations,
+so those counts describe the contract under test. An abandoned prompt stayed
+out of storage, exports and the palette. A deliberate empty Save and an
+imported empty prompt remained usable. Two-tab command and alias collisions
+kept the existing record intact. Failed and held requests preserved edits.
+[Fixed suite and observer records](../evaluations/first-save-creation-v1/)
+
+The revised candidate kept both saved records and the newer selected editor
+after releasing the older list response. The native runtime checks passed
+**4/4**. Independent storage and actual editor races passed **6/6** and
+**4/4**. Confirmed writes survived refresh or notification failure. Lost
+replies remained uncertain without replay. The exact saved ID and a separate
+explicit selection resolved the lost-response outcome. [Ordered replay](../evaluations/first-save-creation-v1/ordered-refresh-revised.json)
+
+The exact build passed 230 unit tests, 12 Chromium smoke tests, root and VS
+Code typechecks, production browser build and package policy, and CLI and VS
+Code builds. Eight optional IndexedDB unit cases were skipped. Native 024,
+025, 029 supplemental and 031 guards passed **1/1**, **6/6**, **9/9** and
+**12/12**. The additive 029 journey saved a new prompt before deleting it
+remotely. CLI capture and exact printing passed **9/9**, **4/4** and **43/43**
+across the two capture checks and print suite. Fixed v1 remained search 9/10,
+CLI 4/4 and browser 6/6.
+
+The draft lives in one tab until first Save, so closing or reloading discards
+it. Saved empty content and tab-local draft absence have separate contracts.
+The tests measure synthetic browser journeys and exact stored data. Human
+discoverability, browser crash recovery and assistive-technology behavior
+remain unmeasured.
 
 ## Frozen baseline before candidate
 

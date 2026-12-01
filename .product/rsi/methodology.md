@@ -191,3 +191,13 @@ complete rows, since a median can conceal variation. Test invalidation through
 an actual minor Save that retains the version ID and wait for both the form
 and comparison to settle after a version action.
 [Version comparison experiment](../experiments/032-unchanged-version-diff.md)
+
+## 033. Distinguish creation, persistence and acknowledgement
+
+Inspect the actual library and the composer before first Save, after durable
+write and after the UI receives its reply. Hold an older refresh through a
+newer save to challenge selection and displayed truth. Use separate controls
+for transaction rejection, notification failure and transport uncertainty.
+When a lifecycle changes intentionally, preserve the original fixture and
+version the analogous journey. A newly saved record can still exercise the
+prior remote-deletion guard. [First Save experiment](../experiments/033-first-save-creation.md)
