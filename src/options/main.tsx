@@ -520,7 +520,7 @@ export function App() {
       try {
         latest = await load();
       } catch {
-        setFeedback({ message: "Library prompts were deleted. Reload this manager to review the saved library.", error: true });
+        setFeedback({ message: "Library prompts were deleted. This manager could not refresh. Reload it to review the saved library.", error: true });
         return;
       }
       const currentDraft = editorSelectionRef.current;
@@ -535,7 +535,7 @@ export function App() {
         setSelectedId((current) => current === confirmedDraft.prompt.id ? latest[0]?.id || "" : current);
       }
       if (notificationFailed) {
-        setFeedback({ message: "Library prompts were deleted. Refresh other managers to review the saved library.", error: true });
+        setFeedback({ message: "Library prompts were deleted. The update to other manager tabs failed. Refresh them to review the saved library.", error: true });
       } else {
         showSuccess("Library prompts deleted.");
       }

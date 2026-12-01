@@ -431,7 +431,7 @@ describe("options manager", () => {
 
   it.each([
     [IMPORT_STALE_ERROR, "The saved library changed. Review it and confirm deletion again."],
-    [IMPORT_COMMITTED_ERROR, "Library prompts were deleted. Refresh other managers to review the saved library."],
+    [IMPORT_COMMITTED_ERROR, "Library prompts were deleted. The update to other manager tabs failed. Refresh them to review the saved library."],
     ["Connection closed", "The deletion outcome could not be confirmed."]
   ])("reports guarded bulk-delete outcome without replay: %s", async (error, expectedFeedback) => {
     const initial = [prompt("saved", "Saved Prompt", "/saved")];
