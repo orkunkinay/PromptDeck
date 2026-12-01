@@ -17,3 +17,9 @@ Check verified host application before branching on a veto. A canceled request s
 - Clipboard fallback runs once in a controlled mock for a rejected direct edit. Existing explicit copy and unaffected textarea behavior continue to work.
 - An unapplied veto retains the original editor selection when it still exists, including a mid-text caret. Screen the resolved state rather than relying on a return label.
 - Typecheck, focused insertion tests, production/package gates and the existing Chromium editor smoke tests pass. Independent review uses local fixtures, with native clipboard operations mocked. Revert if the registered behavior regresses.
+
+## Post-challenge preregistration
+
+The first rich-adapter candidate stopped the vetoed DOM edit and duplicate events. Real Chromium with isolated clipboard instrumentation passed four of eight full outcomes. In all veto cases, the text and event checks passed, but the selection was lost after the existing copy-event fallback selected and removed its temporary textarea. Explicit copy can lose the selection before its cleanup edit reaches the adapter.
+
+Revise the temporary clipboard operation to retain the active element and the editor selection before selecting its textarea, then restore both after the temporary node is removed when the original nodes remain connected. Preserve the directional endpoints and existing clipboard-format and failure semantics. Keep the eight controlled scenarios fixed, and repeat the plain adapter and clipboard tests because this helper is shared. The rich and generic adapter guard remains as implemented.
