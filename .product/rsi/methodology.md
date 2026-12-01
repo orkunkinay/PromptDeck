@@ -45,3 +45,11 @@ One of five immediate attempts recorded trusted Enter, the button click, input a
 ## 006. Preserve baseline fallback behavior during revisions
 
 The first normalization change preserved most new metadata but silently dropped replacement content for a repairable invalid default version ID. The independent compatibility probe caught this. The accepted revision passes the originally submitted definitions into the existing post-edit normalization and preserves the initial version fallback. Combine UI round trips with a legacy-data case when moving a storage normalizer. [Placeholder metadata experiment](../experiments/006-placeholder-metadata.md)
+
+## 007. Check failure stages around a committed write
+
+The two-tab backup probe showed that checking freshness in the UI cannot protect a later write. The independent runtime probe held two imports to the same expected snapshot and observed one changing commit. It also forced notification rejection after the database commit and a lost reply. Separate feedback for committed and uncertain outcomes, together with one transport attempt for guarded writes, made the failure boundary observable. Keep a persisted state assertion after each response. [Import freshness experiment](../experiments/007-import-freshness.md)
+
+## 008. Test a return to the saved state
+
+The first save-state fixture proved that variants and placeholder metadata were omitted from dirty detection. Independent review added reversals and a new edit immediately after success. Restoring authored values cleared the indicator despite generated timestamps, while a second edit appeared unsaved even during the prior success message. Include positive, reversal and consecutive edit cases when evaluating state feedback. [Save-state experiment](../experiments/008-editor-save-state.md)
