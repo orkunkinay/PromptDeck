@@ -31,7 +31,9 @@ export function sendRuntimeMessage<T>(message: RuntimeMessage): Promise<T> {
           return;
         }
         if (!response?.ok) {
-          reject(new Error(response?.error || "Runtime request failed."));
+          reject(new Error(response?.error || (message.type === "PROMPTS_SAVE" && message.expectedPrompt === null
+            ? "Save could not be confirmed. Check the saved library before trying again."
+            : "Runtime request failed.")));
           return;
         }
         resolve(response.data as T);

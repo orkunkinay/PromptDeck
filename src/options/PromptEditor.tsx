@@ -30,9 +30,13 @@ export function PromptEditor({
   status,
   persistedPrompt = prompt,
   missing = false,
+  newPrompt = false,
+  creationUnconfirmed = false,
   railProposal,
   onDraftStateChange,
   onDiscardDeleted,
+  onDiscardNew,
+  onCheckCreation,
   onReadLatest,
   onSave,
   onDelete
@@ -41,11 +45,15 @@ export function PromptEditor({
   status: string;
   persistedPrompt?: Prompt;
   missing?: boolean;
+  newPrompt?: boolean;
+  creationUnconfirmed?: boolean;
   railProposal?: { prompt: Prompt; replaceContent: boolean };
   onDraftStateChange?(baseline: Prompt, dirty: boolean): void;
   onDiscardDeleted?(canDiscard: () => boolean): Promise<Prompt | undefined>;
+  onDiscardNew?(): void;
+  onCheckCreation?(): Promise<void>;
   onReadLatest?(id: string): Promise<Prompt | undefined>;
-  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt): Promise<Prompt | void>;
+  onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt | null): Promise<Prompt | void>;
   onDelete(id: string): Promise<void>;
 }) {
   const [draft, setDraft] = useState(prompt);
@@ -58,6 +66,7 @@ export function PromptEditor({
   const conflictNotice = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
   const [readingDeleted, setReadingDeleted] = useState(false);
+  const [checkingCreation, setCheckingCreation] = useState(false);
   const deletedReadPending = useRef(false);
   const pending = useRef(false);
   const local = useRef({ draft, content, aliasesText, minorEdit, changelog });
@@ -94,7 +103,7 @@ export function PromptEditor({
       adopt(persistedPrompt);
       return;
     }
-    if (pending.current || missing) return;
+    if (pending.current || missing || newPrompt) return;
     if (authoringSnapshot(persistedPrompt) === authoringSnapshot(draftBaseline.current)) return;
     const current = local.current;
     if (differs(current.draft, current.content, draftBaseline.current) || current.minorEdit || current.changelog !== "Saved edit") {
@@ -102,11 +111,11 @@ export function PromptEditor({
     } else {
       adopt(persistedPrompt);
     }
-  }, [prompt.id, persistedPrompt, saving, missing]);
+  }, [prompt.id, persistedPrompt, saving, missing, newPrompt]);
 
   useLayoutEffect(() => {
     const notice = conflictNotice.current;
-    if ((!conflict && !missing) || !notice) return;
+    if ((!conflict && !missing && !creationUnconfirmed) || !notice) return;
     let scroller = notice.parentElement;
     while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) {
       scroller = scroller.parentElement;
@@ -123,7 +132,7 @@ export function PromptEditor({
       }
     }
     return () => { scroller.style.scrollPaddingTop = previousPadding; };
-  }, [conflict, missing]);
+  }, [conflict, missing, creationUnconfirmed]);
 
   useEffect(() => {
     if (!railProposal || railProposal.prompt.id !== local.current.draft.id) return;
@@ -138,9 +147,9 @@ export function PromptEditor({
   const aliasesInvalid = invalidAlias !== undefined;
 
   const save = async () => {
-    if (pending.current || conflict || missing) return;
+    if (pending.current || conflict || missing || creationUnconfirmed) return;
     const submitted = local.current;
-    const expected = draftBaseline.current;
+    const expected = newPrompt ? null : draftBaseline.current;
     pending.current = true;
     setSaving(true);
     const next = {
@@ -195,6 +204,16 @@ export function PromptEditor({
     }
   };
 
+  const checkCreation = async () => {
+    if (checkingCreation) return;
+    setCheckingCreation(true);
+    try {
+      await onCheckCreation?.();
+    } finally {
+      setCheckingCreation(false);
+    }
+  };
+
   const addVariant = () => {
     setDraft(
       upsertVariant(draft, {
@@ -226,8 +245,8 @@ export function PromptEditor({
         <div className="min-w-0 flex-1">
           <div className="mb-3 flex items-center gap-2">
             <Badge tone="green">Local-first</Badge>
-            <Badge>{draft.versions.length} {draft.versions.length === 1 ? "version" : "versions"}</Badge>
-            <Badge>{prompt.usageCount || 0} {prompt.usageCount === 1 ? "use" : "uses"}</Badge>
+            {!newPrompt ? <Badge>{draft.versions.length} {draft.versions.length === 1 ? "version" : "versions"}</Badge> : null}
+            {!newPrompt ? <Badge>{prompt.usageCount || 0} {prompt.usageCount === 1 ? "use" : "uses"}</Badge> : null}
           </div>
           <input
             className="w-full border-0 bg-transparent p-0 text-3xl font-semibold tracking-[-0.04em] text-[var(--pd-text)] outline-none placeholder:text-[var(--pd-text-subtle)] focus:ring-0"
@@ -236,17 +255,23 @@ export function PromptEditor({
             onChange={(event) => setDraft({ ...draft, title: limitPromptTitle(event.target.value) })}
             aria-label="Prompt title"
           />
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--pd-text-muted)]">Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--pd-text-muted)]">{newPrompt
+            ? "Save this draft to add it to your local library."
+            : "Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor."}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <SaveState status={status} dirty={dirty || missing} />
-          <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
-            <Trash2 size={15} /> Delete
-          </Button>
+          <SaveState status={status} dirty={dirty || missing || newPrompt} />
+          {newPrompt ? (
+            <Button variant="ghost" onClick={onDiscardNew}>Discard unsaved draft</Button>
+          ) : (
+            <Button variant="ghost" className="text-[var(--pd-danger)] hover:bg-[color-mix(in_srgb,var(--pd-danger)_12%,transparent)]" onClick={() => onDelete(draft.id)} disabled={missing}>
+              <Trash2 size={15} /> Delete
+            </Button>
+          )}
           <Button
             variant="primary"
             onClick={save}
-            disabled={commandInvalid || aliasesInvalid || conflict || saving || missing}
+            disabled={commandInvalid || aliasesInvalid || conflict || saving || missing || creationUnconfirmed}
             title={
               commandInvalid
                 ? "Enter a command name after the / before saving."
@@ -260,7 +285,25 @@ export function PromptEditor({
         </div>
       </header>
 
-      {missing ? (
+      {newPrompt ? (
+        <div
+          ref={creationUnconfirmed ? conflictNotice : undefined}
+          data-pd-editor-new=""
+          data-pd-editor-conflict={creationUnconfirmed ? "" : undefined}
+          role={creationUnconfirmed ? "alert" : undefined}
+          className={creationUnconfirmed
+            ? "sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100"
+            : "mb-5 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-muted)] p-4 text-sm"}
+        >
+          <p>This new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.</p>
+          {creationUnconfirmed ? (
+            <div className="mt-3">
+              <p>The Save outcome could not be confirmed. Check the saved library before deciding whether to save again.</p>
+              <Button className="mt-3" onClick={checkCreation} disabled={checkingCreation}>Check saved library</Button>
+            </div>
+          ) : null}
+        </div>
+      ) : missing ? (
         <div ref={conflictNotice} role="alert" data-pd-editor-conflict="" data-pd-editor-deleted="" className="sticky top-0 z-10 mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <p>This prompt was deleted from the saved library. Your draft is still in this tab. Copy any fields you want to reuse before discarding it or closing this tab. Reloading will lose this draft.</p>
           <Button className="mt-3" onClick={discardDeleted} disabled={readingDeleted}>Discard draft and continue</Button>
@@ -322,10 +365,10 @@ export function PromptEditor({
             <Field label="Version note" className="min-w-[260px] flex-1">
               <TextInput value={changelog} onChange={(event) => setChangelog(event.target.value)} aria-label="Changelog" />
             </Field>
-            <label className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] px-3 text-sm text-[var(--pd-text)] shadow-[var(--pd-shadow-xs)]">
+            {!newPrompt ? <label className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--pd-border)] bg-[var(--pd-surface-elevated)] px-3 text-sm text-[var(--pd-text)] shadow-[var(--pd-shadow-xs)]">
               <input className="h-4 w-4 rounded border-[var(--pd-border)] bg-[var(--pd-surface)] text-[var(--pd-accent)] focus:ring-[var(--pd-accent)]" type="checkbox" checked={minorEdit} onChange={(event) => setMinorEdit(event.target.checked)} />
               Minor edit without version
-            </label>
+            </label> : null}
           </div>
         </Card>
 

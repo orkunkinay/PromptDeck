@@ -63,7 +63,7 @@ async function flushPromises(): Promise<void> {
   await Promise.resolve();
 }
 
-type RuntimeTestMessage = { type: string; prompt?: Prompt };
+type RuntimeTestMessage = { type: string; prompt?: Prompt; expectedPrompt?: Prompt | null; content?: string };
 type RuntimeTestResponse = { ok: boolean; data?: unknown };
 
 function installChromeMock(
@@ -77,7 +77,9 @@ function installChromeMock(
     if (handled) callback(handled);
     else if (message.type === "PROMPTS_LIST") callback({ ok: true, data: getPrompts() });
     else if (message.type === "SETTINGS_GET") callback({ ok: true, data: getSettings() });
-    else if (message.type === "PROMPTS_SAVE" && message.prompt) callback({ ok: true, data: message.prompt });
+    else if (message.type === "PROMPTS_SAVE" && message.prompt) callback({
+      ok: true, data: message.expectedPrompt === null ? { prompt: message.prompt, refreshNeeded: false } : message.prompt
+    });
     else callback({ ok: true });
   });
 
@@ -342,7 +344,7 @@ describe("options manager", () => {
         if (message.type !== "PROMPTS_SAVE" || !message.prompt) return undefined;
         savedCommands.push(message.prompt.command);
         prompts = [message.prompt, ...prompts];
-        return { ok: true, data: message.prompt };
+        return { ok: true, data: { prompt: message.prompt, refreshNeeded: false } };
       }
     );
     root = createRoot(container);
@@ -367,9 +369,16 @@ describe("options manager", () => {
       await flushPromises();
     });
 
-    expect(savedCommands).toEqual(["/new-prompt-2"]);
+    expect(savedCommands).toEqual([]);
     expect(searchInput!.value).toBe("");
-    expect(container.textContent).toContain("New Prompt 2");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("New Prompt 2");
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Command']")!.value).toBe("new-prompt-2");
+    expect(container.textContent).toContain("This new prompt is not saved yet");
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Save")!.click();
+      await flushPromises();
+    });
+    expect(savedCommands).toEqual(["/new-prompt-2"]);
   });
 
   it("does not reuse the id of a renamed blank prompt when creating another prompt", async () => {
@@ -385,7 +394,7 @@ describe("options manager", () => {
         if (message.type !== "PROMPTS_SAVE" || !message.prompt) return undefined;
         savedCommands.push(message.prompt.command);
         prompts = [message.prompt, ...prompts];
-        return { ok: true, data: message.prompt };
+        return { ok: true, data: { prompt: message.prompt, refreshNeeded: false } };
       }
     );
     root = createRoot(container);
@@ -400,10 +409,107 @@ describe("options manager", () => {
       await flushPromises();
     });
 
+    expect(savedCommands).toEqual([]);
+    expect(prompts).toEqual([renamedBlankPrompt]);
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Save")!.click();
+      await flushPromises();
+    });
     expect(savedCommands).toEqual(["/new-prompt-2"]);
-    expect(prompts.map((item) => item.id)).toEqual(["new-prompt-2", "new-prompt"]);
+    expect(prompts[0].id).not.toBe(renamedBlankPrompt.id);
+    expect(prompts[0].command).toBe("/new-prompt-2");
+    expect(prompts[0].versions).toHaveLength(1);
+    expect(prompts[0].versions[0].promptId).toBe(prompts[0].id);
     expect(container.textContent).toContain("Renamed Prompt");
     expect(container.textContent).toContain("New Prompt 2");
+  });
+
+  it("abandons blank stages freely and confirms leaving edited stages without writing", async () => {
+    const saved = prompt("saved", "Saved Prompt", "/saved");
+    const chromeMock = installChromeMock(() => [saved]);
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    root = createRoot(container);
+    const button = (text: string) => Array.from(container.querySelectorAll("button")).find((item) => item.textContent?.trim() === text)!;
+    await act(async () => {
+      root?.render(<App />);
+      await flushPromises();
+    });
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+      await flushPromises();
+    });
+    expect(container.querySelector("[aria-label='Version diff']")).toBeNull();
+    expect(button("Export selected Markdown")).toBeUndefined();
+    await act(async () => {
+      button("Saved Prompt/saved").click();
+      await flushPromises();
+    });
+    expect(confirm).not.toHaveBeenCalled();
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+      await flushPromises();
+    });
+    await act(async () => {
+      const title = container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(title, "Unsaved new title");
+      title.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      button("Saved Prompt/saved").click();
+      container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+      await flushPromises();
+    });
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe("Unsaved new title");
+    confirm.mockReturnValue(true);
+    await act(async () => {
+      button("Saved Prompt/saved").click();
+      await flushPromises();
+    });
+    expect(container.querySelector<HTMLInputElement>("[aria-label='Prompt title']")!.value).toBe(saved.title);
+    expect(chromeMock.sendMessage.mock.calls.some(([message]) => message.type === "PROMPTS_SAVE" || message.type === "PROMPTS_DELETE")).toBe(false);
+  });
+
+  it("keeps a first-save acknowledgement when its subsequent list refresh fails", async () => {
+    let prompts = [prompt("saved", "Saved Prompt", "/saved")];
+    let refreshFails = false;
+    let submitted: RuntimeTestMessage | undefined;
+    installChromeMock(() => prompts, () => defaultSettings, (message) => {
+      if (message.type === "PROMPTS_LIST" && refreshFails) {
+        refreshFails = false;
+        return { ok: false, error: "Synthetic refresh failure" };
+      }
+      if (message.type !== "PROMPTS_SAVE" || !message.prompt) return undefined;
+      submitted = message;
+      const saved = { ...message.prompt, body: message.content, versions: message.prompt.versions.map((version) => ({ ...version, content: message.content || "" })) };
+      prompts = [saved, ...prompts];
+      refreshFails = true;
+      return { ok: true, data: { prompt: saved, refreshNeeded: false } };
+    });
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<App />);
+      await flushPromises();
+    });
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("[aria-label='New prompt']")!.click();
+      await flushPromises();
+    });
+    await act(async () => {
+      const body = container.querySelector<HTMLTextAreaElement>("[aria-label='Prompt content']")!;
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(body, "First real body");
+      body.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.trim() === "Save")!.click();
+      await flushPromises();
+    });
+    expect(submitted?.expectedPrompt).toBeNull();
+    expect(prompts[0].versions).toHaveLength(1);
+    expect(prompts[0].versions[0].content).toBe("First real body");
+    expect(container.textContent).toContain("Prompt saved, but the library refresh failed");
+    expect(container.textContent).not.toContain("This new prompt is not saved yet");
+    expect(container.querySelector<HTMLTextAreaElement>("[aria-label='Prompt content']")!.value).toBe("First real body");
   });
 
   it("preserves authoring inputs across passive snapshots and saves current usage metadata", async () => {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../shared/styles.css";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
+import type { FirstSaveResult } from "../shared/models/messages";
 import {
   applyImportPlanToState,
   backupFilename,
@@ -29,6 +30,7 @@ import { Sidebar } from "./Sidebar";
 import { VersionRail } from "./VersionRail";
 import { download, nextBlankPromptCommand, savePreImportSnapshot } from "./promptUtils";
 import { Button, cx } from "./ui";
+import { createId } from "../shared/utils/id";
 
 const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
 
@@ -40,6 +42,12 @@ export function App() {
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
   const [selectedId, setSelectedId] = useState<string>("");
+  const [stagedPrompt, setStagedPrompt] = useState<Prompt>();
+  const stagedPromptRef = useRef(stagedPrompt);
+  const [unconfirmedCreation, setUnconfirmedCreation] = useState<string>();
+  const [editorSession, setEditorSession] = useState(0);
+  const latestSaveRequest = useRef(0);
+  const pendingCreations = useRef(new Set<string>());
   const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean }>();
   const editorSelectionRef = useRef(editorSelection);
   const [query, setQuery] = useState("");
@@ -53,9 +61,10 @@ export function App() {
   const creatingPromptRef = useRef(false);
   const applyingImportRef = useRef(false);
 
-  const selected = prompts.find((prompt) => prompt.id === selectedId) ||
+  const selected = (stagedPrompt?.id === selectedId ? stagedPrompt : undefined) || prompts.find((prompt) => prompt.id === selectedId) ||
     ((editorSelection?.dirty || editorSelection?.detached) && editorSelection.prompt.id === selectedId ? editorSelection.prompt : prompts[0]);
-  const selectedMissing = Boolean(selected && !persistedPrompts.some((prompt) => prompt.id === selected.id));
+  const selectedNew = Boolean(selected && selected.id === stagedPrompt?.id);
+  const selectedMissing = Boolean(selected && !selectedNew && !persistedPrompts.some((prompt) => prompt.id === selected.id));
   const results = useMemo(() => searchPrompts(prompts, query), [prompts, query]);
 
   const updateEditorSelection = useCallback((prompt: Prompt, dirty: boolean) => {
@@ -79,7 +88,7 @@ export function App() {
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
     ]);
     const editing = editorSelectionRef.current;
-    if (editing) {
+    if (editing && editing.prompt.id !== stagedPromptRef.current?.id) {
       const missing = !nextPrompts.some((prompt) => prompt.id === editing.prompt.id);
       const detached = missing && (editing.dirty || Boolean(editing.detached));
       if (Boolean(editing.detached) !== detached) {
@@ -96,7 +105,8 @@ export function App() {
     setSettings(nextSettings);
     setSelectedId((current) => {
       const editing = editorSelectionRef.current;
-      const retainDraft = (editing?.dirty || editing?.detached) && editing.prompt.id === current;
+      const retainDraft = ((editing?.dirty || editing?.detached) && editing.prompt.id === current) ||
+        stagedPromptRef.current?.id === current;
       return current && (nextPrompts.some((prompt) => prompt.id === current) || retainDraft) ? current : nextPrompts[0]?.id || "";
     });
     return nextPrompts;
@@ -127,26 +137,66 @@ export function App() {
     };
   }, [load]);
 
-  const savePrompt = async (prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt) => {
+  const savePrompt = async (prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt | null) => {
+    const request = ++latestSaveRequest.current;
+    if (expectedPrompt === null) pendingCreations.current.add(prompt.id);
     setStatus("Saving...");
     setEditorSaving(true);
     try {
-      const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt });
+      let firstSave: FirstSaveResult | undefined;
+      let saved: Prompt;
+      if (expectedPrompt === null) {
+        firstSave = await sendRuntimeMessage<FirstSaveResult>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt: null });
+        if (!firstSave?.prompt) throw new Error("Save could not be confirmed. Check the saved library before trying again.");
+        saved = firstSave.prompt;
+      } else {
+        saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, content, minorEdit, changelog, expectedPrompt });
+      }
       railDrafts.current.delete(saved.id);
-      await load();
-      setStatus("Saved locally");
-      window.setTimeout(() => setStatus((current) => current === "Saved locally" ? "" : current), 1800);
+      if (firstSave) {
+        setPersistedPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
+        setPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
+        if (stagedPromptRef.current?.id === saved.id) {
+          stagedPromptRef.current = undefined;
+          setStagedPrompt(undefined);
+          setUnconfirmedCreation(undefined);
+        }
+      }
+      let refreshFailed = false;
+      try {
+        await load();
+      } catch (error) {
+        if (!firstSave) throw error;
+        refreshFailed = true;
+      }
+      if (editorSelectionRef.current?.prompt.id === saved.id) {
+        if (refreshFailed) {
+          setStatus("Prompt saved, but the library refresh failed. Reload the manager to refresh saved prompts.");
+        } else if (firstSave?.refreshNeeded) {
+          setStatus("Prompt saved, but notification failed. Reload other managers to refresh their saved library.");
+        } else {
+          setStatus("Saved locally");
+          window.setTimeout(() => setStatus((current) => current === "Saved locally" ? "" : current), 1800);
+        }
+      }
       return saved;
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Save failed");
+      if (editorSelectionRef.current?.prompt.id === prompt.id) {
+        const message = error instanceof Error ? error.message : "Save failed";
+        if (expectedPrompt === null && /could not be confirmed/i.test(message) && stagedPromptRef.current?.id === prompt.id) {
+          setUnconfirmedCreation(prompt.id);
+        }
+        setStatus(message);
+      }
     } finally {
-      setEditorSaving(false);
+      pendingCreations.current.delete(prompt.id);
+      if (latestSaveRequest.current === request) setEditorSaving(false);
     }
   };
 
   const createPrompt = async () => {
     if (creatingPromptRef.current) return;
-    if (!leaveMissingDraft()) return;
+    if (!leaveDraft()) return;
 
     creatingPromptRef.current = true;
     setCreatingPrompt(true);
@@ -155,12 +205,14 @@ export function App() {
     try {
       const latestPrompts = await sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
       const prompt = createPromptFromCommand(nextBlankPromptCommand(latestPrompts));
-      const saved = await sendRuntimeMessage<Prompt>({ type: "PROMPTS_SAVE", prompt, minorEdit: true });
-      await load();
-      setSelectedId(saved.id);
+      const id = createId("prompt");
+      const staged = { ...prompt, id, versions: prompt.versions.map((version) => ({ ...version, promptId: id })) };
+      stagedPromptRef.current = staged;
+      setStagedPrompt(staged);
+      setUnconfirmedCreation(undefined);
+      setSelectedId(id);
       setQuery("");
-      setStatus("Created locally");
-      window.setTimeout(() => setStatus(""), 1200);
+      setStatus("");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Create failed");
     } finally {
@@ -177,7 +229,20 @@ export function App() {
     setSelectedId((current) => current === id ? latest[0]?.id || "" : current);
   };
 
-  const leaveMissingDraft = () => {
+  const leaveDraft = () => {
+    const staged = stagedPromptRef.current;
+    if (staged && selectedId === staged.id) {
+      const editing = editorSelectionRef.current;
+      if (editing?.prompt.id === staged.id && editing.dirty &&
+        !confirm("Discard this unsaved prompt and continue? Copy any text you want to reuse first.")) return false;
+      forgetEditorSelection(staged.id);
+      stagedPromptRef.current = undefined;
+      setStagedPrompt(undefined);
+      setUnconfirmedCreation(undefined);
+      setEditorSession((current) => current + 1);
+      setStatus("");
+      return true;
+    }
     if (!selectedMissing || !selected) return true;
     if (!confirm("Discard this deleted prompt's draft and continue? Copy any text you want to reuse first.")) return false;
     forgetEditorSelection(selected.id);
@@ -186,8 +251,38 @@ export function App() {
   };
 
   const selectPrompt = (id: string) => {
-    if (!leaveMissingDraft()) return;
+    if (!leaveDraft()) return;
+    if (id !== selectedId && pendingCreations.current.has(selectedId)) setStatus("");
     setSelectedId(id);
+  };
+
+  const discardNewPrompt = () => {
+    const staged = stagedPromptRef.current;
+    if (!staged) return;
+    forgetEditorSelection(staged.id);
+    stagedPromptRef.current = undefined;
+    setStagedPrompt(undefined);
+    setUnconfirmedCreation(undefined);
+    setEditorSession((current) => current + 1);
+    setSelectedId(prompts[0]?.id || "");
+    setStatus("");
+  };
+
+  const checkUnconfirmedCreation = async () => {
+    const id = stagedPromptRef.current?.id;
+    if (!id) return;
+    try {
+      const latest = await load();
+      if (stagedPromptRef.current?.id !== id) return;
+      if (latest.some((prompt) => prompt.id === id)) {
+        setStatus("A saved prompt with this identity exists. Select it from the library to inspect the saved version, or copy this draft before discarding it.");
+      } else {
+        setUnconfirmedCreation(undefined);
+        setStatus("No saved prompt with this identity was found. You can explicitly Save this draft again.");
+      }
+    } catch {
+      if (stagedPromptRef.current?.id === id) setStatus("Save verification failed. Your unsaved draft is still in this tab. Try checking the saved library again.");
+    }
   };
 
   const discardDeletedDraft = async (canDiscard: () => boolean) => {
@@ -355,7 +450,7 @@ export function App() {
         <Sidebar
           prompts={prompts}
           results={results}
-          selected={selectedMissing ? undefined : selected}
+          selected={selectedMissing || selectedNew ? undefined : selected}
           query={query}
           settings={settings}
           status={status}
@@ -365,22 +460,25 @@ export function App() {
           creatingPrompt={creatingPrompt}
           onSettings={(patch) => void updateSettings(patch)}
           onExportBackup={() => void exportBackup()}
-          onExportMarkdown={selectedMissing ? undefined : () => { if (selected) void exportMarkdown(selected.id); }}
+          onExportMarkdown={selectedMissing || selectedNew ? undefined : () => { if (selected) void exportMarkdown(selected.id); }}
           onImport={(file) => void previewBackupImport(file)}
           onDeleteAll={async () => {
             if (confirm("Delete all PromptDeck data from this browser?")) {
               await sendRuntimeMessage<void>({ type: "PROMPTS_REPLACE_ALL", prompts: [] });
               await load();
               if (selected) forgetEditorSelection(selected.id);
+              stagedPromptRef.current = undefined;
+              setStagedPrompt(undefined);
+              setUnconfirmedCreation(undefined);
               setSelectedId("");
             }
           }}
         />
       }
-      rail={selected && !selectedMissing ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
+      rail={selected && !selectedMissing && !selectedNew ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor key={editorSession} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {exportFeedback ? (
         <div className={cx(
           "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",
