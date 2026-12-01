@@ -1,0 +1,18 @@
+# 012. Avoid quadratic comparison for identical versions
+
+## Preregistered hypothesis
+
+The version rail commonly loads a prompt with only one saved version. When its left and right content are exactly equal, the line comparison can emit the existing same rows directly. Avoiding the LCS matrix should reduce compute and give the manager a shorter time to a ready editor for long prompts.
+
+## Baseline and challenge
+
+The existing Node probe takes a median of approximately 126 ms for identical 3,000-line bodies. Chromium's initial editor-ready median in the synthetic one-version scenario was about 189 ms at 1,280 pixels and 145 ms at 640 pixels. Construction of the line matrix occurs even when the comparison pane is hidden. Identical rows still have to render. [Fixed baseline and probes](../evaluations/version-compare-v1/)
+
+Do not rewrite the comparison algorithm or hide existing output. Add a fast path only when the original strings are exactly equal. It must preserve the current output for empty strings, whitespace, repeated lines and trailing newlines. Otherwise keep the existing algorithm and row semantics. The experiment does not target the general cost of different long versions.
+
+## Acceptance criteria
+
+- Every row and its order match the existing output for identical and distinct fixture pairs, including repeated lines, trailing newlines, blank input, CRLF and Unicode. Independently challenge equality and nearby nonidentical cases.
+- The identical 3,000-line compute median falls by at least 80% in the fixed five-sample probe. The wide Chromium editor-ready median falls by at least 25% in the fixed three-sample 3,000-line run on the same machine with distinct built extensions. Record shorter sizes and narrow observations without claiming human completion times.
+- The fixed manager probe renders the same diff row counts. A different revision view still shows insertion and deletion rows as before. Compare versions, search and basic authoring remain operable.
+- Focused versioning tests, typecheck and integrated browser checks pass. An independent review verifies workload provenance and functional parity. Reverse the single source change if correctness or the wide latency threshold fails.
