@@ -109,3 +109,7 @@ An incoming backup with a repeated ID reported two additions while the keyed sto
 ## 022. Verify native outcomes beyond the returned boolean
 
 The VS Code request returned true in four fixed read-only cases even though text and document version stayed unchanged at the promise and later. Verify observed state before usage, and preserve an exact-text replacement as an intentional positive control. Test line-ending normalization and multiple selected ranges in the real host. Keep an injected false response separate from actual host evidence. [Insertion outcome experiment](../experiments/022-vscode-insertion-outcome.md)
+
+## 023. Measure the exact stored output of a capture
+
+The packaged CLI printed Added while its new prompt had an empty version. A fuzzy lookup is an insufficient observer for creation. Find the stored record by exact command, then compare complete text including trailing whitespace. Use an actual PTY as a positive control for terminal behavior and a held-open pipe to verify an explicit source completes independently of stdin. [CLI capture experiment](../experiments/023-cli-piped-capture.md)

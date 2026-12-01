@@ -1,0 +1,94 @@
+{
+  "passed": 6,
+  "total": 8,
+  "results": [
+    {
+      "name": "implicit throwing read",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "reads": 0,
+        "errors": [
+          "Added /new (new)."
+        ],
+        "unchanged": false
+      }
+    },
+    {
+      "name": "empty invalid command before read",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "reads": 0,
+        "errors": [
+          "A command is required."
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "name": "source conflict before read",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "reads": 0,
+        "errors": [
+          "Use either --content or --file, not both."
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "name": "metadata edit leaves stdin",
+      "passed": true,
+      "observed": {
+        "status": 0,
+        "reads": 0,
+        "errors": [
+          "Updated /existing (existing)."
+        ],
+        "unchanged": false
+      }
+    },
+    {
+      "name": "editor conflict before read",
+      "passed": true,
+      "observed": {
+        "status": 1,
+        "reads": 0,
+        "errors": [
+          "Use --edit by itself; it cannot be combined with --content or --file."
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "name": "actual unicode no trailing newline",
+      "passed": false,
+      "observed": {
+        "status": 0,
+        "stored": ""
+      }
+    },
+    {
+      "name": "actual held open pipe explicit content does not wait EOF",
+      "passed": true,
+      "observed": {
+        "status": 0,
+        "timedOut": false,
+        "error": "Added /explicit (explicit).\n"
+      }
+    },
+    {
+      "name": "actual PTY empty source exits without terminal input",
+      "passed": true,
+      "observed": {
+        "status": 0,
+        "out": "",
+        "err": "Added /tty (tty).\n"
+      }
+    }
+  ],
+  "sourceRevision": "7d85dfa",
+  "evidenceType": "synthetic"
+}

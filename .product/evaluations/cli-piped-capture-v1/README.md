@@ -11,3 +11,11 @@ Baseline: implicit nonempty and whitespace pipes report Added/status 0 but save 
 Total measurement cost is a few seconds; cold process startup varied under concurrent work, so no speed claim or timing threshold. README explicitly documents `--file -` and a git-diff pipe using it; help's shorter add description also mentions stdin. No documentation explicitly promises that bare pipelines are accepted or that bare empty prompts are intentional. Preserve observed empty-authoring behavior in this bounded experiment rather than imposing a new validation policy.
 
 The first observer draft incorrectly read version content from show summaries and could confuse fuzzy fallback for a saved command. It was corrected before freezing baseline: exact persisted records are authoritative. Keep this lesson in candidate/independent checks. No claim about unconditional print newline is included.
+
+Run `check.mjs <subprocess-json> <interactive-json>` using the script's full
+path to apply the fixed decision assertions. A separate
+`independent.mjs <built-source-root> <output-json>` uses both packaged CLI
+and isolated CLI IO. A temporary OS PTY exercises the no-source terminal case.
+
+[Asserted baseline](asserted-baseline.json) · [Asserted candidate](asserted-candidate.json) ·
+[Independent baseline](independent-baseline.json) · [Independent candidate](independent-candidate.json)
