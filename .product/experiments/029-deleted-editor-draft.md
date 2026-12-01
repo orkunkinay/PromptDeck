@@ -1,6 +1,6 @@
 # 029. Preserve the draft when its saved prompt is deleted elsewhere
 
-Status: preregistered with bounded product design approved; no production edits.
+Status **Accepted** at `da4fd043d63e500b324885ea39b074a67d937b99`.
 
 ## Hypothesis and evidence
 
@@ -53,6 +53,34 @@ Rollback should revert scoped UI ownership and leave handling only. No migration
 Verified primary documentation, used as design context rather than evidence of PromptDeck demand: [VS Code dirty-write protection](https://code.visualstudio.com/docs/editing/getting-started/tips-and-tricks#_preventing-dirty-writes) blocks a save conflict while leaving unsaved editor content available for an explicit decision. This supports separating draft retention from write authorization; PromptDeck will not add an overwrite resolution action here.
 
 [Obsidian File recovery](https://obsidian.md/help/plugins/file-recovery) uses retained local snapshots. That is a different persistence policy, with storage/retention decisions, and does not justify silently introducing recovery storage in this experiment. A future Save as new or persistent snapshot experiment needs its own identity, storage and validation contract.
+
+## Results and decision
+
+An author can keep using the draft in the same tab after its saved prompt is
+deleted. Save is blocked. The notice explains where the draft lives and how to
+copy fields before leaving. Sidebar and New prompt ask before discarding it.
+Explicit discard reads the saved library before choosing a real record or the
+empty state. Later typing during that read keeps the draft in place.
+
+The six frozen browser journeys improved from **3/6 to 6/6**. All six fields
+survived in each of the three dirty deletion cases. The nine supplemental
+checks improved from **1/9 to 9/9**. They verified clean and own deletion,
+navigation, a held Save, typing during discard and unobscured focus at 1,280,
+640 and 375 pixels. Independent Chromium checks improved from **14/15 to
+15/15** after the candidate corrected a misleading Saved indicator when an
+author restored the former field values. A held Save never recreated the
+deleted ID. True IndexedDB state, actual JSON export, sidebar, Markdown and the
+version rail kept the deleted record out of saved surfaces.
+[Browser evidence](../evaluations/deleted-editor-draft-v1/) ·
+[375-pixel editor screenshot](../evaluations/deleted-editor-draft-v1/final-recovery-375.png)
+
+The exact build passed 225 unit tests, 12 Chromium smoke tests, both
+typechecks, CLI and VS Code builds, production browser build and package policy.
+Six optional IndexedDB unit cases were skipped. Native 024 stale Save passed
+1/1 and 025 fixed draft passed 6/6. Fixed v1 held at search 9/10, CLI 4/4 and
+browser 6/6. The draft lives only in the active tab. Browser reload and close,
+automatic recovery of hidden version metadata, and assistive-technology task
+completion remain outside the validated outcome.
 
 ## Preregistered replay and ownership holdouts
 

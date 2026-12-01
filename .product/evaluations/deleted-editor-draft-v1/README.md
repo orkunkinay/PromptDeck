@@ -43,3 +43,12 @@ node .product/evaluations/deleted-editor-draft-v1/controls.mjs DIST REVISION [/t
 7–9. At 1280, 640 and 375 pixels the entire deletion notice and recovery action fit the viewport, remain clear of the focused version-note field, and preserve focus and all six values. Screenshots are optional diagnostics, geometry is recorded numerically.
 
 All profiles close in finally. Clipboard is untouched. Native confirmation handling is explicit and role-specific; these are synthetic interactions, not human consent or user satisfaction evidence. The supplemental runner does not replace six frozen observations or the full library search/export/rail/Markdown checks in the preregistration. Independent review should additionally challenge read completion after a deliberate selection change, own confirmed replacement, and saved-library surfaces while the orphan is retained.
+
+## Accepted result
+
+Run `node .product/evaluations/deleted-editor-draft-v1/check.mjs REPLAY_JSON`
+to score the six frozen journeys. Final source `da4fd04` scores 6/6 against
+3/6 before the change. The supplemental suite scores 9/9 against 1/9. The
+independent suite confirmed the misleading Saved badge in the first candidate
+and passed all 15 checks after the revision. [Final replay](final-replay.json) ·
+[Supplemental checks](final-controls.json) · [Build verification](verification.json)
