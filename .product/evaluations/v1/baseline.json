@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "measuredAt": "2026-12-01T00:52:11.430Z",
+  "sourceCommit": "b87e8c05d69dab191f75a890b5e400e1a698725b",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "search": [
+    {
+      "id": "exact-command",
+      "query": "/review",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 3,
+      "topFive": [
+        "review",
+        "review-duplicate",
+        "popular"
+      ]
+    },
+    {
+      "id": "alias",
+      "query": "inspect",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "review",
+        "popular"
+      ]
+    },
+    {
+      "id": "title-prefix",
+      "query": "Review code",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 3,
+      "topFive": [
+        "review",
+        "review-duplicate",
+        "popular"
+      ]
+    },
+    {
+      "id": "tag",
+      "query": "literature",
+      "expectedFirst": "paper",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "paper",
+        "popular"
+      ]
+    },
+    {
+      "id": "description",
+      "query": "meeting",
+      "expectedFirst": "notes",
+      "passed": false,
+      "rank": 2,
+      "count": 2,
+      "topFive": [
+        "popular",
+        "notes"
+      ]
+    },
+    {
+      "id": "subsequence",
+      "query": "rvw",
+      "expectedFirst": "review",
+      "passed": false,
+      "rank": 2,
+      "count": 3,
+      "topFive": [
+        "popular",
+        "review",
+        "review-duplicate"
+      ]
+    },
+    {
+      "id": "body-memory",
+      "query": "counterarguments",
+      "expectedFirst": "paper",
+      "passed": false,
+      "rank": null,
+      "count": 1,
+      "topFive": [
+        "popular"
+      ]
+    },
+    {
+      "id": "zero-match",
+      "query": "zzzxxyyqq",
+      "expectedCount": 0,
+      "passed": false,
+      "rank": null,
+      "count": 1,
+      "topFive": [
+        "popular"
+      ]
+    },
+    {
+      "id": "ambiguous-review",
+      "query": "review",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 3,
+      "topFive": [
+        "review",
+        "review-duplicate",
+        "popular"
+      ]
+    },
+    {
+      "id": "slash-normalizes-empty",
+      "query": "/",
+      "expectedFirst": "popular",
+      "expectedCount": 100,
+      "passed": true,
+      "rank": 1,
+      "count": 100,
+      "topFive": [
+        "popular",
+        "notes",
+        "paper",
+        "review",
+        "review-duplicate"
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "size": 100,
+      "repeats": 30,
+      "medianMs": 0.057,
+      "p95Ms": 0.07,
+      "cpuMicroseconds": {
+        "user": 2024,
+        "system": 165
+      },
+      "heapDeltaBytes": 5805696
+    },
+    {
+      "size": 1000,
+      "repeats": 30,
+      "medianMs": 0.597,
+      "p95Ms": 0.944,
+      "cpuMicroseconds": {
+        "user": 25555,
+        "system": 3277
+      },
+      "heapDeltaBytes": -17143544
+    },
+    {
+      "size": 5000,
+      "repeats": 30,
+      "medianMs": 2.236,
+      "p95Ms": 2.836,
+      "cpuMicroseconds": {
+        "user": 62894,
+        "system": 2424
+      },
+      "heapDeltaBytes": 14113792
+    }
+  ],
+  "cli": [
+    {
+      "id": "cli-create-print",
+      "passed": true,
+      "commands": 2,
+      "output": "Review design.",
+      "elapsedMs": 72.98
+    },
+    {
+      "id": "cli-export-import",
+      "passed": true,
+      "commands": 3,
+      "output": "Review design.",
+      "elapsedMs": 94.73
+    },
+    {
+      "id": "cli-missing-token",
+      "passed": true,
+      "exitStatus": 2,
+      "hasErrorMessage": true,
+      "elapsedMs": 29.79
+    },
+    {
+      "id": "cli-boosted-zero-match",
+      "passed": false,
+      "exitStatus": 0,
+      "expectedCount": 0,
+      "actualCount": 1,
+      "commands": 1,
+      "elapsedMs": 29.84
+    }
+  ],
+  "browser": [
+    {
+      "id": "textarea-insertion",
+      "passed": true,
+      "clicks": 1,
+      "keystrokes": 7,
+      "elapsedMs": 592.67
+    },
+    {
+      "id": "rich-editor-insertion",
+      "passed": true,
+      "clicks": 1,
+      "keystrokes": 9,
+      "elapsedMs": 151.96
+    },
+    {
+      "id": "manager-zero-match",
+      "passed": false,
+      "expectedCount": 0,
+      "actualCount": 1,
+      "inputActions": 1,
+      "elapsedMs": 217.25
+    },
+    {
+      "id": "manager-size-search-100",
+      "passed": true,
+      "size": 100,
+      "searchToFirstResultMs": 30.61,
+      "renderedResults": 3,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 146.83
+    },
+    {
+      "id": "manager-size-search-1000",
+      "passed": true,
+      "size": 1000,
+      "searchToFirstResultMs": 24,
+      "renderedResults": 3,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 306.06
+    },
+    {
+      "id": "manager-size-search-5000",
+      "passed": true,
+      "size": 5000,
+      "searchToFirstResultMs": 83.77,
+      "renderedResults": 3,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 969.21
+    }
+  ],
+  "gaps": [
+    "Real-user completion time, discoverability, cognitive load, retention and satisfaction require human studies.",
+    "VS Code live extension host, screen readers, external websites and browser popup are unmeasured.",
+    "CPU and heap measurements cover the Node search process. They exclude browser total resource consumption."
+  ],
+  "sourceHashes": {
+    "src/shared/search/fuzzySearch.ts": "9053f6505f8e1915767d3c6efc2d9f2b12208eea03ff7439e19f21b2de3d664d",
+    "src/cli/index.ts": "66ae1b3cc5e1555bacaafce3e73544b5eb0e0368b01e65f2132ffa7b64bf286d",
+    "src/cli/run.ts": "5a5d9a78e34714a3a7c090a4b8a26b84c7508d058bfef15742ebd170a44da21d",
+    "src/options/Sidebar.tsx": "6e7912fe1fa81835f9af55dc9d7486b3991024236e40051425e733f3c79a3d63"
+  },
+  "scenariosSha256": "a761eb160eb76dd0bb8b3ef4812431c001d3dff34748c3eaefc1ff694ce10a7f",
+  "summary": {
+    "searchPassed": 6,
+    "searchTotal": 10,
+    "cliPassed": 3,
+    "cliTotal": 4,
+    "browserPassed": 5,
+    "browserTotal": 6
+  },
+  "sourceProvenance": "tracked-archive",
+  "sourceHasTrackedChanges": false
+}
