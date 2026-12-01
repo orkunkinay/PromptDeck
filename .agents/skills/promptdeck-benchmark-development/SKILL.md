@@ -24,3 +24,5 @@ For latency gates, preserve the result count and test fresh and warmed workloads
 For capture and import, inspect exact persisted IDs and output. A successful receipt, a fuzzy lookup or an unchanged visible field can conceal a missing write. Include a failed-input control and an actual successful write so the data observer is verified.
 
 For native editor probes, record the observed view identity, document, pane and edit result at the action boundary. An API that opens a split may preserve earlier focus, and a successful edit reply may leave a read-only document unchanged.
+
+For CLI output contracts, capture actual subprocess bytes and verify a receiving command's stored result. Compare pipes and a private PTY with post-processing disabled. Drain the PTY concurrently. Mocked stdout and shell substitutions can hide newline differences.

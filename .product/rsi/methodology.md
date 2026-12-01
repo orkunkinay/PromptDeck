@@ -143,3 +143,12 @@ shortcut proof requires actual browser input and an independent command
 counter. Exercise clearing and reassignment in a disposable profile. Preserve
 startup observations and compare credential activity against a recorded
 pre-interaction baseline. [Shortcut experiment](../experiments/027-shortcut-ownership.md)
+
+## 028. Compare emitted bytes and the receiving command's stored result
+
+Mocked stdout strings miss CLI framing. Use independent subprocess byte
+comparison, a real redirected round trip, and a PTY with post-processing
+disabled and a concurrent reader. Compare legacy controls in both modes.
+For a newly recognized flag, test its position against mocked mutating
+commands so parser changes cannot enable an unintended action.
+[Print experiment](../experiments/028-cli-exact-output.md)
