@@ -27,7 +27,7 @@ No background execution is implied by the ledger. A session has an explicit iter
 ```sh
 node scripts/product-rsi.mjs check
 node scripts/product-rsi.mjs open 45 2
-node scripts/product-rsi.mjs start 005-backup-access
+node scripts/product-rsi.mjs start 007-import-freshness
 node scripts/product-rsi.mjs advance remember .product/intelligence.md
 node scripts/product-rsi.mjs status --json
 ```

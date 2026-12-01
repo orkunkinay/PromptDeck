@@ -35,3 +35,13 @@ Start backup access testing with real key traversal and widths on both sides of 
 **Hypothesis.** A named counterexample from the parser's supported grammar can reveal a contract violation even after representative fixed cases pass.
 
 The first strict CLI candidate passed all 18 registered cases. A real subprocess then reported success with native function text for an unsupplied placeholder named `constructor`. A separate independent challenge covered missing and supplied object-property names, saved defaults, optional definitions, and metadata through an edit round trip. The first candidate passed 8/25 of those checks. Its revision passed 25/25 while all 18 registered cases stayed green. This demonstrates why a named counterexample and persisted-state test belong in independent review. Keep the fixed suite and the challenge results separately. [Strict CLI experiment](../experiments/004-cli-strict-variables.md)
+
+## 005. Start native-event observation before interaction
+
+**Hypothesis.** Starting Chromium file chooser observation before the first interaction will remove missed-event measurements while retaining the true first keyboard action.
+
+One of five immediate attempts recorded trusted Enter, the button click, input activation and focus, but missed the chooser event. Early Playwright listener setup recorded five of five immediate attempts, and the independent run completed 49 acceptance checks. Keep early observation in the reusable probe. The findings support a harness timing explanation under the tested conditions.
+
+## 006. Preserve baseline fallback behavior during revisions
+
+The first normalization change preserved most new metadata but silently dropped replacement content for a repairable invalid default version ID. The independent compatibility probe caught this. The accepted revision passes the originally submitted definitions into the existing post-edit normalization and preserves the initial version fallback. Combine UI round trips with a legacy-data case when moving a storage normalizer. [Placeholder metadata experiment](../experiments/006-placeholder-metadata.md)
