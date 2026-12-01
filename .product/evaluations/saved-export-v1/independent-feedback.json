@@ -1,0 +1,86 @@
+{
+  "sourceRevision": "72b6759686dc6d9ec6373357985b2fefbca7a6fb",
+  "sourceHashes": {
+    "src/options/main.tsx": "8f8e2e407f5dc5547b64c8fef75ad72e0827aee9cad8e45b84798915242665fd",
+    "src/options/PromptEditor.tsx": "2c73f5df1cb6ce889e9e6e0152af1c7a324ddf280a8a186142d4775415a71ed5",
+    "src/options/Sidebar.tsx": "10de413536fd286519a9b96750103d2736457ba512adafb1b141483c47958790",
+    "src/shared/runtime/sendMessage.ts": "2ff16b0faddfc58026cdcf44298a0cd8d9df34cddd775e25487b56b56e0d6250",
+    "src/shared/importExport/markdown.ts": "1c0897189e944fe7390ca4ee464c10db828d06e7d0b69909fe1d954bc1675ab4"
+  },
+  "distHashes": {
+    "manifest.json": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9",
+    "background/index.js": "117a96ad16ae82e5e8b31c33e36a04cafd927e27f20ae9ec501172e1fa4f847d",
+    "assets/options-B29LNZTO.js": "e28a016ebf6a99249f871069795d9c9e76055f8e554aaf80ee045bdb84084716"
+  },
+  "cliSha256": "59516940f3cff38b063a975d6948db9a07d911b05cb6c0e9c76840befc57ddd5",
+  "driverSha256": "ef741d26925542c3f08faf1b2cd033512a8c290ff2e2f3a4909cd6fdcfa8189d",
+  "nodeVersion": "v24.18.0",
+  "browserVersion": "149.0.7827.55",
+  "evidenceType": "Synthetic actual isolated browser downloads and CLI roundtrip; injected callback/Promise-aware fault/race transport",
+  "passed": 2,
+  "total": 2,
+  "results": [
+    {
+      "name": "viewport error persists, keyboard dismiss and exact retry 1280",
+      "passed": true,
+      "observed": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "retainsFocus": true,
+        "visibility": [
+          {
+            "x": 952.78125,
+            "y": 843,
+            "width": 203.40625,
+            "height": 20,
+            "color": "rgb(69, 10, 10)",
+            "visible": true
+          }
+        ],
+        "unchanged": true,
+        "dismissed": true,
+        "failed": [],
+        "retry": [
+          {
+            "name": "promptdeck-backup-2026-12-01.json",
+            "text": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T13:34:43.487Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"export-b\",\n        \"title\": \"Saved export-b\",\n        \"command\": \"/export-b\",\n        \"aliases\": [\n          \"/export-b-alias\"\n        ],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Independent export fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"export-b\",\n            \"label\": \"Saved v1\",\n            \"content\": \"export-b first {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"export-b\",\n            \"label\": \"Saved v2\",\n            \"content\": \"export-b second {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"variant-export-b\",\n            \"promptId\": \"export-b\",\n            \"name\": \"Saved variant\",\n            \"suffix\": \"alt\",\n            \"content\": \"Variant saved\\n\",\n            \"description\": \"\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"updatedAt\": \"2026-01-02T00:00:00Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"text\",\n            \"defaultValue\": \"Saved subject\",\n            \"recentValues\": [\n              \"Saved recent\"\n            ]\n          }\n        },\n        \"createdAt\": \"2026-01-02T00:00:00Z\",\n        \"updatedAt\": \"2026-01-02T00:00:00Z\",\n        \"usageCount\": 0,\n        \"body\": \"export-b second {{subject}}\\r\\n \\t\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      },\n      {\n        \"id\": \"export-a\",\n        \"title\": \"Saved export-a\",\n        \"command\": \"/export-a\",\n        \"aliases\": [\n          \"/export-a-alias\"\n        ],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Independent export fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"export-a\",\n            \"label\": \"Saved v1\",\n            \"content\": \"export-a first {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"export-a\",\n            \"label\": \"Saved v2\",\n            \"content\": \"export-a second {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"variant-export-a\",\n            \"promptId\": \"export-a\",\n            \"name\": \"Saved variant\",\n            \"suffix\": \"alt\",\n            \"content\": \"Variant saved\\n\",\n            \"description\": \"\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"updatedAt\": \"2026-01-02T00:00:00Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"text\",\n            \"defaultValue\": \"Saved subject\",\n            \"recentValues\": [\n              \"Saved recent\"\n            ]\n          }\n        },\n        \"createdAt\": \"2026-01-02T00:00:00Z\",\n        \"updatedAt\": \"2026-01-02T00:00:00Z\",\n        \"usageCount\": 0,\n        \"body\": \"export-a second {{subject}}\\r\\n \\t\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"system\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}"
+          }
+        ],
+        "header": "Local-first\n2 versions\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave"
+      }
+    },
+    {
+      "name": "viewport error persists, keyboard dismiss and exact retry 390",
+      "passed": true,
+      "observed": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "retainsFocus": true,
+        "visibility": [
+          {
+            "x": 29,
+            "y": 37,
+            "width": 203.40625,
+            "height": 20,
+            "color": "rgb(69, 10, 10)",
+            "visible": true
+          }
+        ],
+        "unchanged": true,
+        "dismissed": true,
+        "failed": [],
+        "retry": [
+          {
+            "name": "promptdeck-backup-2026-12-01.json",
+            "text": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-01T13:34:47.384Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"export-b\",\n        \"title\": \"Saved export-b\",\n        \"command\": \"/export-b\",\n        \"aliases\": [\n          \"/export-b-alias\"\n        ],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Independent export fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"export-b\",\n            \"label\": \"Saved v1\",\n            \"content\": \"export-b first {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"export-b\",\n            \"label\": \"Saved v2\",\n            \"content\": \"export-b second {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"variant-export-b\",\n            \"promptId\": \"export-b\",\n            \"name\": \"Saved variant\",\n            \"suffix\": \"alt\",\n            \"content\": \"Variant saved\\n\",\n            \"description\": \"\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"updatedAt\": \"2026-01-02T00:00:00Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"text\",\n            \"defaultValue\": \"Saved subject\",\n            \"recentValues\": [\n              \"Saved recent\"\n            ]\n          }\n        },\n        \"createdAt\": \"2026-01-02T00:00:00Z\",\n        \"updatedAt\": \"2026-01-02T00:00:00Z\",\n        \"usageCount\": 0,\n        \"body\": \"export-b second {{subject}}\\r\\n \\t\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      },\n      {\n        \"id\": \"export-a\",\n        \"title\": \"Saved export-a\",\n        \"command\": \"/export-a\",\n        \"aliases\": [\n          \"/export-a-alias\"\n        ],\n        \"tags\": [\n          \"synthetic\"\n        ],\n        \"description\": \"Independent export fixture\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"export-a\",\n            \"label\": \"Saved v1\",\n            \"content\": \"export-a first {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"export-a\",\n            \"label\": \"Saved v2\",\n            \"content\": \"export-a second {{subject}}\\r\\n \\t\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"variant-export-a\",\n            \"promptId\": \"export-a\",\n            \"name\": \"Saved variant\",\n            \"suffix\": \"alt\",\n            \"content\": \"Variant saved\\n\",\n            \"description\": \"\",\n            \"createdAt\": \"2026-01-02T00:00:00Z\",\n            \"updatedAt\": \"2026-01-02T00:00:00Z\"\n          }\n        ],\n        \"variables\": {\n          \"subject\": {\n            \"name\": \"subject\",\n            \"required\": true,\n            \"inputKind\": \"text\",\n            \"defaultValue\": \"Saved subject\",\n            \"recentValues\": [\n              \"Saved recent\"\n            ]\n          }\n        },\n        \"createdAt\": \"2026-01-02T00:00:00Z\",\n        \"updatedAt\": \"2026-01-02T00:00:00Z\",\n        \"usageCount\": 0,\n        \"body\": \"export-a second {{subject}}\\r\\n \\t\",\n        \"useCount\": 0,\n        \"hostUseStats\": {}\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"system\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}"
+          }
+        ],
+        "header": "Local-first\n2 versions\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave"
+      }
+    }
+  ]
+}
