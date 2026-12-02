@@ -1,0 +1,105 @@
+{
+  "evidenceType": "synthetic headless Chromium actual built content with test-only mocked runtime reply hold",
+  "source": "/tmp/promptdeck-055-baseline-qMh0CN",
+  "revision": "720a9ae",
+  "contentSha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20",
+  "node": "v24.18.0",
+  "results": [
+    {
+      "mode": "pending-switch",
+      "before": {
+        "a": ";;alpha",
+        "b": "",
+        "active": "a",
+        "usage": [],
+        "text": "",
+        "held": 1
+      },
+      "pending": {
+        "a": ";;alpha",
+        "b": ";;bravo",
+        "active": "b",
+        "usage": [],
+        "text": "",
+        "held": 1
+      },
+      "after": {
+        "a": ";;alpha",
+        "b": "BODY_bravo",
+        "active": "b",
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "bravo",
+            "host": "127.0.0.1"
+          }
+        ],
+        "text": "",
+        "held": 0
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "bravo",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "mode": "pending-unchanged",
+      "before": {
+        "a": ";;alpha",
+        "b": "",
+        "active": "a",
+        "usage": [],
+        "text": "",
+        "held": 1
+      },
+      "pending": {
+        "a": ";;alpha",
+        "b": "",
+        "active": "a",
+        "usage": [],
+        "text": "",
+        "held": 1
+      },
+      "after": {
+        "a": "BODY_alpha",
+        "b": "",
+        "active": "a",
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "text": "",
+        "held": 0
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/pending-refresh-insertion-discovery-v1/run.mjs:34:40",
+  "profileRemoved": true,
+  "serverClosed": true
+}
