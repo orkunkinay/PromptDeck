@@ -1,0 +1,11 @@
+# Independent confirmed-trigger holdouts
+
+Five independently frozen groups in scenarios.json challenge trigger ownership with a distinct Orchid fixture, dark 375px contenteditable and exact surrounding text. Startup default-to-configured changes cover both pending and later Enter. A ready configured trigger change covers retirement and fresh-current insertion. Same-trigger initial and refresh controls and failed-settings-refresh continuity demonstrate legitimate commands remain usable.
+
+The approved accepted O59/O60 production comparator is pending. No baseline or candidate execution occurs at freeze. The runner will execute exact approved compiled content bytes on an owned loopback page with explicitly mocked callback runtime replies. This gives deterministic Settings/List boundaries but does not exercise actual MV3 transport or durable storage. A more elaborate real-extension interception would add setup risk without strengthening this narrow state-ownership contrast enough to justify it here.
+
+The synthetic contenteditable has exact prefix and suffix and a caret after the command, so both replacement boundaries and focus/selection preservation can be checked. Before confirmation, the palette may already own Enter under the current policy. This suite records that event receipt without asserting a different policy or replaying a key. Confirmation of a changed trigger retires stale authority to edit. Fresh-current and unchanged-trigger actions provide positive controls against blanket dismissal.
+
+Clipboard methods are rejected and copy/cut are blocked before content executes, with preflight, identity checks and zero later attempts. Contexts and the loopback server close in finally. Evidence will distinguish exact text effects from outgoing usage requests, and callback settings from actual persisted settings. AX names, if captured, establish names only. No human behavior, prevalence, satisfaction or screen-reader announcement is inferred.
+
+Overlap is deliberately deferred. Nonoverlapping punctuation changes isolate the ownership transition without assuming extra parser grammar. Existing fixed controls can cover overlapping strings separately if reliably calibrated before candidate inspection.
