@@ -13,3 +13,9 @@ node .product/evaluations/email-insertion-capability-v1/fixed/run.mjs SOURCE REV
 ```
 
 Runner/scenario/content hashes and exact browser version recorded; full first outcomes including observer faults must be preserved. Finally closes context/server and verifies profile removal. Syntax-only preparation passes. No baseline/candidate launched, await exact post-O67 accepted comparator. Fixed200ms is a bounded correctness observation, not arbitrary future absence or performance evidence. Natural frequency, real service clipboard, other engines, opaque editors and framework behavior remain separate.
+
+## First accepted baseline
+
+Exact accepted`3958d1984227fda6c25b009c134cd71135eca5a9`, `/tmp/promptdeck-067-accepted-Biv39q`, matched content SHA256`793deb7eaa9fb7574da99747fbe84215b7d44bbd572b0c129ac87088029daa36`: **4/8 groups,51/72 predicates**. First unchanged run, no observer faults, calibration or retries. All text/search/readonly/protected controls pass9/9 each. All eight intended key events are observed trusted; native readonly/protected form submit notifications are safely prevented and match frozen expectations.
+
+Native email Enter/Tab each fail six predicates: exact draft, no write/input, zero clipboard, host key outcome, no failure feedback and no capability interception. Ready-text→email fails the first five; beforeinput-text→email fails exact draft, write/input, clipboard and failure feedback. Each of these four cases writes the address then hits selection failure, requests three denied clipboard routes and reports copy failure; outgoing usage remains0. Native selection stays null. Host form key ownership differs as recorded, and no navigation occurs. Full first raw/readable traces preserve every proposal/native write/key/defaultPrevented/form event and exact hashes. Context/server closed and owned profile removed, no actual clipboard, OS input or desktop activity.
