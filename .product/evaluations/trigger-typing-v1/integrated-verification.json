@@ -1,0 +1,68 @@
+{
+  "kind": "Synthetic actual headless trigger typing, settings recovery and cue reuse",
+  "baseline": "7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229",
+  "reviewedCandidate": "63c53975f6fb146845a0cc768e1da51fd342bc81",
+  "integrated": "45821783d4ee7163389b275e1279d22e2de84b3c",
+  "artifact": {
+    "finalOptions": "a6fefbd3a191a289203b307283c0dd6ed32ac8b9d1230b34e9de5260fe66a0be",
+    "content": "237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05",
+    "cli": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+    "acceptedDistributionByteExactToReviewedCandidate": true,
+    "offlineVscodeExtension": "74793b2bb2be6d194a2ab78ba84f47f5fed01af05f651dc29ce722d43496907d",
+    "offlineVscodeWebviewNormalizedSha256": "6ff8b83b19cedf9fe31682a30d2dbbb419d1aea2a3d9b7375ea20f523651e634",
+    "webviewDifference": "The differently nested archive changes relative dependency entry labels only. Normalizing that path prefix makes old and new builds byte exact."
+  },
+  "targeted": {
+    "natural": "3/5,75/85 → 5/5,85/85",
+    "heldAcknowledgement": "2/3 → 3/3,46/46",
+    "rejectedSaveExternalRecovery": "8/8 final; earlier candidate reverted unrelated theme",
+    "acknowledgedPreferenceRetirement": "7/9 second → 9/9 final",
+    "visibleWorkspaceFeedback": "0/2,16/18 below controls → 2/2,18/18 after heading"
+  },
+  "regressions": {
+    "v1": {
+      "search": {
+        "passed": 9,
+        "total": 10
+      },
+      "cli": {
+        "passed": 4,
+        "total": 4
+      },
+      "browser": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "rootTypecheck": "pass",
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "browserBuildAndPackage": "pass",
+    "cliBuild": "pass",
+    "vscodeBuildAndTypecheck": "pass offline",
+    "scopedHeadlessSmoke": {
+      "passed": 10,
+      "total": 10
+    },
+    "popup": {
+      "passed": 6,
+      "total": 6
+    },
+    "importStaleness": {
+      "passed": 6,
+      "total": 6
+    },
+    "importDialog": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "raw": {
+    "path": "final-regressions.raw.json.gz",
+    "sha256": "5bd4712cec9cc620a98e5f85f03c3b7d636db8bea6b703d61498bbde0585d1dc",
+    "decodedSha256": "2fddc55c029bd36d42d2b5a0515c3f5367bfc9bc0e87ffc65de1152f0b390db7"
+  },
+  "limits": "Synthetic owned checks. No native VS Code UI or human outcome measured. Failure fixtures reject before writing, and arbitrary concurrent full-settings writes remain outside the tested ordering."
+}
