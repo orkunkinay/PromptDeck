@@ -130,6 +130,20 @@ export class FileStore {
     return this.transaction((transaction) => transaction.load());
   }
 
+  /** Read saved state or the first-use baseline without creating files. */
+  readSnapshot(): LibraryFile {
+    try {
+      return this.read(this.path);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      return this.initialLibrary();
+    }
+  }
+
+  private initialLibrary(): LibraryFile {
+    return createLibraryFile(this.seed ? seedPrompts : []);
+  }
+
   /** Replace a complete snapshot. Read-modify-write callers should use transaction. */
   write(library: LibraryFile): void {
     this.transaction((transaction) => transaction.write(library));
@@ -155,7 +169,7 @@ export class FileStore {
         load: () => {
           assertActive();
           if (fs.existsSync(destination)) return this.read(destination);
-          const library = createLibraryFile(this.seed ? seedPrompts : []);
+          const library = this.initialLibrary();
           this.writeAtomic(destination, library, () => { committed = true; });
           return library;
         },

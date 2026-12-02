@@ -299,7 +299,7 @@ export class PromptLibrary {
     if (!validation.ok) {
       throw new Error(validation.errors.join("\n"));
     }
-    const library = this.store.load();
+    const library = this.store.readSnapshot();
     const plan = createImportPlan(library.prompts, library.settings, validation.backup);
     return { plan, warnings: validation.warnings };
   }

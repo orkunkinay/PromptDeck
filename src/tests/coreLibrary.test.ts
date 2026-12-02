@@ -111,6 +111,19 @@ describe("PromptLibrary", () => {
     expect(report.schemaVersion).toBe(1);
   });
 
+  it("previews first-use imports without creating either seeded or seedless libraries", () => {
+    const backup = createBackup([newPrompt("preview", "/preview")]);
+    for (const seed of [true, false]) {
+      const directory = path.join(tmpDir, seed ? "seeded-preview" : "empty-preview");
+      const library = new PromptLibrary({ path: path.join(directory, "library.json"), seed });
+      const preview = library.planImport(backup);
+      expect(preview.plan.summary.newPromptCount).toBe(1);
+      expect(fs.existsSync(directory)).toBe(false);
+      expect(library.store.readSnapshot().prompts).toHaveLength(seed ? seedPrompts.length : 0);
+      expect(fs.existsSync(directory)).toBe(false);
+    }
+  });
+
   it("rejects an invalid backup", () => {
     const library = new PromptLibrary({ path: libPath });
     expect(() => library.importBackup({ kind: "nope" }, "merge-safe")).toThrow();
