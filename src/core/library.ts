@@ -349,7 +349,7 @@ export class PromptLibrary {
 
   doctor(): DoctorReport {
     const exists = this.store.exists();
-    const library = this.store.load();
+    const library = this.store.readSnapshot();
     return {
       libraryPath: this.path,
       libraryExists: exists,

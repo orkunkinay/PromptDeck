@@ -111,6 +111,17 @@ describe("PromptLibrary", () => {
     expect(fs.existsSync(libPath)).toBe(false);
   });
 
+  it("reports a missing library without initializing it", () => {
+    const directory = path.join(tmpDir, "diagnostic-preview");
+    const library = new PromptLibrary({ path: path.join(directory, "library.json") });
+    const report = library.doctor();
+    expect(report.libraryExists).toBe(false);
+    expect(report.promptCount).toBe(seedPrompts.length);
+    expect(fs.existsSync(directory)).toBe(false);
+    expect(library.list()).toHaveLength(seedPrompts.length);
+    expect(fs.existsSync(library.path)).toBe(true);
+  });
+
   it("reports doctor info", () => {
     const library = new PromptLibrary({ path: libPath });
     const report = library.doctor();

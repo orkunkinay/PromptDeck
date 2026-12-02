@@ -725,7 +725,7 @@ function cmdDoctor(io: CliIO, flags: Record<string, string | boolean>): number {
     return EXIT_OK;
   }
   io.stdout(`Library path:   ${report.libraryPath}`);
-  io.stdout(`Library exists: ${report.libraryExists ? "yes" : "no (created on first use)"}`);
+  io.stdout(`Library exists: ${report.libraryExists ? "yes" : "no (will be created on first use)"}`);
   io.stdout(`Prompts:        ${report.promptCount}`);
   io.stdout(`Versions:       ${report.versionCount}`);
   io.stdout(`Variants:       ${report.variantCount}`);
