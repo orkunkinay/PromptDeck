@@ -1,0 +1,11 @@
+# O71 separate failure-recovery approval
+
+Accept exactfa8695000458678a41f1c3377f56315d86049332 within this frozen failure/external-recovery scenario. Options SHA05f44cadeba5772d5a8087c1cac491dc4a03804f367839aadbaac95e100427ff matches the supplied artifact. All8 unchanged conditions pass in one run, with no observer exceptions or page errors. Original baseline and first-candidate results remain immutable and main O71 scores are separate.
+
+The rejected local save is still skipped before dispatch and leaves exact actual persisted settings untouched. The manager retains local@! draft and shows only the true confirmed;; cue. A separate owned page then actually saves:: anddark. The manager now retains@! draft alongside the actual:: cue and unediteddark theme, with no accidental local write. A genuine browser-key retry saves desired@!, confirms the correct cue and retains exact externally confirmed unrelated settings includingdark. Both settled and later stable observations agree.
+
+The source stores a partial edited-settings overlay rather than a full stale copy. Real confirmed loads are gated by active writes rather than the mere existence of a retained failed draft. The overlay composes with the latest confirmed preferences, and queued saves merge their desired patch with the current confirmed reference. The write counter decrements in finally after failure. These changes directly explain the observed cue/theme refresh and why retry no longer revertsdark→light.
+
+This approval covers a real external update after the failed local request has settled. Arbitrary external writers during still-active or queued writes are not established by this scenario. Natural typing/held-confirmation suites remain separately owned evidence; their success is not inferred from this result. The one local failure response is explicitly synthetic and never written; all external/retry saves and independent reads are real actual-MV3 storage operations.
+
+No error wording or UI implementation was required. Clipboard barriers retain identity with zero post-preflight calls. No native window, OS input/focus, user profile, file chooser, download or clipboard backend was used. The headless context/browser closed and its owned profile was removed. All child resources are closed.
