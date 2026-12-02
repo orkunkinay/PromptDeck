@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "frozenBeforeTrial": true,
+  "viewport": {
+    "width": 720,
+    "height": 640
+  },
+  "cases": [
+    {
+      "id": "saved-custom-and-draft-authority",
+      "trigger": "@@",
+      "cue": "@@reuse-orchid",
+      "holdInitialSettings": true,
+      "draftChecks": true
+    },
+    {
+      "id": "saved-empty-default",
+      "trigger": "",
+      "cue": ";;reuse-orchid",
+      "holdInitialSettings": false,
+      "draftChecks": false
+    }
+  ],
+  "requires": [
+    "One contiguous executable cue beside Command, present in visible DOM and actual nonignored accessibility name; no prescribed surrounding wording",
+    "Cue fragment rectangles remain within Command label and viewport at720x640; label must have nonzero width and height",
+    "Exact visible cue, without assembling components, typed into fresh owned composer; exact saved body and focus, one persisted use, slash command unchanged",
+    "Custom case: actual SETTINGS_GET reply held before UI adoption, no executable cue until release; runtime source remains real",
+    "Custom case: changed command, empty command and new unsaved prompt cannot advertise executable cue; no saved command mutation"
+  ],
+  "limits": "Synthetic saved runtime seed and UI draft editing, not fresh popup capture or human discovery/time. Controlled settings-reply delay, not a mocked settings value. No claim of live settings refresh after adoption. Field-level DOM and AX evidence is separate from unaided discovery. Baseline cue absence blocks reuse attempt and is not an observer fault.",
+  "caps": {
+    "launchMs": 30000,
+    "watchdogMs": 180000,
+    "cases": 2,
+    "runPerPackage": 1
+  },
+  "schedule": "Syntax/offline checks and freeze only; await exact comparator release before any launch."
+}
