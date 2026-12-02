@@ -12,6 +12,8 @@ Use the selected PATH to verify whether the macOS clipboard command is executabl
 
 An executable's presence is an observable starting condition. The actual copy result still accounts for later executable, display or permission errors. Inspect availability without running the clipboard tool, adding a helper dependency or reaching outside the caller's executable search. Preserve normal copy, PATH order and non-macOS behavior under this trial.
 
+Node chooses the command search path from the child environment and distinguishes an omitted PATH from a supplied one. Preserve the spelling of directory components so the filesystem can resolve symlinks before interpreting `..`. The earlier fixed doctor suite expects the prior platform-only clipboard flag under an empty test path. Preserve its results and record an unchanged replay separately. The independent storage suite allows either boolean and remains the storage regression gate. [Node command lookup](https://nodejs.org/api/child_process.html) [Storage diagnosis experiment](051-read-only-cli-doctor.md)
+
 ## Criteria to freeze before implementation
 
 1. Packaged diagnosis with an owned PATH lacking an executable reports unavailable and changes no saved bytes. The corresponding explicit copy exits with the existing failure status, suggests the available stdout route, and records no usage. Exercise a non-executable or directory candidate at the tool name as well as absence.
