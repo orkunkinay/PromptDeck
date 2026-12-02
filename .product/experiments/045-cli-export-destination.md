@@ -1,6 +1,6 @@
 # 045. Preserve the active file library during CLI export
 
-Status: prepared. The fixed comparison and product trial are unstarted.
+Accepted. The tested guard is integrated in `ee101f6689e606880dc56b4ca360210324e99e23`.
 
 ## Evidence and hypothesis
 
@@ -22,3 +22,11 @@ Comparing raw argument strings misses relative spellings, symlinked paths and ha
 ## Revision after independent testing
 
 The first candidate passed all fixed cases and the eight original independent comparisons. It rejected a legitimate raw destination when `..` followed a directory symlink. The accepted baseline completes that export at a genuinely different location. A separate local primitive check confirmed that Node's JavaScript `realpathSync` normalized the spelling before traversing the symlink. Use the native operation for filesystem resolution and rerun the original and supplemental checks unchanged. Keep the earlier failure in the record. [Node filesystem API](https://nodejs.org/api/fs.html#fsrealpathsyncnativepath-options)
+
+## Decision and learning
+
+The revised CLI went from **4/11 to 11/11** in the fixed suite and from **2/8 to 8/8** in the original independent suite. The physical-path supplement went from **1/2 to 2/2**. The active file remains readable with exact bytes across all tested rejected destinations. Ordinary overwrites, stdout and reuse after importing a separate backup pass. No observer changed during either revised run. [Fixed final](../evaluations/cli-export-destination-v1/final.json) [Independent review](../evaluations/cli-export-destination-v1/independent-review.md)
+
+The integrated source matches the evaluated product tree and an independent build matched the packaged CLI byte for byte. Typecheck, **246** unit tests, **12** headless Chromium smoke tests, package validation and **17/17** file-ownership cases passed. Eight optional IndexedDB tests were skipped. The established versioned retrieval suite still misses its body-memory case. Tests used disposable data and did not open desktop windows or use input devices. [Integrated verification](../evaluations/cli-export-destination-v1/integrated-verification.json)
+
+The registered policy rejects output aliases of the configured active file and preserves the existing overwrite behavior for separate backups. Filesystem behavior beyond the tested local setup, a shell that opens the output before invoking PromptDeck, and external path retargeting remain outside this result. A file-path test needs both aliases of one file and similar spellings that reach separate files. Keep the native export path as a separate opportunity with its own verification.

@@ -313,3 +313,12 @@ so the failure can inform future designs. When native testing stops during an
 experiment, retain the unrun gate and use offline evidence for the specific
 contract it can verify. Choose the next experiment with the available
 surfaces in mind. [Native stale Save experiment](../experiments/043-stale-native-prompt-save.md)
+
+## 045. Test plausible path aliases in both directions
+
+A single file can be reached through different spellings, and two spellings
+that look alike after lexical normalization can reach different files. Send
+the raw CLI argument, verify its physical target, and check full bytes and
+continued reuse after rejection. Include first-use cases, where a read can
+initialize a missing library before the output is checked. Preserve distinct
+overwrite and stdout controls. [CLI export experiment](../experiments/045-cli-export-destination.md)
