@@ -1,0 +1,388 @@
+{
+  "evidenceType": "synthetic actual packaged CLI existing-prompt edit discovery",
+  "source": "/tmp/promptdeck-053-baseline-jdoVGI",
+  "revision": "a0da74e41222fca6eca9eb7d349731a0471251d0",
+  "node": "v24.18.0",
+  "boundary": "Three invocations with stdin closed, no external editor requested; EDITOR/VISUAL bound to false as a fail-closed safeguard. No clipboard or desktop activity.",
+  "temporaryFilesRemoved": true,
+  "artifacts": {
+    "bin/promptdeck.mjs": "46adafbc1421c0e977d1486393ef63bd9fd8d8084c42441a93518a6c157cff95",
+    "src/cli/run.ts": "a4bcd381941e4629e82019e9b9a07d2ee98f0cabb45e49758831a44b9b998555",
+    "src/core/library.ts": "a5441f3b28b77b0f7dc1288774f14fb3dc61615f34d86ea106ea3158c1b02fc8"
+  },
+  "rawEvidence": {
+    "path": "discovery.raw.json.gz",
+    "decodedSha256": "f3e37e4fd9d5a7866ff8b0fbeaa99d718b44d9cf47bc58042092a888bfe567f5",
+    "compressedSha256": "7a97b50686477040fbd0b2e40ce6cd7c6c5b6a3f8b4ba1b79b654b3c52796e14",
+    "decodedBytes": 94646,
+    "compressedBytes": 5020
+  },
+  "executedObserver": {
+    "path": "executed-observer.mjs.gz",
+    "decodedSha256": "59c94c12359deb7f17f4fbb316e841e70144fcd293faf15b71186d0db4d99125",
+    "compressedSha256": "9eb49daf564db9fdf85b6fd1800f6bb2441881ba5fc66e8e9e1c66b1f4fe800a"
+  },
+  "portableRunnerSha256": "802158ede37277f25948beb525f20b0d6d36a65c336745ac653463b149059da1",
+  "observerNote": "The portable runner removes an unused path declaration after execution. The exact executed source is retained separately. No additional CLI probes were run for that cleanup.",
+  "results": [
+    {
+      "id": "no-edit-flags-or-source",
+      "receipt": {
+        "args": [
+          "edit",
+          "/empty-edit"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /empty-edit (empty-edit).\n"
+      },
+      "observations": {
+        "acknowledgedUpdate": true,
+        "exactBytesUnchanged": false,
+        "promptTimestampChanged": true,
+        "libraryTimestampChanged": true,
+        "exactRecordExceptUpdatedAt": true,
+        "historiesExact": true,
+        "settingsExact": true,
+        "oldDefault": "v1",
+        "newDefault": "v1",
+        "oldVersionCount": 1,
+        "newVersionCount": 1
+      },
+      "differences": [
+        {
+          "pointer": "/updatedAt",
+          "before": "2026-12-02T13:19:36.483Z",
+          "after": "2026-12-02T13:19:36.563Z"
+        },
+        {
+          "pointer": "/prompts/5/updatedAt",
+          "before": "2026-12-02T13:19:36.483Z",
+          "after": "2026-12-02T13:19:36.562Z"
+        }
+      ],
+      "hashes": {
+        "before": "0c0411637b2d2e14a5ec268bcc7c017a4905e06edca2b9fd67acab95b7e88499",
+        "after": "c84cb92566c8139603e061a71ac4a0479f8af36f1911a59efde72d41f3154834"
+      },
+      "beforePrompt": {
+        "id": "empty-edit",
+        "title": "Original edit title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:36.483Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:36.483Z",
+        "updatedAt": "2026-12-02T13:19:36.483Z",
+        "usageCount": 0,
+        "body": "ORIGINAL EDIT BODY\n"
+      },
+      "afterPrompt": {
+        "id": "empty-edit",
+        "title": "Original edit title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:36.483Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:36.483Z",
+        "updatedAt": "2026-12-02T13:19:36.562Z",
+        "usageCount": 0,
+        "body": "ORIGINAL EDIT BODY\n"
+      }
+    },
+    {
+      "id": "title-only-control",
+      "receipt": {
+        "args": [
+          "edit",
+          "/empty-edit",
+          "--title",
+          "Real updated title"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /empty-edit (empty-edit).\n"
+      },
+      "observations": {
+        "acknowledgedUpdate": true,
+        "exactBytesUnchanged": false,
+        "promptTimestampChanged": true,
+        "libraryTimestampChanged": true,
+        "exactRecordExceptUpdatedAt": false,
+        "historiesExact": true,
+        "settingsExact": true,
+        "oldDefault": "v1",
+        "newDefault": "v1",
+        "oldVersionCount": 1,
+        "newVersionCount": 1
+      },
+      "differences": [
+        {
+          "pointer": "/updatedAt",
+          "before": "2026-12-02T13:19:36.774Z",
+          "after": "2026-12-02T13:19:37.026Z"
+        },
+        {
+          "pointer": "/prompts/5/title",
+          "before": "Original edit title",
+          "after": "Real updated title"
+        },
+        {
+          "pointer": "/prompts/5/updatedAt",
+          "before": "2026-12-02T13:19:36.774Z",
+          "after": "2026-12-02T13:19:37.026Z"
+        }
+      ],
+      "hashes": {
+        "before": "18043ef745ecd94fced3e200bcacea704bd5fd903dce4c39468f4f7a728efdeb",
+        "after": "ee8dfd5dd7aab290f49df992ef4e0796858b1ac84f8e66ecc68594b9bec55aff"
+      },
+      "beforePrompt": {
+        "id": "empty-edit",
+        "title": "Original edit title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:36.774Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:36.774Z",
+        "updatedAt": "2026-12-02T13:19:36.774Z",
+        "usageCount": 0,
+        "body": "ORIGINAL EDIT BODY\n"
+      },
+      "afterPrompt": {
+        "id": "empty-edit",
+        "title": "Real updated title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:36.774Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:36.774Z",
+        "updatedAt": "2026-12-02T13:19:37.026Z",
+        "usageCount": 0,
+        "body": "ORIGINAL EDIT BODY\n"
+      }
+    },
+    {
+      "id": "explicit-content-control",
+      "receipt": {
+        "args": [
+          "edit",
+          "/empty-edit",
+          "--content",
+          "EXPLICIT UPDATED BODY\n"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /empty-edit (empty-edit).\n"
+      },
+      "observations": {
+        "acknowledgedUpdate": true,
+        "exactBytesUnchanged": false,
+        "promptTimestampChanged": true,
+        "libraryTimestampChanged": true,
+        "exactRecordExceptUpdatedAt": false,
+        "historiesExact": false,
+        "settingsExact": true,
+        "oldDefault": "v1",
+        "newDefault": "v2",
+        "oldVersionCount": 1,
+        "newVersionCount": 2
+      },
+      "differences": [
+        {
+          "pointer": "/updatedAt",
+          "before": "2026-12-02T13:19:37.162Z",
+          "after": "2026-12-02T13:19:37.464Z"
+        },
+        {
+          "pointer": "/prompts/5/defaultVersionId",
+          "before": "v1",
+          "after": "v2"
+        },
+        {
+          "pointer": "/prompts/5/versions/0/isDefault",
+          "before": true,
+          "after": false
+        },
+        {
+          "pointer": "/prompts/5/versions/1",
+          "after": {
+            "id": "v2",
+            "promptId": "empty-edit",
+            "label": "Current default",
+            "content": "EXPLICIT UPDATED BODY\n",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-02T13:19:37.464Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        },
+        {
+          "pointer": "/prompts/5/updatedAt",
+          "before": "2026-12-02T13:19:37.161Z",
+          "after": "2026-12-02T13:19:37.464Z"
+        },
+        {
+          "pointer": "/prompts/5/body",
+          "before": "ORIGINAL EDIT BODY\n",
+          "after": "EXPLICIT UPDATED BODY\n"
+        }
+      ],
+      "hashes": {
+        "before": "25be5c8c2a177c57940c5555b69c3fb65ff5d5ea106940b85884e68a17d3eede",
+        "after": "e9c753a726bc9a0a8f6195fa585c679b0e53791446c0ea4cb50d2c01d37d24ef"
+      },
+      "beforePrompt": {
+        "id": "empty-edit",
+        "title": "Original edit title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:37.161Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:37.161Z",
+        "updatedAt": "2026-12-02T13:19:37.161Z",
+        "usageCount": 0,
+        "body": "ORIGINAL EDIT BODY\n"
+      },
+      "afterPrompt": {
+        "id": "empty-edit",
+        "title": "Original edit title",
+        "command": "/empty-edit",
+        "aliases": [
+          "/stable-alias"
+        ],
+        "tags": [
+          "stable"
+        ],
+        "description": "Stable description",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "empty-edit",
+            "label": "Original",
+            "content": "ORIGINAL EDIT BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T13:19:37.161Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "empty-edit",
+            "label": "Current default",
+            "content": "EXPLICIT UPDATED BODY\n",
+            "changelog": "Saved edit",
+            "createdAt": "2026-12-02T13:19:37.464Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T13:19:37.161Z",
+        "updatedAt": "2026-12-02T13:19:37.464Z",
+        "usageCount": 0,
+        "body": "EXPLICIT UPDATED BODY\n"
+      }
+    }
+  ]
+}
