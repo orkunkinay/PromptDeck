@@ -1,0 +1,31 @@
+{
+  "evidenceType": "independent actual packaged CLI in owned private pseudoterminal",
+  "baselineRevision": "4ad875edf9d52a44751921d3720f4a78295685b9",
+  "candidateRevision": "34c8fc641a37fd4963a783fb5902bc8cb7b34cd3",
+  "baselineArtifacts": {
+    "bin/promptdeck.mjs": "bd6a2beaf80cd63f8aa5c9f5d797d6f43a39741e2c839628e48585c957c7139c",
+    "src/cli/run.ts": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202",
+    "src/core/library.ts": "1524c69f54ae67ac356afa747f5f3009887aab6f7a025e20f1e3d1eff3fd6782",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "candidateArtifacts": {
+    "bin/promptdeck.mjs": "f1c8cf2e770c421c553b7b4a9ab18f57c09382cf0e0116ba6eaa2e1d5b23366e",
+    "src/cli/run.ts": "bcf482a59f9b3e22204168bfc5ec494ed2246cf9d6921b708b4bfa77e0f9ff9f",
+    "src/core/library.ts": "8959265b0ae61f65eeb60997876bb89c55c39c7551a6675037a4fdbd8ee348a9",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "scripts": {
+    "run.py": "e4dd20b3fcc977b80dbe1b24c227481c23ea5ba90a51c2c59db4b61ca913afe7",
+    "write-observer.cjs": "6192f138796af937f7fa20d6c8651512799639728123f5587eabdceee3520951",
+    "scenarios.json": "41841072a39c2f31bc97282fb1e1771eac5536b84b5edbd48a28cc08adf1fa0a"
+  },
+  "results": {
+    "baseline": "1/4 journeys,20/31 checks",
+    "candidate": "4/4 journeys,31/31 checks"
+  },
+  "confirmationBoundary": "Each child emits the canonical owner question before external changes. One affirmative is written only to that child master descriptor. A fresh alias decision has a new process/question.",
+  "cleanup": "Every owned PTY descriptor and CLI child closed. Synthetic filesystem tree removed.",
+  "forbiddenSurfaces": "No graphical terminal, global keyboard/mouse input, focus operation, browser or clipboard.",
+  "tokenConsumption": null,
+  "costUsd": null
+}
