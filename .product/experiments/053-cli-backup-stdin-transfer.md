@@ -17,3 +17,7 @@ Changing the meaning of a bare hyphen would break an observed working filename. 
 1. The packaged CLI can pipe valid `export -` bytes to a deliberate `import --stdin` on a separately configured library. Preserve the exact imported Unicode and line endings, history, settings and reuse, as well as the original library. Verify both process statuses and absence of an intermediate backup file.
 2. Dry-run on stdin shows the correct existing summary and leaves an absent target and parent absent. A missing, malformed or invalid payload and conflicting filename plus `--stdin` leave saved data and filesystem entries exact. Check source selection and errors before any mutation.
 3. The ordinary file route, literal `-` and explicit `./-` preserve their observed semantics. Record actual CLI fixtures, help text and independent regressions, plus type and package checks. Use only owned local libraries and stream pipes, with no input-device, desktop or clipboard contact.
+
+## Revision after feedback check
+
+The first candidate passed the fixed and independent transfer checks. A separate malformed-stream probe showed that the Node parser error quoted a portion of the synthetic input in stderr. Keep the actionable stdin message and suppress the parser's input snippet on the new stream path. Preserve the current file error contract. Freeze and replay the separate synthetic marker scenario alongside the original suites. [Feedback probe](../evaluations/cli-backup-stdin-v1/independent/stdin-feedback.mjs)
