@@ -1,0 +1,32 @@
+{
+  "baseline": "b5429fc2d64b3f5d121eac7e1270f9495e3ac1c9",
+  "secondCandidate": "cda51d3ba5bb0d068fa65e12b60d8bf15bf3874e",
+  "contentSha256": "ff4f9603e3a713d4ccffebe5b15aeece942fb3973ade97dc406b23055d41af08",
+  "runner": ".product/evaluations/rich-insertion-veto-v1/controlled-clipboard.mjs",
+  "runnerSha256": "829ea33c92c9baa03805d6f5d8657aa828ae20f99773eb53f75b6ce8f9d523be",
+  "node": "v24.18.0",
+  "firstCandidateReplay": {
+    "exit": 1,
+    "diagnostic": "page.waitForFunction: Timeout 5000ms exceeded at controlled-clipboard.mjs:110:18",
+    "rawResultWritten": false
+  },
+  "unchangedCandidateRecheck": {
+    "exit": 1,
+    "diagnostic": "page.waitForFunction: Timeout 5000ms exceeded at controlled-clipboard.mjs:110:18",
+    "rawResultWritten": false
+  },
+  "unchangedAcceptedComparison": {
+    "exit": 0,
+    "passed": 8,
+    "total": 8
+  },
+  "unchangedClipboardOutcomes": {
+    "passed": 0,
+    "total": 6
+  },
+  "unchangedCredentialObserver": {
+    "passed": 11,
+    "total": 12
+  },
+  "inference": "Legacy clipboard preparation selects a temporary readonly textarea. The new focus-in guard can dismiss the palette before the previous editor is restored, invalidating its existing action. This is an implementation regression rather than a reason to change the observer."
+}
