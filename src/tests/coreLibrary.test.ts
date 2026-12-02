@@ -70,6 +70,15 @@ describe("PromptLibrary", () => {
     expect(library.list().find((prompt) => prompt.id === id)?.usageCount).toBe(1);
   });
 
+  it("derives both usage increments from the same saved state", () => {
+    const library = new PromptLibrary({ path: libPath, seed: false });
+    const prompt = library.addPrompt({ command: "/counted-once", content: "One reuse" });
+    for (const expected of [1, 2]) {
+      library.recordUsage(prompt.id);
+      expect(library.list()[0]).toMatchObject({ usageCount: expected, useCount: expected });
+    }
+  });
+
   it("keeps a missing usage update byte-preserving and skips only contention", () => {
     const library = new PromptLibrary({ path: libPath });
     const prompt = library.list()[0];

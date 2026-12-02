@@ -254,8 +254,10 @@ export class PromptLibrary {
         const prompt = library.prompts.find((candidate) => candidate.id === promptId);
         if (!prompt) return;
         const now = nowIso();
-        prompt.usageCount = (prompt.usageCount || 0) + 1;
-        prompt.useCount = (prompt.useCount || prompt.usageCount || 0) + 1;
+        const usageCount = prompt.usageCount || 0;
+        const useCount = prompt.useCount || usageCount;
+        prompt.usageCount = usageCount + 1;
+        prompt.useCount = useCount + 1;
         prompt.lastUsedAt = now;
         transaction.write(library);
       });
