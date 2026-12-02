@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "evidence": "synthetic fixed actual packaged CLI",
+  "markdownBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+  "cases": [
+    {
+      "id": "add-missing-content",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-content-before-flag",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "--title",
+        "Synthetic title"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-quoted-bullet-content",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": ""
+    },
+    {
+      "id": "add-missing-file",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--file"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-file-before-flag",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "--title",
+        "Synthetic title"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-repeated-final-content-missing",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Earlier valid body",
+        "--content"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-repeated-final-file-missing",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "@file",
+        "--file"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-content-before-editor",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "--edit"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-file-before-editor",
+      "kind": "reject",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "--edit"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-equals-markdown",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-ordinary-separated",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF"
+      ],
+      "expectedBody": "Review Ω\r\nRead the diff.\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-inline-lone-hyphen",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "-"
+      ],
+      "expectedBody": "-",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-empty-inline-equals",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content="
+      ],
+      "expectedBody": "",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-empty-inline-separated",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        ""
+      ],
+      "expectedBody": "",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-ordinary-file",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-equals-dash-file",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file=--draft.md"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-explicit-stdin",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "-"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 1,
+      "input": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+    },
+    {
+      "id": "add-equals-stdin",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file=-"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 1,
+      "input": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+    },
+    {
+      "id": "add-repeated-content-last",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Earlier valid body",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-repeated-file-last",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "@earlierFile",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-earlier-missing-content-superseded",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-earlier-missing-file-superseded",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured",
+        "--file",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "add-valid-source-conflict",
+      "kind": "conflict",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF",
+        "--file",
+        "@file"
+      ],
+      "expectedError": "Use either --content or --file, not both.\n",
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "add-valid-editor-conflict",
+      "kind": "conflict",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF",
+        "--edit"
+      ],
+      "expectedError": "Use --edit by itself; it cannot be combined with --content or --file.\n",
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-missing-content",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-content-before-flag",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "--title",
+        "Synthetic title"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-quoted-bullet-content",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": ""
+    },
+    {
+      "id": "edit-missing-file",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-file-before-flag",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "--title",
+        "Synthetic title"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-repeated-final-content-missing",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "Earlier valid body",
+        "--content"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-repeated-final-file-missing",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "@file",
+        "--file"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-content-before-editor",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "--edit"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-file-before-editor",
+      "kind": "reject",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "--edit"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-equals-markdown",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-ordinary-separated",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF"
+      ],
+      "expectedBody": "Review Ω\r\nRead the diff.\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-inline-lone-hyphen",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "-"
+      ],
+      "expectedBody": "-",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-empty-inline-equals",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content="
+      ],
+      "expectedBody": "",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-empty-inline-separated",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        ""
+      ],
+      "expectedBody": "",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-ordinary-file",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-equals-dash-file",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file=--draft.md"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-explicit-stdin",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "-"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 1,
+      "input": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+    },
+    {
+      "id": "edit-equals-stdin",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file=-"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 1,
+      "input": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+    },
+    {
+      "id": "edit-repeated-content-last",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "Earlier valid body",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-repeated-file-last",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "@earlierFile",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-earlier-missing-content-superseded",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "--content=- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-earlier-missing-file-superseded",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--file",
+        "--file",
+        "@file"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 0,
+      "input": "UNUSED SYNTHETIC INPUT"
+    },
+    {
+      "id": "edit-valid-source-conflict",
+      "kind": "conflict",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF",
+        "--file",
+        "@file"
+      ],
+      "expectedError": "Use either --content or --file, not both.\n",
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "edit-valid-editor-conflict",
+      "kind": "conflict",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF",
+        "--edit"
+      ],
+      "expectedError": "Use --edit by itself; it cannot be combined with --content or --file.\n",
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "first-use-add-missing-content",
+      "kind": "reject",
+      "absent": true,
+      "args": [
+        "add",
+        "/captured",
+        "--content"
+      ],
+      "errorFlag": "--content",
+      "equalsGuidance": true,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "first-use-add-missing-file",
+      "kind": "reject",
+      "absent": true,
+      "args": [
+        "add",
+        "/captured",
+        "--file"
+      ],
+      "errorFlag": "--file",
+      "equalsGuidance": false,
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "omitted-add-implicit-stdin",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured"
+      ],
+      "expectedBody": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF",
+      "stdinReads": 1,
+      "input": "- Read the diff.\r\n- Report defects. Ω\nFinal line without LF"
+    },
+    {
+      "id": "omitted-add-empty-stdin",
+      "kind": "capture",
+      "operation": "add",
+      "args": [
+        "add",
+        "/captured"
+      ],
+      "expectedBody": "",
+      "stdinReads": 1,
+      "input": ""
+    },
+    {
+      "id": "omitted-edit-observational",
+      "kind": "noop",
+      "args": [
+        "edit",
+        "/stream-reuse"
+      ],
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "external-editor-new-version",
+      "kind": "capture",
+      "operation": "edit",
+      "args": [
+        "edit",
+        "/stream-reuse",
+        "--edit",
+        "--new-version"
+      ],
+      "expectedBody": "Scripted editor Ω\r\nExact final line",
+      "stdinReads": 0,
+      "editorInvocations": 1,
+      "input": ""
+    },
+    {
+      "id": "malformed-library-before-content",
+      "kind": "target-reject",
+      "args": [
+        "add",
+        "/captured",
+        "--content",
+        "Review Ω\r\nRead the diff.\nFinal line without LF",
+        "--library="
+      ],
+      "input": "PRIVATE SYNTHETIC STDIN MUST REMAIN UNREAD"
+    },
+    {
+      "id": "backup-stream-regression",
+      "kind": "backup",
+      "input": ""
+    }
+  ],
+  "rules": [
+    "Keep existing parser grammar and effective final-value semantics",
+    "Reject missing or ambiguous effective body-source options before stdin, source/library access or editor invocation",
+    "Preserve all library bytes, history and writer namespace on rejection",
+    "Keep explicit empty inline content, omitted sources, file stdin and valid last values",
+    "Measure exact persisted default body and prior history, plus unchanged settings, variants and usage",
+    "Observe fs fd0 access and child launches with transparent preload wrappers; validate observers with a positive calibration",
+    "Run exactly once against named accepted baseline after committing this specification; preserve observer failures"
+  ]
+}

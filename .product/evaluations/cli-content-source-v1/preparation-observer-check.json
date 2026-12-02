@@ -1,0 +1,49 @@
+{
+  "kind": "preparation-only observer calibration, no product invocation",
+  "checks": {
+    "completed": true,
+    "stdin": true,
+    "path": true,
+    "child": true
+  },
+  "status": 0,
+  "stdout": "",
+  "stderr": "",
+  "events": [
+    {
+      "kind": "fs",
+      "method": "readFileSync",
+      "owned": [],
+      "stdin": true
+    },
+    {
+      "kind": "fs",
+      "method": "readSync",
+      "owned": [],
+      "stdin": true
+    },
+    {
+      "kind": "fs",
+      "method": "readSync",
+      "owned": [],
+      "stdin": true
+    },
+    {
+      "kind": "fs",
+      "method": "existsSync",
+      "owned": [
+        "${OWNED}/data/present"
+      ],
+      "stdin": false
+    },
+    {
+      "kind": "child",
+      "method": "spawnSync",
+      "command": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+      "args": [
+        "-e",
+        ""
+      ]
+    }
+  ]
+}

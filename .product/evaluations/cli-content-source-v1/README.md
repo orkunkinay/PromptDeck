@@ -1,0 +1,21 @@
+# Fixed CLI body-source validation suite
+
+Frozen before the baseline trial for experiment 060. This suite contains 56 synthetic actual packaged-CLI cases. It changes no product source.
+
+The parser's existing grammar and effective last-value behavior are the comparison contract. Eighteen existing-library malformed cases cover add and edit, including missing values, a quoted Markdown bullet list, a following metadata flag, final missing repeats and attempted editor fallback. Two first-use malformed cases check initialization. Supported cases cover exact mixed-newline Unicode Markdown, ordinary separated content, equals content, literal inline hyphens, explicit empty content, real files, equals dash-prefixed filenames, deliberate stdin and superseded earlier missing values. Valid simultaneous sources preserve their exact existing conflict receipts. Additional controls preserve omitted-source add/edit, a scripted external-editor save, backup streams and the accepted target guard. [Frozen scenarios](scenarios.json) · [Synthetic library with two prior versions](source-library.json)
+
+```sh
+node .product/evaluations/cli-content-source-v1/run.mjs SOURCE REVISION OUTPUT.json
+```
+
+`SOURCE` is an already-built isolated revision containing `bin/promptdeck.mjs`. The runner records its digest and the supplied revision, plus all runner, observer, scenario and fixture hashes. The named accepted baseline is source `641037ce14dac80709eac760b25c92ba755ff70f`, with bundle SHA-256 `404adc3608c1700217235142e9ded0ce49b5b76948388cda844f6d9052b99d57`. Compare this digest again immediately before the trial.
+
+Each bounded synchronous child receives an owned library, working directory, empty executable search path, temporary directory and explicit synthetic stdin. The runner supplies a small allowlisted environment. It neither inherits the user's environment nor changes the parent environment. All authoring happens in owned temporary files. The external-editor control launches only an owned Node script which records invocation and edits its supplied synthetic document. It launches no native editor UI and uses no clipboard or global input.
+
+The transparent preload records calls at Node's synchronous filesystem and child-process boundaries, then invokes the original methods. It also synchronizes named built-in exports and preserves enumerable function properties. It does not replace CLI results, filesystem operations or stdin. Calibration deliberately reads fd 0, observes an owned path and launches an empty Node child. Those same observers must report positive events before product cases run. Calibration failures are retained in the report, and the product comparison does not proceed. [Observer](observe.cjs)
+
+Malformed-source criteria require status 1, empty stdout, source-specific actionable guidance, no Added/Updated receipt, byte-identical libraries, unchanged recursive storage tree and writer namespace, zero observed stdin reads, zero owned library/source accesses and zero child/editor invocations. Inline error guidance must show `--content=` for dash-prefixed text. The filesystem observer covers the synchronous methods used by the packaged CLI. It establishes behavior at those JS boundaries rather than a complete kernel syscall trace.
+
+Positive authoring cases inspect the stored default-version body exactly, preserve earlier history, settings, variants, aliases, tags and usage, and check expected stdin/editor counts. Successful add also preserves the original record exactly. Omitted edit stays observational. Backup control exports actual stdout and imports those exact bytes into a separate owned library, then compares prompts and settings. Every receipt records its arguments, input, streams, status, filesystem observations, before/after hashes and saved bytes. Temporary and suite prefixes are replaced with `${OWNED}`, `${SOURCE}` and `${SUITE}`. Prompt snapshot bytes are synthetic.
+
+The suite performs no retries. The first baseline receipt and any observer failure must be preserved. Any later observer or criterion change needs a separate revision and repeated baseline. Completed children settle before cleanup, and the runner verifies that its own temporary root was removed. This suite measures capture correctness and storage safety, with user prevalence, adoption and native-platform behavior unmeasured.
