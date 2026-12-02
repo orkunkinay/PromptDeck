@@ -1,6 +1,6 @@
 # 067. Keep prompt insertion outside locked regions of an editable document
 
-The fixed and independent comparisons are frozen against the accepted product. The first candidate is in progress.
+Accepted after verifying locked text and wrapper structure separately from legitimate nested editing.
 
 ## Evidence and hypothesis
 
@@ -25,3 +25,13 @@ The initial independent actual MV3 suite scored 0/6, including four misleading p
 ## First candidate and structural challenge
 
 The first candidate scored 9/9 and 60/60 fixed, plus 6/6 independently. Both overlapping text and locked descendants that changed during beforeinput stayed exact. A separate two-case actual MV3 holdout challenged a fully covered locked wrapper containing only an explicitly writable child. The first candidate checked locked leaf content, so the ready replacement still removed the wrapper and recorded a use. Both builds scored 1/2 on that holdout. Direct native editing within the re-enabled child succeeded. The revised behavior must protect the wrapper's structural boundary while retaining legitimate editing confined to its child. [Structural comparison](../evaluations/editable-island-v1/structural/results-first.md)
+
+## Results and decision
+
+The final fixed suite passes 9/9 groups and 60/60 checks, compared with 6/9 and 45/60. The independent actual MV3 suite passes 6/6, compared with 4/6. The structural holdout moves from 1/2 to 2/2. A replacement crossing the whole locked wrapper leaves both nodes, the draft and selection exact. Enter reaches the host, with no extension input, clipboard request or stored usage. The nested re-enabled control still inserts once and records a use. The dynamic lock case preserves the host's newer backward selection and reports no insertion.
+
+Commit `3958d19` checks the range before taking keys and at mutation boundaries. It retains the serialized text coordinates, maps a replacement's start toward its writable side at an exact boundary and checks native DOM selection directly when there is no explicit replacement range. The final package matches the exact tested bytes. Existing root editability, clipboard, veto, startup and pending checks pass. The v1 retrieval miss and eight optional IndexedDB unit skips remain recorded.
+
+The first concurrent credential regression run scored 10/12. Two writable controls had no visible palette at their fixed attempt time. Paired isolated replay with the unchanged observer scored 12/12 on both exact builds. The original result remains in the regression receipt. The cause was unmeasured in the concurrent run. These are synthetic Chromium observations, including actual MV3 saved usage. Third-party editor implementation behavior and natural workflow frequency remain unmeasured.
+
+[Integrated regression receipt](../evaluations/editable-island-v1/integrated-verification.json) · [Independent comparison](../evaluations/editable-island-v1/independent/final-review.md) · [Structural final review](../evaluations/editable-island-v1/structural/results-revised.md)
