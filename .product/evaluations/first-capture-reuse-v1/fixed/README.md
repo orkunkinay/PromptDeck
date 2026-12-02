@@ -29,3 +29,7 @@ The fallback observer has a provenance limitation. It assembles its string from 
 ## First candidate result
 
 The [first candidate](candidate-first.json) at `e921dbb2478cd6fe16f9ce61f89779a47136ebc0`, options bundle SHA-256 `819bd62a0ef29aaa3391207fd7c064560fee2ecaa2812e80ecff310b183cad6d`, passes **5/5 groups and 50/50 checks**. Its actual code text and accessibility snapshot expose `;;new-prompt`, custom `::new-prompt` at 375 px, and the empty-field default `;;new-prompt`. Each exact visible string is used without assembly in the composer, preserving body, surrounding text, caret and focus while actual usage increases 0→1→2→3. Draft and missing controls pass. [Exact candidate provenance](candidate-first-provenance.json) confirms matched observer/scenario hashes, production artifact hashes, zero clipboard attempts and closed resources. No observer correction or retry was needed.
+
+## Revised candidate replay
+
+The [final fixed replay](final.json) at source `2be577e14deb8f05585db08aec26839994f29d95`, options `options-D4ZZFiH7.js` SHA-256 `e49d503903f1eaa37b033a15580c6889f410d4a8bc02b302c771c3e3958afb3e`, retains **5/5 groups and 50/50 checks**. Default, custom at 375 px and empty-default strings remain directly visible, accessible and usable with exact insertion and one saved use. Draft and missing controls pass. [Final provenance](final-provenance.json) confirms unchanged runner/scenario hashes, zero clipboard attempts and closed resources. This is one replay after the scoped revision, without observer correction or supplemental launch.
