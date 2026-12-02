@@ -26,3 +26,5 @@ For native document recovery, distinguish a working copy's current text and dirt
 For loading and retry feedback, separate the waiting, failed and confirmed empty states. Verify the advertised retry's actual effect and the exact draft before a later insertion. Check a narrow screenshot and compare label scroll width with client width. A complete DOM or accessibility name can still be clipped on screen.
 
 For a modal error, locate the recovery text inside the active dialog or verify it is genuinely unobscured. Check viewport bounds, the center hit target and the exposed accessibility tree. Background page text can remain in DOM queries while the modal makes it unavailable.
+
+Measure after the real action changes the dialog scroll position. Repeat an equivalent failed action with trusted keyboard steps, then complete the suggested recovery. The same message can stay rendered without receiving focus again when the UI batches a short busy state.
