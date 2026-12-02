@@ -22,3 +22,5 @@ Locate feedback by its accessible role and action, then record its bounds, scrol
 For a native picker, read back the actual input and use an absent cue to verify filtering. Capture the visibly selected row before acceptance and verify the exact output afterward. A visible alias owner can remain below a prefix decoy that Enter would select. Keep rapid acceptance, query transitions and navigation separate from the settled result.
 
 For native document recovery, distinguish a working copy's current text and dirty state from the saved record it was loaded from. Verify that Undo preserves the original edit base. Verify explicit reload with the exact latest text and a fresh successful edit, since the host can retain the same document object after reloading.
+
+For loading and retry feedback, separate the waiting, failed and confirmed empty states. Verify the advertised retry's actual effect and the exact draft before a later insertion. Check a narrow screenshot and compare label scroll width with client width. A complete DOM or accessibility name can still be clipped on screen.
