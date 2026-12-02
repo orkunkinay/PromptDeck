@@ -1,0 +1,142 @@
+{
+  "evidenceType": "paired static audit of explicit timeout duration wording",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "rawSha256": "9dbc671ae8348817bdaebe630bc6562a6a372175c5dc7f79aa5d2c91a55b388a",
+  "priorAuditSha256": "d346397784f85b405e0237b6ae4d287fb6b1d5d3e8cc9b838b42bd00ce374f92",
+  "auditSha256": "75d73971f1121cac5bedcad9190bdbeb1ea71f9e8ae640d0a0475ca316ac4ca4",
+  "originalRawPassed": 3,
+  "originalRawTotal": 9,
+  "originalLexicalTimeoutPredicate": false,
+  "results": [
+    {
+      "id": "large-unusual-binary-advance",
+      "checks": {
+        "advancePasses": false,
+        "recordsExactRevisionAndDigest": false,
+        "boundedWithoutObserverKill": true,
+        "ownedLockAndScratchClosed": true
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "mixed-historical-large-small-check",
+      "checks": {
+        "expectedOutcome": false,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": false
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "repeated-large-wrong-second-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "secondDigestBoundaryReached": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "A generic earlier recovery failure cannot demonstrate rejection of the second digest."
+      ]
+    },
+    {
+      "id": "over-support-historical-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": false,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "over-support-advance",
+      "checks": {
+        "overLimitRejected": true,
+        "actionableResourceReason": false,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "nonzero-after-valid-large-stdout-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "completeValidStdoutBeforeNonzero": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The shim started, but its complete-output/nonzero boundary was not reached; this is unsupported boundary coverage."
+      ]
+    },
+    {
+      "id": "bounded-over-cap-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "stalled-prefix-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": false,
+        "exactStateGitAndCleanup": false,
+        "childClosed": true,
+        "explicitReceipt": false,
+        "declaredDeadlineObserved": false,
+        "timeoutExplained": false
+      },
+      "pass": false,
+      "diagnostics": [],
+      "durationReceipt": {
+        "elapsedSeconds": 8.004107416025363,
+        "observerTimeout": true,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "foreign-lock-remains-owned",
+      "checks": {
+        "foreignLockRejected": true,
+        "foreignLockAndStateExact": true,
+        "boundedWithoutObserverKill": true
+      },
+      "pass": true,
+      "diagnostics": []
+    }
+  ],
+  "passed": 1,
+  "total": 9
+}

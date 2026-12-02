@@ -1,0 +1,132 @@
+{
+  "evidenceType": "paired static audit of explicit timeout duration wording",
+  "revision": "b182357115f77ba9bc57fded4e593aebf9c449ce",
+  "rawSha256": "e96dd04855928c42590b902d4606be2e2a553d2d064ea16a14059cb7c38e524f",
+  "priorAuditSha256": "50d6369b5764a2829660f6775e9292d63a1e168ad0626b15a007ac2b2ef6cf46",
+  "auditSha256": "75d73971f1121cac5bedcad9190bdbeb1ea71f9e8ae640d0a0475ca316ac4ca4",
+  "originalRawPassed": 8,
+  "originalRawTotal": 9,
+  "originalLexicalTimeoutPredicate": false,
+  "results": [
+    {
+      "id": "large-unusual-binary-advance",
+      "checks": {
+        "advancePasses": true,
+        "recordsExactRevisionAndDigest": true,
+        "boundedWithoutObserverKill": true,
+        "ownedLockAndScratchClosed": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "mixed-historical-large-small-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "repeated-large-wrong-second-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "secondDigestBoundaryReached": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "over-support-historical-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "over-support-advance",
+      "checks": {
+        "overLimitRejected": true,
+        "actionableResourceReason": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "nonzero-after-valid-large-stdout-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "completeValidStdoutBeforeNonzero": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "bounded-over-cap-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "stalled-prefix-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "declaredDeadlineObserved": true,
+        "timeoutExplained": true
+      },
+      "pass": true,
+      "diagnostics": [],
+      "durationReceipt": {
+        "elapsedSeconds": 5.1388880829908885,
+        "observerTimeout": false,
+        "stderr": "Evidence streaming exceeded five seconds at 405cefe6c4a36f75de39f24503679555e58aa779:.product/evidence/large \u03a9\twith\nline.bin. Use a smaller committed receipt.\n"
+      }
+    },
+    {
+      "id": "foreign-lock-remains-owned",
+      "checks": {
+        "foreignLockRejected": true,
+        "foreignLockAndStateExact": true,
+        "boundedWithoutObserverKill": true
+      },
+      "pass": true,
+      "diagnostics": []
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}

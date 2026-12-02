@@ -1,0 +1,125 @@
+{
+  "evidenceType": "independent strengthened raw integrity audit frozen before candidate",
+  "revision": "b182357115f77ba9bc57fded4e593aebf9c449ce",
+  "inputSha256": "e96dd04855928c42590b902d4606be2e2a553d2d064ea16a14059cb7c38e524f",
+  "auditSha256": "3b5d9898a415b2571609e790b45d1c90aa7c965d471aa9cd49e3cc67b88fe0b4",
+  "originalPassed": 8,
+  "originalTotal": 9,
+  "results": [
+    {
+      "id": "large-unusual-binary-advance",
+      "checks": {
+        "advancePasses": true,
+        "recordsExactRevisionAndDigest": true,
+        "boundedWithoutObserverKill": true,
+        "ownedLockAndScratchClosed": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "mixed-historical-large-small-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "repeated-large-wrong-second-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "secondDigestBoundaryReached": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "over-support-historical-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "over-support-advance",
+      "checks": {
+        "overLimitRejected": true,
+        "actionableResourceReason": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "nonzero-after-valid-large-stdout-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "completeValidStdoutBeforeNonzero": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "bounded-over-cap-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": true
+      },
+      "pass": true,
+      "diagnostics": []
+    },
+    {
+      "id": "stalled-prefix-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "declaredDeadlineObserved": true,
+        "timeoutExplained": false
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "foreign-lock-remains-owned",
+      "checks": {
+        "foreignLockRejected": true,
+        "foreignLockAndStateExact": true,
+        "boundedWithoutObserverKill": true
+      },
+      "pass": true,
+      "diagnostics": []
+    }
+  ],
+  "passed": 8,
+  "total": 9
+}

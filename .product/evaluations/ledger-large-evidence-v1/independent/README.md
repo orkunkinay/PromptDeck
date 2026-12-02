@@ -33,3 +33,13 @@ python3 .product/evaluations/ledger-large-evidence-v1/independent/audit.py RAW_J
 ```
 
 This is a static audit of already recorded synthetic receipts. It launches no checker process and changes neither raw state nor fixtures. Both original and strengthened outcomes will be reported for the candidate. The dedicated matched wall-time/memory gate remains outside this correctness run.
+
+## Candidate and duration wording
+
+The first exact `b182357` run and initial strengthened audit each pass 8/9. The only remaining failure was the timeout wording regex. The checker actually stops its child in 5.138888 seconds and reports that streaming exceeded five seconds. A [paired static duration audit](audit-duration.py) recognizes that explicit-duration explanation in addition to timeout/deadline wording, preserving all actual deadline, observer, state and child-closure conditions. It yields baseline **1/9** and candidate **9/9, 50/50 assertions**. Every original raw and audit is retained. [Independent review](independent-review.md)
+
+```sh
+python3 .product/evaluations/ledger-large-evidence-v1/independent/audit-duration.py RAW_JSON PRIOR_AUDIT_JSON OUTPUT_JSON
+```
+
+The dedicated resource window ran after all independent correctness processes closed. This audit performed no new checker run or performance sample. Healthy-ledger timing/memory acceptance belongs to the coordinator.
