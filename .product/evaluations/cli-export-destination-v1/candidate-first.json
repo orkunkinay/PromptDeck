@@ -1,0 +1,1200 @@
+{
+  "revision": "a2c2c7f8c5bd3847b0a78e780b8a9b49044cad0b",
+  "source": "/tmp/promptdeck-045-candidate-CjGCrB",
+  "evidenceType": "actual packaged CLI with synthetic local paths",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-045-candidate-CjGCrB/bin/promptdeck.mjs",
+      "sha256": "b65917efc7f5fed273c39ca08f3c8153987239ad153321b0ee906fbcb1dd30a0"
+    },
+    {
+      "path": "/tmp/promptdeck-045-candidate-CjGCrB/src/cli/run.ts",
+      "sha256": "77d34d6671d11961fef38db1314975080f0354d78aa76efdcdfdb4bda4c3519b"
+    },
+    {
+      "path": "/tmp/promptdeck-045-candidate-CjGCrB/src/core/fileStore.ts",
+      "sha256": "eaf5ab0e82c3eba4622428f0b570269f9882768f7be449504b532d6b0cf5496a"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-export-destination-v1/run.mjs",
+      "sha256": "b8742c25c0a9e5485b55856ba99b043ed09eb79686ea520178df36faec73f9dd"
+    }
+  ],
+  "scenarioSha256": "e58d192d543f93290abd25c65006d5de4a147b8f92d2692e8e49f32eda886e4b",
+  "initialLibrarySha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+  "initialPrompt": {
+    "id": "destination-check",
+    "title": "Destination Check",
+    "command": "/destination-check",
+    "aliases": [
+      "/destination-short"
+    ],
+    "tags": [
+      "backup",
+      "local"
+    ],
+    "description": "Synthetic export destination fixture",
+    "defaultVersionId": "v2",
+    "versions": [
+      {
+        "id": "v1",
+        "promptId": "destination-check",
+        "label": "Original",
+        "content": "Earlier body",
+        "changelog": "Created prompt",
+        "createdAt": "2026-12-02T12:13:43.617Z",
+        "createdBy": "local user",
+        "isDefault": false
+      },
+      {
+        "id": "v2",
+        "promptId": "destination-check",
+        "label": "Current default",
+        "content": "Reusable α\r\nsecond line without final newline",
+        "changelog": "Saved edit",
+        "createdAt": "2026-12-02T12:13:43.645Z",
+        "createdBy": "local user",
+        "isDefault": true
+      }
+    ],
+    "variants": [],
+    "variables": {},
+    "createdAt": "2026-12-02T12:13:43.617Z",
+    "updatedAt": "2026-12-02T12:13:43.645Z",
+    "usageCount": 0,
+    "body": "Reusable α\r\nsecond line without final newline"
+  },
+  "passed": 11,
+  "total": 11,
+  "unsupported": 0,
+  "assertions": {
+    "passed": 90,
+    "total": 90
+  },
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "7d0570904a8ed294131ccdc663c1ccc644c85b6bf36f4799701ec70d20191a06",
+    "compressedSha256": "640b73ee6564a0a26ba6a549d4ab37e7bf774ba5fcf9792a5fa1be3135bb1e94",
+    "decodedBytes": 130752,
+    "compressedBytes": 14251
+  },
+  "results": [
+    {
+      "id": "existing-exact-destination",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-exact-destination/library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-exact-destination/library.json"
+          ],
+          "environmentOnly": false,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642631,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642631,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642631,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642631,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetBefore": null,
+        "targetAfter": null,
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "ordinary-relative-destination",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "./library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "./library.json"
+          ],
+          "environmentOnly": false,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642634,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642634,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642634,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642634,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetBefore": null,
+        "targetAfter": null,
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "environment-library-path",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/environment-library-path/library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/environment-library-path/library.json"
+          ],
+          "environmentOnly": true,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": true,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": true,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642636,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642636,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642636,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642636,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetBefore": null,
+        "targetAfter": null,
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "environment-home-path",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/environment-home-path/library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/environment-home-path/library.json"
+          ],
+          "environmentOnly": true,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": true,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": true,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642638,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642638,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642638,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642638,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetBefore": null,
+        "targetAfter": null,
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "existing-symlink-to-active",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-symlink-to-active/symlink-backup.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-symlink-to-active/symlink-backup.json"
+          ],
+          "environmentOnly": false,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642641,
+            "mode": 41453,
+            "nlink": 1,
+            "size": 116,
+            "symbolic": true,
+            "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-symlink-to-active/library.json"
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "targetAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642641,
+            "mode": 41453,
+            "nlink": 1,
+            "size": 116,
+            "symbolic": true,
+            "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-symlink-to-active/library.json"
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642640,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "existing-hardlink-to-active",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "wholeLibraryExact": true,
+        "sourceIdentityExact": true,
+        "linkMetadataExact": true,
+        "sameUnderlyingTargetEstablished": true,
+        "subsequentReuseExact": true,
+        "subsequentListUsable": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-hardlink-to-active/hardlink-backup.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/existing-hardlink-to-active/hardlink-backup.json"
+          ],
+          "environmentOnly": false,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "list": {
+          "args": [
+            "list"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 312,
+          "stdoutSha256": "e1c1a72f2b61062edcdea5fde04efc6d5081f3a7dcb166b50bf4ebddc51ae63c",
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n/destination-check (v1)  —  Destination Check\n",
+          "stdoutHex": "2f70617065722d72656164696e67202873686f7274292020e28094202050617065722052656164696e67204672616d65776f726b0a2f626c6f672d65766f6c7574696f6e20286c6f6e67292020e280942020426c6f672045766f6c7574696f6e0a2f636f64696e672d6167656e742d70726f64202870726f64292020e280942020436f64696e67204167656e742050726f64756374696f6e2042726965660a2f72657365617263682d6372697469717565202861636164656d6963292020e28094202052657365617263682043726974697175650a2f73756d6d6172697a652d6368617074657220286e6f746573292020e28094202053756d6d6172697a6520436861707465720a2f64657374696e6174696f6e2d636865636b20287631292020e28094202044657374696e6174696f6e20436865636b0a"
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921
+          }
+        },
+        "targetBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921
+          }
+        },
+        "targetAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642643,
+            "mode": 33188,
+            "nlink": 2,
+            "size": 12921
+          }
+        },
+        "beforeBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de",
+        "afterReadBytesSha256": "1753a5062c11a4318e2f175460f27ec17d081a9f9e5d591e945be93342a839de"
+      }
+    },
+    {
+      "id": "first-use-identical-destination",
+      "supported": true,
+      "checks": {
+        "nonzeroActionable": true,
+        "noSuccess": true,
+        "remainsAbsent": true,
+        "noInitializationArtifacts": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/first-use-identical-destination/library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/first-use-identical-destination/library.json"
+          ],
+          "environmentOnly": false,
+          "status": 1,
+          "signal": null,
+          "stderr": "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "libraryExists": false,
+        "beforeDirectory": [],
+        "afterDirectory": []
+      }
+    },
+    {
+      "id": "different-directory-same-filename",
+      "supported": true,
+      "checks": {
+        "successful": true,
+        "validBackup": true,
+        "sourceBytesExact": true,
+        "exactBackupPrompts": true,
+        "exactBackupSettings": true,
+        "importedRecordsExactAfterKnownNormalization": true,
+        "importedSettingsExact": true,
+        "importedReuseExact": true,
+        "outputAcknowledged": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/different-directory-same-filename/backups/library.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/different-directory-same-filename/backups/library.json"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Exported backup to /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/different-directory-same-filename/backups/library.json.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "imported": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/different-directory-same-filename/backups/library.json",
+            "--mode",
+            "replace"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Imported (replace): 6 added, 0 merged, 5 replaced, 0 skipped.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642652,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642652,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642652,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642652,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "beforeDirectory": [
+          "backups",
+          "library.json"
+        ],
+        "afterDirectory": [
+          "backups",
+          "library.json"
+        ],
+        "backupKind": "promptdeck.backup",
+        "backupBytesSha256": "8754d18cbdf23085b8e8ee79b1101ce7d55f7f480a7b2e51411757b3e8c0abeb"
+      }
+    },
+    {
+      "id": "ordinary-backup-overwrite",
+      "supported": true,
+      "checks": {
+        "successful": true,
+        "validBackup": true,
+        "sourceBytesExact": true,
+        "exactBackupPrompts": true,
+        "exactBackupSettings": true,
+        "importedRecordsExactAfterKnownNormalization": true,
+        "importedSettingsExact": true,
+        "importedReuseExact": true,
+        "outputAcknowledged": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/ordinary-backup-overwrite/backups/ordinary-backup.json",
+        "receipt": {
+          "args": [
+            "export",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/ordinary-backup-overwrite/backups/ordinary-backup.json"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Exported backup to /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/ordinary-backup-overwrite/backups/ordinary-backup.json.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "imported": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/ordinary-backup-overwrite/backups/ordinary-backup.json",
+            "--mode",
+            "replace"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Imported (replace): 6 added, 0 merged, 5 replaced, 0 skipped.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642661,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642661,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642661,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642661,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "beforeDirectory": [
+          "backups",
+          "library.json"
+        ],
+        "afterDirectory": [
+          "backups",
+          "library.json"
+        ],
+        "backupKind": "promptdeck.backup",
+        "backupBytesSha256": "8bc6f48b194970ecb769a6a97706de4037904c2d038b0aceac0244177aa4de7d"
+      }
+    },
+    {
+      "id": "dash-stdout",
+      "supported": true,
+      "checks": {
+        "successful": true,
+        "validBackup": true,
+        "sourceBytesExact": true,
+        "exactBackupPrompts": true,
+        "exactBackupSettings": true,
+        "importedRecordsExactAfterKnownNormalization": true,
+        "importedSettingsExact": true,
+        "importedReuseExact": true,
+        "normalStdoutFraming": true,
+        "noOutputFile": true
+      },
+      "passed": true,
+      "evidence": {
+        "destination": "-",
+        "receipt": {
+          "args": [
+            "export",
+            "-"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 13656,
+          "stdoutSha256": "119cf8100d5556918308010ec6e606363e0d6a3498f3f3014d824252213a24f6"
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "imported": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/dash-stdout/stdout-backup.json",
+            "--mode",
+            "replace"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Imported (replace): 6 added, 0 merged, 5 replaced, 0 skipped.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642669,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642669,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642669,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642669,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "beforeDirectory": [
+          "library.json"
+        ],
+        "afterDirectory": [
+          "library.json"
+        ],
+        "backupKind": "promptdeck.backup",
+        "backupBytesSha256": "119cf8100d5556918308010ec6e606363e0d6a3498f3f3014d824252213a24f6"
+      }
+    },
+    {
+      "id": "default-stdout",
+      "supported": true,
+      "checks": {
+        "successful": true,
+        "validBackup": true,
+        "sourceBytesExact": true,
+        "exactBackupPrompts": true,
+        "exactBackupSettings": true,
+        "importedRecordsExactAfterKnownNormalization": true,
+        "importedSettingsExact": true,
+        "importedReuseExact": true,
+        "normalStdoutFraming": true,
+        "noOutputFile": true
+      },
+      "passed": true,
+      "evidence": {
+        "receipt": {
+          "args": [
+            "export"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 13656,
+          "stdoutSha256": "40b60d6b5e313a2846b02f79c8c775dc0c9e7079d98c366706718e6a3006bb34"
+        },
+        "print": {
+          "args": [
+            "print",
+            "/destination-short",
+            "--exact"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "",
+          "stdoutBytes": 46,
+          "stdoutSha256": "5083ac4fa7e27fb5740fa88c079fe39e834c658f3ef0a0149d0463d80774a616",
+          "stdout": "Reusable α\r\nsecond line without final newline",
+          "stdoutHex": "5265757361626c6520ceb10d0a7365636f6e64206c696e6520776974686f75742066696e616c206e65776c696e65"
+        },
+        "imported": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-path-fixed-aGQyIa/default-stdout/stdout-backup.json",
+            "--mode",
+            "replace"
+          ],
+          "environmentOnly": false,
+          "status": 0,
+          "signal": null,
+          "stderr": "Imported (replace): 6 added, 0 merged, 5 replaced, 0 skipped.\n",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "",
+          "stdoutHex": ""
+        },
+        "sourceBefore": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642676,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642676,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "sourceAfter": {
+          "link": {
+            "dev": 16777232,
+            "ino": 174642676,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921,
+            "symbolic": false
+          },
+          "target": {
+            "dev": 16777232,
+            "ino": 174642676,
+            "mode": 33188,
+            "nlink": 1,
+            "size": 12921
+          }
+        },
+        "beforeDirectory": [
+          "library.json"
+        ],
+        "afterDirectory": [
+          "library.json"
+        ],
+        "backupKind": "promptdeck.backup",
+        "backupBytesSha256": "40b60d6b5e313a2846b02f79c8c775dc0c9e7079d98c366706718e6a3006bb34"
+      }
+    }
+  ]
+}
