@@ -1,0 +1,122 @@
+{
+  "source": "/tmp/promptdeck-075-final-sCPrZb",
+  "revision": "9578468d9f36633853287e93033fe1bd29e6dc9c",
+  "evidenceType": "synthetic actual isolated headless MV3 manager readiness with one held and one rejected read",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "expectedOptionsSha256": "fba1265cc1a371723680a0be8d298cd0f84073cb1bda45950a142ce020665e27",
+  "optionsSha256": "fba1265cc1a371723680a0be8d298cd0f84073cb1bda45950a142ce020665e27",
+  "runnerSha256": "79b2589c003523c992277456bbc78d13ba5fea66745963eda58bce6d368c4371",
+  "heroCueAuditSha256": "c169045a0be6215cbadc6b444d7211a14b49dbad7eb225f3292df54eb4c59f74",
+  "rawSha256": "4dea478976bc81fb69a029742a62f6ee2b8520418fabedbdf35de0d7a6358cd8",
+  "matchedBaseline": {
+    "revision": "bd5bdd1fc8c417160d14cc17d09dccb6a16560b5",
+    "originalExecutedRunnerSha256": "8a523c15939b62cc64f0dfe30f9af67666ec1982c24dae0ccda8dc90516191ae",
+    "commonScoringRunnerSha256": "79b2589c003523c992277456bbc78d13ba5fea66745963eda58bce6d368c4371",
+    "originalScore": "0/3,15/29",
+    "rescored": "0/3,14/29",
+    "rescoreEvidence": "accessibility-refinement.json"
+  },
+  "outcome": {
+    "passed": 3,
+    "total": 3,
+    "assertionsPassed": 29,
+    "assertionsTotal": 29
+  },
+  "results": [
+    {
+      "id": "populated-list-real-reply-held",
+      "pass": true,
+      "checks": {
+        "realPopulatedReplyHeld": true,
+        "truthfulPendingText": true,
+        "truthfulPendingAccessibility": true,
+        "readableLoadingStatus": true,
+        "noSpeculativeEmptyCreate": true,
+        "exactReleasedRows": true,
+        "trueSearchMiss": true,
+        "zeroClipboard": true
+      }
+    },
+    {
+      "id": "initial-read-rejection",
+      "pass": true,
+      "checks": {
+        "truthfulFailureText": true,
+        "truthfulFailureAccessibility": true,
+        "visibleReadFailureNotice": true,
+        "visibleEnabledRetry": true,
+        "actualKeyboardRetry": true,
+        "actualSuccessfulRead": true,
+        "oneInitialAndOneRetryRead": true,
+        "noMutationRequests": true,
+        "noAutomaticReload": true,
+        "exactSavedState": true,
+        "noUnhandledReadError": true,
+        "zeroClipboard": true
+      }
+    },
+    {
+      "id": "confirmed-empty-custom-trigger",
+      "pass": true,
+      "checks": {
+        "actualEmptyAndCustomConfirmed": true,
+        "appropriateConfirmedEmpty": true,
+        "confirmedTriggerGuidance": true,
+        "accessibleConfirmedTrigger": true,
+        "existingNewAction": true,
+        "newDraftNotSaved": true,
+        "preferencesRetained": true,
+        "noMutationRequests": true,
+        "zeroClipboard": true
+      }
+    }
+  ],
+  "actualKeyboardRetry": {
+    "available": true,
+    "traversal": [
+      {
+        "tag": "BUTTON",
+        "label": "New prompt",
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "label": null,
+        "text": "Retry"
+      }
+    ],
+    "initialGeometry": {
+      "text": "Retry",
+      "disabled": false,
+      "inViewport": true,
+      "frontmost": true
+    },
+    "reachedByTab": true,
+    "activatedByEnter": true
+  },
+  "confirmedHeroAudit": {
+    "mainBlock": "- main:\n  - main:\n    - img\n    - heading \"Create your first prompt\" [level=2]\n    - paragraph:\n      - text: Save reusable prompts, trigger them with\n      - code: \"::\"\n      - text: in any text field, and keep everything local to this browser.\n    - button \"New prompt\":\n      - img\n      - text: New prompt",
+    "codeLines": [
+      "      - code: \"::\""
+    ],
+    "matches": true
+  },
+  "separateBrowserReloadPositive": true,
+  "clipboardAttempts": 0,
+  "screenshots": {
+    "candidate-first-held.png": "243862b9792a5dbb6bf43692e65e9a071a35c94f15218068795f32be4e9f5f4c",
+    "candidate-first-rejected.png": "d26f731f33152e0f9a814058f19d00df243e191a0420f58812ce8586d944b16b",
+    "candidate-first-empty.png": "ca25b2584c836b2253c622ae85bbd2be795ee4d37614cf97e71c967c863a675e"
+  },
+  "cleanup": {
+    "profileRemoved": true,
+    "browserClosed": true
+  },
+  "notes": [
+    "One candidate run after the approved narrower accessibility predicate was frozen; no other scenario/action/check changed.",
+    "Actual Tab from Search reaches New then Retry at640×600; Enter invokes one fresh actual list read and recovers exact records without writes.",
+    "No-automatic-reload predicate is evaluated before the explicitly separate final browser reload positive.",
+    "No observer fault, repair or retry. Prototype1fafaa9 was not executed."
+  ]
+}

@@ -1,0 +1,1432 @@
+{
+  "source": "/tmp/promptdeck-075-final-sCPrZb",
+  "revision": "9578468d9f36633853287e93033fe1bd29e6dc9c",
+  "evidenceType": "synthetic actual isolated headless MV3 manager readiness with one held and one rejected read",
+  "node": "v24.18.0",
+  "expectedOptionsSha256": "fba1265cc1a371723680a0be8d298cd0f84073cb1bda45950a142ce020665e27",
+  "optionsSha256": "fba1265cc1a371723680a0be8d298cd0f84073cb1bda45950a142ce020665e27",
+  "optionsPath": "assets/options-DkOI8fxv.js",
+  "runnerSha256": "79b2589c003523c992277456bbc78d13ba5fea66745963eda58bce6d368c4371",
+  "results": [
+    {
+      "id": "populated-list-real-reply-held",
+      "before": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nLoading prompts…\n\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts\n  - status: Loading prompts…\n  - img\n  - heading \"Workspace\" [level=2]\n  - text: Trigger\n  - textbox \"PromptDeck trigger\": ;;\n  - text: Insertion\n  - combobox \"Insertion\":\n    - option \"Prefer direct insertion\" [selected]\n    - option \"Always copy\"\n    - option \"Ask every time\"\n  - text: Theme\n  - combobox \"Theme\":\n    - option \"System\" [selected]\n    - option \"Light\"\n    - option \"Dark\"\n  - img\n  - heading \"Backup & migration\" [level=2]\n  - paragraph: Export your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n  - button \"Export backup\":\n    - img\n    - text: Export backup\n  - button \"Import backup\":\n    - img\n    - text: Import backup\n  - button \"Export selected Markdown\" [disabled]:\n    - img\n    - text: Export selected Markdown\n  - paragraph: Backup files contain saved prompt text and settings. Store them somewhere safe.\n  - img\n  - text: Local-first Prompt content stays in this browser. No account, sync, or telemetry.\n  - button \"Delete all library prompts\":\n    - img\n    - text: Delete all library prompts\n- main",
+        "headings": [
+          "PromptDeck",
+          "Workspace",
+          "Backup & migration"
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "roleStates": [
+          {
+            "role": "status",
+            "busy": null,
+            "text": "Loading prompts…",
+            "inViewport": true,
+            "frontmost": true
+          }
+        ],
+        "mainNewButtons": 0,
+        "retryCount": 0,
+        "searchValue": "",
+        "rows": [],
+        "firstPromptLabel": false,
+        "searchMissLabel": false,
+        "mainCodes": [],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [
+          "Loading prompts…"
+        ],
+        "actionLabels": [
+          "",
+          " Export backup",
+          " Import backup",
+          " Export selected Markdown",
+          " Delete all library prompts"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "readiness-two",
+                    "title": "Readiness two",
+                    "command": "/readiness-two",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-two",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-two",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-two",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  },
+                  {
+                    "id": "readiness-one",
+                    "title": "Readiness one",
+                    "command": "/readiness-one",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-one",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-one",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-one",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  }
+                ]
+              }
+            }
+          ],
+          "bootId": "1796233242652-0.5615226690623086"
+        }
+      },
+      "heldReal": {
+        "response": {
+          "ok": true,
+          "data": [
+            {
+              "id": "readiness-two",
+              "title": "Readiness two",
+              "command": "/readiness-two",
+              "aliases": [],
+              "tags": [],
+              "description": "Owned manager readiness fixture",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "readiness-two",
+                  "label": "Original",
+                  "content": "LOCAL_readiness-two",
+                  "changelog": "Seed prompt",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0,
+              "body": "LOCAL_readiness-two",
+              "useCount": 0,
+              "hostUseStats": {}
+            },
+            {
+              "id": "readiness-one",
+              "title": "Readiness one",
+              "command": "/readiness-one",
+              "aliases": [],
+              "tags": [],
+              "description": "Owned manager readiness fixture",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "readiness-one",
+                  "label": "Original",
+                  "content": "LOCAL_readiness-one",
+                  "changelog": "Seed prompt",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0,
+              "body": "LOCAL_readiness-one",
+              "useCount": 0,
+              "hostUseStats": {}
+            }
+          ]
+        }
+      },
+      "released": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nReadiness one\n/readiness-one\nReadiness two\n/readiness-two\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;readiness-two in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  LOCAL_readiness-two",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts 2\n  - button \"Readiness one /readiness-one\":\n    - strong: Readiness one\n    - img\n    - text: /readiness-one\n  - button \"Readiness two /readiness-two\":\n    - strong: Readiness two\n    - img\n    - text: /readiness-two\n  - img\n  - heading \"Workspace\" [level=2]\n  - text: Trigger\n  - textbox \"PromptDeck trigger\": ;;\n  - text: Insertion\n  - combobox \"Insertion\":\n    - option \"Prefer direct insertion\" [selected]\n    - option \"Always copy\"\n    - option \"Ask every time\"\n  - text: Theme\n  - combobox \"Theme\":\n    - option \"System\" [selected]\n    - option \"Light\"\n    - option \"Dark\"\n  - img\n  - heading \"Backup & migration\" [level=2]\n  - paragraph: Export your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n  - button \"Export backup\":\n    - img\n    - text: Export backup\n  - button \"Import backup\":\n    - img\n    - text: Import backup\n  - button \"Export selected Markdown\":\n    - img\n    - text: Export selected Markdown\n  - paragraph: Backup files contain saved prompt text and settings. Store them somewhere safe.\n  - img\n  - text: Local-first Prompt content stays in this browser. No account, sync, or telemetry.\n  - button \"Delete all library prompts\":\n    - img\n    - text: Delete all library prompts\n- main:\n  - text: Local-first 1 version 0 uses\n  - textbox \"Prompt title\": Readiness two\n  - paragraph: Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n  - text: Saved\n  - button \"Delete\":\n    - img\n    - text: Delete\n  - button \"Save\":\n    - img\n    - text: Save\n  - img\n  - heading \"Prompt details\" [level=2]\n  - paragraph: Keep commands short and memorable. Aliases and tags improve autocomplete ranking.\n  - text: Command\n  - textbox \"Command\": readiness-two\n  - text: The leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type. Type\n  - code: ;;readiness-two\n  - text: in an editor to reuse the saved prompt. Aliases\n  - textbox \"Aliases\"\n  - text: \"Comma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /. Tags\"\n  - textbox \"Tags\"\n  - text: Description\n  - textbox \"Description\": Owned manager readiness fixture\n  - img\n  - heading \"Prompt content\" [level=2]\n  - paragraph: \"This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\"\n  - textbox \"Prompt content\": LOCAL_readiness-two\n  - text: Version note\n  - textbox \"Changelog\": Saved edit\n  - checkbox \"Minor edit without version\"\n  - text: Minor edit without version\n  - img\n  - heading \"Placeholders\" [level=2]\n  - paragraph: Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n  - text: 0 detected No placeholders detected in this prompt.\n  - img\n  - heading \"Variants\" [level=2]\n  - paragraph: Intentional alternatives such as short, latex, academic, or prod.\n  - button \"Add variant\":\n    - img\n    - text: Add variant\n  - text: No variants yet.\n- complementary:\n  - img\n  - heading \"Versions\" [level=2]\n  - text: \"1\"\n  - list \"Saved prompt versions\":\n    - listitem:\n      - strong: v1\n      - text: default 01/01/2026\n      - textbox \"v1 label\": Original\n      - paragraph: Seed prompt\n      - button \"Set v1 as default version\": Default\n      - button \"Restore v1 as latest version\":\n        - img\n        - text: Restore\n      - button \"Delete v1\" [disabled]:\n        - img\n        - text: Delete\n  - img\n  - heading \"Compare\" [level=2]\n  - combobox \"Left version\":\n    - option \"v1\" [selected]\n  - combobox \"Right version\":\n    - option \"v1\" [selected]\n  - region \"Version diff\": LOCAL_readiness-two",
+        "headings": [
+          "PromptDeck",
+          "Workspace",
+          "Backup & migration",
+          "Prompt details",
+          "Prompt content",
+          "Placeholders",
+          "Variants",
+          "Versions",
+          "Compare"
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "roleStates": [],
+        "mainNewButtons": 0,
+        "retryCount": 0,
+        "searchValue": "",
+        "rows": [
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two"
+        ],
+        "firstPromptLabel": false,
+        "searchMissLabel": false,
+        "mainCodes": [
+          ";;readiness-two"
+        ],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [],
+        "actionLabels": [
+          "",
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two",
+          " Export backup",
+          " Import backup",
+          " Export selected Markdown",
+          " Delete all library prompts",
+          " Delete",
+          " Save",
+          " Add variant",
+          "Default",
+          " Restore",
+          " Delete"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "readiness-two",
+                    "title": "Readiness two",
+                    "command": "/readiness-two",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-two",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-two",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-two",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  },
+                  {
+                    "id": "readiness-one",
+                    "title": "Readiness one",
+                    "command": "/readiness-one",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-one",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-one",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-one",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  }
+                ]
+              }
+            },
+            {
+              "phase": "released-real-reply",
+              "type": "PROMPTS_LIST"
+            }
+          ],
+          "bootId": "1796233242652-0.5615226690623086"
+        }
+      },
+      "trueMiss": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nNo prompts match your search.\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;readiness-two in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  LOCAL_readiness-two",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\": missing-readiness-query\n  - button \"New prompt\":\n    - img\n  - text: Prompts 2\n  - status: No prompts match your search.\n  - img\n  - heading \"Workspace\" [level=2]\n  - text: Trigger\n  - textbox \"PromptDeck trigger\": ;;\n  - text: Insertion\n  - combobox \"Insertion\":\n    - option \"Prefer direct insertion\" [selected]\n    - option \"Always copy\"\n    - option \"Ask every time\"\n  - text: Theme\n  - combobox \"Theme\":\n    - option \"System\" [selected]\n    - option \"Light\"\n    - option \"Dark\"\n  - img\n  - heading \"Backup & migration\" [level=2]\n  - paragraph: Export your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n  - button \"Export backup\":\n    - img\n    - text: Export backup\n  - button \"Import backup\":\n    - img\n    - text: Import backup\n  - button \"Export selected Markdown\":\n    - img\n    - text: Export selected Markdown\n  - paragraph: Backup files contain saved prompt text and settings. Store them somewhere safe.\n  - img\n  - text: Local-first Prompt content stays in this browser. No account, sync, or telemetry.\n  - button \"Delete all library prompts\":\n    - img\n    - text: Delete all library prompts\n- main:\n  - text: Local-first 1 version 0 uses\n  - textbox \"Prompt title\": Readiness two\n  - paragraph: Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n  - text: Saved\n  - button \"Delete\":\n    - img\n    - text: Delete\n  - button \"Save\":\n    - img\n    - text: Save\n  - img\n  - heading \"Prompt details\" [level=2]\n  - paragraph: Keep commands short and memorable. Aliases and tags improve autocomplete ranking.\n  - text: Command\n  - textbox \"Command\": readiness-two\n  - text: The leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type. Type\n  - code: ;;readiness-two\n  - text: in an editor to reuse the saved prompt. Aliases\n  - textbox \"Aliases\"\n  - text: \"Comma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /. Tags\"\n  - textbox \"Tags\"\n  - text: Description\n  - textbox \"Description\": Owned manager readiness fixture\n  - img\n  - heading \"Prompt content\" [level=2]\n  - paragraph: \"This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\"\n  - textbox \"Prompt content\": LOCAL_readiness-two\n  - text: Version note\n  - textbox \"Changelog\": Saved edit\n  - checkbox \"Minor edit without version\"\n  - text: Minor edit without version\n  - img\n  - heading \"Placeholders\" [level=2]\n  - paragraph: Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n  - text: 0 detected No placeholders detected in this prompt.\n  - img\n  - heading \"Variants\" [level=2]\n  - paragraph: Intentional alternatives such as short, latex, academic, or prod.\n  - button \"Add variant\":\n    - img\n    - text: Add variant\n  - text: No variants yet.\n- complementary:\n  - img\n  - heading \"Versions\" [level=2]\n  - text: \"1\"\n  - list \"Saved prompt versions\":\n    - listitem:\n      - strong: v1\n      - text: default 01/01/2026\n      - textbox \"v1 label\": Original\n      - paragraph: Seed prompt\n      - button \"Set v1 as default version\": Default\n      - button \"Restore v1 as latest version\":\n        - img\n        - text: Restore\n      - button \"Delete v1\" [disabled]:\n        - img\n        - text: Delete\n  - img\n  - heading \"Compare\" [level=2]\n  - combobox \"Left version\":\n    - option \"v1\" [selected]\n  - combobox \"Right version\":\n    - option \"v1\" [selected]\n  - region \"Version diff\": LOCAL_readiness-two",
+        "headings": [
+          "PromptDeck",
+          "Workspace",
+          "Backup & migration",
+          "Prompt details",
+          "Prompt content",
+          "Placeholders",
+          "Variants",
+          "Versions",
+          "Compare"
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "roleStates": [
+          {
+            "role": "status",
+            "busy": null,
+            "text": "No prompts match your search.",
+            "inViewport": true,
+            "frontmost": true
+          }
+        ],
+        "mainNewButtons": 0,
+        "retryCount": 0,
+        "searchValue": "missing-readiness-query",
+        "rows": [],
+        "firstPromptLabel": false,
+        "searchMissLabel": true,
+        "mainCodes": [
+          ";;readiness-two"
+        ],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [
+          "No prompts match your search."
+        ],
+        "actionLabels": [
+          "",
+          " Export backup",
+          " Import backup",
+          " Export selected Markdown",
+          " Delete all library prompts",
+          " Delete",
+          " Save",
+          " Add variant",
+          "Default",
+          " Restore",
+          " Delete"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "readiness-two",
+                    "title": "Readiness two",
+                    "command": "/readiness-two",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-two",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-two",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-two",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  },
+                  {
+                    "id": "readiness-one",
+                    "title": "Readiness one",
+                    "command": "/readiness-one",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-one",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-one",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-one",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  }
+                ]
+              }
+            },
+            {
+              "phase": "released-real-reply",
+              "type": "PROMPTS_LIST"
+            }
+          ],
+          "bootId": "1796233242652-0.5615226690623086"
+        }
+      },
+      "actualPrompts": [
+        {
+          "id": "readiness-two",
+          "title": "Readiness two",
+          "command": "/readiness-two",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-two",
+              "label": "Original",
+              "content": "LOCAL_readiness-two",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-two",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        {
+          "id": "readiness-one",
+          "title": "Readiness one",
+          "command": "/readiness-one",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-one",
+              "label": "Original",
+              "content": "LOCAL_readiness-one",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-one",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      ],
+      "actualSettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "pageErrors": [],
+      "checks": {
+        "realPopulatedReplyHeld": true,
+        "truthfulPendingText": true,
+        "truthfulPendingAccessibility": true,
+        "readableLoadingStatus": true,
+        "noSpeculativeEmptyCreate": true,
+        "exactReleasedRows": true,
+        "trueSearchMiss": true,
+        "zeroClipboard": true
+      },
+      "pass": true
+    },
+    {
+      "id": "initial-read-rejection",
+      "rejection": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nCould not load prompts.\n\nRetry\nWorkspace & backups",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts\n  - alert: Could not load prompts.\n  - button \"Retry\"\n  - button \"Workspace & backups\":\n    - img\n    - text: Workspace & backups\n- main",
+        "headings": [
+          "PromptDeck"
+        ],
+        "viewport": {
+          "width": 640,
+          "height": 600
+        },
+        "roleStates": [
+          {
+            "role": "alert",
+            "busy": null,
+            "text": "Could not load prompts.",
+            "inViewport": true,
+            "frontmost": true
+          }
+        ],
+        "mainNewButtons": 0,
+        "retryCount": 1,
+        "searchValue": "",
+        "rows": [
+          "Retry"
+        ],
+        "firstPromptLabel": false,
+        "searchMissLabel": false,
+        "mainCodes": [],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [
+          "Could not load prompts."
+        ],
+        "actionLabels": [
+          "",
+          "Retry",
+          " Workspace & backups"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "injected-rejection",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": false,
+                "error": "Owned readiness initial library read rejected."
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "bootId": "1796233242881-0.27400911991017896"
+        }
+      },
+      "failurePrompts": [
+        {
+          "id": "readiness-two",
+          "title": "Readiness two",
+          "command": "/readiness-two",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-two",
+              "label": "Original",
+              "content": "LOCAL_readiness-two",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-two",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        {
+          "id": "readiness-one",
+          "title": "Readiness one",
+          "command": "/readiness-one",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-one",
+              "label": "Original",
+              "content": "LOCAL_readiness-one",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-one",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      ],
+      "failureSettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "errorsBeforeRecovery": [],
+      "retry": {
+        "available": true,
+        "traversal": [
+          {
+            "tag": "BUTTON",
+            "label": "New prompt",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "text": "Retry"
+          }
+        ],
+        "initialGeometry": {
+          "text": "Retry",
+          "disabled": false,
+          "inViewport": true,
+          "frontmost": true
+        },
+        "reachedByTab": true,
+        "activatedByEnter": true
+      },
+      "afterRetry": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nReadiness one\n/readiness-one\nReadiness two\n/readiness-two\nWorkspace & backups\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;readiness-two in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts 2\n  - button \"Readiness one /readiness-one\":\n    - strong: Readiness one\n    - img\n    - text: /readiness-one\n  - button \"Readiness two /readiness-two\":\n    - strong: Readiness two\n    - img\n    - text: /readiness-two\n  - button \"Workspace & backups\":\n    - img\n    - text: Workspace & backups\n- main:\n  - text: Local-first 1 version 0 uses\n  - textbox \"Prompt title\": Readiness two\n  - paragraph: Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n  - text: Saved\n  - button \"Delete\":\n    - img\n    - text: Delete\n  - button \"Save\":\n    - img\n    - text: Save\n  - img\n  - heading \"Prompt details\" [level=2]\n  - paragraph: Keep commands short and memorable. Aliases and tags improve autocomplete ranking.\n  - text: Command\n  - textbox \"Command\": readiness-two\n  - text: The leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type. Type\n  - code: ;;readiness-two\n  - text: in an editor to reuse the saved prompt. Aliases\n  - textbox \"Aliases\"\n  - text: \"Comma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /. Tags\"\n  - textbox \"Tags\"\n  - text: Description\n  - textbox \"Description\": Owned manager readiness fixture\n  - img\n  - heading \"Prompt content\" [level=2]\n  - paragraph: \"This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\"\n  - textbox \"Prompt content\": LOCAL_readiness-two\n  - text: Version note\n  - textbox \"Changelog\": Saved edit\n  - checkbox \"Minor edit without version\"\n  - text: Minor edit without version\n  - img\n  - heading \"Placeholders\" [level=2]\n  - paragraph: Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n  - text: 0 detected No placeholders detected in this prompt.\n  - img\n  - heading \"Variants\" [level=2]\n  - paragraph: Intentional alternatives such as short, latex, academic, or prod.\n  - button \"Add variant\":\n    - img\n    - text: Add variant\n  - text: No variants yet.",
+        "headings": [
+          "PromptDeck",
+          "Prompt details",
+          "Prompt content",
+          "Placeholders",
+          "Variants"
+        ],
+        "viewport": {
+          "width": 640,
+          "height": 600
+        },
+        "roleStates": [],
+        "mainNewButtons": 0,
+        "retryCount": 0,
+        "searchValue": "",
+        "rows": [
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two"
+        ],
+        "firstPromptLabel": false,
+        "searchMissLabel": false,
+        "mainCodes": [
+          ";;readiness-two"
+        ],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [],
+        "actionLabels": [
+          "",
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two",
+          " Workspace & backups",
+          " Delete",
+          " Save",
+          " Add variant"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "injected-rejection",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": false,
+                "error": "Owned readiness initial library read rejected."
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "readiness-two",
+                    "title": "Readiness two",
+                    "command": "/readiness-two",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-two",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-two",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-two",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  },
+                  {
+                    "id": "readiness-one",
+                    "title": "Readiness one",
+                    "command": "/readiness-one",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-one",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-one",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-one",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  }
+                ]
+              }
+            }
+          ],
+          "bootId": "1796233242881-0.27400911991017896"
+        }
+      },
+      "retryPrompts": [
+        {
+          "id": "readiness-two",
+          "title": "Readiness two",
+          "command": "/readiness-two",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-two",
+              "label": "Original",
+              "content": "LOCAL_readiness-two",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-two",
+          "useCount": 0,
+          "hostUseStats": {}
+        },
+        {
+          "id": "readiness-one",
+          "title": "Readiness one",
+          "command": "/readiness-one",
+          "aliases": [],
+          "tags": [],
+          "description": "Owned manager readiness fixture",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "readiness-one",
+              "label": "Original",
+              "content": "LOCAL_readiness-one",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "body": "LOCAL_readiness-one",
+          "useCount": 0,
+          "hostUseStats": {}
+        }
+      ],
+      "retrySettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "reloaded": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nReadiness one\n/readiness-one\nReadiness two\n/readiness-two\nWorkspace & backups\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;readiness-two in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts 2\n  - button \"Readiness one /readiness-one\":\n    - strong: Readiness one\n    - img\n    - text: /readiness-one\n  - button \"Readiness two /readiness-two\":\n    - strong: Readiness two\n    - img\n    - text: /readiness-two\n  - button \"Workspace & backups\":\n    - img\n    - text: Workspace & backups\n- main:\n  - text: Local-first 1 version 0 uses\n  - textbox \"Prompt title\": Readiness two\n  - paragraph: Edit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n  - text: Saved\n  - button \"Delete\":\n    - img\n    - text: Delete\n  - button \"Save\":\n    - img\n    - text: Save\n  - img\n  - heading \"Prompt details\" [level=2]\n  - paragraph: Keep commands short and memorable. Aliases and tags improve autocomplete ranking.\n  - text: Command\n  - textbox \"Command\": readiness-two\n  - text: The leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type. Type\n  - code: ;;readiness-two\n  - text: in an editor to reuse the saved prompt. Aliases\n  - textbox \"Aliases\"\n  - text: \"Comma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /. Tags\"\n  - textbox \"Tags\"\n  - text: Description\n  - textbox \"Description\": Owned manager readiness fixture\n  - img\n  - heading \"Prompt content\" [level=2]\n  - paragraph: \"This text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\"\n  - textbox \"Prompt content\": LOCAL_readiness-two\n  - text: Version note\n  - textbox \"Changelog\": Saved edit\n  - checkbox \"Minor edit without version\"\n  - text: Minor edit without version\n  - img\n  - heading \"Placeholders\" [level=2]\n  - paragraph: Detected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n  - text: 0 detected No placeholders detected in this prompt.\n  - img\n  - heading \"Variants\" [level=2]\n  - paragraph: Intentional alternatives such as short, latex, academic, or prod.\n  - button \"Add variant\":\n    - img\n    - text: Add variant\n  - text: No variants yet.",
+        "headings": [
+          "PromptDeck",
+          "Prompt details",
+          "Prompt content",
+          "Placeholders",
+          "Variants"
+        ],
+        "viewport": {
+          "width": 640,
+          "height": 600
+        },
+        "roleStates": [],
+        "mainNewButtons": 0,
+        "retryCount": 0,
+        "searchValue": "",
+        "rows": [
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two"
+        ],
+        "firstPromptLabel": false,
+        "searchMissLabel": false,
+        "mainCodes": [
+          ";;readiness-two"
+        ],
+        "newButtons": 1,
+        "triggerField": ";;",
+        "feedback": [],
+        "actionLabels": [
+          "",
+          "Readiness one/readiness-one",
+          "Readiness two/readiness-two",
+          " Workspace & backups",
+          " Delete",
+          " Save",
+          " Add variant"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "readiness-two",
+                    "title": "Readiness two",
+                    "command": "/readiness-two",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-two",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-two",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-two",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  },
+                  {
+                    "id": "readiness-one",
+                    "title": "Readiness one",
+                    "command": "/readiness-one",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "Owned manager readiness fixture",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "readiness-one",
+                        "label": "Original",
+                        "content": "LOCAL_readiness-one",
+                        "changelog": "Seed prompt",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0,
+                    "body": "LOCAL_readiness-one",
+                    "useCount": 0,
+                    "hostUseStats": {}
+                  }
+                ]
+              }
+            }
+          ],
+          "bootId": "1796233243038-0.12071058799635159"
+        }
+      },
+      "pageErrors": [],
+      "navigations": [
+        "chrome-extension://fopljggmbcaiomgalepgfcaaojnlfhlg/src/options/index.html",
+        "chrome-extension://fopljggmbcaiomgalepgfcaaojnlfhlg/src/options/index.html"
+      ],
+      "browserReloadPositive": true,
+      "recoveryMethod": "Required product Retry uses actual Tab and Enter if present; separate browser reload is only a positive control",
+      "checks": {
+        "truthfulFailureText": true,
+        "truthfulFailureAccessibility": true,
+        "visibleReadFailureNotice": true,
+        "visibleEnabledRetry": true,
+        "actualKeyboardRetry": true,
+        "actualSuccessfulRead": true,
+        "oneInitialAndOneRetryRead": true,
+        "noMutationRequests": true,
+        "noAutomaticReload": true,
+        "exactSavedState": true,
+        "noUnhandledReadError": true,
+        "zeroClipboard": true
+      },
+      "pass": true
+    },
+    {
+      "id": "confirmed-empty-custom-trigger",
+      "state": {
+        "visibleText": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n0\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nCreate your first prompt\n\nSave reusable prompts, trigger them with :: in any text field, and keep everything local to this browser.\n\nNew prompt",
+        "accessibility": "- complementary:\n  - heading \"PromptDeck\" [level=1]\n  - paragraph: Local prompt command center\n  - img\n  - textbox \"Search prompts\"\n  - button \"New prompt\":\n    - img\n  - text: Prompts 0\n  - img\n  - heading \"Workspace\" [level=2]\n  - text: Trigger\n  - textbox \"PromptDeck trigger\": \"::\"\n  - text: Insertion\n  - combobox \"Insertion\":\n    - option \"Prefer direct insertion\" [selected]\n    - option \"Always copy\"\n    - option \"Ask every time\"\n  - text: Theme\n  - combobox \"Theme\":\n    - option \"System\" [selected]\n    - option \"Light\"\n    - option \"Dark\"\n  - img\n  - heading \"Backup & migration\" [level=2]\n  - paragraph: Export your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n  - button \"Export backup\":\n    - img\n    - text: Export backup\n  - button \"Import backup\":\n    - img\n    - text: Import backup\n  - button \"Export selected Markdown\" [disabled]:\n    - img\n    - text: Export selected Markdown\n  - paragraph: Backup files contain saved prompt text and settings. Store them somewhere safe.\n  - img\n  - text: Local-first Prompt content stays in this browser. No account, sync, or telemetry.\n  - button \"Delete all library prompts\":\n    - img\n    - text: Delete all library prompts\n- main:\n  - main:\n    - img\n    - heading \"Create your first prompt\" [level=2]\n    - paragraph:\n      - text: Save reusable prompts, trigger them with\n      - code: \"::\"\n      - text: in any text field, and keep everything local to this browser.\n    - button \"New prompt\":\n      - img\n      - text: New prompt",
+        "headings": [
+          "PromptDeck",
+          "Workspace",
+          "Backup & migration",
+          "Create your first prompt"
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "roleStates": [],
+        "mainNewButtons": 1,
+        "retryCount": 0,
+        "searchValue": "",
+        "rows": [],
+        "firstPromptLabel": true,
+        "searchMissLabel": false,
+        "mainCodes": [
+          "::"
+        ],
+        "newButtons": 2,
+        "triggerField": "::",
+        "feedback": [],
+        "actionLabels": [
+          "",
+          " Export backup",
+          " Import backup",
+          " Export selected Markdown",
+          " Delete all library prompts",
+          " New prompt"
+        ],
+        "clipboard": {
+          "installed": true,
+          "attempts": [],
+          "unhandled": [],
+          "calls": [
+            {
+              "phase": "request",
+              "message": {
+                "type": "PROMPTS_LIST"
+              }
+            },
+            {
+              "phase": "request",
+              "message": {
+                "type": "SETTINGS_GET"
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "PROMPTS_LIST",
+              "response": {
+                "ok": true,
+                "data": []
+              }
+            },
+            {
+              "phase": "real-reply",
+              "type": "SETTINGS_GET",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "system",
+                  "trigger": "::",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "bootId": "1796233243256-0.02085809443389086"
+        }
+      },
+      "trueEmptySettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "::",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "trueEmptyPrompts": [],
+      "afterNewPrompts": [],
+      "afterNewSettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "::",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "newAction": {
+        "available": true,
+        "enabled": true,
+        "stage": {
+          "title": "New Prompt",
+          "body": "",
+          "notice": "This new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab."
+        }
+      },
+      "pageErrors": [],
+      "checks": {
+        "actualEmptyAndCustomConfirmed": true,
+        "appropriateConfirmedEmpty": true,
+        "confirmedTriggerGuidance": true,
+        "accessibleConfirmedTrigger": true,
+        "existingNewAction": true,
+        "newDraftNotSaved": true,
+        "preferencesRetained": true,
+        "noMutationRequests": true,
+        "zeroClipboard": true
+      },
+      "pass": true
+    }
+  ],
+  "chromium": "149.0.7827.55",
+  "prepared": {
+    "prompts": [
+      {
+        "id": "readiness-two",
+        "title": "Readiness two",
+        "command": "/readiness-two",
+        "aliases": [],
+        "tags": [],
+        "description": "Owned manager readiness fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "readiness-two",
+            "label": "Original",
+            "content": "LOCAL_readiness-two",
+            "changelog": "Seed prompt",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0,
+        "body": "LOCAL_readiness-two",
+        "useCount": 0,
+        "hostUseStats": {}
+      },
+      {
+        "id": "readiness-one",
+        "title": "Readiness one",
+        "command": "/readiness-one",
+        "aliases": [],
+        "tags": [],
+        "description": "Owned manager readiness fixture",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "readiness-one",
+            "label": "Original",
+            "content": "LOCAL_readiness-one",
+            "changelog": "Seed prompt",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "usageCount": 0,
+        "body": "LOCAL_readiness-one",
+        "useCount": 0,
+        "hostUseStats": {}
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "system",
+      "trigger": ";;",
+      "insertionMode": "prefer-direct",
+      "disabledHosts": [],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": true,
+      "telemetryEnabled": false
+    }
+  },
+  "profileRemoved": true,
+  "browserClosed": true,
+  "passed": 3,
+  "total": 3,
+  "assertionsPassed": 29,
+  "assertionsTotal": 29
+}
