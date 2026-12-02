@@ -35,3 +35,13 @@ Every browser page is owned and explicitly headless, using a disposable automati
 The reused guard verifies four owned clipboard denials and false copy/cut execCommand results, then resets counters. Final snapshots require unchanged guard identity and zero subsequent calls. Page/observer faults stop the sequence and remain in the first receipt with partial active-case observations. Context and owned temporary assets close in finally blocks. No retry or candidate run is part of preparation.
 
 Preparation validation is syntax and static case checks only. Freeze this observer and fixture before the allowed first baseline. Existing stale-preview, ownership and genuine postcommit-failure regressions retain their independent criteria and runs.
+
+## First fixed baseline
+
+The first unchanged run followed observer freeze `35a216f` and used accepted O63 source `4fd8c59569265945deafdf6d7e9779b6b9cb5b89`. Options SHA-256 `4f36dc3489187ef8652c2f20d19fb70c0045007d653e562fcf5f98507ef24a72` matched immediately before launch and in the report. Chromium `149.0.7827.55` completed all ten groups, with **6/10 groups and 82/106 predicates passing**. Runner, fixture and reused guard hashes are retained. No observer/page error, guard fault, clipboard attempt or retry occurred. Owned browser/profile assets closed and were removed. [Complete first baseline](baseline-first.json)
+
+All four malformed settings-applying groups changed prompt records and histories, received an acknowledged prompt write and replaced the previous safety-copy string before settings validation rejected the preference. Saved preferences remained exact. The new safety-copy data correctly captured the real pre-attempt state. The partial-import notice accurately described the commit, while the expected preflight rejection and Merge safely recovery guidance were absent. Raw malformed canaries did not appear in the captured notices.
+
+All six recovery and compatibility groups passed. Merge safely preserved preferences and imported exact versions. Valid Replace/update, partial preferences with an unrelated field, telemetry normalization, schema-zero empty-trigger settings and omitted settings retained their established outcomes. This baseline preserves their positive evidence separately from the malformed-input failures. No candidate has run.
+
+The complete first baseline receipt has SHA-256 `f6c25cc52a59628a0ab2899887c90971c86728357ef22c30cb0163d007391716`, with no private absolute paths and no additional publication redaction.
