@@ -201,6 +201,19 @@ try:
         after = fingerprint(repo)
         child = json.loads(trace.read_text().splitlines()[-1]) if trace.exists() else None
         closure = shim_closed(child['pid']) if child else {'closed': False}
+        observer_cleanup = None
+        if child and not closure['closed']:
+            try:
+                os.kill(child['pid'], signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            observer_cleanup = shim_closed(child['pid'])
+            if not observer_cleanup['closed']:
+                try:
+                    os.kill(child['pid'], signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                observer_cleanup = shim_closed(child['pid'])
         checks = {'rejects': receipt['status'] != 0, 'childBoundaryReached': child is not None,
                   'boundedWithoutObserverKill': not receipt['observerTimeout'],
                   'exactStateGitAndCleanup': before == after, 'childClosed': closure['closed'],
@@ -213,7 +226,8 @@ try:
             checks['declaredDeadlineObserved'] = receipt['elapsedSeconds'] < 7 and not receipt['observerTimeout']
             checks['timeoutExplained'] = bool(re.search(r'time|deadline', receipt['stderr'], re.I))
         results.append({'id': name, 'checks': checks, 'pass': all(checks.values()), 'setup': setup,
-                        'before': before, 'receipt': receipt, 'after': after, 'child': child, 'closure': closure})
+                        'before': before, 'receipt': receipt, 'after': after, 'child': child, 'closure': closure,
+                        'observerOrphanCleanup': observer_cleanup})
         own_lock = repo / '.git/promptdeck-rsi.lock'
         if receipt['observerTimeout'] and own_lock.exists():
             owner = own_lock.read_text()
