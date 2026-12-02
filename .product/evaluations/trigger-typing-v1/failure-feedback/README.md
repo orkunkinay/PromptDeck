@@ -7,3 +7,14 @@ Synthetic, isolated headless Chromium only. The test reads the genuine saved pre
 ```sh
 node .product/evaluations/trigger-typing-v1/failure-feedback/run.mjs EXACT_SOURCE EXACT_REV OUTPUT.json
 ```
+
+## Viewport comparison
+
+At both original viewports, the first Workspace-local alert was accessible and
+actionable in the card. The measured top bounds were 960 px and 727 px,
+below both viewports. Keep those results. The separately frozen
+`run-v2.mjs` uses a trusted click before filling the actual trigger, verifies
+that the starting field is visible and frontmost, and requires the full
+alert in the viewport without an additional scroll or focus move after the
+rejection. Compare the alert below the controls with the alert immediately
+after the Workspace heading.
