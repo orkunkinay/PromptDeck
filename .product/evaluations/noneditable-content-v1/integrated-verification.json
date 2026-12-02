@@ -1,0 +1,95 @@
+{
+  "kind": "Synthetic headless production artifacts and owned file regressions",
+  "baselineRevision": "98a644d7389a7d8805a1f0345d5b265fe37521d4",
+  "firstCandidate": "a6e37b9844b0edbbc709e0019df6e5cfed2535ec",
+  "finalCandidate": "3762e7475502091c99996fb3b928acf6f46dbd75",
+  "integrated": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "artifact": {
+    "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+    "fullDistByteIdenticalToFinal": true,
+    "cliAndVscodeEntryBytesIdenticalToBaseline": true
+  },
+  "comparison": {
+    "fixed": {
+      "caseScores": [
+        "4/8",
+        "8/8",
+        "8/8"
+      ],
+      "checkScores": [
+        "55/64",
+        "64/64",
+        "64/64"
+      ]
+    },
+    "independent": {
+      "caseScores": [
+        "2/5",
+        "5/5",
+        "5/5"
+      ],
+      "checkScores": [
+        "71/80",
+        "80/80",
+        "80/80"
+      ]
+    },
+    "trustedKeySupplement": {
+      "caseScores": [
+        "2/3",
+        "2/3",
+        "3/3"
+      ],
+      "checkScores": [
+        "53/57",
+        "51/57",
+        "57/57"
+      ]
+    }
+  },
+  "regressions": {
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "rootTypecheck": "pass",
+    "vscodeTypecheckAndBuild": "pass offline",
+    "cliBuild": "pass",
+    "browserBuildAndPackage": "pass",
+    "safeHeadlessSmoke": {
+      "passed": 10,
+      "total": 10,
+      "elapsedSeconds": 6.2
+    },
+    "v1": {
+      "searchPassed": 9,
+      "searchTotal": 10,
+      "cliPassed": 4,
+      "cliTotal": 4,
+      "browserPassed": 6,
+      "browserTotal": 6
+    },
+    "unchangedBodyMemoryProbe": "miss",
+    "readonly": "6/6",
+    "readonlyForeign": "3/3",
+    "clipboard": "6/6",
+    "richVeto": "8/8",
+    "textVeto": "3/3",
+    "visibleCredentials": "12/12",
+    "trustedStartup": "5/5",
+    "lateSettings": "2/2",
+    "pending": "5/5",
+    "eventless": "4/4",
+    "historicalCredentialPredicate": "Original pre-shortcut-change observer scores 10/13 on both accepted baseline and first candidate with identical ordinary, username and closed-text failures. The current shortcut-aware observer scores 12/12 on both candidates."
+  },
+  "directReports": {
+    "fixed": "fixed/README.md",
+    "independent": "independent/independent-review.md"
+  },
+  "archive": {
+    "file": "final-regressions.raw.json.gz",
+    "sha256": "89a119a1a007b6a39038a25501516c90d4dcabb112c41a4174fda1265381c131",
+    "decodedSha256": "69f3d411cb22220c5673e3ffb9a7bda32a2d54c1fea2078e570a7d7a08fadf76"
+  },
+  "scope": "Trusted keys run only in owned isolated headless Chrome. OS clipboard paths are excluded from smoke or replaced with guards in targeted fixtures. No VS Code host launch or participant evidence."
+}
