@@ -213,7 +213,13 @@ function readContentArg(io: CliIO, flags: Record<string, string | boolean>, impl
   return {};
 }
 
-function editConflict(flags: Record<string, string | boolean>): string | undefined {
+function authoringSourceError(flags: Record<string, string | boolean>): string | undefined {
+  if ("content" in flags && typeof flags.content !== "string") {
+    return "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.";
+  }
+  if ("file" in flags && (typeof flags.file !== "string" || flags.file.length === 0)) {
+    return "--file requires a non-empty path. Use --file=<path> for a path beginning with a dash, or --file - for stdin.";
+  }
   if (!flagBool(flags, "edit")) return undefined;
   if (flagString(flags, "content") !== undefined || flagString(flags, "file") !== undefined) {
     return "Use --edit by itself; it cannot be combined with --content or --file.";
@@ -272,7 +278,7 @@ async function cmdAdd(
     io.stderr("Usage: promptdeck add <command> [--content <text> | --file <path>] [--title] [--tags a,b] [--alias x] [--desc]");
     return EXIT_ERROR;
   }
-  const conflict = editConflict(flags);
+  const conflict = authoringSourceError(flags);
   if (conflict) {
     io.stderr(conflict);
     return EXIT_ERROR;
@@ -336,7 +342,7 @@ async function cmdEdit(
     io.stderr("Usage: promptdeck edit <command-or-id> [--content <text> | --file <path>] [--title] [--tags] [--alias] [--desc] [--minor]");
     return EXIT_ERROR;
   }
-  const conflict = editConflict(flags);
+  const conflict = authoringSourceError(flags);
   if (conflict) {
     io.stderr(conflict);
     return EXIT_ERROR;
