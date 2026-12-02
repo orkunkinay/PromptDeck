@@ -33,3 +33,15 @@ The fixed recovery predicate already requires reopened latest text and successfu
 ```sh
 node .product/evaluations/stale-native-prompt-save-v1/recovery-audit.mjs RAW_JSON OUTPUT_JSON
 ```
+
+## Explicit reload observer v2
+
+The original candidate run is retained as [8/9, 82/83](candidate-first.json). Its only failed predicate requires `originalClosed === true`. The actual native revert/close action instead retained the document object while loading the complete latest CLI text cleanly, advancing its version from 2 to 3. The fresh edit then saved exactly against v2 with only one committed mutation, and the separate recovery audit passed 4/4. A native working copy can reload without its object becoming closed.
+
+The registered experiment permits a successful explicit reload **or** close and reopen. The versioned targeted observer retains the actual revert/close action and records its start/completion, while checking exact loaded document URI, clean state and the complete latest representation from the real serializer. It records `originalClosed` separately. All original saved-data, dirty-state, selection, feedback, attempt and mutation predicates remain. Both exact baseline and candidate must run this one recovery scenario. Original full-suite results are immutable, and the targeted result is reported separately.
+
+```sh
+node .product/evaluations/stale-native-prompt-save-v1/run-reload-aware.mjs SOURCE FULL_REVISION OUTPUT_JSON
+```
+
+The serializer is bundled from the selected exact source solely to compare the observed native document text. The targeted replay neither modifies provider behavior nor manufactures native lifecycle events. It is a correction to document-object observation, with a stricter complete-text comparison in place of the original body substring.
