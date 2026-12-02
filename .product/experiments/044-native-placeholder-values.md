@@ -1,6 +1,6 @@
 # 044. Preserve every entered native placeholder value
 
-Status: prepared. Fixed baseline and product trial are unstarted.
+The fixed and independent scenarios are prepared. Their native baseline and product trial are deferred while native UI testing is stopped.
 
 ## Evidence and hypothesis
 

@@ -301,3 +301,15 @@ captures both published owner markers must also verify both owners remain
 alive through the decision. When one exits first, preserve the valid
 serialized outcome and separately measure the intended both-live case on
 both builds. [File reuse counter experiment](../experiments/042-file-reuse-counter-parity.md)
+
+## 043. Measure which saved record an edit belongs to
+
+The same displayed text and a clean native editor can represent different
+libraries, records or default versions. Exercise real Undo separately from
+explicit reload, and check exact text and authoring identity after each.
+Capture library file existence as well as bytes when a rejected operation
+could initialize an absent file. Keep a first rejected proposal reproducible
+so the failure can inform future designs. When native testing stops during an
+experiment, retain the unrun gate and use offline evidence for the specific
+contract it can verify. Choose the next experiment with the available
+surfaces in mind. [Native stale Save experiment](../experiments/043-stale-native-prompt-save.md)

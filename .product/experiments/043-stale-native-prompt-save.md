@@ -1,6 +1,6 @@
 # 043. Preserve a saved prompt when the native editor is stale
 
-Status: prepared. Fixed baseline and product trial are unstarted.
+Decision: revise. The final source trial remains available for a future verification pass.
 
 ## Evidence and hypothesis
 
@@ -29,3 +29,11 @@ The [first candidate](../evaluations/stale-native-prompt-save-v1/independent/fir
 A separate [exact core probe](../evaluations/stale-native-prompt-save-v1/missing-library-first.json) removed the synthetic library file after capturing the edit base. The guarded call rejected but initialized a new seed library as a side effect of loading. Guarded updates against a previously saved prompt must read without first-use initialization. Rerun the same probe with the original fixed and independent controls. Keep ordinary first-use seeding and direct writes intact.
 
 The second candidate preserved the fixed stale drafts and passed the separate exact-text reload check. Source review found that its virtual file reader would also stop resolving a partial command that previously found a saved prompt. Restore the existing read resolution and bind the actual returned prompt to the editor. The write transaction still verifies the exact loaded record ID and authored state. Keep direct filesystem access and native editor safety under separate checks.
+
+## Decision and learning
+
+The final trial moved the original fixed native score from **4/9 to 8/9**. The original recovery predicate still required the native document object to close. The separately frozen observer checked the actual explicit reload, exact latest serialized text and the successful fresh Save. It moved from **0/1 to 1/1**, with all **12/12** candidate checks and **4/4** metadata and history checks. [Final fixed provenance](../evaluations/stale-native-prompt-save-v1/final-provenance.json)
+
+The earlier revised trial passed **5/5** independent native journeys, **3/3** same-text Undo challenges, **2/2** earlier mixed-interface ownership cases and **4/4** target plus **5/5** insertion-outcome controls. Review of that revision prompted one further compatibility change in the virtual file reader. With a mocked workspace and real file store, independent checks passed **27/36** on accepted source, **35/36** on the earlier revision and **36/36** on final source. The last improvement verifies direct partial-name reads that the earlier revision lost. Final source also passed exact missing-file, package, build and headless gates. Its independent real-host run remained pending when native UI testing stopped at the product owner's request. Keep the preregistered real-host verification gate pending and the source reversible. [Integrated verification](../evaluations/stale-native-prompt-save-v1/integrated-verification.json)
+
+The [first](../evaluations/stale-native-prompt-save-v1/candidate-first.patch.gz) and [final](../evaluations/stale-native-prompt-save-v1/candidate-final.patch.gz) source patches apply to exact accepted source `9bc0312e0128566a2319d87b78941deec9817587`. Preserve the first failure and both observer versions when resuming. Complete independent exact-final native verification if native testing becomes available again. Until then, the tracked product remains on accepted 042 and the next controlled experiment uses the CLI. Native behavior outside the tested editor version and same-visible replacement recovery remain uncertain.
