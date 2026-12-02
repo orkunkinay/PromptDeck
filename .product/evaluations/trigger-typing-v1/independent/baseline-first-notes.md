@@ -1,0 +1,11 @@
+# Independent delayed-acknowledgement baseline
+
+Unchanged freeze `8501129` ran once against accepted post-O70 `7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229`, manifest SHA-256 `87678d73f79893f8b915531e6fd21faa9a23671d3f05a566e3848f41fa7b049b`. [Complete first receipt](baseline-first.json). Chromium `149.0.7827.55`. No observer fault or page error. Main and relevant content-isolated clipboard preflights passed, identities remained intact and counters stayed zero. Owned browser/server/profile cleanup completed.
+
+Result 2/3. Both one-fill `::` and empty/default controls converge to exact visible/durable values and caret, preserve all unrelated settings, expose exact confirmed visible/AX cues, and execute them in the actual composer with exact body/focus and one stored/host use. Slash identity and all authored prompt data remain exact.
+
+The delayed sequential case fails. First trusted native input is `:` with caret1, but after the first actual successful save reply is held, the visible field has restored `;;`, caret2. The next real colon arrives before explicit release; native input becomes `;;:` with caret3 rather than `::`. Its immediate field sample again shows `;;`, caret2. Native input timestamps are296.2ms and335.7ms in this controlled page, not a human timing measure. The first successful reply is received at297.3ms and released at338.9ms; the second real save reply is delivered earlier at336.5ms. No auto-release occurred.
+
+After real storage reload, the field and durable settings stabilize as `;;:`, caret3. The actual rendered cue is coherently `;;:reuse-orchid`, with successful confirmations recorded, but it is not the intended `::reuse-orchid`. The frozen exact-desired cue/reuse checks therefore fail, and no composer task is attempted for this case; this does not establish that insertion with the incorrectly saved cue is broken. Prompt record and usage remain exact/0. Other settings remain exact throughout.
+
+This independently reproduces a controlled-field rollback followed by durable wrong latest intent under a bounded successful acknowledgement delay. It does not measure natural frequency, typical key gap, transport failure, external editing or any particular proposed queue implementation. Retain all first evidence; no product change, candidate run or rerun was performed.
