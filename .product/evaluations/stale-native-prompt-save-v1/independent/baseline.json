@@ -1,0 +1,617 @@
+{
+  "evidenceType": "synthetic independent native authoring ownership",
+  "revision": "9bc0312e0128566a2319d87b78941deec9817587",
+  "source": "/tmp/promptdeck-043-baseline-yGMnsf",
+  "passed": 1,
+  "total": 5,
+  "assertionsPassed": 21,
+  "assertionsTotal": 33,
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "e72e1ff0ca662a29f0d122e288fecaed2637ce153d27821323f9257c7ad60e93",
+    "probe.cjs": "89cc5e00a9922f2b960cbc1fd9ffc82af4ae2078568fc0b2a1a33553d4f77e35",
+    "scenarios.json": "c5e4fa31d38f3b934ae0d5ae071e7c3f6f90a19da718f1693e34f5ad93bac9dd"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "cca467d41e2f8bff8526686ab252c0205d9cc2808564054cb21eac492613f237",
+    "extensions/vscode/dist/extension.js": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+    "extensions/vscode/src/promptDocumentProvider.ts": "fb2d4eabf9eb5672cd98a75fcdb4e0fdecee15700ea953a78a8048fcd2f69d86",
+    "src/core/library.ts": "c9848cdd573b58ecec2965e5c21f517356b43c4be6939d6815917bbf5dd0d5fc"
+  },
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "e55f402182f70edc9f872e5574fc4ff3d7aa0925ad594a21ff70ccd16856f321",
+    "compressedSha256": "7740a0d1e1ff210ee53b1c8e7b756f33dda961f327288a9f95d5114373911337",
+    "decodedBytes": 1167591,
+    "compressedBytes": 58710
+  },
+  "executionNote": "An already-started fixed native baseline overlapped with this run in separate synthetic profiles. Both used correctness-only per-host APIs. No observer errors or timing claims.",
+  "results": [
+    {
+      "id": "equal-length-equal-time-incidental-read",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": false,
+        "draftAndSelectionExact": false,
+        "visibleConflict": false,
+        "incidentalReadHonest": true
+      },
+      "pass": false,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /independent-save (independent-save).\n",
+        "controlledTimestamp": {
+          "promptUpdatedAt": "2026-12-02T11:46:22.703Z",
+          "libraryUpdatedAt": "2026-12-02T11:46:22.703Z",
+          "statMtimeMs": 1796211982704,
+          "bodyEqualLength": true
+        }
+      },
+      "hashes": {
+        "originalBundle": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+        "before": "a3aa43f8850aa7db73c8e10265ec78dfad2f88bc9491d95ec03428365db5778c",
+        "final": "c56d63c833b87e3b17d5115d8c5925c62873d5b9c1b1b7ca1d67e2bdf5aee299"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:22.703Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:22.703Z",
+        "updatedAt": "2026-12-02T11:46:22.703Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "NEXT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:22.703Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:22.703Z",
+        "updatedAt": "2026-12-02T11:46:22.703Z",
+        "usageCount": 0,
+        "body": "NEXT-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "LOCAL-DRAFT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:22.703Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:22.703Z",
+        "updatedAt": "2026-12-02T11:46:28.596Z",
+        "usageCount": 0,
+        "body": "LOCAL-DRAFT-BODY\n"
+      }
+    },
+    {
+      "id": "deleted-origin",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": false,
+        "draftAndSelectionExact": false,
+        "visibleConflict": false
+      },
+      "pass": false,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /independent-save (independent-save).\n"
+      },
+      "hashes": {
+        "originalBundle": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+        "before": "8f8dd4ceefca698a80f8c002e17fb46e157bb96515955b16a9c9a7414eee40b0",
+        "final": "dd05e62343137a45bb0afe19d80d190db39c0904fd684bed4a8c8da7cf26a59d"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:29.850Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:29.850Z",
+        "updatedAt": "2026-12-02T11:46:29.850Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "LOCAL-DRAFT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:36.043Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:36.043Z",
+        "updatedAt": "2026-12-02T11:46:36.043Z",
+        "usageCount": 0,
+        "body": "LOCAL-DRAFT-BODY\n"
+      }
+    },
+    {
+      "id": "replaced-origin-identity",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": false,
+        "draftAndSelectionExact": false,
+        "visibleConflict": false
+      },
+      "pass": false,
+      "external": {
+        "controlledReplacement": true,
+        "oldId": "independent-save",
+        "newId": "replacement-origin"
+      },
+      "hashes": {
+        "originalBundle": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+        "before": "0c3ee646fdd6e43eb5b716a8c6486b020e0952b1c0eb625b586371f799730aa6",
+        "final": "87547fcdd04cd54ba5cbd43a8a203feeee260ee49d92f1de8783a2ed995fd3b4"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:36.485Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:36.485Z",
+        "updatedAt": "2026-12-02T11:46:36.485Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "replacement-origin",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "replacement-origin",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:36.485Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:36.485Z",
+        "updatedAt": "2026-12-02T11:46:36.485Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "replacement-origin",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "replacement-origin",
+            "label": "Original",
+            "content": "LOCAL-DRAFT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:36.485Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:36.485Z",
+        "updatedAt": "2026-12-02T11:46:41.609Z",
+        "usageCount": 0,
+        "body": "LOCAL-DRAFT-BODY\n"
+      }
+    },
+    {
+      "id": "configured-library-swap",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": false,
+        "visibleConflict": false,
+        "secondFileExact": false
+      },
+      "pass": false,
+      "external": {
+        "configurationSwap": true,
+        "secondLibrary": "/tmp/pd043-i-Z0QTG6/3/second.json"
+      },
+      "hashes": {
+        "originalBundle": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+        "before": "f152d347f21d6902a2f167e76dedb677dc4291e0a29e64f7487d8da25021294d",
+        "final": "f152d347f21d6902a2f167e76dedb677dc4291e0a29e64f7487d8da25021294d",
+        "beforeSecond": "53e88025ddab51effc17f88957f691472595d2f3173eddfa74f3e89a600f6005",
+        "finalSecond": "3cd1c2a81741c4e24c9781b1a245b8da7921de481fd247c9b8a213f48c7bc136"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:42.618Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:42.618Z",
+        "updatedAt": "2026-12-02T11:46:42.618Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:42.618Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:42.618Z",
+        "updatedAt": "2026-12-02T11:46:42.618Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:42.618Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:42.618Z",
+        "updatedAt": "2026-12-02T11:46:42.618Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      }
+    },
+    {
+      "id": "usage-and-repeated-save",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "bothSavesClean": true,
+        "exactFinalBody": true,
+        "usagePreserved": true,
+        "minorVersionRetained": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": ""
+      },
+      "hashes": {
+        "originalBundle": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+        "before": "03973e1f1b02045d19015723b18c656c1b5f84d79f025cffcaccfa9adea8ba12",
+        "final": "3c1f9b653e95600a0746aa9b9dfae549c54fb34190374bc4d6daf1229b41d665"
+      },
+      "providerWriteCalls": 2,
+      "nativeAttempts": 2,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:50.897Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:50.897Z",
+        "updatedAt": "2026-12-02T11:46:50.897Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:50.897Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:50.897Z",
+        "updatedAt": "2026-12-02T11:46:50.897Z",
+        "usageCount": 1,
+        "body": "BASE-BODY\n",
+        "useCount": 1,
+        "lastUsedAt": "2026-12-02T11:47:03.429Z"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "SECOND-DRAFT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:46:50.897Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:46:50.897Z",
+        "updatedAt": "2026-12-02T11:47:09.985Z",
+        "usageCount": 1,
+        "body": "SECOND-DRAFT-BODY\n",
+        "useCount": 1,
+        "lastUsedAt": "2026-12-02T11:47:03.429Z"
+      }
+    }
+  ]
+}
