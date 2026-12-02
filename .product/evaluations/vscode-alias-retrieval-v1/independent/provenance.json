@@ -1,0 +1,59 @@
+{
+  "sourceRevision": "8b99e12b4a21193b213e66225acf4b1634be5ae0",
+  "baselineRevision": "ff74760bb288afbbf06396244220e628e0a34e14",
+  "evidenceType": "synthetic native independent review",
+  "vscode": "1.147.0",
+  "originalBundleSha256": "fbfd7f00d34d441e7c20ff7777361595bbc6b0ed05c6d59568bc446e8f887d4f",
+  "sourceSha256": "b125e693e3fca6d1f259a5f7af62e40420fcd272f70f081826f0ee70302445aa",
+  "adapterSha256": "ecee053fe0789c505f5b878b1edbc6bf96a0cfddc7a96005eca7202014217864",
+  "scripts": {
+    "run.mjs": "83a9f7ccbac1712b6ccffda23df927c0ea5e0a545218595ae6739b1b0087672e",
+    "probe.cjs": "62dd966e617898e8c25893348a92c247fe26c46fa2d9eda76882b85e5d529eb8",
+    "fixture.mjs": "6883f128f101aab4a208effd8b36d40a788d6ee05d64eacb069833625e88ca99",
+    "scenarios.json": "253df8ce5169d5929b3a55310e822ede7060f6c9f3e2db4e413e7fe4fe42b2bb",
+    "run-positive-cues.mjs": "258e6816d076f9562b616f5245d0a444aa74a76f7e4c9633275e53155a0b3212",
+    "positive-cues.json": "a521f041bd26a61ee754a5101c6d35309aae0a5e2297fb2c859a19b4b7fc4f7f",
+    "frozen-positive-identities.json": "c942d47a060945e9898f53e5deab16512c6068f310044f1caa6ca005abde16c7",
+    "audit.mjs": "137d8c0ab905cc1800be490a2688f841472a2d99d42bfddbbc070899947d4dab",
+    "interaction-run.mjs": "c593fd03c798972a09d91aaae23207261f45e5c7a2a9be5c78417e8c51a3e6be",
+    "interaction-probe.cjs": "685dfafca6433417b691b498a8cf38e17f5356e8dd93e05fbc07d865d0465094",
+    "interaction-controls.json": "9c86fb9a4491ecb49dbe65e70a710c77ae564940dafc7ae791ea93de84beb133",
+    "readiness-run.mjs": "3caf25f51805b9162f523a5afb4437bba5980eb8d4df8212c91ef0ea2c28ced7",
+    "readiness-probe.cjs": "f31445fa6b593c4045ff77ff5413b95ec8e1c81437387308b1d631e0db6421da"
+  },
+  "regressionScripts": {
+    "vscode-insertion-target-v1/independent/run.mjs": "d2375da2ded99e8e19dbffacb912bf4368a98d164dcd8b3ff251ba096bf32107",
+    "vscode-insertion-target-v1/independent/probe.cjs": "6c967e66b9c368fdc99fe259d725369d04e401093a3a790c30e61108db8df1ab",
+    "vscode-insertion-outcome-v1/independent/run.mjs": "f8732f8cbb60bb11ae22b39530fc0feb7f4d3ef7c870ddf8d20a0b38d6f241b7",
+    "vscode-insertion-outcome-v1/independent/probe.cjs": "21e18873c1e1509b33481e78cb612a60b4f0d6881fbcdd3778a5ae0efe4d2f77"
+  },
+  "counts": {
+    "primaryOriginalExpectations": {
+      "baseline": "7/15",
+      "candidate": "13/15",
+      "calibration": "Two initial concatenated cues remain negative in both builds; original declared positive expectations were unsupported. Preserved unchanged."
+    },
+    "rawAudit": {
+      "baseline": "23/39",
+      "candidate": "39/39"
+    },
+    "positivePartialCues": {
+      "baseline": "4/4",
+      "candidate": "4/4"
+    },
+    "additionalInteractions": "7/7",
+    "targetControls": "4/4",
+    "originalOutcomePair": {
+      "baseline": "4/5",
+      "candidate": "4/5",
+      "note": "Different no-edit cases, no verified picker-readiness observation in inherited observer."
+    },
+    "verifiedReadinessOutcomePair": {
+      "baseline": "5/5",
+      "candidate": "5/5"
+    }
+  },
+  "cleanup": "All directly spawned native hosts exited and temporary profiles were removed. Clipboard writes were replaced with temporary file recorders.",
+  "tokenConsumption": null,
+  "costUsd": null
+}
