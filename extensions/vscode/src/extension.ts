@@ -3,6 +3,7 @@ import { PromptLibrary, compilePrompt, extractVariables, promptTemplate, type Re
 import {
   buildPromptPicks,
   duplicatePromptDocument,
+  exactAliasCommand,
   promptResourceName,
   type PromptPick
 } from "./adapter";
@@ -47,15 +48,54 @@ async function materializeContent(resolution: TokenResolution): Promise<string |
 }
 
 async function pickPrompt(library: PromptLibrary, placeHolder: string): Promise<PromptPick | undefined> {
-  const items = buildPromptPicks(library.list());
+  const prompts = library.list();
+  const items = buildPromptPicks(prompts).map((item) => ({ ...item, alwaysShow: false }));
   if (items.length === 0) {
     vscode.window.showInformationMessage("PromptDeck library is empty. Import a backup to get started.");
     return undefined;
   }
-  return vscode.window.showQuickPick(
-    items.map((item) => ({ ...item, alwaysShow: false })),
-    { placeHolder, matchOnDescription: true, matchOnDetail: true }
-  );
+
+  const picker = vscode.window.createQuickPick<PromptPick>();
+  picker.placeholder = placeHolder;
+  picker.matchOnDescription = true;
+  picker.matchOnDetail = true;
+  picker.items = items;
+
+  return new Promise<PromptPick | undefined>((resolve) => {
+    let accepted: PromptPick | undefined;
+    let appliedQuery = "";
+    let appliedOwner: PromptPick | undefined;
+    const applyQuery = (query: string) => {
+      const command = exactAliasCommand(prompts, query);
+      const owner = command ? items.find((item) => item.token === command) : undefined;
+      if (owner !== appliedOwner) {
+        picker.items = owner ? [owner] : items;
+        appliedOwner = owner;
+      }
+      if (owner) picker.activeItems = [owner];
+      appliedQuery = query;
+    };
+    const disposables = [
+      picker.onDidChangeValue(applyQuery),
+      picker.onDidAccept(() => {
+        const picked = picker.selectedItems[0];
+        const command = exactAliasCommand(prompts, picker.value);
+        if (appliedQuery !== picker.value || (command && picked?.token !== command)) {
+          applyQuery(picker.value);
+          return;
+        }
+        if (!picked || !picker.items.includes(picked)) return;
+        accepted = picked;
+        picker.hide();
+      }),
+      picker.onDidHide(() => {
+        for (const disposable of disposables) disposable.dispose();
+        picker.dispose();
+        resolve(accepted);
+      })
+    ];
+    picker.show();
+  });
 }
 
 async function pickPromptCommand(library: PromptLibrary, placeHolder: string): Promise<string | undefined> {

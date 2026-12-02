@@ -40,7 +40,10 @@ export function buildPromptPicks(prompts: Prompt[]): PromptPick[] {
     picks.push({
       label: prompt.command,
       description: prompt.title,
-      detail: prompt.description || undefined,
+      detail: [
+        prompt.description,
+        prompt.aliases.length ? `Aliases ${prompt.aliases.join(", ")}` : ""
+      ].filter(Boolean).join(" · ") || undefined,
       token: prompt.command
     });
     for (const variant of prompt.variants) {
@@ -62,6 +65,14 @@ export function buildPromptPicks(prompts: Prompt[]): PromptPick[] {
     }
   }
   return picks;
+}
+
+export function exactAliasCommand(prompts: Prompt[], query: string): string | undefined {
+  if (!query.startsWith("/")) return undefined;
+  const token = query.toLowerCase();
+  if (prompts.some((prompt) => prompt.command.toLowerCase() === token)) return undefined;
+  const owners = prompts.filter((prompt) => prompt.aliases.some((alias) => alias.toLowerCase() === token));
+  return owners.length === 1 ? owners[0].command : undefined;
 }
 
 export function buildPromptTree(prompts: Prompt[]): PromptTreeNodeData[] {

@@ -3,6 +3,7 @@ import {
   buildPromptPicks,
   buildPromptTree,
   duplicatePromptDocument,
+  exactAliasCommand,
   promptCommandFromResourceName,
   promptResourceName
 } from "../../extensions/vscode/src/adapter";
@@ -27,9 +28,41 @@ describe("vscode adapter buildPromptPicks", () => {
     expect(pick?.description).toContain(paper.title);
   });
 
+  it("keeps aliases on the canonical parent with its description", () => {
+    const paper = seedPrompts.find((prompt) => prompt.id === "paper-reading")!;
+    const prompt = { ...paper, aliases: ["/review-paper", "/inspect-paper"], description: "Read a paper carefully" };
+    const rows = buildPromptPicks([prompt]);
+    const parent = rows.find((pick) => pick.token === prompt.command)!;
+
+    expect(parent.label).toBe(prompt.command);
+    expect(parent.description).toBe(prompt.title);
+    expect(parent.detail).toBe("Read a paper carefully · Aliases /review-paper, /inspect-paper");
+    expect(rows.filter((pick) => pick.detail?.includes("/inspect-paper"))).toEqual([parent]);
+    expect(rows).toHaveLength(1 + prompt.variants.length + prompt.versions.filter((version) => version.id !== prompt.defaultVersionId).length);
+  });
+
   it("does not add a pick for the default version", () => {
     const paper = seedPrompts.find((prompt) => prompt.id === "paper-reading")!;
     expect(picks.some((pick) => pick.token === `${paper.command}:${paper.defaultVersionId}`)).toBe(false);
+  });
+});
+
+describe("vscode exact alias ownership", () => {
+  const paper = seedPrompts.find((prompt) => prompt.id === "paper-reading")!;
+  const owner = { ...paper, command: "/paper", aliases: ["/inspect"] };
+
+  it("finds only a complete slash-prefixed alias", () => {
+    expect(exactAliasCommand([owner], "/INSPECT")).toBe("/paper");
+    expect(exactAliasCommand([owner], "inspect")).toBeUndefined();
+    expect(exactAliasCommand([owner], "/inspec")).toBeUndefined();
+    expect(exactAliasCommand([owner], "/inspect:short")).toBeUndefined();
+  });
+
+  it("leaves canonical commands and ambiguous legacy ownership to native filtering", () => {
+    const sibling = { ...owner, id: "sibling", command: "/sibling" };
+    expect(exactAliasCommand([owner, sibling], "/inspect")).toBeUndefined();
+    expect(exactAliasCommand([owner, { ...sibling, command: "/inspect", aliases: [] }], "/inspect")).toBeUndefined();
+    expect(exactAliasCommand([owner], "/paper")).toBeUndefined();
   });
 });
 
