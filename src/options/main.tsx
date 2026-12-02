@@ -43,7 +43,7 @@ import { Button, cx } from "./ui";
 import { createId } from "../shared/utils/id";
 
 const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
-const SETTINGS_SAVE_ERROR = "Settings not saved. Edit the setting again to retry.";
+const SETTINGS_SAVE_ERROR = "Could not confirm settings. Edit the setting again to retry.";
 
 export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
@@ -138,6 +138,16 @@ export function App() {
     if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
       confirmedSettingsRef.current = nextSettings;
       setSettings(nextSettings);
+      const remaining = { ...settingsDraftRef.current };
+      for (const key of Object.keys(remaining) as Array<keyof PromptDeckSettings>) {
+        if (JSON.stringify(remaining[key]) === JSON.stringify(nextSettings[key])) {
+          delete remaining[key];
+          delete settingsFieldGenerations.current[key];
+        }
+      }
+      settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
+      setSettingsDraft(settingsDraftRef.current);
+      if (!settingsDraftRef.current) setSettingsError(undefined);
     }
     setSelectedId((current) => {
       const editing = editorSelectionRef.current;
@@ -551,6 +561,7 @@ export function App() {
     });
     settingsSaveTail.current = save.catch(() => {
       setSettingsError(SETTINGS_SAVE_ERROR);
+      settingsReloadPending.current = true;
     }).finally(() => {
       activeSettingsWrites.current -= 1;
       if (activeSettingsWrites.current === 0 && settingsReloadPending.current) {
