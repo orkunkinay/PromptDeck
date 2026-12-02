@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "id": "search-repeated-proto",
+      "command": "searchPrompt",
+      "content": "{{__proto__}}/{{toString}}/{{__proto__}}",
+      "names": [
+        "__proto__",
+        "toString"
+      ],
+      "values": [
+        "INDEPENDENT-PROTO",
+        "STRING-REVIEW"
+      ],
+      "output": "INDEPENDENT-PROTO/STRING-REVIEW/INDEPENDENT-PROTO"
+    },
+    {
+      "id": "copy-mixed-keys",
+      "command": "copyPrompt",
+      "content": "{{9-route}}|{{hasOwnProperty}}|{{__proto__}}|{{valueOf}}",
+      "names": [
+        "9-route",
+        "hasOwnProperty",
+        "__proto__",
+        "valueOf"
+      ],
+      "values": [
+        "ROUTE-9",
+        "OWN-ENTRY",
+        "COPY-PROTO",
+        "EXACT-VALUE"
+      ],
+      "output": "ROUTE-9|OWN-ENTRY|COPY-PROTO|EXACT-VALUE"
+    },
+    {
+      "id": "search-cancel-later",
+      "command": "searchPrompt",
+      "content": "{{__proto__}} {{valueOf}}",
+      "names": [
+        "__proto__",
+        "valueOf"
+      ],
+      "values": [
+        "ENTERED-PROTO",
+        "DISCARDED-VALUE"
+      ],
+      "cancelAt": 1
+    },
+    {
+      "id": "copy-cancel-first",
+      "command": "copyPrompt",
+      "content": "{{__proto__}}",
+      "names": [
+        "__proto__"
+      ],
+      "values": [
+        "CANCELLED-PROTO"
+      ],
+      "cancelAt": 0
+    },
+    {
+      "id": "search-saved-default",
+      "command": "searchPrompt",
+      "content": "Default {{__proto__}}",
+      "names": [
+        "__proto__"
+      ],
+      "values": [
+        "SAVED-PROTO-DEFAULT"
+      ],
+      "defaultValues": [
+        "SAVED-PROTO-DEFAULT"
+      ],
+      "acceptDefault": true,
+      "output": "Default SAVED-PROTO-DEFAULT"
+    },
+    {
+      "id": "copy-optional-empty",
+      "command": "copyPrompt",
+      "content": "[{{__proto__}}]",
+      "names": [
+        "__proto__"
+      ],
+      "values": [
+        ""
+      ],
+      "defaultValues": [
+        "OPTIONAL-FALLBACK"
+      ],
+      "optional": true,
+      "output": "[]"
+    },
+    {
+      "id": "search-required-empty-policy",
+      "command": "searchPrompt",
+      "content": "Keep {{subject}}",
+      "names": [
+        "subject"
+      ],
+      "values": [
+        ""
+      ],
+      "output": "Keep {{subject}}"
+    }
+  ]
+}
