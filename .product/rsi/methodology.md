@@ -531,3 +531,12 @@ notifications can describe one write. Read case-level scores before
 integrating. Observer process completion alone does not prove a gate
 passed. Preserve a failed concurrent sample and run an unchanged paired
 check before attributing the difference. [Locked regions](../experiments/067-locked-editor-islands.md)
+
+## 068. Measure a partial native write before blaming fallback
+
+A field can accept the exact value and then fail an unavailable selection
+operation. Capture the proposed input, actual native setter, selection
+capability and error in order. Compare field bytes, input events and the
+following host key with usage and clipboard attempts. Use the same body
+in a supported field to distinguish an unsupported control from an
+invalid prompt value. [Email input experiment](../experiments/068-email-insertion-capability.md)
