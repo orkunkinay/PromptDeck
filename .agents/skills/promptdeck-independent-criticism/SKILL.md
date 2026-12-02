@@ -18,3 +18,5 @@ For a canceled edit, challenge exact host ownership with a change that contains 
 For a destructive confirmation, hold dispatch while another writer changes the reviewed saved set. In a separate case, hold the reply after a durable commit and edit the same local draft. Use a later saved record and count requests to distinguish safe reconciliation from a replay hidden by an already-empty library.
 
 For an action waiting on data, distinguish the controller's recorded intent from the actual editable at resume. Hold the reply, change focus, text or selection without dispatching input, then release it in the same browser task. Require the later state and zero side effects, with an unchanged positive control. Keep the original fixed results when a separately frozen holdout exposes a residual race.
+
+For event filters, compare the actual focused editor, the event origin and temporary controls the application uses internally. Reuse fallback tests that exercise temporary focus and restoration. A direct change can pass its own holdouts while disrupting an unrelated draft or clipboard work.
