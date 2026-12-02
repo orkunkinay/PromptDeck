@@ -1,6 +1,6 @@
 # 053. Import a CLI backup through an explicit stdin option
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Accepted. The tested change is integrated in `80a55dfeeb10419593a7c02d243ef112c73339a6`.
 
 ## Evidence and hypothesis
 
@@ -21,3 +21,11 @@ Changing the meaning of a bare hyphen would break an observed working filename. 
 ## Revision after feedback check
 
 The first candidate passed the fixed and independent transfer checks. A separate malformed-stream probe showed that the Node parser error quoted a portion of the synthetic input in stderr. Keep the actionable stdin message and suppress the parser's input snippet on the new stream path. Preserve the current file error contract. Freeze and replay the separate synthetic marker scenario alongside the original suites. [Feedback probe](../evaluations/cli-backup-stdin-v1/independent/stdin-feedback.mjs)
+
+## Decision and learning
+
+The final fixed suite improved from **1/7 to 7/7**, and **20/29 to 29/29** checks. The independent suite improved from **1/5 to 5/5**, and **14/24 to 24/24** checks. Both processes in the transfer finish successfully without an intermediate backup file. Exact Unicode, line endings, history, settings and alias reuse pass. The held-pipe tests verify that conflicting sources and an invalid mode are rejected before EOF. Ordinary file paths and both literal hyphen spellings retain their earlier results. [Fixed evaluation](../evaluations/cli-stdin-import-v1/candidate-final.json) [Independent review](../evaluations/cli-backup-stdin-v1/independent-review.md)
+
+The supplemental malformed-input feedback check moved from **4/5 to 5/5**. The final message remains actionable and prints no supplied snippet. Import dry-run passes **7/7**. The unchanged file-ownership replay records **16/17** because one of the two test processes exited before the peer checked liveness. The peer committed safely and the records remained exact after retry. The separately frozen both-live test passes **8/8** on both the accepted and candidate builds. [Paired observation method](../evaluations/file-reuse-counter-v1/README.md)
+
+**255** unit tests, **12** headless Chromium smoke tests, typecheck and package validation passed. Eight optional IndexedDB tests were skipped. The integrated CLI matched the evaluated build byte for byte. These outcomes establish the available local workflow and its eliminated intermediate file. Real user demand and human task time remain unmeasured. [Integrated verification](../evaluations/cli-stdin-import-v1/integrated-verification.json)

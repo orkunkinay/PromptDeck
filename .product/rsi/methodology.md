@@ -384,3 +384,12 @@ real failure receipt after launch. Keep an earlier composite oracle with its
 original outcome when one deliberately changed field makes it fail. Audit
 the other exact fields and use an independent holdout for the prior storage
 contract. [Clipboard readiness experiment](../experiments/052-cli-clipboard-tool-readiness.md)
+
+## 053. Observe both ends of a new pipe
+
+Capture the producer and consumer statuses separately and verify the exact
+backup, destination contents and absence of an intermediate file. Hold an
+input pipe open to prove conflicting source and mode checks run before EOF.
+Keep a literal-filename control when adding stream syntax. In a malformed
+input probe, inspect diagnostic output for synthetic input snippets before
+accepting the new route. [Stdin transfer experiment](../experiments/053-cli-backup-stdin-transfer.md)
