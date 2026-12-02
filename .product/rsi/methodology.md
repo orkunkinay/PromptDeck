@@ -367,3 +367,11 @@ content, every repeated checksum, child failure and batch splitting.
 Record memory as well as wall time so fewer subprocesses do not obscure the
 capture cost. Keep all mutable ledger paths under their existing validation.
 [Ledger verification experiment](../experiments/050-batched-ledger-verification.md)
+
+## 051. Test the state a diagnosis describes
+
+Compare diagnostic output against the filesystem before and after the command.
+Repeat the call to detect changes that an initial existence flag conceals.
+Test explicit configuration precedence and check the exact machine-readable
+fields. Run deliberate initialization separately. Preserve evidence when a
+suspected error-reporting problem is disproved. [Storage diagnosis experiment](../experiments/051-read-only-cli-doctor.md)
