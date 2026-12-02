@@ -1,0 +1,965 @@
+{
+  "revision": "460f44e209971a8c54a8681366569df8e85ebd35",
+  "source": "/tmp/promptdeck-047-baseline-nuuZ93",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual public core and packaged CLI independent import preview",
+  "runnerSha256": "42483f76b4bb41de03ece99864abcb08147e419eebc5f4c82e99a926c552b36c",
+  "scenariosSha256": "435f53948ff7e5b02075390b9e082efcb4830476d4e8a3d5363a3f0023b3cb48",
+  "publicCoreBundleSha256": "c5854313b6616fffa35eebd421e99579a042256e55b485fd711b12796aade3aa",
+  "artifacts": [
+    {
+      "path": "bin/promptdeck.mjs",
+      "sha256": "5abf9b971b19a28d3db86a5d12ae21358dec31fd9dd91158d86d8e00f8e8a512"
+    },
+    {
+      "path": "src/core/library.ts",
+      "sha256": "d34f26977599d29eef8e23bd21edb3cc889ed1db8f0ce2d88610d1e091e7d695"
+    },
+    {
+      "path": "src/core/fileStore.ts",
+      "sha256": "1fad6c43fe782e85797bc54ac6aec5b161b2aa46a0ef9432755df2ee19ca1e04"
+    },
+    {
+      "path": "src/cli/run.ts",
+      "sha256": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202"
+    }
+  ],
+  "fixture": {
+    "own": {
+      "id": "independent-preview-item",
+      "title": "Independent preview",
+      "command": "/independent-preview-item",
+      "aliases": [
+        "/independent-preview-alias"
+      ],
+      "tags": [],
+      "description": "Read-only preview fixture",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "independent-preview-item",
+          "label": "Original",
+          "content": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+          "changelog": "Seed prompt",
+          "createdAt": "2026-12-02T12:27:19.214Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-12-02T12:27:19.214Z",
+      "updatedAt": "2026-12-02T12:27:19.214Z",
+      "usageCount": 0,
+      "body": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT"
+    },
+    "backup": {
+      "kind": "promptdeck.backup",
+      "schemaVersion": 1,
+      "appVersion": "0.1.0",
+      "exportedAt": "2026-12-02T12:27:19.228Z",
+      "data": {
+        "prompts": [
+          {
+            "id": "blog-evolution",
+            "title": "Blog Evolution",
+            "command": "/blog-evolution",
+            "aliases": [
+              "/blog",
+              "/evolve-blog"
+            ],
+            "tags": [
+              "writing",
+              "blog"
+            ],
+            "description": "Turn notes into a sharper blog outline and draft direction.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "blog-evolution",
+                "label": "Original",
+                "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.215Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "blog-evolution_long",
+                "promptId": "blog-evolution",
+                "name": "Long",
+                "suffix": "long",
+                "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+                "description": "Long alternative",
+                "createdAt": "2026-12-02T12:27:19.215Z",
+                "updatedAt": "2026-12-02T12:27:19.215Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "tone": {
+                "name": "tone",
+                "required": true,
+                "inputKind": "text"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.215Z",
+            "updatedAt": "2026-12-02T12:27:19.215Z",
+            "usageCount": 0
+          },
+          {
+            "id": "paper-reading",
+            "title": "Paper Reading Framework",
+            "command": "/paper-reading",
+            "aliases": [
+              "/paper",
+              "/read-paper"
+            ],
+            "tags": [
+              "research",
+              "papers"
+            ],
+            "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "paper-reading",
+                "label": "Original",
+                "content": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT-CONFLICT",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.214Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "paper-reading_short",
+                "promptId": "paper-reading",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+                "description": "Short alternative",
+                "createdAt": "2026-12-02T12:27:19.214Z",
+                "updatedAt": "2026-12-02T12:27:19.214Z"
+              }
+            ],
+            "variables": {
+              "paper_text": {
+                "name": "paper_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "citation_style": {
+                "name": "citation_style",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.214Z",
+            "updatedAt": "2026-12-02T12:27:19.214Z",
+            "usageCount": 0,
+            "body": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT-CONFLICT"
+          },
+          {
+            "id": "independent-preview-item",
+            "title": "Independent preview",
+            "command": "/independent-preview-item",
+            "aliases": [
+              "/independent-preview-alias"
+            ],
+            "tags": [],
+            "description": "Read-only preview fixture",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-preview-item",
+                "label": "Original",
+                "content": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.214Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-02T12:27:19.214Z",
+            "updatedAt": "2026-12-02T12:27:19.214Z",
+            "usageCount": 0,
+            "body": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT"
+          }
+        ]
+      }
+    }
+  },
+  "receipts": [
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--dry-run",
+        "--mode",
+        "merge-safe",
+        "--json"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 3,\n  \"versionCount\": 3,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+      "stdoutHex": "7b0a2020226d6f6465223a20226d657267652d73616665222c0a20202270726f6d7074436f756e74223a20332c0a20202276657273696f6e436f756e74223a20332c0a20202273657474696e6773496e636c75646564223a2066616c73652c0a2020226e657750726f6d7074436f756e74223a20312c0a202022756e6368616e67656450726f6d7074436f756e74223a20312c0a2020226d657267656450726f6d7074436f756e74223a20302c0a202022636f6e666c696374436f756e74223a20312c0a2020226e657765724c6f63616c436f756e74223a20312c0a20202273657474696e67734368616e6765436f756e74223a20300a7d0a",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--dry-run",
+        "--mode",
+        "merge-safe"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "Dry run (merge-safe) — no changes written:\n  prompts in backup:        3\n  new:                      1\n  merged (added versions):  0\n  unchanged:                1\n  conflicts:                1\n  conflicts newer locally:  1\n",
+      "stdoutHex": "4472792072756e20286d657267652d736166652920e28094206e6f206368616e676573207772697474656e3a0a202070726f6d70747320696e206261636b75703a2020202020202020330a20206e65773a20202020202020202020202020202020202020202020310a20206d6572676564202861646465642076657273696f6e73293a2020300a2020756e6368616e6765643a20202020202020202020202020202020310a2020636f6e666c696374733a20202020202020202020202020202020310a2020636f6e666c69637473206e65776572206c6f63616c6c793a2020310a",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--dry-run",
+        "--mode",
+        "merge-safe",
+        "--json"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 3,\n  \"versionCount\": 3,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+      "stdoutHex": "7b0a2020226d6f6465223a20226d657267652d73616665222c0a20202270726f6d7074436f756e74223a20332c0a20202276657273696f6e436f756e74223a20332c0a20202273657474696e6773496e636c75646564223a2066616c73652c0a2020226e657750726f6d7074436f756e74223a20312c0a202022756e6368616e67656450726f6d7074436f756e74223a20312c0a2020226d657267656450726f6d7074436f756e74223a20302c0a202022636f6e666c696374436f756e74223a20312c0a2020226e657765724c6f63616c436f756e74223a20312c0a20202273657474696e67734368616e6765436f756e74223a20300a7d0a",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--mode",
+        "merge-safe"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/default-applied/deep/library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Imported (merge-safe): 1 added, 0 merged, 0 replaced, 1 skipped.\n"
+    },
+    {
+      "args": [
+        "print",
+        "/independent-preview-alias",
+        "--exact"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/default-applied/deep/library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+      "stdoutHex": "494e444550454e44454e542d44525952554e2d424f44592dcea92d4e4f542d434c492d4f5554505554",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--dry-run",
+        "--json"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-malformed/library.json",
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-malformed/library.json is not valid JSON.\n"
+    },
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+        "--dry-run",
+        "--json"
+      ],
+      "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-directory/library.json",
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "EISDIR: illegal operation on a directory, read\n"
+    }
+  ],
+  "passed": 2,
+  "total": 4,
+  "results": [
+    {
+      "id": "public-core-seedless-plan-and-apply",
+      "beforeTree": [],
+      "afterTree": [
+        {
+          "path": "nested",
+          "directory": true
+        },
+        {
+          "path": "nested/.core.json.promptdeck-writers",
+          "directory": true
+        },
+        {
+          "path": "nested/core.json",
+          "directory": false,
+          "sha256": "7c52902f429349ee3982325034772f492a4070e4d344049827d97516edec31a0"
+        }
+      ],
+      "summary": {
+        "promptCount": 1,
+        "versionCount": 1,
+        "settingsIncluded": false,
+        "newPromptCount": 1,
+        "unchangedPromptCount": 0,
+        "mergedPromptCount": 0,
+        "conflictCount": 0,
+        "newerLocalCount": 0,
+        "settingsChangeCount": 0
+      },
+      "apply": {
+        "importedPromptCount": 1,
+        "skippedConflictCount": 0,
+        "mergedPromptCount": 0
+      },
+      "stored": {
+        "kind": "promptdeck.library",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-02T12:27:19.225Z",
+        "prompts": [
+          {
+            "id": "independent-preview-item",
+            "title": "Independent preview",
+            "command": "/independent-preview-item",
+            "aliases": [
+              "/independent-preview-alias"
+            ],
+            "tags": [],
+            "description": "Read-only preview fixture",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-preview-item",
+                "label": "Original",
+                "content": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.214Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-02T12:27:19.214Z",
+            "updatedAt": "2026-12-02T12:27:19.214Z",
+            "usageCount": 0,
+            "body": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "system",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": true,
+          "telemetryEnabled": false
+        }
+      },
+      "checks": {
+        "noPreviewTree": false,
+        "countsExact": true,
+        "applyCountsExact": true,
+        "seedlessExactlyOne": true
+      },
+      "passed": false
+    },
+    {
+      "id": "default-seeded-conflict-preview-and-apply",
+      "unchangedSeed": "blog-evolution",
+      "conflictSeed": "paper-reading",
+      "beforeTree": [],
+      "afterTree": [
+        {
+          "path": "deep",
+          "directory": true
+        },
+        {
+          "path": "deep/not-created",
+          "directory": true
+        },
+        {
+          "path": "deep/not-created/.library.json.promptdeck-writers",
+          "directory": true
+        },
+        {
+          "path": "deep/not-created/library.json",
+          "directory": false,
+          "sha256": "c1e96e6839bf18df3e0b69f9e7d1854d305bbf2a180c861451a5a153bb3eae0d"
+        }
+      ],
+      "jsonPreview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--dry-run",
+          "--mode",
+          "merge-safe",
+          "--json"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 3,\n  \"versionCount\": 3,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+        "stdoutHex": "7b0a2020226d6f6465223a20226d657267652d73616665222c0a20202270726f6d7074436f756e74223a20332c0a20202276657273696f6e436f756e74223a20332c0a20202273657474696e6773496e636c75646564223a2066616c73652c0a2020226e657750726f6d7074436f756e74223a20312c0a202022756e6368616e67656450726f6d7074436f756e74223a20312c0a2020226d657267656450726f6d7074436f756e74223a20302c0a202022636f6e666c696374436f756e74223a20312c0a2020226e657765724c6f63616c436f756e74223a20312c0a20202273657474696e67734368616e6765436f756e74223a20300a7d0a",
+        "stderr": ""
+      },
+      "textPreview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--dry-run",
+          "--mode",
+          "merge-safe"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+        "status": 0,
+        "signal": null,
+        "stdout": "Dry run (merge-safe) — no changes written:\n  prompts in backup:        3\n  new:                      1\n  merged (added versions):  0\n  unchanged:                1\n  conflicts:                1\n  conflicts newer locally:  1\n",
+        "stdoutHex": "4472792072756e20286d657267652d736166652920e28094206e6f206368616e676573207772697474656e3a0a202070726f6d70747320696e206261636b75703a2020202020202020330a20206e65773a20202020202020202020202020202020202020202020310a20206d6572676564202861646465642076657273696f6e73293a2020300a2020756e6368616e6765643a20202020202020202020202020202020310a2020636f6e666c696374733a20202020202020202020202020202020310a2020636f6e666c69637473206e65776572206c6f63616c6c793a2020310a",
+        "stderr": ""
+      },
+      "repeatPreview": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--dry-run",
+          "--mode",
+          "merge-safe",
+          "--json"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/absent-default/deep/not-created/library.json",
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 3,\n  \"versionCount\": 3,\n  \"settingsIncluded\": false,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+        "stdoutHex": "7b0a2020226d6f6465223a20226d657267652d73616665222c0a20202270726f6d7074436f756e74223a20332c0a20202276657273696f6e436f756e74223a20332c0a20202273657474696e6773496e636c75646564223a2066616c73652c0a2020226e657750726f6d7074436f756e74223a20312c0a202022756e6368616e67656450726f6d7074436f756e74223a20312c0a2020226d657267656450726f6d7074436f756e74223a20302c0a202022636f6e666c696374436f756e74223a20312c0a2020226e657765724c6f63616c436f756e74223a20312c0a20202273657474696e67734368616e6765436f756e74223a20300a7d0a",
+        "stderr": ""
+      },
+      "summary": {
+        "mode": "merge-safe",
+        "promptCount": 3,
+        "versionCount": 3,
+        "settingsIncluded": false,
+        "newPromptCount": 1,
+        "unchangedPromptCount": 1,
+        "mergedPromptCount": 0,
+        "conflictCount": 1,
+        "newerLocalCount": 1,
+        "settingsChangeCount": 0
+      },
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--mode",
+          "merge-safe"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/default-applied/deep/library.json",
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Imported (merge-safe): 1 added, 0 merged, 0 replaced, 1 skipped.\n"
+      },
+      "applied": {
+        "kind": "promptdeck.library",
+        "schemaVersion": 1,
+        "updatedAt": "2026-12-02T12:27:19.407Z",
+        "prompts": [
+          {
+            "id": "paper-reading",
+            "title": "Paper Reading Framework",
+            "command": "/paper-reading",
+            "aliases": [
+              "/paper",
+              "/read-paper"
+            ],
+            "tags": [
+              "research",
+              "papers"
+            ],
+            "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "paper-reading",
+                "label": "Original",
+                "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.398Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "paper-reading_short",
+                "promptId": "paper-reading",
+                "name": "Short",
+                "suffix": "short",
+                "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+                "description": "Short alternative",
+                "createdAt": "2026-12-02T12:27:19.398Z",
+                "updatedAt": "2026-12-02T12:27:19.398Z"
+              }
+            ],
+            "variables": {
+              "paper_text": {
+                "name": "paper_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "citation_style": {
+                "name": "citation_style",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.398Z",
+            "updatedAt": "2026-12-02T12:27:19.398Z",
+            "usageCount": 0,
+            "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+          },
+          {
+            "id": "blog-evolution",
+            "title": "Blog Evolution",
+            "command": "/blog-evolution",
+            "aliases": [
+              "/blog",
+              "/evolve-blog"
+            ],
+            "tags": [
+              "writing",
+              "blog"
+            ],
+            "description": "Turn notes into a sharper blog outline and draft direction.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "blog-evolution",
+                "label": "Original",
+                "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "blog-evolution_long",
+                "promptId": "blog-evolution",
+                "name": "Long",
+                "suffix": "long",
+                "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+                "description": "Long alternative",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "updatedAt": "2026-12-02T12:27:19.399Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "tone": {
+                "name": "tone",
+                "required": true,
+                "inputKind": "text"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.399Z",
+            "updatedAt": "2026-12-02T12:27:19.399Z",
+            "usageCount": 0,
+            "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+          },
+          {
+            "id": "coding-agent-prod",
+            "title": "Coding Agent Production Brief",
+            "command": "/coding-agent-prod",
+            "aliases": [
+              "/coding-prod",
+              "/agent-prod"
+            ],
+            "tags": [
+              "engineering",
+              "agents"
+            ],
+            "description": "Brief a coding agent with production constraints and verification expectations.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "coding-agent-prod",
+                "label": "Original",
+                "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "coding-agent-prod_prod",
+                "promptId": "coding-agent-prod",
+                "name": "Prod",
+                "suffix": "prod",
+                "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+                "description": "Prod alternative",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "updatedAt": "2026-12-02T12:27:19.399Z"
+              }
+            ],
+            "variables": {
+              "task": {
+                "name": "task",
+                "required": true,
+                "inputKind": "text"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.399Z",
+            "updatedAt": "2026-12-02T12:27:19.399Z",
+            "usageCount": 0,
+            "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+          },
+          {
+            "id": "research-critique",
+            "title": "Research Critique",
+            "command": "/research-critique",
+            "aliases": [
+              "/critique-research"
+            ],
+            "tags": [
+              "research",
+              "critique"
+            ],
+            "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "research-critique",
+                "label": "Original",
+                "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "research-critique_academic",
+                "promptId": "research-critique",
+                "name": "Academic",
+                "suffix": "academic",
+                "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+                "description": "Academic alternative",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "updatedAt": "2026-12-02T12:27:19.399Z"
+              }
+            ],
+            "variables": {
+              "paper_text": {
+                "name": "paper_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "project_context": {
+                "name": "project_context",
+                "required": true,
+                "inputKind": "textarea"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.399Z",
+            "updatedAt": "2026-12-02T12:27:19.399Z",
+            "usageCount": 0,
+            "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+          },
+          {
+            "id": "summarize-chapter",
+            "title": "Summarize Chapter",
+            "command": "/summarize-chapter",
+            "aliases": [
+              "/chapter-summary"
+            ],
+            "tags": [
+              "reading",
+              "summary"
+            ],
+            "description": "Summarize a book chapter into notes and reusable takeaways.",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "summarize-chapter",
+                "label": "Original",
+                "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [
+              {
+                "id": "summarize-chapter_notes",
+                "promptId": "summarize-chapter",
+                "name": "Notes",
+                "suffix": "notes",
+                "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+                "description": "Notes alternative",
+                "createdAt": "2026-12-02T12:27:19.399Z",
+                "updatedAt": "2026-12-02T12:27:19.399Z"
+              }
+            ],
+            "variables": {
+              "audience": {
+                "name": "audience",
+                "required": true,
+                "inputKind": "text"
+              },
+              "chapter_text": {
+                "name": "chapter_text",
+                "required": true,
+                "inputKind": "textarea"
+              },
+              "output_format": {
+                "name": "output_format",
+                "required": true,
+                "inputKind": "text"
+              }
+            },
+            "createdAt": "2026-12-02T12:27:19.399Z",
+            "updatedAt": "2026-12-02T12:27:19.399Z",
+            "usageCount": 0,
+            "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+          },
+          {
+            "id": "independent-preview-item",
+            "title": "Independent preview",
+            "command": "/independent-preview-item",
+            "aliases": [
+              "/independent-preview-alias"
+            ],
+            "tags": [],
+            "description": "Read-only preview fixture",
+            "defaultVersionId": "v1",
+            "versions": [
+              {
+                "id": "v1",
+                "promptId": "independent-preview-item",
+                "label": "Original",
+                "content": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+                "changelog": "Seed prompt",
+                "createdAt": "2026-12-02T12:27:19.214Z",
+                "createdBy": "local user",
+                "isDefault": true
+              }
+            ],
+            "variants": [],
+            "variables": {},
+            "createdAt": "2026-12-02T12:27:19.214Z",
+            "updatedAt": "2026-12-02T12:27:19.214Z",
+            "usageCount": 0,
+            "body": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+            "useCount": 0
+          }
+        ],
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "system",
+          "trigger": ";;",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": true,
+          "telemetryEnabled": false
+        }
+      },
+      "reuse": {
+        "args": [
+          "print",
+          "/independent-preview-alias",
+          "--exact"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/default-applied/deep/library.json",
+        "status": 0,
+        "signal": null,
+        "stdout": "INDEPENDENT-DRYRUN-BODY-Ω-NOT-CLI-OUTPUT",
+        "stdoutHex": "494e444550454e44454e542d44525952554e2d424f44592dcea92d4e4f542d434c492d4f5554505554",
+        "stderr": ""
+      },
+      "checks": {
+        "previewsSuccessful": true,
+        "countsExact": true,
+        "textCounts": true,
+        "repeatSummaryExact": true,
+        "noPreviewTree": false,
+        "noBodyLeak": true,
+        "applyCountsExact": true,
+        "seededHistoryExact": true,
+        "newReuseExact": true
+      },
+      "passed": false
+    },
+    {
+      "id": "existing-malformed-library",
+      "beforeTree": [
+        {
+          "path": "library.json",
+          "directory": false,
+          "sha256": "fe7ba5fbed0dcbe1725421726c5ad8c94bcd013f0b61047beec30a9f6d8ce481"
+        }
+      ],
+      "afterTree": [
+        {
+          "path": "library.json",
+          "directory": false,
+          "sha256": "fe7ba5fbed0dcbe1725421726c5ad8c94bcd013f0b61047beec30a9f6d8ce481"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--dry-run",
+          "--json"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-malformed/library.json",
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-malformed/library.json is not valid JSON.\n"
+      },
+      "checks": {
+        "rejectedRead": true,
+        "exactTree": true,
+        "noBodyLeak": true,
+        "noSuccessfulSummary": true
+      },
+      "passed": true
+    },
+    {
+      "id": "directory-as-library-read-error",
+      "beforeTree": [
+        {
+          "path": "library.json",
+          "directory": true
+        },
+        {
+          "path": "library.json/retain.txt",
+          "directory": false,
+          "sha256": "349859d47c052ea07a418566d677941597ec25b09d3b6b7fff305a1f487dc996"
+        }
+      ],
+      "afterTree": [
+        {
+          "path": "library.json",
+          "directory": true
+        },
+        {
+          "path": "library.json/retain.txt",
+          "directory": false,
+          "sha256": "349859d47c052ea07a418566d677941597ec25b09d3b6b7fff305a1f487dc996"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/independent-backup.json",
+          "--dry-run",
+          "--json"
+        ],
+        "library": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-read-preview-independent-E6ELkF/existing-directory/library.json",
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "EISDIR: illegal operation on a directory, read\n"
+      },
+      "checks": {
+        "rejectedRead": true,
+        "exactTree": true,
+        "noBodyLeak": true,
+        "noSuccessfulSummary": true
+      },
+      "passed": true
+    }
+  ]
+}
