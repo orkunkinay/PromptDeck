@@ -4,7 +4,7 @@ The packaged CLI discovery reproduced unintended writes to a fallback library. F
 
 ## Evidence and hypothesis
 
-When the last `--library` option had no value, the real CLI chose the library from `PROMPTDECK_LIBRARY`. In the synthetic command `rm /victim --library --yes`, it removed a record from that fallback library and returned success. With a valid explicit target, the same command acts on the selected file. An explicitly empty path can also fall through. This matters most when a shell variable is empty or a command is composed programmatically. The prevalence of these invocations among users is unmeasured.
+When the last `--library` option had no value, the real CLI chose the library from `PROMPTDECK_LIBRARY`. In the synthetic command `rm /victim --library --yes`, it removed a record from that fallback library and returned success. With a valid explicit target, the same command acts on the selected file. An explicitly empty path can also fall through. The paired discovery verified valid repeated and equals dash paths as routing controls. This matters most when a shell variable is empty or a command is composed programmatically. The prevalence of these invocations among users is unmeasured. [Packaged discovery](../evaluations/cli-library-option-v1/discovery.md) · [Fixed baseline](../evaluations/cli-library-target-v1/baseline-first.json)
 
 Fail immediately when the final explicit library option provides no usable path value. Preserve intentional fallback when the option is omitted, and preserve the current handling of valid paths. This protects users from a different library reading, seeding or writing after they explicitly selected a target.
 
