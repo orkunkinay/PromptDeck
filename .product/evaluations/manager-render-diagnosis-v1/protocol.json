@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "kind": "synthetic diagnostic calibration only, no product change",
+  "sourceRevision": "0b1cd03fb6bacf7c6b50772107e3e1b598e3f90f",
+  "packageHashes": {
+    "src/options/index.html": "97c1e2083205178f8fa8aeb028bc11bdc0f4e65b87c05a9bdec9f0c8df749ed0",
+    "assets/options-CORwLQCv.js": "4f36dc3489187ef8652c2f20d19fb70c0045007d653e562fcf5f98507ef24a72",
+    "assets/styles-Cn7OBQaJ.css": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "fixture": "../sidebar-rendering-v1/fixtures.mjs",
+  "fixtureSha256": "b63d079b7b8b72feeaa34e91918a9e289876c9229a6b500d95911bbaf253ac48",
+  "minimumDefaultCharacters": 4096,
+  "missingQuery": "zzqqxx absent title",
+  "broadQuery": "Synthetic prompt",
+  "runOrder": [
+    {
+      "id": "100-U1",
+      "size": 100,
+      "trace": false
+    },
+    {
+      "id": "100-T1",
+      "size": 100,
+      "trace": true
+    },
+    {
+      "id": "100-T2",
+      "size": 100,
+      "trace": true
+    },
+    {
+      "id": "100-U2",
+      "size": 100,
+      "trace": false
+    },
+    {
+      "id": "5000-T1",
+      "size": 5000,
+      "trace": true
+    },
+    {
+      "id": "5000-U1",
+      "size": 5000,
+      "trace": false
+    },
+    {
+      "id": "5000-U2",
+      "size": 5000,
+      "trace": false
+    },
+    {
+      "id": "5000-T2",
+      "size": 5000,
+      "trace": true
+    }
+  ],
+  "trace": {
+    "categories": "devtools.timeline,blink.user_timing,v8",
+    "transferMode": "ReportEvents",
+    "cpuSampling": false,
+    "screenshots": false,
+    "primaryMarkers": [
+      "RUN:input",
+      "RUN:rows"
+    ],
+    "secondaryMarkers": [
+      "RUN:rows",
+      "RUN:two-raf"
+    ],
+    "combinedMarkers": [
+      "RUN:input",
+      "RUN:two-raf"
+    ]
+  },
+  "caps": {
+    "totalWallSeconds": 120,
+    "bootstrapSecondsPerRun": 10,
+    "observedOperationSeconds": 5,
+    "traceStopSeconds": 5,
+    "traceBytesPerFile": 5242880,
+    "traceBytesTotal": 20971520,
+    "maxFreshRuns": 8,
+    "maxTraces": 4,
+    "automaticRetries": 0
+  },
+  "interpretation": {
+    "referenceSpreadRelative": 0.2,
+    "referenceSpreadFloorMs": 20,
+    "traceDifferenceRelative": 0.2,
+    "traceDifferenceFloorMs": 20,
+    "maxOtherShareOfCoveredBusy": 0.2,
+    "maxUncoveredShareOfPrimaryWindow": 0.3,
+    "minimumConsistentPluralityShare": 0.3,
+    "productAcceptance": false
+  },
+  "realizedFixtures": {
+    "100": {
+      "librarySha256": "a7fe0b0cd43e68b0dbd588ed0f5fcf933ff6a8dc8268031b22798baaa28124f0",
+      "expectedCommandsSha256": "d9a441d08b4f3ff85cc3ae6134f53ebabea158fbe75608da08120e67fa77c434",
+      "expectedCount": 100
+    },
+    "5000": {
+      "librarySha256": "fcb6827b834c8456d86378a6c475dd906d554fd4453f76fad72e55fb17173f8f",
+      "expectedCommandsSha256": "e3aaa5ed2a84cc44bf564cc4b4f13b8472d7f9b7c1a3ddcdaa253aeb07935185",
+      "expectedCount": 5000
+    }
+  },
+  "browser": {
+    "playwrightVersion": "1.61.0",
+    "declaredVersion": "149.0.7827.55",
+    "declaredRevision": "1228",
+    "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7",
+    "executable": "chromium.executablePath(), explicitly passed to launch with headless:true; private cache prefix omitted",
+    "runtimeVersion": "Verify browser.version() matches declaredVersion on the first authorized launch"
+  }
+}
