@@ -1,0 +1,1572 @@
+{
+  "evidenceType": "synthetic independent actual CLI settings import preflight",
+  "revision": "bb10f3e94cabb104521f5c58443541adb99aae46",
+  "node": "v24.18.0",
+  "cliSha256": "845424e94fb2b4ab79ae8144c98b42995b11e9151bdbb0fc7e0a782bb8bb9af0",
+  "seedSha256": "086fa0f2a331d90f935abc5de5e97592fe78c344b53c0cf0347b6ca11b529e25",
+  "scenariosSha256": "db5b3ad25cada3208fb18573a0a9f10d0984d9f846f608aedb1127e037177364",
+  "results": [
+    {
+      "id": "replace-existing-invalid-favorites-file",
+      "scenario": {
+        "id": "replace-existing-invalid-favorites-file",
+        "mode": "replace",
+        "source": "file",
+        "settings": "favoriteNumber",
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/replace-existing-invalid-favorites-file/private-backup.json",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/replace-existing-invalid-favorites-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "inputSha256": "9ffb1c15d4fbfcc34168ee123952894111da42c438b981d53ea328c054e848d1",
+      "persistedSha256": "70fe56f706a36aaa2154e1b6574b2a70324ec654d8a168f0a48b710fef77fda7"
+    },
+    {
+      "id": "update-existing-invalid-remember-stdin",
+      "scenario": {
+        "id": "update-existing-invalid-remember-stdin",
+        "mode": "merge-update",
+        "source": "stdin",
+        "settings": "rememberString",
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-update",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/update-existing-invalid-remember-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "inputSha256": "45a96d6367204b52500c0d25982fcfe8fe300fbf42eb7e70dd44150a57613d12",
+      "persistedSha256": "70fe56f706a36aaa2154e1b6574b2a70324ec654d8a168f0a48b710fef77fda7"
+    },
+    {
+      "id": "replace-missing-invalid-insertion-file",
+      "scenario": {
+        "id": "replace-missing-invalid-insertion-file",
+        "mode": "replace",
+        "source": "file",
+        "settings": "insertionUnknown",
+        "missing": true,
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/replace-missing-invalid-insertion-file/private-backup.json",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/replace-missing-invalid-insertion-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "afterSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "inputSha256": "7a2f6896388f2922575f86c063a06e5b1e0fda99ad2c1ac4baff8e7d4df4d08b",
+      "persistedSha256": null
+    },
+    {
+      "id": "update-missing-invalid-favorites-stdin",
+      "scenario": {
+        "id": "update-missing-invalid-favorites-stdin",
+        "mode": "merge-update",
+        "source": "stdin",
+        "settings": "favoriteNumber",
+        "missing": true,
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-update",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/update-missing-invalid-favorites-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "afterSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "inputSha256": "9ffb1c15d4fbfcc34168ee123952894111da42c438b981d53ea328c054e848d1",
+      "persistedSha256": null
+    },
+    {
+      "id": "dry-replace-existing-invalid-file",
+      "scenario": {
+        "id": "dry-replace-existing-invalid-file",
+        "mode": "replace",
+        "source": "file",
+        "settings": "favoriteNumber",
+        "dry": true,
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/dry-replace-existing-invalid-file/private-backup.json",
+        "--mode",
+        "replace",
+        "--dry-run",
+        "--json",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/dry-replace-existing-invalid-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "inputSha256": "9ffb1c15d4fbfcc34168ee123952894111da42c438b981d53ea328c054e848d1",
+      "persistedSha256": "70fe56f706a36aaa2154e1b6574b2a70324ec654d8a168f0a48b710fef77fda7"
+    },
+    {
+      "id": "dry-update-missing-invalid-stdin",
+      "scenario": {
+        "id": "dry-update-missing-invalid-stdin",
+        "mode": "merge-update",
+        "source": "stdin",
+        "settings": "rememberString",
+        "missing": true,
+        "dry": true,
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-update",
+        "--dry-run",
+        "--json",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/dry-update-missing-invalid-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "rejected": true,
+        "actionable": true,
+        "noSuccess": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "missingStaysAbsent": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "afterSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "inputSha256": "45a96d6367204b52500c0d25982fcfe8fe300fbf42eb7e70dd44150a57613d12",
+      "persistedSha256": null
+    },
+    {
+      "id": "safe-existing-invalid-favorites-file",
+      "scenario": {
+        "id": "safe-existing-invalid-favorites-file",
+        "mode": "merge-safe",
+        "source": "file",
+        "settings": "favoriteNumber",
+        "expect": "safe"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/private-backup.json",
+        "--mode",
+        "merge-safe",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 1 added, 0 merged, 0 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94943-6e123e61-2418-47d7-8b15-087846ade00f-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.94943.55623af0-5bd4-41ea-9231-27277ccd95cf.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.94943.55623af0-5bd4-41ea-9231-27277ccd95cf.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94943-6e123e61-2418-47d7-8b15-087846ade00f-pbqmnt"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94943-6e123e61-2418-47d7-8b15-087846ade00f-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.94943.55623af0-5bd4-41ea-9231-27277ccd95cf.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.94943.55623af0-5bd4-41ea-9231-27277ccd95cf.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-existing-invalid-favorites-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94943-6e123e61-2418-47d7-8b15-087846ade00f-pbqmnt"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.066Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"current-owned\",\n        \"title\": \"Independent current-owned\",\n        \"command\": \"/current-owned\",\n        \"aliases\": [\n          \"/current-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"CURRENT-EXACT-BODY Ω\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-current-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Default\",\n            \"content\": \"CURRENT-EXACT-BODY Ω\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"current-owned-short\",\n            \"promptId\": \"current-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-current-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      },\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \"::\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [\n        \"current.invalid\"\n      ],\n      \"favoritePromptIdsByHost\": {\n        \"current.invalid\": [\n          \"current-owned\"\n        ]\n      },\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "91cb184f39f44ae3440e40ace84982d8ff78909cf5366146a17c7dfc3cf69b9d",
+      "inputSha256": "9ffb1c15d4fbfcc34168ee123952894111da42c438b981d53ea328c054e848d1",
+      "persistedSha256": "a7d99997a1a8da9a0733a6c005160318c4015e5ddb325131fd0d8e4ff2289798"
+    },
+    {
+      "id": "safe-missing-invalid-insertion-stdin",
+      "scenario": {
+        "id": "safe-missing-invalid-insertion-stdin",
+        "mode": "merge-safe",
+        "source": "stdin",
+        "settings": "insertionUnknown",
+        "missing": true,
+        "expect": "safe"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-safe",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (merge-safe): 1 added, 0 merged, 0 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94946-beb1aa75-ca36-4ea7-9966-b04881431589-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.24a75077-a308-4820-9f5b-5c7c88ea96a9.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.24a75077-a308-4820-9f5b-5c7c88ea96a9.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.6e168a01-970e-4734-9908-c0c33ebea546.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.6e168a01-970e-4734-9908-c0c33ebea546.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94946-beb1aa75-ca36-4ea7-9966-b04881431589-UWITsg"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94946-beb1aa75-ca36-4ea7-9966-b04881431589-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.24a75077-a308-4820-9f5b-5c7c88ea96a9.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.24a75077-a308-4820-9f5b-5c7c88ea96a9.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.6e168a01-970e-4734-9908-c0c33ebea546.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.94946.6e168a01-970e-4734-9908-c0c33ebea546.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/safe-missing-invalid-insertion-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94946-beb1aa75-ca36-4ea7-9966-b04881431589-UWITsg"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.155Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"paper-reading\",\n        \"title\": \"Paper Reading Framework\",\n        \"command\": \"/paper-reading\",\n        \"aliases\": [\n          \"/paper\",\n          \"/read-paper\"\n        ],\n        \"tags\": [\n          \"research\",\n          \"papers\"\n        ],\n        \"description\": \"Analyze a research paper with claims, evidence, limitations, and follow-up questions.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"paper-reading\",\n            \"label\": \"Original\",\n            \"content\": \"Read the following paper text and produce a structured research brief.\\n\\nPaper text:\\n{{paper_text}}\\n\\nFocus area: {{project_context}}\\nCitation style: {{citation_style}}\\n\\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"paper-reading_short\",\n            \"promptId\": \"paper-reading\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Summarize this paper in 8 bullets for a busy researcher.\\n\\nPaper text:\\n{{paper_text}}\\n\\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.\",\n            \"description\": \"Short alternative\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"updatedAt\": \"2026-12-02T15:25:12.124Z\"\n          }\n        ],\n        \"variables\": {\n          \"paper_text\": {\n            \"name\": \"paper_text\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          },\n          \"project_context\": {\n            \"name\": \"project_context\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          },\n          \"citation_style\": {\n            \"name\": \"citation_style\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          }\n        },\n        \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n        \"updatedAt\": \"2026-12-02T15:25:12.124Z\",\n        \"usageCount\": 0,\n        \"body\": \"Read the following paper text and produce a structured research brief.\\n\\nPaper text:\\n{{paper_text}}\\n\\nFocus area: {{project_context}}\\nCitation style: {{citation_style}}\\n\\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.\"\n      },\n      {\n        \"id\": \"blog-evolution\",\n        \"title\": \"Blog Evolution\",\n        \"command\": \"/blog-evolution\",\n        \"aliases\": [\n          \"/blog\",\n          \"/evolve-blog\"\n        ],\n        \"tags\": [\n          \"writing\",\n          \"blog\"\n        ],\n        \"description\": \"Turn notes into a sharper blog outline and draft direction.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"blog-evolution\",\n            \"label\": \"Original\",\n            \"content\": \"Use these notes to evolve a blog post for {{audience}}.\\n\\nNotes:\\n{{project_context}}\\n\\nTone: {{tone}}\\nOutput format: {{output_format}}\\n\\nReturn a strong thesis, outline, opening hook, and revision risks.\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"blog-evolution_long\",\n            \"promptId\": \"blog-evolution\",\n            \"name\": \"Long\",\n            \"suffix\": \"long\",\n            \"content\": \"Create a detailed long-form blog plan for {{audience}} from these notes:\\n\\n{{project_context}}\\n\\nInclude thesis, title options, section outline, examples, objections, and a closing arc.\",\n            \"description\": \"Long alternative\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"updatedAt\": \"2026-12-02T15:25:12.124Z\"\n          }\n        ],\n        \"variables\": {\n          \"audience\": {\n            \"name\": \"audience\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          },\n          \"project_context\": {\n            \"name\": \"project_context\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          },\n          \"tone\": {\n            \"name\": \"tone\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          },\n          \"output_format\": {\n            \"name\": \"output_format\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          }\n        },\n        \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n        \"updatedAt\": \"2026-12-02T15:25:12.124Z\",\n        \"usageCount\": 0,\n        \"body\": \"Use these notes to evolve a blog post for {{audience}}.\\n\\nNotes:\\n{{project_context}}\\n\\nTone: {{tone}}\\nOutput format: {{output_format}}\\n\\nReturn a strong thesis, outline, opening hook, and revision risks.\"\n      },\n      {\n        \"id\": \"coding-agent-prod\",\n        \"title\": \"Coding Agent Production Brief\",\n        \"command\": \"/coding-agent-prod\",\n        \"aliases\": [\n          \"/coding-prod\",\n          \"/agent-prod\"\n        ],\n        \"tags\": [\n          \"engineering\",\n          \"agents\"\n        ],\n        \"description\": \"Brief a coding agent with production constraints and verification expectations.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"coding-agent-prod\",\n            \"label\": \"Original\",\n            \"content\": \"Act as a senior engineer. Implement the requested change in a production-grade way.\\n\\nTask:\\n{{task}}\\n\\nProject context:\\n{{project_context}}\\n\\nConstraints:\\n- Keep changes scoped.\\n- Preserve existing behavior unless explicitly changed.\\n- Add or update tests for risky logic.\\n- Explain verification performed.\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"coding-agent-prod_prod\",\n            \"promptId\": \"coding-agent-prod\",\n            \"name\": \"Prod\",\n            \"suffix\": \"prod\",\n            \"content\": \"Production implementation request:\\n{{task}}\\n\\nContext:\\n{{project_context}}\\n\\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.\",\n            \"description\": \"Prod alternative\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"updatedAt\": \"2026-12-02T15:25:12.124Z\"\n          }\n        ],\n        \"variables\": {\n          \"task\": {\n            \"name\": \"task\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          },\n          \"project_context\": {\n            \"name\": \"project_context\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          }\n        },\n        \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n        \"updatedAt\": \"2026-12-02T15:25:12.124Z\",\n        \"usageCount\": 0,\n        \"body\": \"Act as a senior engineer. Implement the requested change in a production-grade way.\\n\\nTask:\\n{{task}}\\n\\nProject context:\\n{{project_context}}\\n\\nConstraints:\\n- Keep changes scoped.\\n- Preserve existing behavior unless explicitly changed.\\n- Add or update tests for risky logic.\\n- Explain verification performed.\"\n      },\n      {\n        \"id\": \"research-critique\",\n        \"title\": \"Research Critique\",\n        \"command\": \"/research-critique\",\n        \"aliases\": [\n          \"/critique-research\"\n        ],\n        \"tags\": [\n          \"research\",\n          \"critique\"\n        ],\n        \"description\": \"Critique research claims with assumptions, counterexamples, and missing controls.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"research-critique\",\n            \"label\": \"Original\",\n            \"content\": \"Critique the following research argument.\\n\\nArgument or paper excerpt:\\n{{paper_text}}\\n\\nContext:\\n{{project_context}}\\n\\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"research-critique_academic\",\n            \"promptId\": \"research-critique\",\n            \"name\": \"Academic\",\n            \"suffix\": \"academic\",\n            \"content\": \"Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\\n\\n{{paper_text}}\\n\\nFocus on validity, novelty, generalizability, and confounders.\",\n            \"description\": \"Academic alternative\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"updatedAt\": \"2026-12-02T15:25:12.124Z\"\n          }\n        ],\n        \"variables\": {\n          \"paper_text\": {\n            \"name\": \"paper_text\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          },\n          \"project_context\": {\n            \"name\": \"project_context\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          }\n        },\n        \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n        \"updatedAt\": \"2026-12-02T15:25:12.124Z\",\n        \"usageCount\": 0,\n        \"body\": \"Critique the following research argument.\\n\\nArgument or paper excerpt:\\n{{paper_text}}\\n\\nContext:\\n{{project_context}}\\n\\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.\"\n      },\n      {\n        \"id\": \"summarize-chapter\",\n        \"title\": \"Summarize Chapter\",\n        \"command\": \"/summarize-chapter\",\n        \"aliases\": [\n          \"/chapter-summary\"\n        ],\n        \"tags\": [\n          \"reading\",\n          \"summary\"\n        ],\n        \"description\": \"Summarize a book chapter into notes and reusable takeaways.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"summarize-chapter\",\n            \"label\": \"Original\",\n            \"content\": \"Summarize this chapter for {{audience}}.\\n\\nChapter text:\\n{{chapter_text}}\\n\\nOutput format: {{output_format}}\\n\\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"summarize-chapter_notes\",\n            \"promptId\": \"summarize-chapter\",\n            \"name\": \"Notes\",\n            \"suffix\": \"notes\",\n            \"content\": \"Convert this chapter into study notes:\\n\\n{{chapter_text}}\\n\\nUse headings, bullets, definitions, and questions for later review.\",\n            \"description\": \"Notes alternative\",\n            \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n            \"updatedAt\": \"2026-12-02T15:25:12.124Z\"\n          }\n        ],\n        \"variables\": {\n          \"audience\": {\n            \"name\": \"audience\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          },\n          \"chapter_text\": {\n            \"name\": \"chapter_text\",\n            \"required\": true,\n            \"inputKind\": \"textarea\"\n          },\n          \"output_format\": {\n            \"name\": \"output_format\",\n            \"required\": true,\n            \"inputKind\": \"text\"\n          }\n        },\n        \"createdAt\": \"2026-12-02T15:25:12.124Z\",\n        \"updatedAt\": \"2026-12-02T15:25:12.124Z\",\n        \"usageCount\": 0,\n        \"body\": \"Summarize this chapter for {{audience}}.\\n\\nChapter text:\\n{{chapter_text}}\\n\\nOutput format: {{output_format}}\\n\\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.\"\n      },\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"system\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "afterSha256": "e2c50b13aecf4869a061fcbd16c77ea85b040014eb602f36186653ea1bba5a2d",
+      "inputSha256": "7a2f6896388f2922575f86c063a06e5b1e0fda99ad2c1ac4baff8e7d4df4d08b",
+      "persistedSha256": "6d3f96a0a3a96d81c37b2ef2ec984c99057499a381d76699559896943efeab6b"
+    },
+    {
+      "id": "dry-safe-existing-invalid-stdin",
+      "scenario": {
+        "id": "dry-safe-existing-invalid-stdin",
+        "mode": "merge-safe",
+        "source": "stdin",
+        "settings": "rememberString",
+        "dry": true,
+        "expect": "dry-safe"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-safe",
+        "--dry-run",
+        "--json",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/dry-safe-existing-invalid-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": true,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 4\n}\n",
+        "stderr": ""
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/dry-safe-existing-invalid-stdin/storage/library.json"
+        }
+      ],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "safePlan": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "inputSha256": "45a96d6367204b52500c0d25982fcfe8fe300fbf42eb7e70dd44150a57613d12",
+      "persistedSha256": "70fe56f706a36aaa2154e1b6574b2a70324ec654d8a168f0a48b710fef77fda7"
+    },
+    {
+      "id": "dry-safe-missing-invalid-file",
+      "scenario": {
+        "id": "dry-safe-missing-invalid-file",
+        "mode": "merge-safe",
+        "source": "file",
+        "settings": "favoriteNumber",
+        "missing": true,
+        "dry": true,
+        "expect": "dry-safe"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/dry-safe-missing-invalid-file/private-backup.json",
+        "--mode",
+        "merge-safe",
+        "--dry-run",
+        "--json",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/dry-safe-missing-invalid-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": true,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 3\n}\n",
+        "stderr": ""
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/dry-safe-missing-invalid-file/storage/library.json"
+        }
+      ],
+      "mutations": [],
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "safePlan": true,
+        "namespaceExact": true,
+        "noMutationAttempts": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "afterSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "inputSha256": "9ffb1c15d4fbfcc34168ee123952894111da42c438b981d53ea328c054e848d1",
+      "persistedSha256": null
+    },
+    {
+      "id": "replace-valid-partial-file",
+      "scenario": {
+        "id": "replace-valid-partial-file",
+        "mode": "replace",
+        "source": "file",
+        "settings": "partial",
+        "expect": "valid"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/private-backup.json",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 1 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94951-1dcc3931-1848-474d-a2ca-995ed7c961e9-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.94951.58d6ef74-f186-4a18-96d8-4d942dccd24a.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.94951.58d6ef74-f186-4a18-96d8-4d942dccd24a.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94951-1dcc3931-1848-474d-a2ca-995ed7c961e9-IAdcka"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94951-1dcc3931-1848-474d-a2ca-995ed7c961e9-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.94951.58d6ef74-f186-4a18-96d8-4d942dccd24a.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.94951.58d6ef74-f186-4a18-96d8-4d942dccd24a.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-valid-partial-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94951-1dcc3931-1848-474d-a2ca-995ed7c961e9-IAdcka"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.309Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"light\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "24997c361d9c6c7c06ded1bf6ec47d7f0ff5824d8bc6e1683596114f6ce1fc68",
+      "inputSha256": "156e7f3205c4f3ef33984711eb05c58c20b9ec74a48f98426402ecb5afec7375",
+      "persistedSha256": "a4a472affc1202dad2068b3475ca6a7e7ac4b9ef9ec0f4a78f92ee7792d22474"
+    },
+    {
+      "id": "update-legacy-empty-trigger-stdin",
+      "scenario": {
+        "id": "update-legacy-empty-trigger-stdin",
+        "mode": "merge-update",
+        "source": "stdin",
+        "settings": "legacyEmpty",
+        "legacy": true,
+        "expect": "valid"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "merge-update",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 1 added, 0 merged, 0 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94954-e9420820-2762-4230-a14f-208de3ac665e-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.94954.fcf511b7-05c1-4682-ae62-f17c337991d9.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.94954.fcf511b7-05c1-4682-ae62-f17c337991d9.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94954-e9420820-2762-4230-a14f-208de3ac665e-8r0M9t"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94954-e9420820-2762-4230-a14f-208de3ac665e-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.94954.fcf511b7-05c1-4682-ae62-f17c337991d9.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.94954.fcf511b7-05c1-4682-ae62-f17c337991d9.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-legacy-empty-trigger-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94954-e9420820-2762-4230-a14f-208de3ac665e-8r0M9t"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.397Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"current-owned\",\n        \"title\": \"Independent current-owned\",\n        \"command\": \"/current-owned\",\n        \"aliases\": [\n          \"/current-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"CURRENT-EXACT-BODY Ω\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-current-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Default\",\n            \"content\": \"CURRENT-EXACT-BODY Ω\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"current-owned-short\",\n            \"promptId\": \"current-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-current-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      },\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"system\",\n      \"trigger\": \"\",\n      \"insertionMode\": \"ask\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "393205688f793d4bf63c642f6cc5b4e28ec137086d68851ba1de51131dcf760b",
+      "inputSha256": "82028113668847a0d3cd915546d94368b652640134ce2aaa5b57f15d3a5961bc",
+      "persistedSha256": "bb6843b2ba0a4a1bddb53af6032816c8b7f4e3e3f6b7c2a9cd19c7bfd3ec7cf2"
+    },
+    {
+      "id": "update-omitted-settings-file",
+      "scenario": {
+        "id": "update-omitted-settings-file",
+        "mode": "merge-update",
+        "source": "file",
+        "settings": "omitted",
+        "expect": "valid"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/private-backup.json",
+        "--mode",
+        "merge-update",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (merge-update): 1 added, 0 merged, 0 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94957-9f450c82-dee7-4279-9753-721d0cd2b651-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.94957.3100257f-4736-4a36-8d24-5b0a350ef60f.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.94957.3100257f-4736-4a36-8d24-5b0a350ef60f.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94957-9f450c82-dee7-4279-9753-721d0cd2b651-63Ve1q"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94957-9f450c82-dee7-4279-9753-721d0cd2b651-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.94957.3100257f-4736-4a36-8d24-5b0a350ef60f.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.94957.3100257f-4736-4a36-8d24-5b0a350ef60f.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/update-omitted-settings-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94957-9f450c82-dee7-4279-9753-721d0cd2b651-63Ve1q"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.484Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"current-owned\",\n        \"title\": \"Independent current-owned\",\n        \"command\": \"/current-owned\",\n        \"aliases\": [\n          \"/current-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"CURRENT-EXACT-BODY Ω\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-current-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"current-owned\",\n            \"label\": \"Default\",\n            \"content\": \"CURRENT-EXACT-BODY Ω\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"current-owned-short\",\n            \"promptId\": \"current-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-current-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      },\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \"::\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [\n        \"current.invalid\"\n      ],\n      \"favoritePromptIdsByHost\": {\n        \"current.invalid\": [\n          \"current-owned\"\n        ]\n      },\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "92c5603a80212366685813ab6b54d1bbcb6f948bd81cea660baf9621dee2501e",
+      "inputSha256": "11cfd7cbdf9a00a2992b415cfa6effd088b62919cb98d7856ac510e2a3c3d693",
+      "persistedSha256": "3ab7cfac39086f71304d527eb4f29baab875de01920cc80bf97720640261a4c6"
+    },
+    {
+      "id": "replace-omitted-settings-stdin",
+      "scenario": {
+        "id": "replace-omitted-settings-stdin",
+        "mode": "replace",
+        "source": "stdin",
+        "settings": "omitted",
+        "expect": "valid"
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 1 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94960-19be7c68-e6bf-4fe0-b1eb-a2a9dac3b481-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.94960.b7f51c8c-06ee-406d-8cf5-316fc662f1ce.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.94960.b7f51c8c-06ee-406d-8cf5-316fc662f1ce.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94960-19be7c68-e6bf-4fe0-b1eb-a2a9dac3b481-3pbXKV"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94960-19be7c68-e6bf-4fe0-b1eb-a2a9dac3b481-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.94960.b7f51c8c-06ee-406d-8cf5-316fc662f1ce.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.94960.b7f51c8c-06ee-406d-8cf5-316fc662f1ce.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-omitted-settings-stdin/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94960-19be7c68-e6bf-4fe0-b1eb-a2a9dac3b481-3pbXKV"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.572Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"system\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "2a86a0a809549d89024821cd4edb1a2736d0b5cacffda48367b770ae106e9105",
+      "inputSha256": "11cfd7cbdf9a00a2992b415cfa6effd088b62919cb98d7856ac510e2a3c3d693",
+      "persistedSha256": "5f86c091e271d714e3a091ef9161d12cff0737817c5ca2ded6406c960d9d8d91"
+    },
+    {
+      "id": "replace-future-field-telemetry-file",
+      "scenario": {
+        "id": "replace-future-field-telemetry-file",
+        "mode": "replace",
+        "source": "file",
+        "settings": "unknownTelemetry",
+        "expect": "valid"
+      },
+      "args": [
+        "import",
+        "/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/private-backup.json",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 1 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage"
+        },
+        {
+          "method": "realpathSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "lstatSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94963-72ec236a-52e0-4545-804a-6c41b984f1a6-"
+        },
+        {
+          "method": "readdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "existsSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/library.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.94963.df49f096-5cd8-4320-9fbb-2340f8793e6b.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.94963.df49f096-5cd8-4320-9fbb-2340f8793e6b.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94963-72ec236a-52e0-4545-804a-6c41b984f1a6-Qu3DnC"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94963-72ec236a-52e0-4545-804a-6c41b984f1a6-"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.94963.df49f096-5cd8-4320-9fbb-2340f8793e6b.tmp"
+        },
+        {
+          "method": "renameSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.94963.df49f096-5cd8-4320-9fbb-2340f8793e6b.tmp"
+        },
+        {
+          "method": "renameSync:destination",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/library.json"
+        },
+        {
+          "method": "rmdirSync",
+          "role": "storage",
+          "path": "/private/tmp/pd064ind-nFQ5kJ/replace-future-field-telemetry-file/storage/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-94963-72ec236a-52e0-4545-804a-6c41b984f1a6-Qu3DnC"
+        }
+      ],
+      "exportReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T15:25:12.660Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"incoming-owned\",\n        \"title\": \"Independent incoming-owned\",\n        \"command\": \"/incoming-owned\",\n        \"aliases\": [\n          \"/incoming-owned-alias\"\n        ],\n        \"tags\": [\n          \"independent\"\n        ],\n        \"description\": \"Owned settings preflight fixture\",\n        \"body\": \"INCOMING-EXACT-BODY β\\n\",\n        \"defaultVersionId\": \"v2\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Earlier\",\n            \"content\": \"EARLIER-incoming-owned\\n\",\n            \"changelog\": \"Earlier exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"incoming-owned\",\n            \"label\": \"Default\",\n            \"content\": \"INCOMING-EXACT-BODY β\\n\",\n            \"changelog\": \"Default exact history\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"incoming-owned-short\",\n            \"promptId\": \"incoming-owned\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"SHORT-incoming-owned\",\n            \"description\": \"Exact variant\",\n            \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n            \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n        \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n        \"usageCount\": 4,\n        \"useCount\": 4\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \";;\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [],\n      \"favoritePromptIdsByHost\": {},\n      \"rememberVariableValues\": true,\n      \"telemetryEnabled\": false,\n      \"futurePreference\": {\n        \"value\": \"retained\"\n      }\n    }\n  }\n}\n",
+        "stderr": ""
+      },
+      "printReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "INCOMING-EXACT-BODY β\n",
+        "stderr": ""
+      },
+      "checks": {
+        "inputBackupExact": true,
+        "success": true,
+        "exactIncomingPrompt": true,
+        "previousPromptMode": true,
+        "settingsExact": true,
+        "exportExact": true,
+        "reuseExact": true,
+        "nativeStream": true
+      },
+      "pass": true,
+      "beforeSha256": "45c5f64796abdedffe2e72ab47835f920af0be31115fb519dba8fa453d1637f2",
+      "afterSha256": "23a7e7a83d13f3e9a4d7520a366d9c66d5e488f38357bb6da84757c0c3634ae1",
+      "inputSha256": "76a5447c743c1e1330f1c0ea424f337cda7cb52285c7af033f644768347597d4",
+      "persistedSha256": "97168332f1bdaff22a6b7ae8d6f1f1a1fda43ad23e5cc1b005c08d31fcc518e4"
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "temporaryRemoved": true,
+  "childrenRemaining": 0,
+  "scripts": {
+    "run.mjs": "1508aeb8aed1a21a59344cda464496ac7f848a02c8980f25fe6df7fc38587207",
+    "observe-fs.cjs": "725ea8d202098173e0446360b114c2ad2abce4ebc42d9ee04f4bfe36175a4289",
+    "fixture.mjs": "4f2d921f50d40b0298166f0044577dadc78c7f932718c74d00c3db56bc0878d8",
+    "scenarios.json": "db5b3ad25cada3208fb18573a0a9f10d0984d9f846f608aedb1127e037177364"
+  },
+  "raw": {
+    "path": "candidate.raw.json.gz",
+    "decodedSha256": "999a92a8f714548f63ba9d265568bc417474c5daeeb58b2e6c45864a66dece93",
+    "compressedSha256": "6d13aca27e6b655992ef112bc5a51705411e51483935ea2a1261a1ef54048db8"
+  }
+}
