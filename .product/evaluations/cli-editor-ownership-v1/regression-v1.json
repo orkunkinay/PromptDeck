@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic",
+  "measuredAt": "2026-12-02T12:23:12.664Z",
+  "sourceCommit": "17ce21f68bb9dba7d4abdc13655b5bc3af4a7231",
+  "sourceProvenance": "tracked-archive",
+  "sourceHasTrackedChanges": false,
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "search": [
+    {
+      "id": "exact-command",
+      "query": "/review",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "review",
+        "review-duplicate"
+      ]
+    },
+    {
+      "id": "alias",
+      "query": "inspect",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 1,
+      "topFive": [
+        "review"
+      ]
+    },
+    {
+      "id": "title-prefix",
+      "query": "Review code",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "review",
+        "review-duplicate"
+      ]
+    },
+    {
+      "id": "tag",
+      "query": "literature",
+      "expectedFirst": "paper",
+      "passed": true,
+      "rank": 1,
+      "count": 1,
+      "topFive": [
+        "paper"
+      ]
+    },
+    {
+      "id": "description",
+      "query": "meeting",
+      "expectedFirst": "notes",
+      "passed": true,
+      "rank": 1,
+      "count": 1,
+      "topFive": [
+        "notes"
+      ]
+    },
+    {
+      "id": "subsequence",
+      "query": "rvw",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "review",
+        "review-duplicate"
+      ]
+    },
+    {
+      "id": "body-memory",
+      "query": "counterarguments",
+      "expectedFirst": "paper",
+      "passed": false,
+      "rank": null,
+      "count": 0,
+      "topFive": []
+    },
+    {
+      "id": "zero-match",
+      "query": "zzzxxyyqq",
+      "expectedCount": 0,
+      "passed": true,
+      "rank": null,
+      "count": 0,
+      "topFive": []
+    },
+    {
+      "id": "ambiguous-review",
+      "query": "review",
+      "expectedFirst": "review",
+      "passed": true,
+      "rank": 1,
+      "count": 2,
+      "topFive": [
+        "review",
+        "review-duplicate"
+      ]
+    },
+    {
+      "id": "slash-normalizes-empty",
+      "query": "/",
+      "expectedFirst": "popular",
+      "expectedCount": 100,
+      "passed": true,
+      "rank": 1,
+      "count": 100,
+      "topFive": [
+        "popular",
+        "notes",
+        "paper",
+        "review",
+        "review-duplicate"
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "size": 100,
+      "repeats": 30,
+      "medianMs": 0.062,
+      "p95Ms": 0.101,
+      "cpuMicroseconds": {
+        "user": 3110,
+        "system": 190
+      },
+      "heapDeltaBytes": 5669136
+    },
+    {
+      "size": 1000,
+      "repeats": 30,
+      "medianMs": 0.551,
+      "p95Ms": 1.062,
+      "cpuMicroseconds": {
+        "user": 26406,
+        "system": 2981
+      },
+      "heapDeltaBytes": -16740272
+    },
+    {
+      "size": 5000,
+      "repeats": 30,
+      "medianMs": 2.181,
+      "p95Ms": 2.63,
+      "cpuMicroseconds": {
+        "user": 67020,
+        "system": 1960
+      },
+      "heapDeltaBytes": 6722848
+    }
+  ],
+  "cli": [
+    {
+      "id": "cli-create-print",
+      "passed": true,
+      "commands": 2,
+      "output": "Review design.",
+      "elapsedMs": 139.82
+    },
+    {
+      "id": "cli-export-import",
+      "passed": true,
+      "commands": 3,
+      "output": "Review design.",
+      "elapsedMs": 489.9
+    },
+    {
+      "id": "cli-missing-token",
+      "passed": true,
+      "exitStatus": 2,
+      "hasErrorMessage": true,
+      "elapsedMs": 142.71
+    },
+    {
+      "id": "cli-boosted-zero-match",
+      "passed": true,
+      "exitStatus": 0,
+      "expectedCount": 0,
+      "actualCount": 0,
+      "commands": 1,
+      "elapsedMs": 138.51
+    }
+  ],
+  "browser": [
+    {
+      "id": "textarea-insertion",
+      "passed": true,
+      "clicks": 1,
+      "keystrokes": 7,
+      "elapsedMs": 105.94
+    },
+    {
+      "id": "rich-editor-insertion",
+      "passed": true,
+      "clicks": 1,
+      "keystrokes": 9,
+      "elapsedMs": 36.9
+    },
+    {
+      "id": "manager-zero-match",
+      "passed": true,
+      "expectedCount": 0,
+      "actualCount": 0,
+      "inputActions": 1,
+      "elapsedMs": 160.11
+    },
+    {
+      "id": "manager-size-search-100",
+      "passed": true,
+      "size": 100,
+      "searchToFirstResultMs": 12.69,
+      "renderedResults": 2,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 80.76
+    },
+    {
+      "id": "manager-size-search-1000",
+      "passed": true,
+      "size": 1000,
+      "searchToFirstResultMs": 31.18,
+      "renderedResults": 2,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 190.69
+    },
+    {
+      "id": "manager-size-search-5000",
+      "passed": true,
+      "size": 5000,
+      "searchToFirstResultMs": 81.87,
+      "renderedResults": 2,
+      "firstResult": "Review code\n/review",
+      "elapsedMs": 787.45
+    }
+  ],
+  "gaps": [
+    "Real-user completion time, discoverability, cognitive load, retention and satisfaction require human studies.",
+    "VS Code live extension host, screen readers, external websites and browser popup are unmeasured.",
+    "CPU and heap measurements cover the Node search process. They exclude browser total resource consumption."
+  ],
+  "sourceHashes": {
+    "src/shared/search/fuzzySearch.ts": "5948fc893f4c6c93a27689f602f1e4a321d0a71c82a30b3b43aebb23234dc9f8",
+    "src/cli/index.ts": "66ae1b3cc5e1555bacaafce3e73544b5eb0e0368b01e65f2132ffa7b64bf286d",
+    "src/cli/run.ts": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202",
+    "src/options/Sidebar.tsx": "2d2a00f8da2e79c634236aec5744f9177bb651d4ab6c48d76b38a9c6467954b4"
+  },
+  "scenariosSha256": "a761eb160eb76dd0bb8b3ef4812431c001d3dff34748c3eaefc1ff694ce10a7f",
+  "summary": {
+    "searchPassed": 9,
+    "searchTotal": 10,
+    "cliPassed": 4,
+    "cliTotal": 4,
+    "browserPassed": 6,
+    "browserTotal": 6
+  }
+}
