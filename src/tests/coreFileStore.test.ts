@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { FileStore, LibraryBusyError, LIBRARY_KIND, createLibraryFile, normalizePrompt, type FileTransaction } from "../core/fileStore";
 import { resolveDataDir, resolveLibraryPath } from "../core/paths";
+import { clipboardCommand } from "../core/clipboard";
 import type { Prompt } from "../shared/models/prompt";
 
 let tmpDir: string;
@@ -106,6 +107,21 @@ describe("FileStore", () => {
     fs.writeFileSync(file, "{not json", "utf8");
     const store = new FileStore({ path: file });
     expect(() => store.load()).toThrow(/not valid JSON/);
+  });
+});
+
+describe("Darwin clipboard capability", () => {
+  it.skipIf(process.platform === "win32")("inspects executable regular files without running the candidate", () => {
+    const candidate = path.join(tmpDir, "pbcopy");
+    const marker = path.join(tmpDir, "must-not-run");
+    fs.writeFileSync(candidate, `#!/bin/sh\ntouch '${marker}'\n`, { mode: 0o600 });
+    expect(clipboardCommand("darwin", { PATH: tmpDir })).toBeNull();
+    fs.chmodSync(candidate, 0o700);
+    expect(clipboardCommand("darwin", { PATH: tmpDir })).toEqual({ command: "pbcopy", args: [] });
+    expect(fs.existsSync(marker)).toBe(false);
+    fs.unlinkSync(candidate);
+    fs.mkdirSync(candidate);
+    expect(clipboardCommand("darwin", { PATH: tmpDir })).toBeNull();
   });
 });
 

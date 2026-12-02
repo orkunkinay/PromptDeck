@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 
 export interface ClipboardCommand {
   command: string;
@@ -12,7 +13,18 @@ export interface ClipboardCommand {
  */
 export function clipboardCommand(platform = process.platform, env: NodeJS.ProcessEnv = process.env): ClipboardCommand | null {
   if (platform === "darwin") {
-    return { command: "pbcopy", args: [] };
+    const directories = (env.PATH === undefined ? "/usr/bin:/bin" : env.PATH).split(":");
+    for (const directory of directories) {
+      const candidate = directory ? `${directory}/pbcopy` : "pbcopy";
+      try {
+        if (!fs.statSync(candidate).isFile()) continue;
+        fs.accessSync(candidate, fs.constants.X_OK);
+        return { command: "pbcopy", args: [] };
+      } catch {
+        // Continue the caller's executable search after an unusable candidate.
+      }
+    }
+    return null;
   }
   if (platform === "win32") {
     return { command: "clip", args: [] };
@@ -56,7 +68,10 @@ export function copyToClipboard(text: string, platform = process.platform, env: 
           : "No clipboard tool available on this platform. Use `print` to write to stdout instead."
     };
   }
-  const result = spawnSync(command.command, command.args, { input: text });
+  const result = spawnSync(command.command, command.args, {
+    input: text,
+    env: platform === "darwin" ? env : undefined
+  });
   if (result.error || result.status !== 0) {
     return { ok: false, reason: result.error ? result.error.message : `${command.command} exited with code ${result.status}.` };
   }
