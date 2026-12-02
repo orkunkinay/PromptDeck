@@ -1,4 +1,4 @@
-import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isEditableReplacement, isReadonlyTextInput, isUnsupportedEmailInput, isTextInput, type EditableElement } from "./editable";
+import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isEditableReplacement, isProtectedInput, isReadonlyTextInput, isUnsupportedEmailInput, isTextInput, type EditableElement } from "./editable";
 import { domPointForOffset, isEditableDomRange, serializeEditable } from "./serialize";
 import { createEditorAdapters, resolveEditorAdapter } from "../adapters/siteAdapter";
 
@@ -167,7 +167,12 @@ function setTextInputValue(element: HTMLInputElement | HTMLTextAreaElement, valu
   else element.value = value;
 }
 
+function protectedInputResult(): InsertionResult {
+  return { ...directResult(false, "text-input", "Target is protected"), stale: true };
+}
+
 function insertIntoTextInput(request: InsertionRequest): InsertionResult {
+  if (isProtectedInput(request.target ?? null)) return protectedInputResult();
   if (!request.target || !isTextInput(request.target)) return directResult(false, "text-input", "No text input target");
   const element = request.target;
   if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
@@ -176,6 +181,7 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
     return { ...directResult(false, "text-input", "Use a multiline editor"), constraint: "single-line" };
   }
   focusEditable(element);
+  if (isProtectedInput(element)) return protectedInputResult();
   if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   const beforeText = element.value;
   const start = request.preserveCommand ? element.selectionStart ?? element.value.length : request.replaceRange?.start ?? element.selectionStart ?? element.value.length;
@@ -185,6 +191,7 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const spacer = request.preserveCommand && before && !/\s$/.test(before) ? " " : "";
   const nextValue = `${before}${spacer}${request.text}${after}`;
   const accepted = dispatchBeforeInputEvent(element, request.text);
+  if (isProtectedInput(element)) return protectedInputResult();
   if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
   if (!accepted) {
@@ -195,6 +202,7 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const caret = before.length + spacer.length + request.text.length;
   element.setSelectionRange(caret, caret);
   dispatchInputEvents(element, request.text);
+  if (isProtectedInput(element)) return protectedInputResult();
   return directResult(didApplyRequest(element, beforeText, request) || element.value === nextValue, "text-input", "Inserted");
 }
 
@@ -361,6 +369,7 @@ async function tryDirectInsertion(request: InsertionRequest): Promise<InsertionR
   if (isUnsupportedEmailInput(request.target ?? getDeepActiveElement())) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   const element: EditableElement | null = request.target ?? getActiveEditable();
   try {
+    if (isProtectedInput(element)) return protectedInputResult();
     if (!element) return directResult(false, "none", "No active editable");
     if (!isTextInput(element) && lostRequestAuthority(element, request)) return noneditableResult("contenteditable");
     const adapter = resolveEditorAdapter(editorAdapters, element);
@@ -473,10 +482,12 @@ export async function insertOrCopy(request: InsertionRequest, preferClipboard = 
   }
 
   const target = request.target ?? getActiveEditable();
+  if (isProtectedInput(target) || isProtectedInput(getDeepActiveElement())) return protectedInputResult();
   const beforeCopy = target ? readElementText(target) : null;
   const focusBeforeCopy = getDeepActiveElement();
   const copied = await copyToClipboard(request.text);
-  const stale = isCurrent?.() === false || getDeepActiveElement() !== focusBeforeCopy ||
+  const stale = isProtectedInput(target) || isProtectedInput(getDeepActiveElement()) ||
+    isCurrent?.() === false || getDeepActiveElement() !== focusBeforeCopy ||
     Boolean(target && (!target.isConnected || readElementText(target) !== beforeCopy));
   if (copied && !stale && preferClipboard && request.replaceRange && !request.preserveCommand) {
     await tryDirectInsertion({ ...request, text: "" });

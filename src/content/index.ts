@@ -493,7 +493,7 @@ export class PaletteController {
       isCurrent
     );
     if (result.stale) {
-      if (isCurrent() && (!isEditableReplacement(editable, command.start, command.end) || isUnsupportedEmailInput(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
+      if (isCurrent() && (isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement()) || !isEditableReplacement(editable, command.start, command.end) || isUnsupportedEmailInput(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
         this.resetOpaqueInput();
         this.dismiss();
       }
