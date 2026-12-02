@@ -1,0 +1,372 @@
+{
+  "stamp": "2026-01-01T00:00:00.000Z",
+  "beforePrompts": [
+    {
+      "id": "before-owner",
+      "title": "Before synthetic owner",
+      "command": "/before-owner",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "BEFORE BODY Ω\nSaved history stays local.",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "before-owner",
+          "label": "Original",
+          "content": "BEFORE BODY Ω\nSaved history stays local.",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        },
+        {
+          "id": "v2",
+          "promptId": "before-owner",
+          "label": "Earlier alternative",
+          "content": "HISTORICAL before-owner Ω\r\nUnchanged archived ending",
+          "changelog": "Preserved synthetic history",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": false
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "beforeSettings": {
+    "schemaVersion": 1,
+    "theme": "dark",
+    "trigger": "::",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [
+      "before.invalid"
+    ],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "incomingPrompts": [
+    {
+      "id": "incoming-owner",
+      "title": "Incoming synthetic owner",
+      "command": "/incoming-owner",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "INCOMING BODY β\nExact replacement text.",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "incoming-owner",
+          "label": "Original",
+          "content": "INCOMING BODY β\nExact replacement text.",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        },
+        {
+          "id": "v2",
+          "promptId": "incoming-owner",
+          "label": "Earlier alternative",
+          "content": "HISTORICAL incoming-owner Ω\r\nUnchanged archived ending",
+          "changelog": "Preserved synthetic history",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": false
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "validIncomingSettings": {
+    "schemaVersion": 1,
+    "theme": "light",
+    "trigger": "@@",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [
+      "incoming.invalid"
+    ],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "safetyPrompts": [
+    {
+      "id": "earlier-safety",
+      "title": "Earlier safety point",
+      "command": "/earlier-safety",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "EARLIER SAFETY BODY",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "earlier-safety",
+          "label": "Original",
+          "content": "EARLIER SAFETY BODY",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "disabled-hosts-replace",
+      "mode": "replace",
+      "outcome": "reject",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": "RAW_DISABLED_HOSTS_CANARY",
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "canary": "RAW_DISABLED_HOSTS_CANARY"
+    },
+    {
+      "id": "disabled-hosts-update",
+      "mode": "merge-update",
+      "outcome": "reject",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": "RAW_DISABLED_HOSTS_CANARY",
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "canary": "RAW_DISABLED_HOSTS_CANARY"
+    },
+    {
+      "id": "theme-replace",
+      "mode": "replace",
+      "outcome": "reject",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "RAW_THEME_CANARY",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "canary": "RAW_THEME_CANARY"
+    },
+    {
+      "id": "favorite-map-update",
+      "mode": "merge-update",
+      "outcome": "reject",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "synthetic.invalid": "RAW_FAVORITE_CANARY"
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "canary": "RAW_FAVORITE_CANARY"
+    },
+    {
+      "id": "malformed-safe-recovery",
+      "mode": "merge-safe",
+      "outcome": "success",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": "RAW_DISABLED_HOSTS_CANARY",
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "::",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "before.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "canary": "RAW_DISABLED_HOSTS_CANARY"
+    },
+    {
+      "id": "valid-replace",
+      "mode": "replace",
+      "outcome": "success",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "id": "valid-update",
+      "mode": "merge-update",
+      "outcome": "success",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      },
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [
+          "incoming.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "id": "partial-compatible-replace",
+      "mode": "replace",
+      "outcome": "success",
+      "settings": {
+        "theme": "light",
+        "telemetryEnabled": true,
+        "futurePreference": {
+          "fixture": "retained"
+        }
+      },
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false,
+        "futurePreference": {
+          "fixture": "retained"
+        }
+      }
+    },
+    {
+      "id": "legacy-empty-trigger-replace",
+      "mode": "replace",
+      "outcome": "success",
+      "schemaVersion": 0,
+      "settings": {
+        "trigger": "",
+        "telemetryEnabled": true
+      },
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "id": "omitted-settings-replace",
+      "mode": "replace",
+      "outcome": "success",
+      "omitSettings": true,
+      "expectedSettings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      }
+    }
+  ],
+  "defaultSettings": {
+    "schemaVersion": 1,
+    "theme": "system",
+    "trigger": ";;",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": true,
+    "telemetryEnabled": false
+  }
+}
