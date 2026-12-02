@@ -27,4 +27,6 @@ For native editor probes, record the observed view identity, document, pane and 
 
 For CLI output contracts, capture actual subprocess bytes and verify a receiving command's stored result. Compare pipes and a private PTY with post-processing disabled. Drain the PTY concurrently. Mocked stdout and shell substitutions can hide newline differences.
 
+For file destination guards, compare the actual argument and filesystem identity. Include a differently spelled alias of the active file and a similar spelling that resolves to a legitimate separate output. Record absence, link identity and exact bytes on both sides of the operation. Use a first-use fixture to catch initialization before rejection.
+
 Before using an instrumented performance trace for attribution, preregister a reference-sampling and stopping rule. Short fixed-order reference pairs can drift enough to block larger measurements. Preserve stopped runs and report warmed compute separately from browser costs.
