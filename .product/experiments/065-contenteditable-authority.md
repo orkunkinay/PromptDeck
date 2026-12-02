@@ -1,0 +1,19 @@
+# 065. Stop insertion when an HTML editor loses editability
+
+Discovery is complete. The fixed comparison and product trial are unstarted.
+
+## Evidence and hypothesis
+
+A generic HTML editor became noneditable in its beforeinput handler without writing text. PromptDeck still replaced the command through its direct range path, emitted an actual input event and sent a usage request. A class-selected rich route preserved the text but changed selection and attempted the guarded clipboard paths. Changing the editor before a ready action also caused guarded clipboard attempts. Writable and ordinary veto controls behaved as expected. [Discovery](../evaluations/noneditable-content-discovery-v1/)
+
+An insertion into a previously recognized editor should still require an editable target at dispatch and at the actual edit. A host transition can cancel that request without changing its draft or turning it into an implicit clipboard action. The HTML platform exposes current editability through `isContentEditable`, including inherited and plaintext-only contexts. [HTML editing APIs](https://html.spec.whatwg.org/multipage/interaction.html#contenteditable)
+
+## Challenge
+
+The generic fallback can mutate a DOM range even after native editability has changed. The rich path can select the replacement range before dispatch. Preserve the original selection when the fixture's host only changes editability and the extension alone changed the range. Reuse the existing stale action outcome and veto behavior. Keep observable HTML editing targets distinct from opaque editor integrations. Class-marker results are synthetic adapter coverage, with no claim about third-party frameworks.
+
+## Criteria to freeze before implementation
+
+1. Open a palette in a known writable HTML editor. Change it to noneditable before the action and, separately, inside beforeinput without applying the requested text. Keep exact host text, selection and focus. Require no extension edit event, usage or implicit clipboard attempt. A beforeinput notification may still reach the host in the second case.
+2. Verify both generic and class-selected routes with exact candidate artifacts. Include ordinary editable and plaintext-only positives where supported. Keep valid host-owned veto and applied insertion controls, existing clipboard outcomes and opaque fallback checks.
+3. Preserve newer host changes when checking stale action effects. Confirm normal re-enable and deliberate insertion where useful. Regress readonly native text controls, retained startup intent and protected credentials. Use explicit isolated headless profiles, guarded clipboard and synthetic data.
