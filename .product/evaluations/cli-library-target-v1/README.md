@@ -11,3 +11,7 @@ node .product/evaluations/cli-library-target-v1/run.mjs SOURCE REVISION OUTPUT.j
 ```
 
 Exact args, receipts, before/after recursive hashes, complete saved bytes and bundle/runner/scenario/fixture hashes are recorded. Bounded synchronous children settle before owned root removal in finally. Syntax-only preparation passes; no product trial launched. Await named accepted comparator. Tests establish routing correctness and synthetic storage safety, not actual impact frequency, OS portability or adoption.
+
+## First accepted baseline
+
+Exact`bfc9fe6e65de54204eec9861547a53f35789e9dd`, `/tmp/promptdeck-056-accepted-5igiX3`, matched CLI SHA256`05e8c9bc75d9a498c872429516ffdfc4f7dcafcd9b6fd31a296e18fcf81a850d`: **6/12 cases,26/44 predicates**. First unchanged run. All four malformed destructive targets fall back to the isolated environment library, return0 Removed and delete its synthetic prompt, failing status/message/bytes/tree guards. Stdin/file precedence cases return1 and preserve storage but report JSON/input-file errors rather than target validation. Four routing positives and help/version controls pass. Full raw and compact provenance preserved; no retries, observer changes or product edits. Bounded synchronous children settled and owned root removal verified. Only disposable libraries were changed, no user environment/UI/clipboard/input devices accessed.
