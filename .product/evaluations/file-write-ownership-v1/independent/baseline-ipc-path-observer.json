@@ -1,0 +1,62 @@
+{
+  "evidenceType": "synthetic actual mixed CLI and native provider Save",
+  "revision": "ede7a6d22abbb1220a38dbb24f7adfe35254ce25",
+  "source": "/tmp/promptdeck-040-baseline-kPvYLn",
+  "incomplete": true,
+  "error": "Error: Coordination timed out for /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/native-ready.json: ENOENT: no such file or directory, access '/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/native-ready.json'\n    at waitFor (file:///Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/run.mjs:39:40)\n    at async file:///Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/run.mjs:74:25",
+  "results": [],
+  "earlyNative": {},
+  "processDiagnostics": [
+    {
+      "command": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+      "args": [
+        "/tmp/promptdeck-040-baseline-kPvYLn/bin/promptdeck.mjs",
+        "add",
+        "/mixed-beta",
+        "--content",
+        "B-BASE exact\n",
+        "--library",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /mixed-beta (mixed-beta).\n"
+      }
+    },
+    {
+      "command": "/Applications/Visual Studio Code.app/Contents/MacOS/Code",
+      "args": [
+        "--user-data-dir",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/user-data",
+        "--extensions-dir",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/extensions",
+        "--extensionDevelopmentPath=/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/extension",
+        "--extensionTestsPath=/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/probe.cjs",
+        "--skip-welcome",
+        "--skip-release-notes",
+        "--disable-updates",
+        "--new-window"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "WARNING: IPC handle \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/user-data/1.14-main.sock\" is longer than 103 chars, try a shorter --user-data-dir\n\u001b[91m[main 2026-12-02T11:20:42.649Z]\u001b[0m Error: listen EINVAL: invalid argument /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd040-independent-NYF1ac/paused-live-cli-add-native-edit/user-data/1.14-main.sock\n    at Server.setupListenHandle [as _listen2] (node:net:2368:21)\n    at listenInCluster (node:net:2499:12)\n    at Server.listen (node:net:2641:5)\n    at file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:39:636\n    at new Promise (<anonymous>)\n    at hT (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:39:587)\n    at cR.claimInstance (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:365:59956)\n    at file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:365:57237\n    at o.invokeFunction (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:361:941)\n    at cR.startup (file:///Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/mainImpl.js:365:57148)\n"
+      }
+    }
+  ],
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "b8545a0ce30f040e4d8e0a16e5175d2604fa3fb18fb522a79a7f965a10c73ccb",
+    "probe.cjs": "3283e081c1005d11c3cbe8920cd39b55bd1d56c328a3e37992501f6012a04d73",
+    "hold-rename.cjs": "4f18f5449c36ad87452baf3d545c60660d79a02d4993ea598046b2217aa7ea7b",
+    "scenarios.json": "1d5fac22672bddc5795e8b7eb3024c74026891f875794d35602e04f293ec6b35"
+  },
+  "artifacts": {
+    "cli": "59516940f3cff38b063a975d6948db9a07d911b05cb6c0e9c76840befc57ddd5",
+    "coreLibrary": "dec5bb43ed47d2ac2be510573f231a38f7fd8008c088dee12b99bd697747506f",
+    "fileStore": "aeb6b76a96addd7a12617ae8fe42276e219c192ea79b13b32a01bedfbcece5da"
+  }
+}

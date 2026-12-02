@@ -1,6 +1,5 @@
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, cp, copyFile, readFile, writeFile, rm, access } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -9,7 +8,7 @@ const [sourceArg, revision, output, executable = '/Applications/Visual Studio Co
 if (!output) throw Error('Usage: run.mjs SOURCE REVISION OUTPUT [VSCODE_EXECUTABLE]');
 const source = resolve(sourceArg), here = dirname(fileURLToPath(import.meta.url));
 const scenarios = JSON.parse(await readFile(resolve(here, 'scenarios.json')));
-const temporary = await mkdtemp(resolve(tmpdir(), 'pd040-independent-'));
+const temporary = await mkdtemp('/tmp/pd040-');
 const children = new Set(), results = [];
 const diagnostics = [];
 let currentDirectory;
@@ -44,8 +43,8 @@ async function waitFor(file, timeout = 20000) {
 const bundle = resolve(source, 'bin/promptdeck.mjs');
 let report;
 try {
-  for (const scenario of scenarios) {
-    const directory = resolve(temporary, scenario.id); currentDirectory = directory; await mkdir(directory);
+  for (const [index, scenario] of scenarios.entries()) {
+    const directory = resolve(temporary, String(index)); currentDirectory = directory; await mkdir(directory);
     const library = resolve(directory, 'library.json'), marker = resolve(directory, 'cli-owner');
     const env = { ...process.env, PROMPTDECK_LIBRARY: library, PD040_DIRECTORY: directory, PD040_FEEDBACK: resolve(directory, 'feedback.jsonl'), PD040_COPIES: resolve(directory, 'copies.jsonl') };
     delete env.ELECTRON_RUN_AS_NODE;
