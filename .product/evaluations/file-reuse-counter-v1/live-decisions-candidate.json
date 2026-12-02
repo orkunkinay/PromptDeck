@@ -1,0 +1,119 @@
+{
+  "revision": "a056a256392b7904a2096d0a6dffe94452583c36",
+  "source": "/tmp/promptdeck-042-candidate-Da9KLz",
+  "evidenceType": "synthetic actual packaged CLI with native listing and owned-cleanup holds",
+  "node": "v24.18.0",
+  "hashes": [
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-reuse-counter-v1/live-decision.mjs",
+      "sha256": "235f3b49f8989514eaeca06d2a4b27878c1a37ccf62a8938f3b3467a9f986eac"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-reuse-counter-v1/live-decision-observer.cjs",
+      "sha256": "313d952cf4ea91fc8d479749ab9f8d248aac0288f79c5ec3d6de76aca0784939"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/fs-observer.cjs",
+      "sha256": "39c25b2dd3c6deb4407349fff144a7d0ffa2ca7bf9306d6be02e643e35fc1499"
+    },
+    {
+      "path": "/tmp/promptdeck-042-candidate-Da9KLz/bin/promptdeck.mjs",
+      "sha256": "cca467d41e2f8bff8526686ab252c0205d9cc2808564054cb21eac492613f237"
+    }
+  ],
+  "checks": {
+    "bothSnapshots": true,
+    "bothDeclineSafely": true,
+    "oldBytes": true,
+    "explicitRetries": true,
+    "bothOwnersLiveAtDecision": true,
+    "bothClaimsPresentBeforeNativeCleanup": true,
+    "noNativeWriteBeforeDecisions": true,
+    "exactRowsAfterRetries": true
+  },
+  "passed": 8,
+  "total": 8,
+  "liveOwners": [
+    true,
+    true
+  ],
+  "claimsPresent": [
+    true,
+    true
+  ],
+  "receipts": [
+    {
+      "args": [
+        "add",
+        "/fixed-dual-alpha",
+        "--content",
+        "FIXED-DUAL-ALPHA exact\n"
+      ],
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "The library at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-decisions-bcL6Eq/library.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+    },
+    {
+      "args": [
+        "add",
+        "/fixed-dual-beta",
+        "--content",
+        "FIXED-DUAL-BETA exact\n"
+      ],
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "The library at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-decisions-bcL6Eq/library.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+    }
+  ],
+  "retries": [
+    {
+      "args": [
+        "add",
+        "/fixed-dual-alpha",
+        "--content",
+        "FIXED-DUAL-ALPHA exact\n"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /fixed-dual-alpha (fixed-dual-alpha).\n"
+    },
+    {
+      "args": [
+        "add",
+        "/fixed-dual-beta",
+        "--content",
+        "FIXED-DUAL-BETA exact\n"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /fixed-dual-beta (fixed-dual-beta).\n"
+    }
+  ],
+  "decisions": [
+    {
+      "pid": 5171,
+      "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-decisions-bcL6Eq/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-5171-72874949-fc94-4a9f-ba8b-55951f93b666-cgFcas",
+      "claimStillPresentBeforeNativeCleanup": true,
+      "nativeRenamesBeforeDecisionCleanup": 0
+    },
+    {
+      "pid": 5172,
+      "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-decisions-bcL6Eq/.library.json.promptdeck-writers/v1-432a577ba7c0c89074c6bf3fd3931fc0a5af1ceaa7919b1a652c1b2fd66b8758-5172-88f92884-8a87-401a-89f5-e93eb1f50241-ipZNXK",
+      "claimStillPresentBeforeNativeCleanup": true,
+      "nativeRenamesBeforeDecisionCleanup": 0
+    }
+  ],
+  "initialBytesSha256": "ded7ef78bf075cf3ebd74d0415c1451d5755f420f12252822f23eee8f615e3b4",
+  "beforeRetryBytesSha256": "ded7ef78bf075cf3ebd74d0415c1451d5755f420f12252822f23eee8f615e3b4",
+  "raw": {
+    "path": "live-decisions-candidate.raw.json.gz",
+    "decodedSha256": "bd174b59de40da63a2ec6b96ea253dab3b71c73818beed43bc6585be1a67d052",
+    "compressedSha256": "072777a779daac258d047971216b1d032bf6dffb942cf7be1de7b2619a453440",
+    "decodedBytes": 22433,
+    "compressedBytes": 3792
+  }
+}
