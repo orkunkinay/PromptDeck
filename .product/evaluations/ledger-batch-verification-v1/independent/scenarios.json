@@ -1,0 +1,17 @@
+{
+  "baselineRevision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "baselineScriptSha256": "8c5d030c35209ac1040cdccd21af46bf232b4e694139955f3b02a11710346be7",
+  "cases": [
+    { "id": "binary-delimiters-and-unusual-path", "expected": "pass" },
+    { "id": "repeated-reference-both-digests-valid", "expected": "pass" },
+    { "id": "repeated-reference-second-digest-wrong", "expected": "reject" },
+    { "id": "historical-revision-not-head-or-worktree", "expected": "pass" },
+    { "id": "worktree-digest-cannot-substitute", "expected": "reject" },
+    { "id": "git-child-nonzero-after-valid-bytes", "expected": "reject" },
+    { "id": "git-child-truncated-output", "expected": "reject" },
+    { "id": "git-child-unrequested-trailing-output", "expected": "reject" },
+    { "id": "mutation-time-committed-evidence-still-advances", "expected": "pass" },
+    { "id": "mutation-time-dirty-evidence-rejects-without-state-change", "expected": "reject" },
+    { "id": "sha256-git-history-if-supported", "expected": "pass" }
+  ]
+}
