@@ -1,0 +1,250 @@
+{
+  "revision": "6e8b7f4847fb39c09f349a5b99374f710a3f73e6",
+  "contentSha256": "afb4d0180b74028153fb587f825ce1e19ad1e1fc2515e69da7b5ef30ffa0fd18",
+  "evidence": "Synthetic production bundle with held callback replies in isolated headless Chromium",
+  "cases": [
+    {
+      "mode": "failed-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter retry · Esc dismiss",
+        "loads": 1,
+        "held": 0,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "hint": "Enter retry · Esc dismiss",
+        "loads": 1,
+        "held": 0,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "hint": "Enter retry · Esc dismiss",
+        "loads": 1,
+        "held": 0,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "expected": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "held": 0,
+        "loads": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": true
+    },
+    {
+      "mode": "retry-held-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 2,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "hint": "Esc dismiss",
+        "loads": 2,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "hint": "Esc dismiss",
+        "loads": 2,
+        "held": 0,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "expected": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "held": 0,
+        "loads": 2,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": true
+    },
+    {
+      "mode": "initial-held-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Esc dismiss",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 0,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "expected": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "held": 0,
+        "loads": 1,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "pass": true
+    }
+  ],
+  "ownedResourcesClosed": true
+}
