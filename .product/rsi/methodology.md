@@ -410,3 +410,12 @@ available in its real workflow. State the exact application readiness
 condition before keyboard checks. Preserve early observations separately
 when a wait based on wall-clock time confounds the comparison.
 [Palette visibility experiment](../experiments/055-palette-hidden-controls.md)
+
+## 056. Compare recorded ownership to actual editor state
+
+An identity guard can pass while a focusout timer still waits or a host
+changes text or selection without dispatching input. Freeze those changes
+and release the response in the same browser task. Count insertion
+events and persisted usage separately. Preserve an unchanged pending
+control and the initial passing suites when a new holdout forces revision.
+[Pending insertion experiment](../experiments/056-pending-palette-insertion-ownership.md)
