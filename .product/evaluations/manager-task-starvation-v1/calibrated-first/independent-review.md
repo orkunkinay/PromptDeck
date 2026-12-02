@@ -1,0 +1,7 @@
+# Independent review of the selected-fixture setup
+
+The 8,294-byte first O78 raw file matches SHA-256 `6c6aa3a9d3b56cbd10f63d31e83eb346bd8c1eebae75a38da3519d534d016995`. Optional provenance was recorded as unavailable, and real setup crossed seeding and reloading. The one opened 100-row arm shows exact title, command and body SHA for fixture `synthetic-00099`. The report has no idle, trusted input, result timing or repeating-task gap. Cleanup is recorded for the opened browser and profile. [First O78 receipt](receipt.md)
+
+The manager selects its first delivered prompt, and the repository's updated-time order is not the same contract as the search list's title tie-break. Fixture timestamps are equal in this preparation. The selected value matches the independently generated `00099` record. Full saved ordering was not observed. The fault is an unsupported test assumption about the selected record, with no performance conclusion or evidence of lost data.
+
+Close this trial as inconclusive for timing. A separate final experiment should click predetermined `00000` through the actual visible manager before zero search and idle sampling. Verify and retain the same exact selected identity while still verifying all result rows independently. The launch, probe, bounds and decision thresholds should remain the original ones. [Next frozen design](../../../experiments/079-task-gap-selection-calibration.md)
