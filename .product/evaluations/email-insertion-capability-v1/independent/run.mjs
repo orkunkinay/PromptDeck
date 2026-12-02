@@ -1,0 +1,48 @@
+import {createServer} from 'node:http';
+import {mkdtemp,readFile,writeFile,cp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {resolve,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+const here=dirname(fileURLToPath(import.meta.url)),{chromium}=await import(pathToFileURL(resolve('node_modules/playwright-core/index.mjs')));
+const [sourceArg,revision,expectedSha,output]=process.argv.slice(2),source=resolve(sourceArg),digest=b=>createHash('sha256').update(b).digest('hex');
+const bundle=await readFile(resolve(source,'dist/content/index.js'));if(digest(bundle)!==expectedSha)throw Error('Approved SHA mismatch; no browser launch');
+const cases=JSON.parse(await readFile(resolve(here,'scenarios.json'),'utf8')),root=await mkdtemp(resolve(tmpdir(),'pd068-independent-')),extension=resolve(root,'extension'),profile=resolve(root,'profile');
+const result={evidenceType:'synthetic actual MV3 native email capability and trusted headless host-key effects; no form/navigation',source,revision,contentSha256:digest(bundle),backgroundSha256:digest(await readFile(resolve(source,'dist/background/index.js'))),observers:{},results:[]};
+for(const f of ['run.mjs','scenarios.json','boundary-prefix.js'])result.observers[f]=digest(await readFile(resolve(here,f)));
+await cp(resolve(source,'dist'),extension,{recursive:true});await writeFile(resolve(extension,'content/index.js'),Buffer.concat([await readFile(resolve(here,'boundary-prefix.js')),Buffer.from('\n'),bundle]));result.instrumentedContentSha256=digest(await readFile(resolve(extension,'content/index.js')));
+const server=createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Owned native capability fixture</title><input id="editor"><button id="other" type="button">Next owned control</button>');});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const stamp='2026-01-01T00:00:00.000Z',body='independent-recipient@example.invalid',token=';;independent-address';
+const fixture={id:'independent-address',title:'Independent address',command:'/independent-address',aliases:[],tags:[],description:'Synthetic reserved address',body,defaultVersionId:'v1',versions:[{id:'v1',promptId:'independent-address',label:'Original',content:body,changelog:'Fixture',createdAt:stamp,createdBy:'local user',isDefault:true}],variants:[],variables:{},createdAt:stamp,updatedAt:stamp,usageCount:0,useCount:0};
+const authored=({usageCount,useCount,lastUsedAt,hostUseStats,updatedAt,...rest})=>rest;
+let context;
+try{
+ context=await chromium.launchPersistentContext(profile,{headless:true,executablePath:chromium.executablePath(),args:[`--disable-extensions-except=${extension}`,`--load-extension=${extension}`]});result.browser=context.browser()?.version();
+ const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker',{timeout:10000}),manager=await context.newPage();await manager.goto(`chrome-extension://${new URL(worker.url()).host}/src/options/index.html`);
+ const send=async message=>{const reply=await manager.evaluate(m=>chrome.runtime.sendMessage(m),message);if(!reply?.ok)throw Error(JSON.stringify(reply));return reply.data;};
+ for(const scenario of cases){
+  const entry={id:scenario.id,scenario,errors:[],navigations:[]};result.results.push(entry);
+  await send({type:'PROMPTS_REPLACE_ALL',prompts:[fixture]});await send({type:'SETTINGS_SAVE',settings:{schemaVersion:1,theme:'system',trigger:';;',insertionMode:'prefer-direct',disabledHosts:[],favoritePromptIdsByHost:{},rememberVariableValues:true,telemetryEnabled:false}});entry.beforePrompts=await send({type:'PROMPTS_LIST'});
+  const page=await context.newPage();page.setDefaultTimeout(5000);page.on('pageerror',e=>entry.errors.push(String(e)));page.on('framenavigated',frame=>{if(frame===page.mainFrame())entry.navigations.push(frame.url());});
+  await page.addInitScript(()=>{
+   window.keys=[];window.hostKeys=[];window.inputs=[];window.beforeEvents=[];window.hostMutation=null;
+   document.addEventListener('keydown',e=>{if(!['Enter','Tab'].includes(e.key))return;const receipt={key:e.key,target:e.target.id,trusted:e.isTrusted};window.keys.push(receipt);setTimeout(()=>receipt.defaultPrevented=e.defaultPrevented,0);},true);
+   document.addEventListener('keydown',e=>{if(['Enter','Tab'].includes(e.key)&&!e.defaultPrevented)window.hostKeys.push({key:e.key,target:e.target.id,trusted:e.isTrusted});});
+   document.addEventListener('input',e=>{if(e.target.id==='editor')window.inputs.push({data:e.data,inputType:e.inputType,trusted:e.isTrusted});},true);
+   window.snapshot=()=>{const e=document.getElementById('editor'),p=document.getElementById('promptdeck-root')?.shadowRoot?.querySelector('.pd-root');return{value:e.value,type:e.type,multiple:e.multiple,selection:[e.selectionStart,e.selectionEnd],focus:document.activeElement?.id,validity:{valid:e.validity.valid,typeMismatch:e.validity.typeMismatch},rootHidden:p?.hidden??null,palette:p&&!p.hidden?p.innerText:'',keys:structuredClone(window.keys),hostKeys:structuredClone(window.hostKeys),inputs:structuredClone(window.inputs),beforeEvents:structuredClone(window.beforeEvents),clipboardGuard:document.documentElement.getAttribute('data-readonly-clipboard-guard'),clipboardCalls:JSON.parse(document.documentElement.getAttribute('data-readonly-clipboard')??'[]'),trace:JSON.parse(document.documentElement.getAttribute('data-pd056-trace')??'[]')};};
+  });
+  await page.goto(`http://127.0.0.1:${server.address().port}/${scenario.id}`);await page.waitForFunction(()=>document.documentElement.getAttribute('data-pd056-held')==='1');await page.evaluate(()=>document.dispatchEvent(new Event('pd056-release')));await page.waitForTimeout(50);
+  await page.evaluate(({scenario,body})=>{const e=document.getElementById('editor');e.type=scenario.initialType;e.multiple=Boolean(scenario.multiple);document.addEventListener('beforeinput',event=>{if(event.target!==e||event.data!==body)return;window.beforeEvents.push({data:event.data,inputType:event.inputType,trusted:event.isTrusted});if(scenario.mode==='before-email'){e.type='email';window.hostMutation=window.snapshot();}},true);e.focus();},{scenario,body});
+  await page.keyboard.type(token);await page.waitForTimeout(100);entry.typed=await page.evaluate(()=>window.snapshot());
+  if(scenario.mode==='ready-email')await page.evaluate(()=>document.getElementById('editor').type='email');
+  entry.before=await page.evaluate(()=>window.snapshot());if(entry.before.focus!=='editor')throw Error('Focus did not survive capability setup');
+  await page.keyboard.press('Enter');await page.waitForTimeout(150);entry.afterFirst=await page.evaluate(()=>window.snapshot());entry.hostMutation=await page.evaluate(()=>window.hostMutation);
+  await page.keyboard.press('Tab');await page.waitForTimeout(150);entry.after=await page.evaluate(()=>window.snapshot());entry.afterPrompts=await send({type:'PROMPTS_LIST'});
+  const a=entry.after,f=entry.afterFirst,count=scenario.usage,p=entry.afterPrompts.find(p=>p.id===fixture.id),usage=a.trace.filter(x=>x.phase==='request'&&x.message.type==='PROMPTS_RECORD_USAGE'),replies=a.trace.filter(x=>x.phase==='reply'&&x.type==='PROMPTS_RECORD_USAGE');
+  const expectedType=scenario.mode==='writable'?'search':'email';
+  entry.checks={trustedTyping:entry.typed.inputs.some(x=>x.trusted),readyContext:scenario.mode==='known-email'?entry.typed.rootHidden===true:entry.typed.rootHidden===false,exactValue:f.value===(count?body:token)&&a.value===f.value,nativeType:f.type===expectedType,selectionCapability:count?f.selection[0]===body.length&&f.selection[1]===body.length:f.selection[0]===null&&f.selection[1]===null,firstKeyAuthority:f.keys.length===1&&f.keys[0].trusted&&f.keys[0].defaultPrevented===scenario.firstPrevented,firstKeyHostDelivery:f.hostKeys.length===(scenario.firstPrevented?0:1),firstFocus:f.focus==='editor',boundaryCount:f.beforeEvents.length===scenario.beforeCount,noPartialInput:f.inputs.length-entry.before.inputs.length===count,noStalePalette:f.rootHidden===true&&a.rootHidden===true,nativeTab:a.keys.length===2&&a.keys[1].trusted&&a.keys[1].key==='Tab'&&a.keys[1].defaultPrevented===false&&a.focus==='other',hostTabDelivery:a.hostKeys.at(-1)?.key==='Tab'&&a.hostKeys.length===(scenario.firstPrevented?1:2),usageRequests:usage.length===count&&usage.every(x=>x.message.id===fixture.id),usageReplies:replies.length===count&&replies.every(x=>x.response?.ok),persistedUsage:p?.usageCount===count&&p?.useCount===count,authoredExact:JSON.stringify(authored(entry.beforePrompts[0]))===JSON.stringify(authored(p)),noClipboard:a.clipboardCalls.length===0,clipboardBarrier:a.clipboardGuard==='installed',noFalseFeedback:!/(Couldn't copy|Copied —|Unable to load)/i.test(f.palette),noPageError:entry.errors.length===0,noNavigation:entry.navigations.length===1,noForm:await page.locator('form').count()===0};
+  entry.pass=Object.values(entry.checks).every(Boolean);await page.close();
+ }
+}catch(e){result.error=String(e.stack??e);}finally{await context?.close();await new Promise(r=>server.close(r));await rm(root,{recursive:true,force:true});result.cleanup={contextClosed:true,serverClosed:true,ownedFilesRemoved:true};}
+result.passed=result.results.filter(x=>x.pass).length;result.total=cases.length;result.assertionsPassed=result.results.flatMap(x=>Object.values(x.checks??{})).filter(Boolean).length;result.assertionsTotal=result.results.flatMap(x=>Object.values(x.checks??{})).length;
+await writeFile(output,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({passed:result.passed,total:result.total,assertionsPassed:result.assertionsPassed,assertionsTotal:result.assertionsTotal,error:result.error}));
