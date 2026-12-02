@@ -1,0 +1,17 @@
+# Selected Markdown fixed suite v1
+
+Frozen before O73 baseline/candidate comparison from the exact [three authored discovery cases](../../markdown-portability-discovery-v1/). Empty alias/tag lists, ordinary populated lists and accepted mapping/comment/type-looking tags remain the same. The existing installed safe `yaml` parser, its two valid positive controls, actual manager creation/Save/download path and body/filename/privacy/read-only checks remain intact.
+
+An explicit title check exposes the heading condition previously implied by exact body extraction. All three files must parse with exact selected id, canonical command, default version, alias array and tag string array. The body must remain exact after its title heading, including the deliberate `---` body line. All selected-only and zero-clipboard checks pass without changing saved records/preferences.
+
+A separate ordinary formatting guard freezes the [actual ordinary discovery download](ordinary-reference.md). Its sole run-specific substitution replaces the original generated id on the frontmatter `id:` line with the actual selected saved id. Every other byte stays exact, including field order, ordinary unquoted metadata, whitespace, title and body. This is a captured-file compatibility reference, independent of candidate formatter logic. The new downloaded filename must separately equal the new saved id plus `.md`.
+
+The runner requires the expected exact production options SHA-256 before launching Chromium. It records that digest along with source/exporter, parser, runner and reference hashes. A mismatch stops before browser creation and is recorded. The baseline uses accepted O72 `90155f353d631751aa53f57d2d2a38c32c5fee1d`, with options SHA-256 `a6fefbd3a191a289203b307283c0dd6ed32ac8b9d1230b34e9de5260fe66a0be`. The separately declared candidate artifact must supply its own reviewed digest.
+
+```sh
+node .product/evaluations/markdown-portability-v1/fixed/run.mjs SOURCE FULL_REVISION OUTPUT.json EXPECTED_OPTIONS_SHA256
+```
+
+This is actual isolated headless MV3 manager behavior on small owned records. Main-world clipboard APIs, legacy commands and clipboard events are blocked before product code, and zero attempts are required. No native app/window, device focus/input, authenticated profile, real user library, OS clipboard or remote content is involved. The current safe parser must already resolve; no dependency is added. Every browser/profile closes in `finally`. Parser/schema choices, download bytes, errors and all raw predicates remain visible.
+
+The fixed suite is prepared and syntax checked before its first baseline. The original discovery's source-label correction and byte/parser evidence stay preserved. Separate independent authoring/import/selection cases and the unchanged historical export suite are outside this fixed denominator. These are synthetic interoperability observations, not natural frequency or user-success estimates.
