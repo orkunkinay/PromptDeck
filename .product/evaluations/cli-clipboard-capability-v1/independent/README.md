@@ -1,0 +1,15 @@
+# Independent Darwin executable-path holdouts
+
+Five frozen scenarios for [052](../../../experiments/052-cli-clipboard-capability.md), prepared before any candidate inspection. They test executable search and use accounting with only explicitly owned `pbcopy` file recorders. Actual OS clipboard access is excluded by each child PATH. This suite runs only on the current Darwin host.
+
+```sh
+python3 .product/evaluations/cli-clipboard-capability-v1/independent/run.py SOURCE REVISION ABSOLUTE_NODE OUTPUT_JSON
+```
+
+The first case places a non-executable earlier file at `pbcopy` and a later executable recorder. The second places an earlier directory at that name and a later symlink to an owned executable recorder. Diagnosis must report availability and invoke no tool; one explicit actual copy must reach the intended later executable exactly once, preserve literal CRLF/Unicode bytes and increment usage exactly once. Two executable candidates then test precedence when the first executable records its input and exits7. It must run once, the later candidate must never run, and failure must preserve the whole library bytes/mtime and usage.
+
+Two complementary physical-path cases guard symlink traversal. A PATH component `owned-route/link/../bin` has link pointing to `owned-physical/deep`. With the actual recorder in physical/bin and no lexical route/bin candidate, diagnosis and actual copy must use the physical executable. In the opposite case physical/bin is empty while lexical route/bin has an owned executable decoy. Diagnosis must report unavailable, copy must fail with the existing print route, no recorder may execute and usage/library bytes must remain exact. Pre-normalizing the PATH component before the filesystem follows its symlink could invert either answer.
+
+The runner initializes a synthetic prompt through the actual packaged CLI with an absolute Node executable. Each fake clipboard script's shebang also names that absolute executable and uses only builtin file I/O to record stdin bytes/role to an owned file. PATH contains no system directories or other user executables. Scripts, aliases, targets, symlinks, TMPDIR and saved libraries all lie under a disposable owned root. The actual doctor command is measured before copy and must leave library bytes/mtime and invocation log exact. A successful copy must preserve settings and unrelated records. The failed-copy case has one owned script invocation and zero usage increments; an unavailable-tool case has zero invocations.
+
+No shell, UI, graphical editor, global input, keyboard/mouse event, focus contact, real clipboard command or user library is involved. The report retains exact process receipts, recorder byte payloads, PATH strings, saved libraries, named checks and script/scenario/bundle hashes. A scenario passes only with all checks. All subprocesses return under a bounded timeout and the owned root is removed in `finally`. These are synthetic current-host behavior checks, without Linux/Windows or actual OS paste claims. Frozen standalone requirements are compared without changing PATH fixtures or predicates after a candidate result.

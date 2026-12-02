@@ -1,0 +1,27 @@
+[
+  {
+    "id": "nonexecutable-earlier-later-recorder",
+    "expected": "later",
+    "success": true
+  },
+  {
+    "id": "directory-earlier-later-symlink",
+    "expected": "symlink-target",
+    "success": true
+  },
+  {
+    "id": "first-executable-fails-no-fallback",
+    "expected": "first-failure",
+    "success": false
+  },
+  {
+    "id": "symlink-dotdot-physical-path",
+    "expected": "physical-recorder",
+    "success": true
+  },
+  {
+    "id": "symlink-dotdot-physical-missing",
+    "noTool": true,
+    "success": false
+  }
+]
