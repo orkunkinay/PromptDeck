@@ -1,0 +1,747 @@
+{
+  "evidenceType": "synthetic independent actual packaged CLI target ownership",
+  "revision": "b181757207b215c8eb4188f03b1acbc723929b33",
+  "node": "v24.18.0",
+  "cliSha256": "404adc3608c1700217235142e9ded0ce49b5b76948388cda844f6d9052b99d57",
+  "fixtureSha256": {
+    "fallback": "f9929650c941d0e7920c3306818de397d97efb7fbabf84c0936054df0974f43f",
+    "a": "4bb209639ee160df9903c7b35f8b7dbf4cc26a3cf18d4c0a2a30f607915cfcdc",
+    "b": "d7119163c6bcfddf42e4a9aa252e89f4dca0c47438e3e6013b2885b5ae0c4ac1",
+    "incoming": "13c6d6fa52ce01975d834dbbc1ca3007d3756f82a0b906dfaa82fa7ba3cf4c30"
+  },
+  "backupSha256": "066b06bd5bd5374237d086e447aba728f23bf38bdb4112f3b6878f7e9957ec11",
+  "scenariosSha256": "87c52556ebabae2a12cb2eaebbff9432779c9a39bec6ded7250f17a9ed440566",
+  "results": [
+    {
+      "id": "replace-missing-final-target",
+      "scenario": {
+        "id": "replace-missing-final-target",
+        "args": [
+          "import",
+          "{backup}",
+          "--mode",
+          "replace",
+          "--library"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/replace-missing-final-target/incoming-backup.json",
+        "--mode",
+        "replace",
+        "--library"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "nonzero": true,
+        "actionableError": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noFallbackAccess": true,
+        "noOtherStorageAccess": true,
+        "noPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "replace-empty-final-target",
+      "scenario": {
+        "id": "replace-empty-final-target",
+        "args": [
+          "import",
+          "{backup}",
+          "--mode",
+          "replace",
+          "--library="
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/replace-empty-final-target/incoming-backup.json",
+        "--mode",
+        "replace",
+        "--library="
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "nonzero": true,
+        "actionableError": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noFallbackAccess": true,
+        "noOtherStorageAccess": true,
+        "noPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "doctor-valid-then-missing-target",
+      "scenario": {
+        "id": "doctor-valid-then-missing-target",
+        "args": [
+          "doctor",
+          "--json",
+          "--library",
+          "{a}",
+          "--library"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "doctor",
+        "--json",
+        "--library",
+        "/tmp/pd058ind-nsdwQB/doctor-valid-then-missing-target/a/library.json",
+        "--library"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "nonzero": true,
+        "actionableError": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noFallbackAccess": true,
+        "noOtherStorageAccess": true,
+        "noPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "print-empty-final-target",
+      "scenario": {
+        "id": "print-empty-final-target",
+        "args": [
+          "print",
+          "/fallback-owned",
+          "--exact",
+          "--library="
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "print",
+        "/fallback-owned",
+        "--exact",
+        "--library="
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "nonzero": true,
+        "actionableError": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noFallbackAccess": true,
+        "noOtherStorageAccess": true,
+        "noPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "held-stdin-invalid-target",
+      "scenario": {
+        "id": "held-stdin-invalid-target",
+        "args": [
+          "import",
+          "--stdin",
+          "--mode",
+          "replace",
+          "--library="
+        ],
+        "expect": "reject",
+        "held": true
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "replace",
+        "--library="
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "nonzero": true,
+        "actionableError": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noFallbackAccess": true,
+        "noOtherStorageAccess": true,
+        "noPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "replace-explicit-target",
+      "scenario": {
+        "id": "replace-explicit-target",
+        "args": [
+          "import",
+          "{backup}",
+          "--mode",
+          "replace",
+          "--library",
+          "{a}"
+        ],
+        "expect": "replace",
+        "target": "a"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/replace-explicit-target/incoming-backup.json",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd058ind-nsdwQB/replace-explicit-target/a/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 6 added, 0 merged, 6 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "backup",
+          "path": "/tmp/pd058ind-nsdwQB/replace-explicit-target/incoming-backup.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/replace-explicit-target/a"
+        },
+        {
+          "method": "realpathSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/replace-explicit-target/a"
+        }
+      ],
+      "changedRoles": [
+        "a"
+      ],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "onlyChosenTarget": true,
+        "exactIncoming": true,
+        "importReceipt": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "65334c9cc7aefdc9cc541802b9dfad9a49a88758ac0b457f87ea6cb6e2497c3f"
+    },
+    {
+      "id": "replace-omitted-target",
+      "scenario": {
+        "id": "replace-omitted-target",
+        "args": [
+          "import",
+          "{backup}",
+          "--mode",
+          "replace"
+        ],
+        "expect": "replace",
+        "target": "fallback"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/replace-omitted-target/incoming-backup.json",
+        "--mode",
+        "replace"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 6 added, 0 merged, 6 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "backup",
+          "path": "/tmp/pd058ind-nsdwQB/replace-omitted-target/incoming-backup.json"
+        },
+        {
+          "method": "mkdirSync",
+          "role": "fallback",
+          "path": "/tmp/pd058ind-nsdwQB/replace-omitted-target/fallback"
+        },
+        {
+          "method": "realpathSync",
+          "role": "fallback",
+          "path": "/tmp/pd058ind-nsdwQB/replace-omitted-target/fallback"
+        }
+      ],
+      "changedRoles": [
+        "fallback"
+      ],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "onlyChosenTarget": true,
+        "exactIncoming": true,
+        "importReceipt": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "1d316dabef35c9fd356be5f7cf5198d7f0b56bfa42ca85967d5d3f6198d8ff23"
+    },
+    {
+      "id": "repeated-valid-target-last-wins",
+      "scenario": {
+        "id": "repeated-valid-target-last-wins",
+        "args": [
+          "doctor",
+          "--json",
+          "--library",
+          "{a}",
+          "--library={b}"
+        ],
+        "expect": "doctor",
+        "target": "b"
+      },
+      "args": [
+        "doctor",
+        "--json",
+        "--library",
+        "/tmp/pd058ind-nsdwQB/repeated-valid-target-last-wins/a/library.json",
+        "--library=/tmp/pd058ind-nsdwQB/repeated-valid-target-last-wins/b/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/tmp/pd058ind-nsdwQB/repeated-valid-target-last-wins/b/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "events": [
+        {
+          "method": "existsSync",
+          "role": "b",
+          "path": "/tmp/pd058ind-nsdwQB/repeated-valid-target-last-wins/b/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "b",
+          "path": "/tmp/pd058ind-nsdwQB/repeated-valid-target-last-wins/b/library.json"
+        }
+      ],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "noMutation": true,
+        "exactSelectedPath": true,
+        "noFallbackAccess": true,
+        "chosenRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "earlier-missing-final-valid-target",
+      "scenario": {
+        "id": "earlier-missing-final-valid-target",
+        "args": [
+          "doctor",
+          "--library",
+          "--json",
+          "--library",
+          "{a}"
+        ],
+        "expect": "doctor",
+        "target": "a"
+      },
+      "args": [
+        "doctor",
+        "--library",
+        "--json",
+        "--library",
+        "/tmp/pd058ind-nsdwQB/earlier-missing-final-valid-target/a/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/tmp/pd058ind-nsdwQB/earlier-missing-final-valid-target/a/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "events": [
+        {
+          "method": "existsSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/earlier-missing-final-valid-target/a/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/earlier-missing-final-valid-target/a/library.json"
+        }
+      ],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "noMutation": true,
+        "exactSelectedPath": true,
+        "noFallbackAccess": true,
+        "chosenRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "earlier-empty-final-valid-target",
+      "scenario": {
+        "id": "earlier-empty-final-valid-target",
+        "args": [
+          "doctor",
+          "--json",
+          "--library=",
+          "--library={b}"
+        ],
+        "expect": "doctor",
+        "target": "b"
+      },
+      "args": [
+        "doctor",
+        "--json",
+        "--library=",
+        "--library=/tmp/pd058ind-nsdwQB/earlier-empty-final-valid-target/b/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/tmp/pd058ind-nsdwQB/earlier-empty-final-valid-target/b/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "events": [
+        {
+          "method": "existsSync",
+          "role": "b",
+          "path": "/tmp/pd058ind-nsdwQB/earlier-empty-final-valid-target/b/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "b",
+          "path": "/tmp/pd058ind-nsdwQB/earlier-empty-final-valid-target/b/library.json"
+        }
+      ],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "noMutation": true,
+        "exactSelectedPath": true,
+        "noFallbackAccess": true,
+        "chosenRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "literal-equals-dash-path",
+      "scenario": {
+        "id": "literal-equals-dash-path",
+        "args": [
+          "import",
+          "{backup}",
+          "--mode",
+          "replace",
+          "--library=--selected-file"
+        ],
+        "expect": "replace",
+        "target": "dash"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/literal-equals-dash-path/incoming-backup.json",
+        "--mode",
+        "replace",
+        "--library=--selected-file"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 6 added, 0 merged, 6 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "backup",
+          "path": "/tmp/pd058ind-nsdwQB/literal-equals-dash-path/incoming-backup.json"
+        }
+      ],
+      "changedRoles": [
+        "dash"
+      ],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "onlyChosenTarget": true,
+        "exactIncoming": true,
+        "importReceipt": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "5e3b493a2981b3ec2337ad02f4dd9cf3841e0f1abc30880e1eee86835655dde8"
+    },
+    {
+      "id": "help-with-missing-target",
+      "scenario": {
+        "id": "help-with-missing-target",
+        "args": [
+          "import",
+          "{backup}",
+          "--library",
+          "--help"
+        ],
+        "expect": "help"
+      },
+      "args": [
+        "import",
+        "/tmp/pd058ind-nsdwQB/help-with-missing-target/incoming-backup.json",
+        "--library",
+        "--help"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "PromptDeck — local-first prompt library\n\nUsage:\n  promptdeck <command> [options]\n\nCommands:\n  list                          List all prompts.\n  search <query>                Search prompts by command, alias, title, tags, description.\n  show <token>                  Show a prompt and its resolved content.\n  copy <token>                  Copy resolved prompt content to the clipboard.\n  print <token>                 Print resolved prompt content to stdout (pipe-friendly).\n  add <command>                 Create a new prompt (content via --content/--file/stdin).\n  edit <token>                  Update a prompt's metadata and/or content.\n  rm <command-or-id>            Delete a prompt.\n  import <backup.json> | --stdin  Import a backup file or a complete backup from stdin.\n  export [output.json]          Export the local library as a PromptDeck backup (\"-\" for stdout).\n  pick                          Interactively search and copy a prompt.\n  doctor                        Report storage path, prompt count, schema, clipboard status.\n\nTokens:\n  A token is \"command[:suffix]\" where suffix selects a variant or version,\n  e.g. \"paper\", \"/paper-reading:short\", \"commit-message:v2\".\n\nOptions:\n  --json                        Machine-readable JSON output (list, search, show, doctor).\n  --limit <n>                   Limit search results.\n  --var name=value              Fill a {{placeholder}} (repeatable; copy/print).\n  --vars <file.json>            Fill placeholders from a JSON object of name/value pairs.\n  --strict                      Fail if required placeholders are left unfilled (copy/print).\n  --exact                       Print content without appending a newline (print).\n  --content <text>              Prompt body for add/edit.\n  --file <path>                 Read the prompt body from a file (\"-\" for stdin) for add/edit.\n  -e, --edit                    Open $EDITOR on a prompt document for add/edit.\n  --title <text>                Prompt title for add/edit.\n  --tags a,b,c                  Comma-separated tags for add/edit.\n  --alias <name>                Alias for add/edit (repeatable).\n  --desc <text>                 Description for add/edit.\n  --minor                       Edit the default version in place instead of versioning.\n  --new-version                 With edit --edit, save as a new version instead of in place.\n  --yes                         Skip delete confirmation.\n  --dry-run                     Preview an import without writing.\n  --mode <merge-safe|merge-update|replace>   Import strategy (default: merge-safe).\n  --library <path>              Use a specific library file.\n  -h, --help                    Show help.\n  --version                     Show version.\n\nStorage:\n  Default library: ~/.promptdeck/library.json\n  Override with PROMPTDECK_LIBRARY (file) or PROMPTDECK_HOME (directory).\n\n",
+        "stderr": ""
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "noMutation": true,
+        "noStorageAccess": true,
+        "expectedOutput": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "version-with-empty-target",
+      "scenario": {
+        "id": "version-with-empty-target",
+        "args": [
+          "doctor",
+          "--library=",
+          "--version"
+        ],
+        "expect": "version"
+      },
+      "args": [
+        "doctor",
+        "--library=",
+        "--version"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "0.1.0\n",
+        "stderr": ""
+      },
+      "events": [],
+      "changedRoles": [],
+      "bytesSent": 0,
+      "observedHeldRead": false,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "noMutation": true,
+        "noStorageAccess": true,
+        "expectedOutput": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e"
+    },
+    {
+      "id": "held-stdin-explicit-target",
+      "scenario": {
+        "id": "held-stdin-explicit-target",
+        "args": [
+          "import",
+          "--stdin",
+          "--mode",
+          "replace",
+          "--library",
+          "{a}"
+        ],
+        "expect": "replace",
+        "target": "a",
+        "held": true
+      },
+      "args": [
+        "import",
+        "--stdin",
+        "--mode",
+        "replace",
+        "--library",
+        "/tmp/pd058ind-nsdwQB/held-stdin-explicit-target/a/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 6 added, 0 merged, 6 replaced, 0 skipped.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        },
+        {
+          "method": "mkdirSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/held-stdin-explicit-target/a"
+        },
+        {
+          "method": "realpathSync",
+          "role": "a",
+          "path": "/tmp/pd058ind-nsdwQB/held-stdin-explicit-target/a"
+        }
+      ],
+      "changedRoles": [
+        "a"
+      ],
+      "bytesSent": 13135,
+      "observedHeldRead": true,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "sourceBackupExact": true,
+        "success": true,
+        "onlyChosenTarget": true,
+        "exactIncoming": true,
+        "importReceipt": true,
+        "actualPrivateInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "7a9a19da8a145ea99cf9644e4d6385a7a71548a7f5f7f12197bfa4a618335f7e",
+      "afterSha256": "b275ecc4929475b2bb3b6dcbf8ffe3295940f5353f2150d25f496fbbd27ed790"
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "temporaryRemoved": true,
+  "childrenRemaining": 0,
+  "scripts": {
+    "run.mjs": "d61a3909b1711e975ebed69c80aabc6634fe8cef6977782a479cebe5bdf8c46d",
+    "observe-fs.cjs": "379aab2a3bf85d449ebc449798b3157c5483f64d0642ac001b08f4690f7cb36b",
+    "scenarios.json": "87c52556ebabae2a12cb2eaebbff9432779c9a39bec6ded7250f17a9ed440566"
+  },
+  "raw": {
+    "path": "candidate.raw.json.gz",
+    "decodedSha256": "216a0734854012aa30038261df889e070304e81fc4830c30575745ff435027ca",
+    "compressedSha256": "a7ef948a80bc2d5e6f22bf2d79cbfa0fd6ea566ecc8d955bf22e3eba8e108c41"
+  }
+}
