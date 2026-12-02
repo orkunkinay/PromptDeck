@@ -1,0 +1,84 @@
+{
+  "evidenceType": "independent actual packaged direct CLI no-change and explicit-empty editing",
+  "source": "/tmp/promptdeck-054-candidate-ix3ANu",
+  "revision": "235a46f79491841bade3d98c3f8d0c4d8c45e028",
+  "node": "v24.18.0",
+  "passed": 5,
+  "total": 5,
+  "assertionsPassed": 24,
+  "assertionsTotal": 24,
+  "temporaryFilesRemoved": true,
+  "scripts": {
+    "run.mjs": "7fbf36f4ef1df4b688824a55c7e75e36575f125c1595eb2198b22efe12ea17cc",
+    "scenarios.json": "df90760453136ba6bfd1a99ab2ab9d53225167cc4bcd25cfb37e5412d6eb9dd9"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "05e8c9bc75d9a498c872429516ffdfc4f7dcafcd9b6fd31a296e18fcf81a850d",
+    "src/cli/run.ts": "0a6e5a572dfefb2ce508b89def4a3caaaf41338fd90559982f0998a2952a55fa",
+    "src/core/library.ts": "a5441f3b28b77b0f7dc1288774f14fb3dc61615f34d86ea106ea3158c1b02fc8",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "rawEvidence": {
+    "path": "candidate.raw.json.gz",
+    "decodedSha256": "0a43bf41dc859fef7a6557c5def65e9f8d37b46e45de9d2685d9a1d2f8307c76",
+    "compressedSha256": "a6355f115aa9ac59f2a4f27fd61fc7a2a47feb6f4abe2d58653b403dcf055c51",
+    "decodedBytes": 212604,
+    "compressedBytes": 9110
+  },
+  "results": [
+    {
+      "id": "alias-id-and-modifier-only-observational",
+      "checks": {
+        "allStatusesSuccessful": true,
+        "allActionableNoChangeReceipts": true,
+        "exactLibraryBytes": true,
+        "exactFilesystemTree": true,
+        "completeAuthoredHistorySettings": true
+      },
+      "pass": true
+    },
+    {
+      "id": "fuzzy-only-cue-stays-exact-not-found",
+      "checks": {
+        "notFoundStatus": true,
+        "exactNoMatchReceipt": true,
+        "exactLibraryBytes": true,
+        "exactFilesystemTree": true
+      },
+      "pass": true
+    },
+    {
+      "id": "absent-library-first-use-plan-stays-observational",
+      "checks": {
+        "knownSeedSuccessfulGuidance": true,
+        "knownSeedLeavesAbsent": true,
+        "missingStatusPreserved": true,
+        "missingLeavesAbsent": true,
+        "bothTreesExact": true
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit-empty-values-remain-authored-writes",
+      "checks": {
+        "metadataAcknowledged": true,
+        "metadataCleared": true,
+        "metadataHistoryExact": true,
+        "emptyBodyAcknowledged": true,
+        "exactEmptyBody": true,
+        "minorVersionPreserved": true,
+        "stableIdentitySettings": true
+      },
+      "pass": true
+    },
+    {
+      "id": "malformed-existing-library-preserves-read-error",
+      "checks": {
+        "readErrorStatus": true,
+        "actionableReadError": true,
+        "exactMalformedBytes": true
+      },
+      "pass": true
+    }
+  ]
+}
