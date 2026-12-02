@@ -1,0 +1,19 @@
+# CLI deletion confirmation ownership v1
+
+Seven fixed process scenarios for [048](../../experiments/048-cli-delete-confirmation-ownership.md), prepared before product implementation. The first baseline waits for accepted 047 source. Only source syntax has been checked during preparation.
+
+```sh
+python3 .product/evaluations/cli-delete-confirmation-v1/run.py SOURCE FULL_REVISION NODE_EXECUTABLE OUTPUT_JSON
+```
+
+Each scenario creates an isolated file library and invokes the actual packaged CLI using argument arrays. For real confirmation, Python `pty.openpty` attaches only the child CLI to its owned slave. The parent reads the exact native `Delete /delete-owned? [y/N]` bytes from its master before any second operation. A second actual CLI can then finish a versioned edit, remove/recreate the same command, or change an unrelated record. Only after completion does one `os.write` send the full `yes\n` or `no\n` bytes to that private child. No `/dev/tty`, graphical terminal, physical keyboard/mouse, global input, focus, editor or clipboard interface is involved.
+
+The two stale scenarios require nonzero actionable feedback and exact preservation of full incoming library bytes, file modification timestamp, current record/history, settings and unrelated records. The remove/recreate setup must actually reuse the same command-derived ID while changing the full record. A native confirmation must appear exactly once and receive exactly one answer. A separately launched fresh confirmation after the versioned stale case must successfully remove the intentionally reviewed current record. The stale receipt and saved state are recorded before that explicit action.
+
+Five positive controls cover ordinary affirmative, cancellation, explicit `--yes` in a private TTY, noninteractive invocation with ignored stdin, and an unrelated write while confirmation waits. Ordinary affirmative removes only the target. Cancellation preserves complete library bytes and modification timestamp. Explicit/noninteractive bypasses must emit no confirmation and receive zero answer writes. Their before-state is captured before spawning, because they can finish without blocking on a prompt. Unrelated activity remains deeply exact alongside the intended target removal. Usage-only, alias reassignment and missing-library transitions are independent holdouts.
+
+Every result contains complete before/after file bytes and objects, the pre-answer state, each competing CLI receipt, raw terminal transcript, native prompt count, written answer byte count, final status and remaining files. The file modification time is a decimal string to retain nanosecond precision in JSON consumers. The fixture uses the normal seed records plus two synthetic prompt records. No timestamps are used to establish ordering: emitted terminal bytes, completed process receipts and explicit fd writes provide that evidence.
+
+A repeated prompt or hang receives no second synthetic answer. The owned child is terminated after the bounded wait, its transcript/status are preserved and the timeout check fails. This is a hang bound, not a latency benchmark. If the expected first confirmation is never emitted, the driver preserves completed scenario records and reports an observer/precondition error. No product conclusion can be drawn for an incomplete suffix. Future observer repairs must preserve first output and keep identical criteria across revisions.
+
+The runner records source revision, standalone bundle hash, script/scenario hashes, Python/Node versions and all named predicates. A scenario passes only when every predicate passes. All child processes, private PTY descriptors, owned scratch and libraries close/remove in `finally`. This suite measures synthetic CLI outcomes. Human confirmation interpretation, prevalence, adoption and graphical terminal usability remain unmeasured. Product code, ledger, releases and remote writes are outside the evaluator's scope.
