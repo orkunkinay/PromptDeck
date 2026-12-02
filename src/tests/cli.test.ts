@@ -268,6 +268,19 @@ describe("cli run", () => {
     expect(h.err.join("\n")).not.toContain("Removed");
   });
 
+  it("validates explicit import stdin selection and mode before reading input", async () => {
+    let reads = 0;
+    const h = makeHarness({
+      readStdin: () => { reads++; throw new Error("Unexpected stdin read"); },
+      readFile: () => { reads++; throw new Error("Unexpected file read"); }
+    });
+    expect(await run(["import", "--stdin", "backup.json"], h.io)).toBe(EXIT_ERROR);
+    expect(await run(["import", "--stdin", ""], h.io)).toBe(EXIT_ERROR);
+    expect(await run(["import", "--stdin", "--mode", "invalid"], h.io)).toBe(EXIT_ERROR);
+    expect(reads).toBe(0);
+    expect(fs.readdirSync(tmpDir)).toEqual([]);
+  });
+
   it("exports a backup to stdout", async () => {
     const h = makeHarness();
     await run(["export", "-"], h.io);

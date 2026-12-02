@@ -61,7 +61,7 @@ Commands:
   add <command>                 Create a new prompt (content via --content/--file/stdin).
   edit <token>                  Update a prompt's metadata and/or content.
   rm <command-or-id>            Delete a prompt.
-  import <backup.json>          Import a PromptDeck backup into the local library.
+  import <backup.json> | --stdin  Import a backup file or a complete backup from stdin.
   export [output.json]          Export the local library as a PromptDeck backup ("-" for stdout).
   pick                          Interactively search and copy a prompt.
   doctor                        Report storage path, prompt count, schema, clipboard status.
@@ -599,8 +599,13 @@ function cmdCopy(
 
 function cmdImport(io: CliIO, positionals: string[], flags: Record<string, string | boolean>): number {
   const file = positionals[0];
-  if (!file) {
-    io.stderr("Usage: promptdeck import <backup.json> [--mode merge-safe|merge-update|replace]");
+  const fromStdin = flagBool(flags, "stdin");
+  if (positionals.length && fromStdin) {
+    io.stderr("Choose one backup source, either a file or --stdin.");
+    return EXIT_ERROR;
+  }
+  if (!file && !fromStdin) {
+    io.stderr("Usage: promptdeck import <backup.json> | --stdin [--mode merge-safe|merge-update|replace]");
     return EXIT_ERROR;
   }
   const mode = (flagString(flags, "mode") || "merge-safe") as ImportMode;
@@ -610,9 +615,15 @@ function cmdImport(io: CliIO, positionals: string[], flags: Record<string, strin
   }
   let raw: unknown;
   try {
-    raw = JSON.parse(io.readFile(file));
+    const text = fromStdin ? io.readStdin() : io.readFile(file!);
+    if (fromStdin && !text.trim()) {
+      io.stderr("Stdin is empty. Pipe a complete PromptDeck backup to import --stdin.");
+      return EXIT_ERROR;
+    }
+    raw = JSON.parse(text);
   } catch (error) {
-    io.stderr(error instanceof Error ? error.message : `Could not read ${file}.`);
+    const message = error instanceof Error ? error.message : `Could not read ${fromStdin ? "stdin" : file}.`;
+    io.stderr(fromStdin ? "Could not read a valid backup from stdin. Pipe a complete PromptDeck backup to import --stdin." : message);
     return EXIT_ERROR;
   }
 
@@ -758,6 +769,9 @@ export async function run(argv: string[], io: CliIO): Promise<number> {
   // Keep the parser's existing behavior for commands that do not support --exact.
   if (parsed.positionals[0] === "print" && parsed.flags.exact !== undefined) {
     parsed = parseArgs(argv, { ...options, booleans: [...options.booleans, "exact"] });
+  }
+  if (parsed.positionals[0] === "import" && parsed.flags.stdin !== undefined) {
+    parsed = parseArgs(argv, { ...options, booleans: [...options.booleans, "stdin"] });
   }
   const { positionals, flags, lists } = parsed;
   const command = positionals.shift();

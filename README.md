@@ -145,6 +145,7 @@ promptdeck add <command> [--content <text> | --file <path>] [--title] [--tags a,
 promptdeck edit <command-or-id> [--content | --file] [--title] [--tags] [--alias] [--desc] [--minor]
 promptdeck rm <command-or-id>
 promptdeck import <backup.json> [--mode merge-safe|merge-update|replace] [--dry-run]
+promptdeck import --stdin [--mode merge-safe|merge-update|replace] [--dry-run]
 promptdeck export [output.json]        # "-" or no path writes to stdout
 promptdeck pick                        # interactive terminal search + copy
 promptdeck doctor
@@ -168,6 +169,9 @@ promptdeck add /commit-message --content "Write a conventional commit for:\n{{di
 git diff | promptdeck add /wip
 promptdeck edit /commit-message --tags git,vcs --desc "Conventional commit"
 promptdeck import backup.json --dry-run        # preview before writing
+
+# Transfer a backup between explicitly selected local libraries:
+promptdeck --library ./source-library.json export - | promptdeck --library ./destination-library.json import --stdin --mode merge-safe
 ```
 
 - `--json` gives machine-readable output for `list`, `search`, `show`, and `doctor`.
@@ -182,6 +186,9 @@ promptdeck import backup.json --dry-run        # preview before writing
   `--file -`. Both reject command and alias collisions. `edit` creates a new
   version unless `--minor` is passed. `rm` and `edit` use exact commands, IDs,
   and aliases.
+- `import --stdin` reads a complete backup from a pipe. Choose either a file
+  or `--stdin`. A literal `-` or `./-` remains a file path. Add `--dry-run`
+  to preview the transfer before writing.
 - `import --dry-run` prints the import plan (new / merged / unchanged /
   conflicts) without writing; add `--json` for a machine-readable summary.
 - The local library file is written atomically and with private `0600`
