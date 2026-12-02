@@ -21,3 +21,15 @@ The new-document first Save and repeated ordinary Save controls retain current m
 Native open/read/reload events depend on actual document lifecycle. The incidental read and explicit close/reopen are distinct operations. A baseline that wrongly overwrites a newer record may reopen its own stale text during recovery; the runner retains that failure and still exercises a new authored Save rather than assuming the correct CLI text remained. Any observer failure writes an incomplete diagnostic with completed scenarios. It cannot produce a complete score.
 
 All profiles, native processes and temporary libraries close in `finally`. No user settings/profile, OS clipboard, backend or source migration is involved. This version measures correctness on the installed native editor version. Touch input, screen readers, other clients, human recovery choices and performance remain unmeasured. Independent same-timestamp/equal-length challenges and original 020/022/040 controls remain separate regression evidence.
+
+## Baseline and supplemental recovery audit
+
+The first actual native run on accepted 042 source `9bc0312e0128566a2319d87b78941deec9817587` completed **4/9** journeys. [Full baseline](baseline.json) preserves all exact data and predicates. Ordinary repeated Save, usage with an unrelated edit, native New with its second Save, and the direct filesystem caller pass. The stale versioned/minor/incidental-read, explicit recovery, deletion and library-path protections fail. Each CLI operation completed before native Save. All nine hosts exited 0 and all profiles were removed. There was no observer repair or retry.
+
+The fixed and independent lanes briefly ran separate isolated native correctness hosts at the same time after a coordinator-message timing overlap. They used separate profiles, files and feedback logs. Neither has a timing or resource claim, and the fixed run recorded no observer error. Both lanes reported closure before a candidate slot could begin.
+
+The fixed recovery predicate already requires reopened latest text and successful fresh Save with the correct default version. A source audit additionally identified that the raw metadata/history were captured without separate booleans for preserving them on that fresh Save. The [supplemental audit](recovery-audit.mjs) was frozen after baseline and before candidate inspection. It compares reopened/final metadata to the actual acknowledged CLI state and checks exact history with only the default body changed. Its [baseline result](baseline-recovery-audit.json) is kept separately. It changes no original predicate, scenario or score.
+
+```sh
+node .product/evaluations/stale-native-prompt-save-v1/recovery-audit.mjs RAW_JSON OUTPUT_JSON
+```
