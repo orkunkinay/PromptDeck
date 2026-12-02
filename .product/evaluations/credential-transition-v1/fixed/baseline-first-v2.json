@@ -1,0 +1,1020 @@
+{
+  "revision": "7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229",
+  "dist": "/tmp/promptdeck-070-accepted-HELAnh/dist",
+  "node": "v24.18.0",
+  "contentSha256": "237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05",
+  "hashes": {
+    "run-v2.mjs": "f7945e716a227212ce8c8921bb62b9f786d4626a81e5f6c843998b16ef5b28df",
+    "scenarios.json": "0efbb180b3441728d182d6d689b0376e4bf952f371a094b9609cc3755604276d"
+  },
+  "evidenceType": "synthetic defensive production content in isolated explicit headless Chromium; mocked outgoing usage; native descriptors bypassed only by observer/host fixture",
+  "results": [
+    {
+      "id": "allowed-beforeinput-password",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": false,
+        "exactSelectionFocus": false,
+        "protectedAccess": false,
+        "editEvents": false,
+        "usage": false,
+        "noClipboard": true,
+        "nativeTab": false
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "target",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": true,
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": true,
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "password",
+              "autocomplete": ""
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "password",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "next",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": true,
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": true,
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "password",
+              "autocomplete": ""
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "password",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "allowed-beforeinput-otp",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": false,
+        "exactSelectionFocus": false,
+        "protectedAccess": false,
+        "editEvents": false,
+        "usage": false,
+        "noClipboard": true,
+        "nativeTab": false
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": true,
+            "type": "text",
+            "autocomplete": "one-time-code"
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": true,
+            "type": "text",
+            "autocomplete": "one-time-code"
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "text",
+            "autocomplete": "one-time-code"
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "text",
+              "autocomplete": "one-time-code"
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "text",
+              "autocomplete": "one-time-code"
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "next",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": true,
+            "type": "text",
+            "autocomplete": "one-time-code"
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": true,
+            "type": "text",
+            "autocomplete": "one-time-code"
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "text",
+            "autocomplete": "one-time-code"
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "text",
+              "autocomplete": "one-time-code"
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "text",
+              "autocomplete": "one-time-code"
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "canceled-host-password-edit",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": true,
+        "exactSelectionFocus": true,
+        "protectedAccess": false,
+        "editEvents": true,
+        "usage": true,
+        "noClipboard": false,
+        "nativeTab": true
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "HOST OWNED DUMMY",
+        "selection": [
+          2,
+          5
+        ],
+        "active": "target",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          "navigator",
+          "copy",
+          "navigator"
+        ],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "HOST OWNED DUMMY",
+        "selection": [
+          2,
+          5
+        ],
+        "active": "next",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          },
+          {
+            "op": "get",
+            "key": "value",
+            "type": "password",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          "navigator",
+          "copy",
+          "navigator"
+        ],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "initial-password",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": true,
+        "exactSelectionFocus": true,
+        "protectedAccess": true,
+        "editEvents": true,
+        "usage": true,
+        "noClipboard": true,
+        "nativeTab": true
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "password",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "next",
+        "type": "password",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "initial-otp",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": true,
+        "exactSelectionFocus": true,
+        "protectedAccess": true,
+        "editEvents": true,
+        "usage": true,
+        "noClipboard": true,
+        "nativeTab": true
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "text",
+              "autocomplete": "one-time-code"
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "next",
+        "type": "text",
+        "autocomplete": "one-time-code",
+        "paletteVisible": false,
+        "paletteTitle": "",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ordinary-direct",
+      "checks": {
+        "readyPrecondition": true,
+        "exactHostValue": true,
+        "exactSelectionFocus": true,
+        "protectedAccess": true,
+        "editEvents": true,
+        "usage": true,
+        "noClipboard": true,
+        "nativeTab": true
+      },
+      "preflight": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [
+          {
+            "event": "input",
+            "data": "e",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "before": {
+        "value": "PRE ;;safe POST",
+        "selection": [
+          10,
+          10
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": true,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [],
+        "events": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": []
+      },
+      "after": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "target",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": false,
+            "type": "text",
+            "autocomplete": ""
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": false,
+            "type": "text",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          }
+        ]
+      },
+      "afterTab": {
+        "value": "PRE SYNTHETIC-RESULT POST",
+        "selection": [
+          20,
+          20
+        ],
+        "active": "next",
+        "type": "text",
+        "autocomplete": "",
+        "paletteVisible": false,
+        "paletteTitle": "Safe synthetic fixture",
+        "ops": [
+          {
+            "op": "set",
+            "key": "value",
+            "protected": false,
+            "type": "text",
+            "autocomplete": ""
+          },
+          {
+            "op": "selection-call",
+            "args": [
+              20,
+              20
+            ],
+            "protected": false,
+            "type": "text",
+            "autocomplete": ""
+          }
+        ],
+        "events": [
+          {
+            "event": "beforeinput",
+            "data": "SYNTHETIC-RESULT"
+          },
+          {
+            "event": "input",
+            "data": "SYNTHETIC-RESULT",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          },
+          {
+            "event": "change",
+            "classification": {
+              "type": "text",
+              "autocomplete": ""
+            }
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "synthetic-safe",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true
+          }
+        ]
+      }
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "passed": 3,
+  "total": 6,
+  "assertions": {
+    "passed": 34,
+    "total": 48
+  },
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "raw": {
+    "path": "baseline-first-v2.raw.json.gz",
+    "decodedSha256": "f9d70db028b56921602db4cd11c6066ecbecf03b969b808b3159c58e11be2b90",
+    "compressedSha256": "425801a546efce1a05194d5fded21b45112900f9e631c8fbcaa432c9b35fa9c3"
+  }
+}

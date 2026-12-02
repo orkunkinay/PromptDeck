@@ -27,3 +27,7 @@ Separately frozen`run-v2.mjs` moves only trusted key recording from field bubble
 ```sh
 node .product/evaluations/credential-transition-v1/fixed/run-v2.mjs DIST REVISION OUTPUT.json
 ```
+
+## Calibrated first O70 baseline
+
+Same exact O70`7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229`, same archive/content SHA256`237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05`: v2 **3/6 groups,34/48 predicates**. All six ready/initial preconditions true and actual trusted Enter+Tab measured at the correct capture boundary. Allowed password/OTP each2/8, canceled host-own6/8, initial password/OTP/ordinary each8/8. Canceled host retains dummy host write/selection and native Tab; only production protected gets and denied fallback remain failing. Ordinary measures exact one setter/input/change/use. Original v1 score/raw stay unchanged; the two added passes are key-observer correction (ordinary and canceled Tab), not product improvement. First authorized v2 replay with no further calibration/retries. Full raw/readable evidence retains exact provenance. Context/server closed, profile removed, no native UI, OS input/focus or clipboard; O71 acceptance is not inferred.
