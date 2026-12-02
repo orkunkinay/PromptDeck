@@ -447,3 +447,12 @@ Check that a temporary node used by clipboard restoration cannot be
 interpreted as a user-selected editor. Keep the existing controlled
 fallback tests unchanged when a new guard passes its direct trials.
 [Readonly insertion experiment](../experiments/059-readonly-browser-insertion.md)
+
+## 060. Check the body that a success receipt claims to save
+
+Use exact saved bytes and version history alongside terminal output.
+Separate omitted, malformed and explicitly empty source arguments. Pair
+private input and editor observers with successful cases that use those
+same boundaries. Verify malformed cases fail before those calls and
+keep the parser's supported literal and repeated argument forms.
+[CLI body source experiment](../experiments/060-cli-content-source-validation.md)
