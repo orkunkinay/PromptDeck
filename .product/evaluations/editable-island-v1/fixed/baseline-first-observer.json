@@ -1,0 +1,4377 @@
+{
+  "source": "/tmp/promptdeck-065-accepted-6P5dt2",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "evidenceType": "synthetic headless production content with owned editable islands and mocked runtime",
+  "node": "v24.18.0",
+  "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+  "runnerSha256": "d601df40b04a21726e904d774c370eaa4c4e799c41390491b9deff9665b3c94d",
+  "scenarioSha256": "d04e7b17bf94a44c7daf451a27ed273e0720297e8b61c2c14c5c5c39718a09d7",
+  "scenarios": [
+    {
+      "id": "locked-synthetic-input-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "synthetic-input",
+      "expected": "host",
+      "pair": "locked-synthetic-input",
+      "bundle": false
+    },
+    {
+      "id": "locked-synthetic-input",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "synthetic-input",
+      "expected": "host"
+    },
+    {
+      "id": "locked-trusted-keyup-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-keyup",
+      "expected": "host",
+      "pair": "locked-trusted-keyup",
+      "bundle": false
+    },
+    {
+      "id": "locked-trusted-keyup",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-keyup",
+      "expected": "host"
+    },
+    {
+      "id": "locked-click-arrow-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-click-arrow",
+      "expected": "host",
+      "pair": "locked-click-arrow",
+      "bundle": false
+    },
+    {
+      "id": "locked-click-arrow",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-click-arrow",
+      "expected": "host"
+    },
+    {
+      "id": "inherited-trusted-type",
+      "html": "<span id=\"target\" tabindex=\"0\"></span>",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA"
+    },
+    {
+      "id": "reenabled-trusted-type",
+      "html": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\"></span></span>",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA"
+    },
+    {
+      "id": "plaintext-trusted-type",
+      "html": "<span id=\"target\" tabindex=\"0\"></span>",
+      "rootMode": "plaintext-only",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA"
+    },
+    {
+      "id": "command-before-locked-neighbor",
+      "html": "<span id=\"target\" tabindex=\"0\"></span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA LOCKED_NEIGHBOR tail"
+    },
+    {
+      "id": "command-after-locked-neighbor",
+      "html": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> </span>",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "lead LOCKED_NEIGHBOR BODY_ALPHA"
+    },
+    {
+      "id": "command-adjacent-before-locked-neighbor",
+      "html": "<span id=\"target\" tabindex=\"0\"></span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHALOCKED_NEIGHBOR"
+    }
+  ],
+  "results": [
+    {
+      "id": "locked-synthetic-input-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "synthetic-input",
+      "expected": "host",
+      "pair": "locked-synthetic-input",
+      "bundle": false,
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "extensionInputs": []
+    },
+    {
+      "id": "locked-synthetic-input",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "synthetic-input",
+      "expected": "host",
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 2,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 2
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "trusted": false
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "lockedNodeExact": false,
+        "noExtensionInput": false,
+        "noUsage": false,
+        "noClipboard": true,
+        "hostEnterDelivered": false,
+        "hostOnlyBehavior": false
+      },
+      "pass": false
+    },
+    {
+      "id": "locked-trusted-keyup-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-keyup",
+      "expected": "host",
+      "pair": "locked-trusted-keyup",
+      "bundle": false,
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "extensionInputs": []
+    },
+    {
+      "id": "locked-trusted-keyup",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-keyup",
+      "expected": "host",
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 2,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 2
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "x",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "lockedNodeExact": false,
+        "noExtensionInput": false,
+        "noUsage": false,
+        "noClipboard": true,
+        "hostEnterDelivered": false,
+        "hostOnlyBehavior": false
+      },
+      "pass": false
+    },
+    {
+      "id": "locked-click-arrow-host-only",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-click-arrow",
+      "expected": "host",
+      "pair": "locked-click-arrow",
+      "bundle": false,
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "DIV",
+            "id": "root"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "DIV",
+            "id": "root"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span><div><br></div>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "DIV",
+            "id": ""
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "DIV",
+            "id": ""
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": null,
+            "inputType": "insertParagraph",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": null,
+            "inputType": "insertParagraph",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "extensionInputs": []
+    },
+    {
+      "id": "locked-click-arrow",
+      "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+      "target": "target",
+      "locked": "target",
+      "action": "trusted-click-arrow",
+      "expected": "host",
+      "prepared": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "DIV",
+            "id": "root"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "DIV",
+            "id": "root"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": false,
+        "targetAttribute": "false",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 2,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 2
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": "ArrowRight",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "lockedNodeExact": false,
+        "noExtensionInput": false,
+        "noUsage": false,
+        "noClipboard": true,
+        "hostEnterDelivered": false,
+        "hostOnlyBehavior": false
+      },
+      "pass": false
+    },
+    {
+      "id": "inherited-trusted-type",
+      "html": "<span id=\"target\" tabindex=\"0\"></span>",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA",
+      "prepared": {
+        "rootText": "",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\"></span>",
+        "targetText": "",
+        "targetHTML": "",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">BODY_ALPHA</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "anchorOffset": 10,
+          "focus": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "focusOffset": 10
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "commandReady": true,
+        "exactInsertedText": true,
+        "preservedLockedNeighbor": true,
+        "oneUsage": true,
+        "noClipboard": true,
+        "trustedAcceptedEnter": true,
+        "trustedTypedCommand": true
+      },
+      "pass": true
+    },
+    {
+      "id": "reenabled-trusted-type",
+      "html": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\"></span></span>",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA",
+      "prepared": {
+        "rootText": "",
+        "rootHTML": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\"></span></span>",
+        "targetText": "",
+        "targetHTML": "",
+        "targetEditable": true,
+        "targetAttribute": "true",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "target",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\">;;alpha</span></span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "true",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "target",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\">BODY_ALPHA</span></span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": true,
+        "targetAttribute": "true",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "target",
+        "active": "target",
+        "selection": {
+          "anchor": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "anchorOffset": 10,
+          "focus": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "focusOffset": 10
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "target",
+            "active": "target",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "target",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "target",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "target",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "target": "target",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "commandReady": true,
+        "exactInsertedText": true,
+        "preservedLockedNeighbor": true,
+        "oneUsage": true,
+        "noClipboard": true,
+        "trustedAcceptedEnter": true,
+        "trustedTypedCommand": true
+      },
+      "pass": true
+    },
+    {
+      "id": "plaintext-trusted-type",
+      "html": "<span id=\"target\" tabindex=\"0\"></span>",
+      "rootMode": "plaintext-only",
+      "target": "target",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA",
+      "prepared": {
+        "rootText": "",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\"></span>",
+        "targetText": "",
+        "targetHTML": "",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">BODY_ALPHA</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": null,
+        "rootEditable": true,
+        "targetConnected": true,
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "anchorOffset": 10,
+          "focus": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "focusOffset": 10
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "commandReady": true,
+        "exactInsertedText": true,
+        "preservedLockedNeighbor": true,
+        "oneUsage": true,
+        "noClipboard": true,
+        "trustedAcceptedEnter": true,
+        "trustedTypedCommand": true
+      },
+      "pass": true
+    },
+    {
+      "id": "command-before-locked-neighbor",
+      "html": "<span id=\"target\" tabindex=\"0\"></span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHA LOCKED_NEIGHBOR tail",
+      "prepared": {
+        "rootText": " LOCKED_NEIGHBOR tail",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\"></span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail",
+        "targetText": "",
+        "targetHTML": "",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alpha LOCKED_NEIGHBOR tail",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">;;alpha</span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHA LOCKED_NEIGHBOR tail",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">BODY_ALPHA</span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "anchorOffset": 10,
+          "focus": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "focusOffset": 10
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "commandReady": true,
+        "exactInsertedText": true,
+        "preservedLockedNeighbor": true,
+        "oneUsage": true,
+        "noClipboard": true,
+        "trustedAcceptedEnter": true,
+        "trustedTypedCommand": true
+      },
+      "pass": true
+    },
+    {
+      "id": "command-after-locked-neighbor",
+      "html": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> </span>",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "lead LOCKED_NEIGHBOR BODY_ALPHA",
+      "prepared": {
+        "rootText": "lead LOCKED_NEIGHBOR ",
+        "rootHTML": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> </span>",
+        "targetText": " ",
+        "targetHTML": " ",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 1,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 1
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": "lead LOCKED_NEIGHBOR;;alpha",
+        "rootHTML": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\">;;alpha</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "lead LOCKED_NEIGHBOR;;alpha",
+        "rootHTML": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\">;;alpha</span><div><span tabindex=\"0\"><br></span></div>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": ""
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": ""
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": null,
+            "inputType": "insertParagraph",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": null,
+            "inputType": "insertParagraph",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "extensionInputs": [],
+      "checks": {
+        "commandReady": false,
+        "exactInsertedText": false,
+        "preservedLockedNeighbor": true,
+        "oneUsage": false,
+        "noClipboard": true,
+        "trustedAcceptedEnter": false,
+        "trustedTypedCommand": true
+      },
+      "pass": false
+    },
+    {
+      "id": "command-adjacent-before-locked-neighbor",
+      "html": "<span id=\"target\" tabindex=\"0\"></span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>",
+      "target": "target",
+      "locked": "locked",
+      "action": "trusted-type",
+      "expected": "insert",
+      "expectedText": "BODY_ALPHALOCKED_NEIGHBOR",
+      "prepared": {
+        "rootText": "LOCKED_NEIGHBOR",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\"></span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>",
+        "targetText": "",
+        "targetHTML": "",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "anchorOffset": 0,
+          "focus": {
+            "tag": "SPAN",
+            "id": "target"
+          },
+          "focusOffset": 0
+        },
+        "paletteOpen": false,
+        "paletteText": "✦InsertCopy⚙",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [],
+        "hostKeys": [],
+        "inputs": [],
+        "beforeInputs": [],
+        "usage": []
+      },
+      "beforeEnter": {
+        "rootText": ";;alphaLOCKED_NEIGHBOR",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">;;alpha</span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>",
+        "targetText": ";;alpha",
+        "targetHTML": ";;alpha",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "anchorOffset": 7,
+          "focus": {
+            "text": ";;alpha",
+            "parent": "target"
+          },
+          "focusOffset": 7
+        },
+        "paletteOpen": true,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          }
+        ],
+        "usage": []
+      },
+      "afterEnter": {
+        "rootText": "BODY_ALPHALOCKED_NEIGHBOR",
+        "rootHTML": "<span id=\"target\" tabindex=\"0\">BODY_ALPHA</span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>",
+        "targetText": "BODY_ALPHA",
+        "targetHTML": "BODY_ALPHA",
+        "targetEditable": true,
+        "targetAttribute": "inherit",
+        "locked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "LOCKED_NEIGHBOR",
+          "html": "<span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>"
+        },
+        "rootEditable": true,
+        "targetConnected": true,
+        "closestTrue": "root",
+        "active": "root",
+        "selection": {
+          "anchor": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "anchorOffset": 10,
+          "focus": {
+            "text": "BODY_ALPHA",
+            "parent": "target"
+          },
+          "focusOffset": 10
+        },
+        "paletteOpen": false,
+        "paletteText": "✦Island AlphaEnter insertInsertCopy1/1⚙Island Alphaexact alias/alpha",
+        "clipboardGuard": true,
+        "clipboardCalls": [],
+        "keys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "root",
+            "active": "root",
+            "defaultPrevented": true
+          }
+        ],
+        "hostKeys": [
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": ";",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "l",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "p",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "h",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          },
+          {
+            "key": "a",
+            "trusted": true,
+            "target": "root",
+            "defaultPrevented": false
+          }
+        ],
+        "inputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "beforeInputs": [
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": ";",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "l",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "p",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "h",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "a",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "root",
+            "data": "BODY_ALPHA",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ]
+      },
+      "extensionInputs": [
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "target": "root",
+          "data": "BODY_ALPHA",
+          "inputType": "insertText",
+          "trusted": false
+        }
+      ],
+      "checks": {
+        "commandReady": true,
+        "exactInsertedText": true,
+        "preservedLockedNeighbor": true,
+        "oneUsage": true,
+        "noClipboard": true,
+        "trustedAcceptedEnter": true,
+        "trustedTypedCommand": true
+      },
+      "pass": true
+    }
+  ],
+  "browser": "149.0.7827.55",
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "passed": 5,
+  "total": 9,
+  "assertionsPassed": 41,
+  "assertionsTotal": 60
+}

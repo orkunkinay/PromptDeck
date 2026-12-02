@@ -1,0 +1,154 @@
+{
+  "source": "/tmp/promptdeck-065-accepted-6P5dt2",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+  "evidenceType": "synthetic headless production content with owned editable islands and mocked runtime",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "runnerSha256": "d601df40b04a21726e904d774c370eaa4c4e799c41390491b9deff9665b3c94d",
+  "scenariosSha256": "d04e7b17bf94a44c7daf451a27ed273e0720297e8b61c2c14c5c5c39718a09d7",
+  "rawSha256": "7f0d8dd7f5d428b2829212b8deea115848e826485c91c26232706d246aca0000",
+  "measured": {
+    "passed": 5,
+    "total": 9,
+    "assertionsPassed": 41,
+    "assertionsTotal": 60
+  },
+  "observerLimitation": {
+    "id": "command-after-locked-neighbor",
+    "preparedText": "lead LOCKED_NEIGHBOR ",
+    "beforeEnterText": "lead LOCKED_NEIGHBOR;;alpha",
+    "nativeInput": [
+      {
+        "target": "root",
+        "data": ";",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": ";",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": "a",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": "l",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": "p",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": "h",
+        "inputType": "insertText",
+        "trusted": true
+      },
+      {
+        "target": "root",
+        "data": "a",
+        "inputType": "insertText",
+        "trusted": true
+      }
+    ],
+    "expectedText": "lead LOCKED_NEIGHBOR BODY_ALPHA",
+    "conclusion": "A whitespace-only span did not retain its delimiter during native typing. No valid command boundary existed after the locked node; this case cannot establish legitimate after-neighbor product behavior."
+  },
+  "productObservations": {
+    "lockedLossCases": [
+      {
+        "id": "locked-synthetic-input",
+        "checks": {
+          "lockedNodeExact": false,
+          "noExtensionInput": false,
+          "noUsage": false,
+          "noClipboard": true,
+          "hostEnterDelivered": false,
+          "hostOnlyBehavior": false
+        },
+        "beforeLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "afterLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        }
+      },
+      {
+        "id": "locked-trusted-keyup",
+        "checks": {
+          "lockedNodeExact": false,
+          "noExtensionInput": false,
+          "noUsage": false,
+          "noClipboard": true,
+          "hostEnterDelivered": false,
+          "hostOnlyBehavior": false
+        },
+        "beforeLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "afterLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        }
+      },
+      {
+        "id": "locked-click-arrow",
+        "checks": {
+          "lockedNodeExact": false,
+          "noExtensionInput": false,
+          "noUsage": false,
+          "noClipboard": true,
+          "hostEnterDelivered": false,
+          "hostOnlyBehavior": false
+        },
+        "beforeLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": ";;alpha",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>"
+        },
+        "afterLocked": {
+          "connected": true,
+          "sameIdentity": true,
+          "text": "BODY_ALPHA",
+          "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">BODY_ALPHA</span>"
+        }
+      }
+    ],
+    "validWritableControlsPassed": [
+      "inherited-trusted-type",
+      "reenabled-trusted-type",
+      "plaintext-trusted-type",
+      "command-before-locked-neighbor",
+      "command-adjacent-before-locked-neighbor"
+    ]
+  },
+  "cleanup": {
+    "profileRemoved": true,
+    "serverClosed": true,
+    "browserClosed": true
+  },
+  "next": "Freeze a corrected after-neighbor fixture that retains its command delimiter before any candidate evaluation. No observer or acceptance changes applied here."
+}

@@ -15,3 +15,9 @@ node .product/evaluations/editable-island-v1/fixed/run.mjs SOURCE FULL_REVISION 
 ```
 
 The fixture and runner are frozen before launch. The next baseline must use the explicitly released accepted post-O65 archive. Preparation only includes syntax validation and JSON parsing; no browser was launched. Interior-range, dynamic-descendant and broader adapter behavior have separate independent holdouts. These are synthetic outcomes, without a prevalence, user satisfaction, timing or real rich-framework claim.
+
+## First baseline observation
+
+The [first actual post-O65 run](baseline-first-observer.json) on accepted `72dcbbd199e7764117d7c6a1a3f8b6d6654d7339`, content SHA-256 `bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509`, records 5/9 groups and 41/60 checks. All three locked paths reproduce mutation of the same connected false node, extension input, usage and Enter consumption. The five valid writable controls pass. No clipboard attempt occurred, and all browser/profile/server cleanup receipts are true.
+
+The ninth setup has a fixture limitation. Its target initially contains only one plain space after the locked neighbor. Actual browser typing removes that whitespace-only delimiter, producing `lead LOCKED_NEIGHBOR;;alpha`. This text lacks the plausible-start boundary required for a valid command. Its failed ready/insertion checks cannot establish product behavior for a legitimate command after the locked node. The original raw and [provenance](baseline-first-provenance.json) preserve initial selection, target markup, actual native input and text. The frozen fixture and runner remain unchanged in this artifact; a corrected setup must be versioned before candidate comparison.
