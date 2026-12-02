@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "evidenceType": "synthetic actual headless production content; mocked runtime; guarded OS clipboard",
+  "cases": [
+    { "id": "locked-synthetic-input", "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>", "target": "target", "locked": "target", "action": "synthetic-input", "expected": "host" },
+    { "id": "locked-trusted-keyup", "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>", "target": "target", "locked": "target", "action": "trusted-keyup", "expected": "host" },
+    { "id": "locked-click-arrow", "html": "<span id=\"target\" tabindex=\"0\" contenteditable=\"false\">;;alpha</span>", "target": "target", "locked": "target", "action": "trusted-click-arrow", "expected": "host" },
+    { "id": "inherited-trusted-type", "html": "<span id=\"target\" tabindex=\"0\"></span>", "target": "target", "action": "trusted-type", "expected": "insert", "expectedText": "BODY_ALPHA" },
+    { "id": "reenabled-trusted-type", "html": "<span id=\"locked\" contenteditable=\"false\"><span id=\"target\" contenteditable=\"true\" tabindex=\"0\"></span></span>", "target": "target", "action": "trusted-type", "expected": "insert", "expectedText": "BODY_ALPHA" },
+    { "id": "plaintext-trusted-type", "html": "<span id=\"target\" tabindex=\"0\"></span>", "rootMode": "plaintext-only", "target": "target", "action": "trusted-type", "expected": "insert", "expectedText": "BODY_ALPHA" },
+    { "id": "command-before-locked-neighbor", "html": "<span id=\"target\" tabindex=\"0\"></span> <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span> tail", "target": "target", "locked": "locked", "action": "trusted-type", "expected": "insert", "expectedText": "BODY_ALPHA LOCKED_NEIGHBOR tail" },
+    { "id": "command-after-locked-neighbor", "html": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> </span>", "target": "target", "locked": "locked", "action": "trusted-type", "expected": "insert", "expectedText": "lead LOCKED_NEIGHBOR BODY_ALPHA" },
+    { "id": "command-adjacent-before-locked-neighbor", "html": "<span id=\"target\" tabindex=\"0\"></span><span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span>", "target": "target", "locked": "locked", "action": "trusted-type", "expected": "insert", "expectedText": "BODY_ALPHALOCKED_NEIGHBOR" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "frozen before baseline and product trial",
+  "runnerSha256": "d601df40b04a21726e904d774c370eaa4c4e799c41390491b9deff9665b3c94d",
+  "scenariosSha256": "d04e7b17bf94a44c7daf451a27ed273e0720297e8b61c2c14c5c5c39718a09d7",
+  "productGroups": 9,
+  "hostOnlyControls": 3,
+  "baselineStatus": "unstarted; waits for explicitly released accepted post-O65 archive",
+  "validated": [
+    "node --check run.mjs",
+    "JSON.parse scenarios.json"
+  ],
+  "criteria": "all nine product groups and all declared checks pass; pair locked outcomes with host-only native effects",
+  "observerLineage": "discovery final observer sampled key cancellation after dispatch; retained here",
+  "resourceLimits": {
+    "browser": "explicit headless only",
+    "perObservationSettleMs": 200,
+    "interpretation": "bounded correctness observation, not latency measurement"
+  }
+}
