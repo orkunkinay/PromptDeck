@@ -1,0 +1,66 @@
+{
+  "status": "second full baseline with unresolved native delimiter setup limit",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "source": "/tmp/promptdeck-065-accepted-6P5dt2",
+  "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+  "runnerSha256": "d601df40b04a21726e904d774c370eaa4c4e799c41390491b9deff9665b3c94d",
+  "scenariosSha256": "f72341c9acd975db49996c9db83ccf70b7355082e488599fbce4ca2a9e724ee6",
+  "rawSha256": "a6c8bdef66af5bdea330e062204b9447f556826b1ddd6f3968de84ae814ad1de",
+  "passed": 5,
+  "total": 9,
+  "assertionsPassed": 41,
+  "assertionsTotal": 60,
+  "preparedText": "lead LOCKED_NEIGHBOR suffix ",
+  "beforeEnterText": "lead LOCKED_NEIGHBOR suffix;;alpha",
+  "nativeInputs": [
+    {
+      "target": "root",
+      "data": ";",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": ";",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": "a",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": "l",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": "p",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": "h",
+      "inputType": "insertText",
+      "trusted": true
+    },
+    {
+      "target": "root",
+      "data": "a",
+      "inputType": "insertText",
+      "trusted": true
+    }
+  ],
+  "limitation": "Native typing removes the trailing ASCII delimiter even after visible suffix text. The command still lacks a valid start boundary, so this case cannot judge legitimate after-neighbor insertion.",
+  "next": "Preflight a preserved delimiter through actual host typing before freezing another fixture revision.",
+  "cleanup": {
+    "profileRemoved": true,
+    "serverClosed": true,
+    "browserClosed": true
+  }
+}
