@@ -11,3 +11,9 @@ Twelve fixed cases are in scenarios.json. Fixture simultaneously includes valid 
 Independent challenge requirements are frozen separately in independent-criteria.json; reviewer data must be distinct and frozen before candidate inspection. Fuzzy canonical/description cue results retain their independently frozen baseline identities/outputs. Failure of owner-first exact alias cannot be relabeled as mere discoverability success. The smallest metadata proposal may fail native ranking; revise/defer rather than introduce a broad ranking engine or alter destructive pickers to satisfy it.
 
 Native test budget180seconds/10seconds per renderer acknowledgment; this is a hang bound, not responsiveness measurement. One controlled baseline after O37 acceptance. Preserve infrastructure failures and source/fixture/scenario hashes. Scripts are syntax checked only at preparation; actual artifact behavior remains unmeasured. Product management owns implementation and acceptance.
+
+## Initial baseline
+
+The [exact accepted source baseline](baseline.json) uses tracked revision `ff74760bb288afbbf06396244220e628e0a34e14` in a temporary archive. VS Code 1.147.0 completed all twelve cases on the first native run with six passes. The absent cue and canonical, title, description, variant and historic-version controls pass. Unique aliases produce zero rows, including through Search and Copy. The exact competitive alias `/gatecheck` selects the canonical-prefix decoy and inserts its different body. The ambiguous bare cue lacks the owner row. These are explicitly synthetic native results.
+
+[Baseline provenance](baseline-provenance.json) records source, fixture, scenario and runner checksums and the original native bundle. Types and native/webview builds passed before observation. The directly spawned host exited 0, its loopback renderer closed and its temporary profile was removed. No observer correction or repeat was needed.
