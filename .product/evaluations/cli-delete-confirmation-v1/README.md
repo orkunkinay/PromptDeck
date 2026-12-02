@@ -17,3 +17,11 @@ Every result contains complete before/after file bytes and objects, the pre-answ
 A repeated prompt or hang receives no second synthetic answer. The owned child is terminated after the bounded wait, its transcript/status are preserved and the timeout check fails. This is a hang bound, not a latency benchmark. If the expected first confirmation is never emitted, the driver preserves completed scenario records and reports an observer/precondition error. No product conclusion can be drawn for an incomplete suffix. Future observer repairs must preserve first output and keep identical criteria across revisions.
 
 The runner records source revision, standalone bundle hash, script/scenario hashes, Python/Node versions and all named predicates. A scenario passes only when every predicate passes. All child processes, private PTY descriptors, owned scratch and libraries close/remove in `finally`. This suite measures synthetic CLI outcomes. Human confirmation interpretation, prevalence, adoption and graphical terminal usability remain unmeasured. Product code, ledger, releases and remote writes are outside the evaluator's scope.
+
+## Baseline
+
+Exact accepted 047 source `4ad875edf9d52a44751921d3720f4a78295685b9`, CLI SHA-256 `bd6a2beaf80cd63f8aa5c9f5d797d6f43a39741e2c839628e48585c957c7139c`, passes **5/7** scenarios and **59/70** assertions on its first run. [Complete record](baseline.json)
+
+Both stale cases emit exactly one native confirmation and receive one answer, but exit0 and remove the newer saved record. Its bytes/mtime/current record cannot remain exact afterward. Same-command recreation really reused the ID while changing the record. The explicit fresh-confirmation criterion also fails in the versioned case because the stale command already removed the intended current record; the observer does not recreate it artificially to claim success.
+
+The five ordinary yes/no, TTY `--yes`, noninteractive and unrelated-update controls pass. Bypass cases have zero prompt/answer counts; cancellation retains full bytes and nanosecond file timestamp. Every competing CLI completed before the owned answer write. All settings and other saved records stay exact. No observer changes or repairs occurred. All private terminal fds, child processes and disposable paths closed or were removed in `finally`.
