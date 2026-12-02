@@ -53,3 +53,11 @@ The first unchanged candidate run used `bb10f3e94cabb104521f5c58443541adb99aae46
 The four rejected inputs preserved exact prompts, raw histories, saved settings and the original safety-copy bytes, with no acknowledged writes. All six compatibility/recovery groups retained their expected outcomes. The first raw receipt has SHA-256 `7c16f26683934466b4a53c43dd1ebbb25853d0a0fdfe8ddd595cf91694667b56`.
 
 The recovery-guidance predicate has a retained limitation. It verifies rendered non-button text and geometry, while an open native HTML dialog can make background content inert or obscured. In all four rejected first-candidate cases the dialog stayed open. The notice appeared as roleless page feedback, including one in-viewport rectangle and an offscreen sidebar paragraph. That frozen pass establishes the text's presence and exact no-effect behavior. It does not establish accessible current feedback inside the active modal. Separate independent modal feedback review is required, and acceptance awaits the feedback revision. The original result and criteria remain unchanged.
+
+## Fixed replay of the feedback revision
+
+The unchanged fixed suite replayed exact revision `7f8d4a7765ac8904b27fb668d6cd96e30118a423` with options SHA-256 `4808dfbbafe21719814d45ad0d361f47dfa5ed7b522bf0b740cda592b8aae879`. The digest matched before launch and in the report. All **10/10 groups and 106/106 predicates passed**, with identical runner, fixture and guard hashes. No observer/page errors, clipboard attempts, guard faults or cleanup anomalies occurred. Owned headless assets closed and were removed. [New fixed receipt](candidate-final.json)
+
+All four rejected groups now record an additional in-viewport recovery notice with role status. Exact no-effect checks and all compatibility/recovery outcomes remain passing. The frozen text oracle still has the stated modal-accessibility limit, so independent AX/hit-testing evidence supplies that separate assessment. This replay launched no supplemental inspection. The original first-candidate receipt remains byte-identical and available.
+
+The new fixed receipt has SHA-256 `81417ab03b9e39d1aa5cc09fa0bf1312a7cee4ae9a097262255537f73e593e3b`, with no private absolute paths or publication redaction.
