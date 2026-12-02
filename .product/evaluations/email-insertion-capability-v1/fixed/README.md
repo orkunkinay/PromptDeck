@@ -1,0 +1,15 @@
+# Native email insertion capability fixed v1
+
+Frozen before any paired baseline/candidate trial for experiment068: eight synthetic production-content cases,72 predicates. One valid reserved synthetic address body `recipient@example.invalid` is shared by all fixtures. Multiline normalization discovery remains separate. Only owned loopback, disposable profile and explicitly headless Chromium. Trusted fill/Enter/Tab use browser-local Playwright events, never OS input, real app focus/window/profile, clipboard or data.
+
+Native email Enter/Tab must leave `;;alpha` exact, expose native null selection, no extension setter/input/usage/clipboard or false feedback, and no command palette/key consumption. An ordinary owned form lets native Enter report one invalid event, no submit; Tab focuses next button. All submit listeners prevent navigation; URL must remain exact. This makes host key ownership measurable without sending data anywhere.
+
+Supported text becomes email after actual ready palette, or inside beforeinput immediately before the native setter boundary. Both must preserve whole draft and null native email selection, zero setter/input/usage/clipboard. The beforeinput case allows exactly one proposal event, then type=email, and its already-consumed insertion key must not accidentally submit. Before-ready-change Enter returns to host validation. Text/search positives write exact same valid address once, caret25, one input/usage, no clipboard or form submission. Readonly-ready and protected-password controls preserve exact draft/selection and normal native form submit notification (prevented by fixture), with no extension write/input/usage/clipboard. Protected control must show no palette or consume key.
+
+Host event capture records actual trusted keys and their final defaultPrevented via original event reference, native invalid/submit events, exact focus, value/type/selection, proposal/input, setter requested/actual value, selection arguments/errors and outgoing mocked usage. No persisted usage claim. Native setter/method wrappers delegate original behavior, record and rethrow. Navigator clipboard routes and legacy copy/cut/paste are rejecting owned guards installed before bundle and never delegate. Every case observes known settings and ready cue where eligible; native unsupported cases use a fixed200ms window instead of waiting for a forbidden cue.
+
+```sh
+node .product/evaluations/email-insertion-capability-v1/fixed/run.mjs SOURCE REVISION OUTPUT.json
+```
+
+Runner/scenario/content hashes and exact browser version recorded; full first outcomes including observer faults must be preserved. Finally closes context/server and verifies profile removal. Syntax-only preparation passes. No baseline/candidate launched, await exact post-O67 accepted comparator. Fixed200ms is a bounded correctness observation, not arbitrary future absence or performance evidence. Natural frequency, real service clipboard, other engines, opaque editors and framework behavior remain separate.
