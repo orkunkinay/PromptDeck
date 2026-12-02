@@ -17,3 +17,9 @@ The existing final insertion guard compares what was captured after the wait. A 
 1. In a headless synthetic browser target, hold the initial library response. Trigger Enter in one input, then change the target or command without requesting insertion. After release, preserve both exact drafts, focus and selection where applicable. Make zero insertion and usage requests for the superseded intent.
 2. An unchanged delayed action, a later deliberate action and a ready action insert the exact intended body once. Record side-effect count separately from usage. Verify explicit dismissal and keyboard controls, including normal Ask and protected-field behavior in existing gates.
 3. Use distinct fixed and independent exact content builds. Document each test-only hold and separate observed usage requests from actual persisted counters. Run scoped browser regression, types and package gates. All profiles and events are headless and isolated, with no OS keyboard, mouse, focus, native windows or clipboard contact.
+
+## Eventless holdout
+
+A source challenge identified two times when controller identity can lag the actual editor. A focus-only move queues dismissal. A programmatic text or selection edit can proceed without dispatching an input event. Before running this supplemental comparison, freeze four cases that release the held response in the same browser task as the change. Preserve the exact later focus, text and selection with zero insertion, usage or clipboard calls. The unchanged positive inserts once. A failure in the initial candidate requires a revision even if the two original suites pass.
+
+[Eventless holdout](../evaluations/pending-insertion-intent-v1/eventless-holdout.mjs)
