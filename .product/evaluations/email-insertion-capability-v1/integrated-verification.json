@@ -1,0 +1,61 @@
+{
+  "kind": "Synthetic isolated browser and technical checks for native email field capability",
+  "baseline": "3958d1984227fda6c25b009c134cd71135eca5a9",
+  "measured": "31438baabd5154ce44ae016cb4295aa9cedb769e",
+  "integrated": "bf17f74674ce45242ff69bef0297e6dadae5c7b0",
+  "artifacts": {
+    "contentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+    "distByteIdenticalToMeasured": true,
+    "cliAndVscodeEntryBytesIdenticalToBaseline": true
+  },
+  "comparisons": {
+    "fixed": {
+      "baseline": "4/8,51/72",
+      "candidate": "8/8,72/72",
+      "evidence": "fixed/candidate-first.json"
+    },
+    "independent": {
+      "baseline": "1/4,67/92",
+      "candidate": "4/4,92/92",
+      "evidence": "independent/candidate1-review.md"
+    }
+  },
+  "regressions": {
+    "rootTypecheck": "pass",
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "buildAndPackage": "pass",
+    "cliBuild": "pass",
+    "vscodeBuildAndTypecheck": "pass offline",
+    "headlessSmoke": {
+      "passed": 10,
+      "total": 10,
+      "seconds": 6.1
+    },
+    "v1": {
+      "searchPassed": 9,
+      "searchTotal": 10,
+      "cliPassed": 4,
+      "cliTotal": 4,
+      "browserPassed": 6,
+      "browserTotal": 6
+    },
+    "readonly": "6/6",
+    "foreignReadonly": "3/3",
+    "rootEditabilityKeys": "3/3",
+    "lockedDescendants": "9/9",
+    "wrapperStructure": "2/2",
+    "controlledClipboard": "6/6",
+    "richVeto": "8/8",
+    "credentialControls": "12/12",
+    "trustedStartup": "5/5"
+  },
+  "archive": {
+    "path": "final-regressions.raw.json.gz",
+    "sha256": "95a0d28be403640d9a397303f439abc637d66cc692b077a4b2c204786185e486",
+    "decodedSha256": "4a6fab2f0fa63c5694dab14ec1da8857192ffe0124f91ad2c1543980e441efac"
+  },
+  "scope": "Browser-protocol keys in owned isolated headless Chromium. Form navigation was prevented in the fixed fixture. Clipboard paths were guarded or excluded. Natural usage and other native type sanitization remain unmeasured."
+}
