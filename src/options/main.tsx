@@ -50,7 +50,8 @@ export function App() {
   const [editorSaving, setEditorSaving] = useState(false);
   const railDrafts = useRef(new Map<string, Prompt>());
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
-  const [settings, setSettings] = useState<PromptDeckSettings>(defaultSettings);
+  const [confirmedSettings, setSettings] = useState<PromptDeckSettings>();
+  const settings = confirmedSettings ?? defaultSettings;
   const [selectedId, setSelectedId] = useState<string>("");
   const [stagedPrompt, setStagedPrompt] = useState<Prompt>();
   const stagedPromptRef = useRef(stagedPrompt);
@@ -618,7 +619,7 @@ export function App() {
       rail={selected && !selectedMissing && !selectedNew ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor key={editorSession} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} focusTitleOnMount={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor key={editorSession} browserTrigger={confirmedSettings?.trigger} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} focusTitleOnMount={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {feedback ? (
         <div className={cx(
           "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",

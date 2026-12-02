@@ -1,3 +1,4 @@
+import { normalizeTrigger } from "../content/commandDetection/commandParser";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
@@ -29,6 +30,7 @@ export function PromptEditor({
   prompt,
   status,
   persistedPrompt = prompt,
+  browserTrigger,
   missing = false,
   newPrompt = false,
   focusTitleOnMount = false,
@@ -45,6 +47,7 @@ export function PromptEditor({
   prompt: Prompt;
   status: string;
   persistedPrompt?: Prompt;
+  browserTrigger?: string;
   missing?: boolean;
   newPrompt?: boolean;
   focusTitleOnMount?: boolean;
@@ -155,6 +158,11 @@ export function PromptEditor({
 
   const compiled = useMemo(() => compilePrompt({ content, definitions: draft.variables }), [content, draft.variables]);
   const commandInvalid = draft.command.replace(/^\//, "").length === 0;
+  const savedBrowserCommand = browserTrigger !== undefined && !newPrompt && !missing && !creationUnconfirmed &&
+    persistedPrompt && draft.command === persistedPrompt.command &&
+    persistedPrompt.command.startsWith("/") && COMMAND_SLUG_PATTERN.test(persistedPrompt.command.slice(1))
+    ? normalizeTrigger(browserTrigger) + persistedPrompt.command.slice(1)
+    : undefined;
   const invalidAlias = draft.aliases.find((alias) => !COMMAND_SLUG_PATTERN.test(alias.replace(/^\//, "")));
   const aliasesInvalid = invalidAlias !== undefined;
 
@@ -338,7 +346,10 @@ export function PromptEditor({
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <Field
               label="Command"
-              hint="The leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;."
+              hint={<>
+                The leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.
+                {savedBrowserCommand ? <span className="mt-1 block">Type <code className="whitespace-pre-wrap font-mono text-[var(--pd-text)] [overflow-wrap:anywhere]">{savedBrowserCommand}</code> in an editor to reuse the saved prompt.</span> : null}
+              </>}
               error={commandInvalid ? "Enter a command name after the /." : undefined}
             >
               <CommandInput
