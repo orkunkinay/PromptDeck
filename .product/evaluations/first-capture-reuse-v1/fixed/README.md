@@ -33,3 +33,7 @@ The [first candidate](candidate-first.json) at `e921dbb2478cd6fe16f9ce61f89779a4
 ## Revised candidate replay
 
 The [final fixed replay](final.json) at source `2be577e14deb8f05585db08aec26839994f29d95`, options `options-D4ZZFiH7.js` SHA-256 `e49d503903f1eaa37b033a15580c6889f410d4a8bc02b302c771c3e3958afb3e`, retains **5/5 groups and 50/50 checks**. Default, custom at 375 px and empty-default strings remain directly visible, accessible and usable with exact insertion and one saved use. Draft and missing controls pass. [Final provenance](final-provenance.json) confirms unchanged runner/scenario hashes, zero clipboard attempts and closed resources. This is one replay after the scoped revision, without observer correction or supplemental launch.
+
+## Efficiency revision replay
+
+The [efficiency revision](efficient-final.json) at `43df01201ebc59de5f0ea326b7bc3b78e3162dca`, options `options-2XcJMuv6.js` SHA-256 `e1e71ffc4eecd4934f427c6773ce317e9ee041a1368c969bcb225ffa6ac3a325`, also passes the unchanged **5/5 groups and 50/50 checks**. The custom 375 px cue remains directly visible, accessible and executable. Default, empty-default, state and usage controls pass with zero clipboard attempts. [Exact receipt](efficient-final-provenance.json) retains comparator hashes and clean teardown. One replay followed this source revision, with all earlier exact artifacts preserved.
