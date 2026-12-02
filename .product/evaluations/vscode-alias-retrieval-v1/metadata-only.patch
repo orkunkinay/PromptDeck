@@ -1,0 +1,28 @@
+diff --git a/extensions/vscode/src/adapter.ts b/extensions/vscode/src/adapter.ts
+index 2724441..23bfd08 100644
+--- a/extensions/vscode/src/adapter.ts
++++ b/extensions/vscode/src/adapter.ts
+@@ -43 +43,4 @@ export function buildPromptPicks(prompts: Prompt[]): PromptPick[] {
+-      detail: prompt.description || undefined,
++      detail: [
++        prompt.description,
++        prompt.aliases.length ? `Aliases ${prompt.aliases.join(", ")}` : ""
++      ].filter(Boolean).join(" · ") || undefined,
+diff --git a/src/tests/vscodeAdapter.test.ts b/src/tests/vscodeAdapter.test.ts
+index e262004..2b73b0d 100644
+--- a/src/tests/vscodeAdapter.test.ts
++++ b/src/tests/vscodeAdapter.test.ts
+@@ -29,0 +30,13 @@ describe("vscode adapter buildPromptPicks", () => {
++  it("keeps aliases on the canonical parent with its description", () => {
++    const paper = seedPrompts.find((prompt) => prompt.id === "paper-reading")!;
++    const prompt = { ...paper, aliases: ["/review-paper", "/inspect-paper"], description: "Read a paper carefully" };
++    const rows = buildPromptPicks([prompt]);
++    const parent = rows.find((pick) => pick.token === prompt.command)!;
++
++    expect(parent.label).toBe(prompt.command);
++    expect(parent.description).toBe(prompt.title);
++    expect(parent.detail).toBe("Read a paper carefully · Aliases /review-paper, /inspect-paper");
++    expect(rows.filter((pick) => pick.detail?.includes("/inspect-paper"))).toEqual([parent]);
++    expect(rows).toHaveLength(1 + prompt.variants.length + prompt.versions.filter((version) => version.id !== prompt.defaultVersionId).length);
++  });
++

@@ -30,7 +30,7 @@ Accept, revise or reject based on native results. Keep failed metadata-only cand
 
 ## Bounded revision after the metadata trial
 
-The [fixed baseline](../evaluations/vscode-alias-retrieval-v1/baseline.json) passed 6/12. The [parent-detail trial](../evaluations/vscode-alias-retrieval-v1/candidate1.json) passed 11/12. The owner became visible for `/gatecheck`, but native selection still favored the canonical-prefix decoy and inserted its text. The trial stays outside the production branch.
+The [fixed baseline](../evaluations/vscode-alias-retrieval-v1/baseline.json) passed 6/12. The [parent-detail trial](../evaluations/vscode-alias-retrieval-v1/candidate-metadata-only.json) passed 11/12. The owner became visible for `/gatecheck`, but native selection still favored the canonical-prefix decoy and inserted its text. The trial stays outside the production branch.
 
 Test one revision within the shared reuse picker. The native picker should show and activate the unique canonical owner when the user types an exact slash-prefixed saved alias. Changing the query restores the full native-filtered list. Preserve existing row identity, native fuzzy matches and manual selection outside that exact state. Accept only a selected item that belongs to the current visible query state. If acceptance arrives before the exact state has applied, keep the picker open and show the owner. Ambiguous legacy ownership and exact canonical commands retain native behavior. Cancel or hide must settle and dispose the picker before another action opens.
 
