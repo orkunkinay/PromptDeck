@@ -1,0 +1,130 @@
+{
+  "evidenceType": "synthetic formatter output and two independent local YAML parsers",
+  "revision": "c4e54a30e80950116961ca3a0146bd61dca27d29",
+  "sha256": "55ee51d1fd122f2bf99776f967575d0f9d9e2c9a746d12e44005d6d83133d307",
+  "rubyPsych": "3.1.0",
+  "results": [
+    {
+      "character": "U+0000",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+001F",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+007F",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": false,
+        "titleAndBodyExact": true
+      },
+      "passed": false,
+      "rubyError": "Psych::SyntaxError"
+    },
+    {
+      "character": "U+0080",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": false,
+        "titleAndBodyExact": true
+      },
+      "passed": false,
+      "rubyError": "Psych::SyntaxError"
+    },
+    {
+      "character": "U+0085",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+009F",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": false,
+        "titleAndBodyExact": true
+      },
+      "passed": false,
+      "rubyError": "Psych::SyntaxError"
+    },
+    {
+      "character": "U+2028",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+2029",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+FEFF",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    },
+    {
+      "character": "U+FFFE",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": false,
+        "titleAndBodyExact": true
+      },
+      "passed": false,
+      "rubyError": "Psych::SyntaxError"
+    },
+    {
+      "character": "U+FFFF",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": false,
+        "titleAndBodyExact": true
+      },
+      "passed": false,
+      "rubyError": "Psych::SyntaxError"
+    },
+    {
+      "character": "U+03A9",
+      "checks": {
+        "nodeStringExact": true,
+        "psychStringExact": true,
+        "titleAndBodyExact": true
+      },
+      "passed": true,
+      "rubyError": null
+    }
+  ],
+  "passed": 7,
+  "total": 12
+}
