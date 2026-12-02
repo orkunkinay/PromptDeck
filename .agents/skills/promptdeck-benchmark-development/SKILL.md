@@ -32,3 +32,5 @@ For file destination guards, compare the actual argument and filesystem identity
 Before using an instrumented performance trace for attribution, preregister a reference-sampling and stopping rule. Short fixed-order reference pairs can drift enough to block larger measurements. Preserve stopped runs and report warmed compute separately from browser costs.
 
 Use diagnostics that prove the intended failure boundary. Exclude the fixture pathname when matching an error's explanation. A filename can accidentally satisfy a size-limit predicate, and a missing object can produce a nonzero exit before a checksum is ever compared.
+
+Preflight the actual typed draft before scoring browser workflows that depend on a trigger boundary. A DOM fixture's trailing space may disappear on the first native key. Record that text, native input notifications, extension notifications and saved usage separately. Use a persistent delimiter that the tested grammar already supports.
