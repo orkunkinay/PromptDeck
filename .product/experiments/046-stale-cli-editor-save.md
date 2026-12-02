@@ -1,6 +1,6 @@
 # 046. Preserve concurrent CLI edits and the external-editor draft
 
-The discovery is complete. Fixed validation and implementation are unstarted.
+Accepted. The tested change is integrated in `460f44e209971a8c54a8681366569df8e85ebd35`.
 
 ## Evidence and hypothesis
 
@@ -19,3 +19,11 @@ Git's explicit expected-value update provides a relevant precedent for binding a
 1. The packaged CLI opens an exact saved document in an explicitly assigned non-graphical editor, a second real CLI edit completes, and the editor saves once. A stale attempt must exit nonzero with a conflict explanation and one usable recovery path. The current library, version IDs, full histories, settings and other records remain exact. The retained private draft contains the exact external editor output, and the CLI makes no automatic retry. Hold out both a later version and a minor edit. Cover removal and same-command replacement independently.
 2. Ordinary Save, cancellation, unchanged input, New through the external editor and explicit new-version behavior remain compatible. A saved or deliberately discarded draft is cleaned up. The user can start an explicit fresh edit after a conflict. A successful usage-only update or edit to an unrelated prompt remains intact alongside the ordinary Save.
 3. A stale editor must not initialize a missing whole library. Test ordinary first-use behavior separately. Keep ordinary direct CLI writes, CLI exports and local file ownership working. Use fixed and independent receipts, real subprocesses and disposable isolated filesystem paths. Verify package, unit, types and headless regression checks. No graphical editor, input-device interaction, clipboard use, dependency, change to the native extension or migration is involved.
+
+## Decision and learning
+
+The fixed CLI suite improved from **8/13 to 13/13**, and **87/109 to 109/109** checks. Independent results improved from **1/4 to 4/4**, and **23/35 to 35/35**. All conflicted edits kept the incoming state exact and reported a private path containing the exact local draft. The missing library remained absent. The explicit fresh-edit control succeeded against the current prompt, while the old recovery document stayed exact. Ordinary add, edit, new-version, cancellation and usage controls passed. [Fixed provenance](../evaluations/cli-editor-ownership-v1/trial-provenance.json) [Independent review](../evaluations/stale-cli-editor-save-v1/independent/independent-review.md)
+
+The default CLI now keeps ownership of its original private temporary document through Save. Ordinary completion and cancellation clean it up. A changed document rejected by the Save path stays available at its original location. A focused test blocked subsequent file writes and still recovered that exact original. A guarded update compares the captured identity and authored fields inside the file transaction. Usage-only differences do not block ordinary Save. Existing injected text responses remain supported.
+
+The integrated production tree and rebuilt packaged CLI matched the evaluated product. **248** unit tests, **12** headless Chromium smoke tests, **17/17** file-ownership checks and **11/11 plus 2/2** CLI export checks passed. Eight optional IndexedDB tests were skipped. The established body-memory search miss remains. VS Code typecheck and bundle build passed without opening the editor. Native host, human recovery behavior and long-term retention under operating-system temporary-file cleanup remain outside this evidence. [Integrated verification](../evaluations/cli-editor-ownership-v1/integrated-verification.json)

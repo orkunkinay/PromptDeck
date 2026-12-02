@@ -322,3 +322,14 @@ the raw CLI argument, verify its physical target, and check full bytes and
 continued reuse after rejection. Include first-use cases, where a read can
 initialize a missing library before the output is checked. Preserve distinct
 overwrite and stdout controls. [CLI export experiment](../experiments/045-cli-export-destination.md)
+
+## 046. Verify recovery after the process exits
+
+Use a non-graphical external editor and a process-completion marker to hold
+the actually delivered draft across a second CLI write. On rejection, verify
+the advertised path, exact bytes, visibility of the saved state and privacy
+of the recovery location after the product exits. Record evaluator cleanup
+separately. Force a failure of subsequent recovery writes to verify whether
+the original document remains available. Preserve a small provenance record
+for large raw outputs so ledger recovery can validate the evidence cheaply.
+[External-editor experiment](../experiments/046-stale-cli-editor-save.md)
