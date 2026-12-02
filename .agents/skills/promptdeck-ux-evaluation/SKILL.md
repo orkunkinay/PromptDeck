@@ -24,3 +24,5 @@ For a native picker, read back the actual input and use an absent cue to verify 
 For native document recovery, distinguish a working copy's current text and dirty state from the saved record it was loaded from. Verify that Undo preserves the original edit base. Verify explicit reload with the exact latest text and a fresh successful edit, since the host can retain the same document object after reloading.
 
 For loading and retry feedback, separate the waiting, failed and confirmed empty states. Verify the advertised retry's actual effect and the exact draft before a later insertion. Check a narrow screenshot and compare label scroll width with client width. A complete DOM or accessibility name can still be clipped on screen.
+
+For a modal error, locate the recovery text inside the active dialog or verify it is genuinely unobscured. Check viewport bounds, the center hit target and the exposed accessibility tree. Background page text can remain in DOM queries while the modal makes it unavailable.
