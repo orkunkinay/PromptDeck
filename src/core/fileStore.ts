@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { createHash, randomUUID } from "node:crypto";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import { ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { defaultSettings } from "../shared/settings/defaultSettings";
@@ -30,6 +32,23 @@ export interface FileStoreOptions {
   /** Seed example prompts when creating a brand new library file. Defaults to true. */
   seed?: boolean;
 }
+
+export class LibraryBusyError extends Error {
+  readonly code = "PROMPTDECK_LIBRARY_BUSY";
+
+  constructor(libraryPath: string) {
+    super(`The library at ${libraryPath} is busy or needs ownership recovery. Try again after the other writer finishes.`);
+    this.name = "LibraryBusyError";
+  }
+}
+
+export interface FileTransaction {
+  load(): LibraryFile;
+  write(library: LibraryFile): void;
+}
+
+const localOwner = createHash("sha256").update(os.hostname()).digest("hex");
+const claimPattern = /^v1-([a-f0-9]{64})-([1-9][0-9]*)-([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})-[A-Za-z0-9]{6}$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -93,9 +112,10 @@ function coerceLibrary(raw: unknown): LibraryFile {
 export class FileStore {
   readonly path: string;
   private readonly seed: boolean;
+  private transactionActive = false;
 
   constructor(options: FileStoreOptions = {}) {
-    this.path = options.path || resolveLibraryPath();
+    this.path = path.resolve(options.path || resolveLibraryPath());
     this.seed = options.seed ?? true;
   }
 
@@ -103,15 +123,111 @@ export class FileStore {
     return fs.existsSync(this.path);
   }
 
-  /** Load the library, creating (and optionally seeding) the file on first use. */
+  /** Existing files can be read while another process owns a write. */
   load(): LibraryFile {
-    if (!this.exists()) {
-      const seeded = this.seed ? seedPrompts : [];
-      const library = createLibraryFile(seeded);
-      this.write(library);
-      return library;
+    if (this.exists()) return this.read(this.path);
+    return this.transaction((transaction) => transaction.load());
+  }
+
+  /** Replace a complete snapshot. Read-modify-write callers should use transaction. */
+  write(library: LibraryFile): void {
+    this.transaction((transaction) => transaction.write(library));
+  }
+
+  /** Run a short synchronous read/mutation/write operation with exclusive ownership. */
+  transaction<T>(action: (transaction: FileTransaction) => T): T {
+    if (this.transactionActive) throw new LibraryBusyError(this.path);
+    this.transactionActive = true;
+    let claim: string | undefined;
+    let active = true;
+    let committed = false;
+    let failed = false;
+    try {
+      const dir = path.dirname(this.path);
+      fs.mkdirSync(dir, { recursive: true });
+      const destination = path.join(fs.realpathSync(dir), path.basename(this.path));
+      claim = this.acquireClaim(destination);
+      const assertActive = () => {
+        if (!active) throw new Error("The library transaction has already ended.");
+      };
+      const transaction: FileTransaction = {
+        load: () => {
+          assertActive();
+          if (fs.existsSync(destination)) return this.read(destination);
+          const library = createLibraryFile(this.seed ? seedPrompts : []);
+          this.writeAtomic(destination, library, () => { committed = true; });
+          return library;
+        },
+        write: (library) => {
+          assertActive();
+          this.writeAtomic(destination, library, () => { committed = true; });
+        }
+      };
+      const result = action(transaction);
+      if (result && typeof (result as { then?: unknown }).then === "function") {
+        throw new TypeError("Library transaction callbacks must be synchronous.");
+      }
+      return result;
+    } catch (error) {
+      failed = true;
+      throw error;
+    } finally {
+      active = false;
+      this.transactionActive = false;
+      if (claim) {
+        try {
+          fs.rmdirSync(claim);
+        } catch (error) {
+          if (committed || failed) {
+            process.emitWarning(
+              `Library ownership cleanup failed at ${claim}. ${committed ? "The library write committed. Review the saved library before retrying." : "Resolve the ownership marker before retrying."}`,
+              { code: committed ? "PROMPTDECK_LIBRARY_COMMITTED_CLEANUP" : "PROMPTDECK_LIBRARY_CLEANUP" }
+            );
+          } else {
+            throw error;
+          }
+        }
+      }
     }
-    const raw = fs.readFileSync(this.path, "utf8");
+  }
+
+  private acquireClaim(destination: string): string {
+    const namespace = path.join(path.dirname(destination), `.${path.basename(destination)}.promptdeck-writers`);
+    try {
+      fs.mkdirSync(namespace, { mode: 0o700 });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    }
+    if (!fs.lstatSync(namespace).isDirectory()) throw new LibraryBusyError(this.path);
+    const claim = fs.mkdtempSync(path.join(namespace, `v1-${localOwner}-${process.pid}-${randomUUID()}-`));
+    try {
+      for (const entry of fs.readdirSync(namespace, { withFileTypes: true })) {
+        if (entry.name === path.basename(claim)) continue;
+        const identity = claimPattern.exec(entry.name);
+        if (!entry.isDirectory() || !identity || identity[1] !== localOwner) throw new LibraryBusyError(this.path);
+        const pid = Number(identity[2]);
+        if (!Number.isSafeInteger(pid)) throw new LibraryBusyError(this.path);
+        try {
+          process.kill(pid, 0);
+          throw new LibraryBusyError(this.path);
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw new LibraryBusyError(this.path);
+        }
+        try {
+          fs.rmdirSync(path.join(namespace, entry.name));
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw new LibraryBusyError(this.path);
+        }
+      }
+      return claim;
+    } catch (error) {
+      try { fs.rmdirSync(claim); } catch { /* Preserve the acquisition error. */ }
+      throw error;
+    }
+  }
+
+  private read(destination: string): LibraryFile {
+    const raw = fs.readFileSync(destination, "utf8");
     let parsed: unknown;
     try {
       parsed = JSON.parse(raw);
@@ -121,18 +237,19 @@ export class FileStore {
     return coerceLibrary(parsed);
   }
 
-  write(library: LibraryFile): void {
-    const dir = path.dirname(this.path);
+  private writeAtomic(destination: string, library: LibraryFile, onCommit: () => void): void {
+    const dir = path.dirname(destination);
     fs.mkdirSync(dir, { recursive: true });
     const next: LibraryFile = { ...library, updatedAt: nowIso() };
     const data = `${JSON.stringify(next, null, 2)}\n`;
     // Write to a temp file in the same directory, then rename. rename() is
     // atomic on the same filesystem, so a crash or a concurrent reader never
     // sees a half-written library. The 0o600 mode keeps prompt text private.
-    const tmp = path.join(dir, `.${path.basename(this.path)}.${process.pid}.${Date.now().toString(36)}.tmp`);
+    const tmp = path.join(dir, `.${path.basename(destination)}.${process.pid}.${randomUUID()}.tmp`);
     try {
       fs.writeFileSync(tmp, data, { encoding: "utf8", mode: 0o600 });
-      fs.renameSync(tmp, this.path);
+      fs.renameSync(tmp, destination);
+      onCommit();
     } catch (error) {
       try {
         fs.rmSync(tmp, { force: true });
@@ -143,7 +260,7 @@ export class FileStore {
     }
     // Ensure mode is tightened even when the file pre-existed with looser perms.
     try {
-      fs.chmodSync(this.path, 0o600);
+      fs.chmodSync(destination, 0o600);
     } catch {
       // Some filesystems (e.g. on Windows) do not support chmod; ignore.
     }

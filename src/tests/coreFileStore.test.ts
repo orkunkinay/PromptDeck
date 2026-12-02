@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { FileStore, LIBRARY_KIND, createLibraryFile, normalizePrompt } from "../core/fileStore";
+import { FileStore, LibraryBusyError, LIBRARY_KIND, createLibraryFile, normalizePrompt, type FileTransaction } from "../core/fileStore";
 import { resolveDataDir, resolveLibraryPath } from "../core/paths";
 import type { Prompt } from "../shared/models/prompt";
 
@@ -71,6 +71,34 @@ describe("FileStore", () => {
     store.load();
     const mode = fs.statSync(file).mode & 0o777;
     expect(mode).toBe(0o600);
+  });
+
+  it("keeps existing reads available and rejects nested writers until ownership ends", () => {
+    const file = path.join(tmpDir, "library.json");
+    const store = new FileStore({ path: file, seed: false });
+    store.load();
+    const peer = new FileStore({ path: file });
+    const before = fs.readFileSync(file, "utf8");
+    let captured: FileTransaction | undefined;
+
+    store.transaction((transaction) => {
+      captured = transaction;
+      expect(peer.load().prompts).toEqual([]);
+      expect(fs.readFileSync(file, "utf8")).toBe(before);
+      expect(() => store.write(createLibraryFile([]))).toThrow(LibraryBusyError);
+      expect(() => peer.write(createLibraryFile([]))).toThrow(LibraryBusyError);
+    });
+
+    expect(() => captured!.write(createLibraryFile([]))).toThrow(/already ended/);
+    peer.write(createLibraryFile([]));
+  });
+
+  it("releases ownership after a callback error and rejects asynchronous callbacks", () => {
+    const store = new FileStore({ path: path.join(tmpDir, "library.json"), seed: false });
+    store.load();
+    expect(() => store.transaction(() => { throw new Error("Failed mutation"); })).toThrow("Failed mutation");
+    expect(() => store.transaction(() => Promise.resolve())).toThrow(/synchronous/);
+    expect(() => store.write(createLibraryFile([]))).not.toThrow();
   });
 
   it("throws on invalid JSON", () => {

@@ -70,6 +70,22 @@ describe("PromptLibrary", () => {
     expect(library.list().find((prompt) => prompt.id === id)?.usageCount).toBe(1);
   });
 
+  it("keeps a missing usage update byte-preserving and skips only contention", () => {
+    const library = new PromptLibrary({ path: libPath });
+    const prompt = library.list()[0];
+    const before = fs.readFileSync(libPath, "utf8");
+    library.recordUsage("missing-prompt");
+    expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+
+    library.store.transaction(() => {
+      expect(() => library.recordUsage(prompt.id)).not.toThrow();
+      expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+    });
+
+    fs.writeFileSync(libPath, "{invalid", "utf8");
+    expect(() => library.recordUsage(prompt.id)).toThrow(/not valid JSON/);
+  });
+
   it("reports doctor info", () => {
     const library = new PromptLibrary({ path: libPath });
     const report = library.doctor();

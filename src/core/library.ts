@@ -14,7 +14,7 @@ import {
 import { ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { createVersion } from "../shared/versioning/versionService";
 import { commandToId, limitPromptTitle, nowIso, titleFromCommand } from "../shared/utils/id";
-import { FileStore, LIBRARY_SCHEMA_VERSION, normalizePrompt, type FileStoreOptions } from "./fileStore";
+import { FileStore, LibraryBusyError, LIBRARY_SCHEMA_VERSION, normalizePrompt, type FileStoreOptions } from "./fileStore";
 import { findPromptExact, parseToken, resolveToken, type TokenResolution } from "./resolve";
 
 export interface ImportSummary extends ImportResult {
@@ -115,44 +115,46 @@ export class PromptLibrary {
 
   /** Create a new prompt from a command, enforcing command/alias uniqueness. */
   addPrompt(input: AddPromptInput): Prompt {
-    const library = this.store.load();
-    const command = withSlash(input.command);
-    const id = commandToId(command);
-    if (!id) throw new Error("A command is required.");
-    if (library.prompts.some((prompt) => prompt.id === id)) {
-      throw new Error(`A prompt with id "${id}" already exists. Use "edit" to change it.`);
-    }
-    const now = nowIso();
-    const content = input.content ?? "";
-    const version: PromptVersion = {
-      id: "v1",
-      promptId: id,
-      label: "Original",
-      content,
-      changelog: "Created prompt",
-      createdAt: now,
-      createdBy: "local user",
-      isDefault: true
-    };
-    const prompt: Prompt = normalizePrompt({
-      id,
-      title: input.title ? limitPromptTitle(input.title) : titleFromCommand(command),
-      command,
-      aliases: (input.aliases || []).map(withSlash),
-      tags: input.tags || [],
-      description: input.description || "",
-      defaultVersionId: "v1",
-      versions: [version],
-      variants: [],
-      variables: ensureVariableDefinitions(content),
-      createdAt: now,
-      updatedAt: now,
-      usageCount: 0
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const command = withSlash(input.command);
+      const id = commandToId(command);
+      if (!id) throw new Error("A command is required.");
+      if (library.prompts.some((prompt) => prompt.id === id)) {
+        throw new Error(`A prompt with id "${id}" already exists. Use "edit" to change it.`);
+      }
+      const now = nowIso();
+      const content = input.content ?? "";
+      const version: PromptVersion = {
+        id: "v1",
+        promptId: id,
+        label: "Original",
+        content,
+        changelog: "Created prompt",
+        createdAt: now,
+        createdBy: "local user",
+        isDefault: true
+      };
+      const prompt: Prompt = normalizePrompt({
+        id,
+        title: input.title ? limitPromptTitle(input.title) : titleFromCommand(command),
+        command,
+        aliases: (input.aliases || []).map(withSlash),
+        tags: input.tags || [],
+        description: input.description || "",
+        defaultVersionId: "v1",
+        versions: [version],
+        variants: [],
+        variables: ensureVariableDefinitions(content),
+        createdAt: now,
+        updatedAt: now,
+        usageCount: 0
+      });
+      assertNoCollision(library.prompts, prompt);
+      library.prompts.push(prompt);
+      transaction.write(library);
+      return prompt;
     });
-    assertNoCollision(library.prompts, prompt);
-    library.prompts.push(prompt);
-    this.store.write(library);
-    return prompt;
   }
 
   /**
@@ -161,93 +163,105 @@ export class PromptLibrary {
    * narrow add/edit commands.
    */
   savePrompt(prompt: Prompt, options: SavePromptOptions = {}): Prompt {
-    const library = this.store.load();
-    const existing = library.prompts.find((candidate) => candidate.id === prompt.id);
-    let next = normalizePrompt({ ...prompt, updatedAt: nowIso() });
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const existing = library.prompts.find((candidate) => candidate.id === prompt.id);
+      let next = normalizePrompt({ ...prompt, updatedAt: nowIso() });
 
-    if (options.content !== undefined) {
-      if (existing && !options.minorEdit) {
-        next = createVersion(next, options.content, options.changelog || "Saved edit");
-      } else {
-        next.versions = next.versions.map((version) =>
-          version.id === next.defaultVersionId
-            ? { ...version, content: options.content as string, changelog: options.changelog || version.changelog }
-            : version
-        );
+      if (options.content !== undefined) {
+        if (existing && !options.minorEdit) {
+          next = createVersion(next, options.content, options.changelog || "Saved edit");
+        } else {
+          next.versions = next.versions.map((version) =>
+            version.id === next.defaultVersionId
+              ? { ...version, content: options.content as string, changelog: options.changelog || version.changelog }
+              : version
+          );
+        }
+        next.variables = ensureVariableDefinitions(options.content, next.variables);
+        next.body = options.content;
       }
-      next.variables = ensureVariableDefinitions(options.content, next.variables);
-      next.body = options.content;
-    }
 
-    assertNoCollision(
-      library.prompts.filter((candidate) => candidate.id !== next.id),
-      next
-    );
+      assertNoCollision(
+        library.prompts.filter((candidate) => candidate.id !== next.id),
+        next
+      );
 
-    if (existing) {
-      library.prompts = library.prompts.map((candidate) => (candidate.id === next.id ? next : candidate));
-    } else {
-      library.prompts.push(next);
-    }
-    this.store.write(library);
-    return next;
+      if (existing) {
+        library.prompts = library.prompts.map((candidate) => (candidate.id === next.id ? next : candidate));
+      } else {
+        library.prompts.push(next);
+      }
+      transaction.write(library);
+      return next;
+    });
   }
 
   /** Update a prompt's metadata and/or content, addressed by command/id/alias. */
   updatePrompt(token: string, changes: UpdatePromptInput): Prompt {
-    const library = this.store.load();
-    const existing = findPromptExact(library.prompts, parseToken(token).name);
-    if (!existing) throw new Error(`No prompt found for "${token}".`);
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const existing = findPromptExact(library.prompts, parseToken(token).name);
+      if (!existing) throw new Error(`No prompt found for "${token}".`);
 
-    let next: Prompt = { ...existing };
-    if (changes.title !== undefined) next.title = limitPromptTitle(changes.title);
-    if (changes.description !== undefined) next.description = changes.description;
-    if (changes.tags !== undefined) next.tags = changes.tags;
-    if (changes.aliases !== undefined) next.aliases = changes.aliases.map(withSlash);
+      let next: Prompt = { ...existing };
+      if (changes.title !== undefined) next.title = limitPromptTitle(changes.title);
+      if (changes.description !== undefined) next.description = changes.description;
+      if (changes.tags !== undefined) next.tags = changes.tags;
+      if (changes.aliases !== undefined) next.aliases = changes.aliases.map(withSlash);
 
-    if (changes.content !== undefined) {
-      if (changes.minor) {
-        next.versions = next.versions.map((version) =>
-          version.id === next.defaultVersionId ? { ...version, content: changes.content as string } : version
-        );
-      } else {
-        next = createVersion(next, changes.content, changes.changelog || "Saved edit");
+      if (changes.content !== undefined) {
+        if (changes.minor) {
+          next.versions = next.versions.map((version) =>
+            version.id === next.defaultVersionId ? { ...version, content: changes.content as string } : version
+          );
+        } else {
+          next = createVersion(next, changes.content, changes.changelog || "Saved edit");
+        }
+        next.variables = ensureVariableDefinitions(changes.content, next.variables);
+        next.body = changes.content;
       }
-      next.variables = ensureVariableDefinitions(changes.content, next.variables);
-      next.body = changes.content;
-    }
-    next.updatedAt = nowIso();
+      next.updatedAt = nowIso();
 
-    const normalized = normalizePrompt(next);
-    assertNoCollision(
-      library.prompts.filter((prompt) => prompt.id !== existing.id),
-      normalized
-    );
-    library.prompts = library.prompts.map((prompt) => (prompt.id === existing.id ? normalized : prompt));
-    this.store.write(library);
-    return normalized;
+      const normalized = normalizePrompt(next);
+      assertNoCollision(
+        library.prompts.filter((prompt) => prompt.id !== existing.id),
+        normalized
+      );
+      library.prompts = library.prompts.map((prompt) => (prompt.id === existing.id ? normalized : prompt));
+      transaction.write(library);
+      return normalized;
+    });
   }
 
   /** Remove a prompt addressed by command/id/alias. Returns the removed prompt. */
   removePrompt(token: string): Prompt {
-    const library = this.store.load();
-    const existing = findPromptExact(library.prompts, parseToken(token).name);
-    if (!existing) throw new Error(`No prompt found for "${token}".`);
-    library.prompts = library.prompts.filter((prompt) => prompt.id !== existing.id);
-    this.store.write(library);
-    return existing;
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const existing = findPromptExact(library.prompts, parseToken(token).name);
+      if (!existing) throw new Error(`No prompt found for "${token}".`);
+      library.prompts = library.prompts.filter((prompt) => prompt.id !== existing.id);
+      transaction.write(library);
+      return existing;
+    });
   }
 
   /** Increment usage stats for a prompt and persist. Best-effort. */
   recordUsage(promptId: string): void {
-    const library = this.store.load();
-    const prompt = library.prompts.find((candidate) => candidate.id === promptId);
-    if (!prompt) return;
-    const now = nowIso();
-    prompt.usageCount = (prompt.usageCount || 0) + 1;
-    prompt.useCount = (prompt.useCount || prompt.usageCount || 0) + 1;
-    prompt.lastUsedAt = now;
-    this.store.write(library);
+    try {
+      this.store.transaction((transaction) => {
+        const library = transaction.load();
+        const prompt = library.prompts.find((candidate) => candidate.id === promptId);
+        if (!prompt) return;
+        const now = nowIso();
+        prompt.usageCount = (prompt.usageCount || 0) + 1;
+        prompt.useCount = (prompt.useCount || prompt.usageCount || 0) + 1;
+        prompt.lastUsedAt = now;
+        transaction.write(library);
+      });
+    } catch (error) {
+      if (!(error instanceof LibraryBusyError)) throw error;
+    }
   }
 
   /** Export the current library as a PromptDeck-compatible backup. */
@@ -280,24 +294,30 @@ export class PromptLibrary {
    * manager uses.
    */
   importBackup(raw: unknown, mode: ImportMode = "merge-safe"): ImportSummary {
-    const { plan, warnings } = this.planImport(raw);
-    const result = applyImportPlanToState(plan, mode);
-    const library = this.store.load();
-    this.store.write({
-      kind: library.kind,
-      schemaVersion: library.schemaVersion,
-      updatedAt: nowIso(),
-      prompts: result.prompts.map(normalizePrompt),
-      settings: result.settings
+    const validation = validateBackup(raw);
+    if (!validation.ok) throw new Error(validation.errors.join("\n"));
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const plan = createImportPlan(library.prompts, library.settings, validation.backup);
+      const result = applyImportPlanToState(plan, mode);
+      transaction.write({
+        kind: library.kind,
+        schemaVersion: library.schemaVersion,
+        updatedAt: nowIso(),
+        prompts: result.prompts.map(normalizePrompt),
+        settings: result.settings
+      });
+      return { ...result, warnings: validation.warnings };
     });
-    return { ...result, warnings };
   }
 
   updateSettings(changes: Partial<PromptDeckSettings>): PromptDeckSettings {
-    const library = this.store.load();
-    const settings: PromptDeckSettings = { ...library.settings, ...changes, telemetryEnabled: false };
-    this.store.write({ ...library, settings });
-    return settings;
+    return this.store.transaction((transaction) => {
+      const library = transaction.load();
+      const settings: PromptDeckSettings = { ...library.settings, ...changes, telemetryEnabled: false };
+      transaction.write({ ...library, settings });
+      return settings;
+    });
   }
 
   doctor(): DoctorReport {
