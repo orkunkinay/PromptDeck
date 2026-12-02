@@ -1,0 +1,78 @@
+{
+  "kind": "Synthetic defensive credential handling and adjacent editor regressions",
+  "contentBaseline": "7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229",
+  "acceptedBase": "45821783d4ee7163389b275e1279d22e2de84b3c",
+  "firstCandidate": "5df20483c2f2706bcfce509c9d31b350628921bd",
+  "narrowedCandidate": "976b03257337555bca348a69811b8788a6592b12",
+  "combinedCandidate": "51b478ae7832251840b012653403a2769bddc157",
+  "production": {
+    "contentSha256": "2b31b8f384e662b89bcbd2580f0ddea10b9497a01daf736ca2c7e37fb86e2c22",
+    "optionsSha256": "a6fefbd3a191a289203b307283c0dd6ed32ac8b9d1230b34e9de5260fe66a0be",
+    "baselineContentSameInAcceptedBase": true
+  },
+  "fixed": "3/6 and 34/48 calibrated baseline → 6/6 and 48/48",
+  "independentDirect": "1/3 and 39/60 → 3/3 and 60/60",
+  "pendingExplicitCopy": "1/3 and 19/27 → 3/3 and 27/27",
+  "regressions": {
+    "v1": {
+      "search": {
+        "passed": 9,
+        "total": 10
+      },
+      "cli": {
+        "passed": 4,
+        "total": 4
+      },
+      "browser": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "rootTypecheck": "pass",
+    "unit": {
+      "passed": 268,
+      "skippedOptionalIndexedDb": 8
+    },
+    "browserBuildAndPackage": "pass",
+    "cliBuild": "pass",
+    "vscodeBuildAndTypecheck": "pass offline",
+    "scopedHeadlessSmoke": {
+      "passed": 10,
+      "total": 10
+    },
+    "textVeto": {
+      "passed": 3,
+      "total": 3
+    },
+    "clipboard": {
+      "passed": 6,
+      "total": 6
+    },
+    "credentials": {
+      "passed": 12,
+      "total": 12
+    },
+    "readonly": {
+      "passed": 4,
+      "total": 4
+    },
+    "single-line": {
+      "passed": 4,
+      "total": 4
+    },
+    "email": {
+      "passed": 4,
+      "total": 4
+    },
+    "rich-veto": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "archive": {
+    "path": "combined-regressions.raw.json.gz",
+    "sha256": "32071877dfde701083574f2c6839368f32ec1a021142f8196fddd89ab05fa24a",
+    "decodedSha256": "a330d1033f517d296c0f89d2d4838f65fd9b57574b6b05fcb8b2601d0262992e"
+  },
+  "scope": "Owned synthetic browser contexts and local library data. Controlled copy uses local mocks. Native VS Code check was offline. The previously registered legacy refocus behavior was preserved in the narrowed candidate."
+}
