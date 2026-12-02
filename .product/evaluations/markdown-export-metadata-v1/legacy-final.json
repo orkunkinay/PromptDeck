@@ -1,0 +1,241 @@
+{
+  "baseline": "90155f353d631751aa53f57d2d2a38c32c5fee1d",
+  "candidate": "00489537408ba278a5d0a1ee66dd85b50338c453",
+  "rawHistorical": {
+    "baseline": [
+      12,
+      12
+    ],
+    "candidate": [
+      5,
+      12
+    ]
+  },
+  "rule": "Insert a space and keep each empty alias or tag array on its own key line inside front matter. Every other byte of each actual Markdown file and all independent assertions must match.",
+  "changedMarkdown": 7,
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "id": "clean",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "markdown",
+          "predicate": "exactSavedMarkdown",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "exactSavedMarkdown": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "draft-label-default",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "markdown",
+          "predicate": "exactSavedMarkdown",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "exactSavedMarkdown": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "draft-delete",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "markdown",
+          "predicate": "exactSavedMarkdown",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "exactSavedMarkdown": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "acknowledged-save",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "markdown",
+          "predicate": "exactSavedMarkdown",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "exactSavedMarkdown": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "external-save-with-local-draft",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "markdown",
+          "predicate": "exactSavedMarkdown",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "exactSavedMarkdown": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "json-prompt-read-error",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [],
+      "predicates": {
+        "authoritativeReadObserved": true,
+        "noDownload": true,
+        "actionableError": true,
+        "errorRetainsEditor": true,
+        "retrySucceeds": true
+      }
+    },
+    {
+      "id": "json-settings-read-error",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [],
+      "predicates": {
+        "authoritativeReadObserved": true,
+        "noDownload": true,
+        "actionableError": true,
+        "errorRetainsEditor": true,
+        "retrySucceeds": true
+      }
+    },
+    {
+      "id": "markdown-read-error",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "retry",
+          "predicate": "retrySucceeds",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "authoritativeReadObserved": true,
+        "noDownload": true,
+        "actionableError": true,
+        "errorRetainsEditor": true,
+        "retrySucceeds": true
+      }
+    },
+    {
+      "id": "markdown-clicked-id-survives-selection-change",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [
+        {
+          "group": "downloads",
+          "predicate": "clickedRecordOnly",
+          "count": 1,
+          "changedByDesign": true,
+          "exact": true
+        }
+      ],
+      "predicates": {
+        "authoritativeReadObserved": true,
+        "clickedRecordOnly": true
+      }
+    },
+    {
+      "id": "markdown-clicked-id-missing-at-read",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [],
+      "predicates": {
+        "authoritativeReadObserved": true,
+        "noDownload": true,
+        "actionableError": true
+      }
+    },
+    {
+      "id": "orphan-exclusion",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [],
+      "predicates": {
+        "markdownHidden": true,
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    },
+    {
+      "id": "narrow-keyboard",
+      "passed": true,
+      "sameKeys": true,
+      "downloads": [],
+      "predicates": {
+        "disclosureExpanded": true,
+        "oneJsonDownload": true,
+        "exactSavedData": true,
+        "envelopeFilename": true,
+        "cliExactRoundtrip": true,
+        "editorUnchanged": true,
+        "savedUnchanged": true
+      }
+    }
+  ]
+}
