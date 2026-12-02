@@ -1,0 +1,943 @@
+{
+  "revision": "ae37079a92d48fe03ad9227efa232f6390169ea6",
+  "source": "/tmp/promptdeck-069-final-accepted-X5xLoK",
+  "node": "v24.18.0",
+  "contentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+  "hashes": {
+    "run.mjs": "c2346cb6fa4c80291acfbee77daef0b265d765ede5c5c0d820e16c66f6999bb5",
+    "scenarios.json": "5fc9ea8302c8a1a9145c407f280d08638f5ddee292d26a8811ccf36c6ff2ad94"
+  },
+  "evidenceType": "synthetic production content in explicit isolated headless Chromium; browser-local trusted fill/key, mocked outgoing usage; guarded clipboard",
+  "results": [
+    {
+      "id": "text-multiline-block",
+      "type": "text",
+      "mode": "blocked",
+      "body": "First α\r\nSecond line\n",
+      "checks": {
+        "exactHost": false,
+        "selection": false,
+        "writeInputCount": false,
+        "usage": true,
+        "clipboard": false,
+        "feedback": false,
+        "nativeTab": false
+      },
+      "nativeLegality": {
+        "type": "text",
+        "start": 0,
+        "end": 0,
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 7,
+        "end": 7,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "after": {
+        "value": "First αSecond line",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 18,
+        "end": 18,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond line"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First αSecond line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond line"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "afterTab": {
+        "value": "First αSecond lineSecond line",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 21,
+        "end": 21,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond line"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond lineSecond line"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          },
+          {
+            "key": "Tab",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First αSecond line"
+          },
+          {
+            "requested": "First α\r\nSecond line\nSecond line",
+            "before": "First αSecond line",
+            "after": "First αSecond lineSecond line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond line"
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond lineSecond line"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": false,
+        "newHostInputEvents": 1,
+        "usageRequests": 0,
+        "deniedClipboardAttempts": 3
+      }
+    },
+    {
+      "id": "search-multiline-block",
+      "type": "search",
+      "mode": "blocked",
+      "body": "First α\r\nSecond line\n",
+      "checks": {
+        "exactHost": false,
+        "selection": false,
+        "writeInputCount": false,
+        "usage": true,
+        "clipboard": false,
+        "feedback": false,
+        "nativeTab": false
+      },
+      "nativeLegality": {
+        "type": "search",
+        "start": 0,
+        "end": 0,
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 7,
+        "end": 7,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "after": {
+        "value": "First αSecond line",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 18,
+        "end": 18,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond line"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First αSecond line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond line"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "afterTab": {
+        "value": "First αSecond lineSecond line",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 21,
+        "end": 21,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond line"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First αSecond lineSecond line"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          },
+          {
+            "key": "Tab",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First αSecond line"
+          },
+          {
+            "requested": "First α\r\nSecond line\nSecond line",
+            "before": "First αSecond line",
+            "after": "First αSecond lineSecond line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond line"
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond lineSecond line"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": false,
+        "newHostInputEvents": 1,
+        "usageRequests": 0,
+        "deniedClipboardAttempts": 3
+      }
+    },
+    {
+      "id": "textarea-multiline",
+      "type": "textarea",
+      "mode": "insert",
+      "body": "First α\r\nSecond line\n",
+      "checks": {
+        "exactHost": true,
+        "selection": true,
+        "writeInputCount": true,
+        "usage": true,
+        "clipboard": true,
+        "feedback": true,
+        "nativeTab": true
+      },
+      "nativeLegality": {
+        "type": "textarea",
+        "start": 0,
+        "end": 0,
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 7,
+        "end": 7,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "after": {
+        "value": "First α\nSecond line\n",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 20,
+        "end": 20,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First α\nSecond line\n"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First α\nSecond line\n"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First α\nSecond line\n"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": false,
+        "errors": []
+      },
+      "afterTab": null,
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": false,
+        "newHostInputEvents": 1,
+        "usageRequests": 1,
+        "deniedClipboardAttempts": 0
+      }
+    },
+    {
+      "id": "text-singleline",
+      "type": "text",
+      "mode": "single",
+      "body": "First α Second line",
+      "checks": {
+        "exactHost": true,
+        "selection": true,
+        "writeInputCount": true,
+        "usage": true,
+        "clipboard": true,
+        "feedback": true,
+        "nativeTab": true
+      },
+      "nativeLegality": {
+        "type": "text",
+        "start": 0,
+        "end": 0,
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 7,
+        "end": 7,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": true,
+        "errors": []
+      },
+      "after": {
+        "value": "First α Second line",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 19,
+        "end": 19,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α Second line",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "First α Second line",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "First α Second line"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α Second line",
+            "before": ";;alpha",
+            "after": "First α Second line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              19,
+              19
+            ],
+            "value": "First α Second line"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "paletteVisible": false,
+        "errors": []
+      },
+      "afterTab": null,
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": true,
+        "newHostInputEvents": 1,
+        "usageRequests": 1,
+        "deniedClipboardAttempts": 0
+      }
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Copy selected prompt', exact: true })\u001b[22m\n\n    at /Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/single-line-prompt-v1/fixed/run.mjs:14:552",
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "raw": {
+    "path": "baseline-observer-fault.raw.json.gz",
+    "decodedSha256": "f5d7bb293501e16ea7e1ab575619a32e0e4a7da2cd21b73fed800f98cd4faaa3",
+    "compressedSha256": "e159cfe99292959217ad5ae35f897e2d7863c607bf88000bf081233f60c94fba"
+  }
+}
