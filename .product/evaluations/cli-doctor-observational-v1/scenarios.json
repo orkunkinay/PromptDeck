@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "missing": [
+    {"id":"missing-explicit-text","configured":false,"json":false},
+    {"id":"missing-explicit-json","configured":false,"json":true},
+    {"id":"missing-configured-text","configured":true,"json":false},
+    {"id":"missing-configured-json","configured":true,"json":true}
+  ],
+  "other": ["existing-history-settings", "malformed-existing", "deliberate-first-use-list"],
+  "seedCounts": {"promptCount":5,"versionCount":5,"variantCount":5},
+  "jsonKeys": ["clipboardAvailable","libraryExists","libraryPath","promptCount","schemaVersion","settingsTrigger","variantCount","versionCount"],
+  "rules": ["Every missing case repeats identically and leaves the entire missing parent absent", "Healthy exact whole-file preservation with two history versions and authored settings", "Malformed existing text and JSON retain bytes and error includes effective path", "Actual list creates five seeds, then doctor reports existing with no further mutation", "Clipboard availability follows unchanged platform inference in the same empty-PATH child environment; no clipboard commands execute"]
+}

@@ -1,0 +1,15 @@
+# Observational CLI doctor fixed v1
+
+Frozen before baseline or candidate trials for experiment051. Seven scenarios,28 fixed predicates, exact actual packaged CLI subprocesses. No native interface, clipboard command, desktop input or real user data. This is synthetic evaluation, not adoption evidence.
+
+Four separate missing fixtures cross explicit `--library` / configured `PROMPTDECK_LIBRARY` with text/JSON. Each repeats. Success must preserve missing parent absence (including ownership artifacts), report effective path and missing status, schema1, trigger`;;`, and planned5 prompts/5 versions/5 variants. Repeat output must match. Text missing wording may vary after `no`; the state and counts are fixed. JSON keys are fixed exactly. `scenarios.json` freezes the matrix and field contract.
+
+Healthy fixture contains one prompt, two authored history versions, one variant, nonzero usage and settings including trigger`::`, dark theme, host preferences and disabled remembered variables. Both text/JSON must report1/2/1 and preserve entire file bytes and directory entries. Malformed text/JSON must return1, empty stdout, exact effective path error and preserve bytes/directory. A deliberate `list` on another fresh target must create the usual five one-version/one-variant seed records; subsequent doctor must report existing and preserve created bytes.
+
+All children use absolute Node, owned empty PATH, isolated HOME/TMPDIR and bounded synchronous invocation. Availability remains the unchanged platform inference under this environment: macOS/Windows true, Linux false with no executable search tools. We neither validate nor modify real clipboard availability. No clipboard command is requested or reachable in PATH. Runner removes all owned assets after capturing exact raw evidence. Full bytes and receipts are written to the caller output.
+
+```sh
+node .product/evaluations/cli-doctor-observational-v1/run.mjs SOURCE REVISION OUTPUT.json
+```
+
+Fixture is derived from committed discovery's seeded library, modified offline with fixed authored history/settings. Source and bundle hashes and fixture/scenario/runner hashes are recorded for paired comparison. Syntax-only preparation check passes; no product trial launched before this freeze. Held-writer ownership is already covered separately by fixed040 and is not duplicated. Missing permissions, other OS platforms and actual clipboard capability remain outside this gate.

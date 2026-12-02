@@ -1,0 +1,95 @@
+{
+  "kind": "promptdeck.library",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-02T12:51:32.113Z",
+  "prompts": [
+    {
+      "id": "paper-reading",
+      "title": "Paper Reading Framework",
+      "command": "/paper-reading",
+      "aliases": [
+        "/paper",
+        "/read-paper"
+      ],
+      "tags": [
+        "research",
+        "papers"
+      ],
+      "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "paper-reading",
+          "label": "Original",
+          "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+          "changelog": "Seed prompt",
+          "createdAt": "2026-12-02T12:51:32.112Z",
+          "createdBy": "local user",
+          "isDefault": true
+        },
+        {
+          "id": "v2",
+          "promptId": "paper-reading",
+          "label": "Revised",
+          "content": "Authored second history α\n",
+          "changelog": "Seed prompt",
+          "createdAt": "2026-12-02T12:51:32.112Z",
+          "createdBy": "local user",
+          "isDefault": false
+        }
+      ],
+      "variants": [
+        {
+          "id": "paper-reading_short",
+          "promptId": "paper-reading",
+          "name": "Short",
+          "suffix": "short",
+          "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+          "description": "Short alternative",
+          "createdAt": "2026-12-02T12:51:32.112Z",
+          "updatedAt": "2026-12-02T12:51:32.112Z"
+        }
+      ],
+      "variables": {
+        "paper_text": {
+          "name": "paper_text",
+          "required": true,
+          "inputKind": "textarea"
+        },
+        "project_context": {
+          "name": "project_context",
+          "required": true,
+          "inputKind": "textarea"
+        },
+        "citation_style": {
+          "name": "citation_style",
+          "required": true,
+          "inputKind": "text"
+        }
+      },
+      "createdAt": "2026-12-02T12:51:32.112Z",
+      "updatedAt": "2026-12-02T12:51:32.112Z",
+      "usageCount": 7,
+      "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+      "useCount": 7,
+      "lastUsedAt": "2026-01-02T03:04:05.000Z"
+    }
+  ],
+  "settings": {
+    "schemaVersion": 1,
+    "theme": "dark",
+    "trigger": "::",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [
+      "example.invalid"
+    ],
+    "favoritePromptIdsByHost": {
+      "example.invalid": [
+        "paper-reading"
+      ]
+    },
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  }
+}
