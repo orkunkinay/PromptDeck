@@ -1,0 +1,602 @@
+{
+  "revision": "4978e6056d022b0802bb8840f67a00fe2d17de36",
+  "source": "/tmp/promptdeck-049-candidate-I8E8MC",
+  "evidenceType": "synthetic actual packaged CLI with assigned non-GUI script editor and owned TMPDIR",
+  "node": "v24.18.0",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-049-candidate-I8E8MC/bin/promptdeck.mjs",
+      "sha256": "e1df5449ea695132cf783446d2049ee3c85471c29cc5c35a03cd7accb92335f0"
+    },
+    {
+      "path": "/tmp/promptdeck-049-candidate-I8E8MC/src/cli/run.ts",
+      "sha256": "a1a5cf211b1d2daad1fa378ad0e291416f0299082e7a96a7128b35999b2470eb"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-add-editor-recovery-v1/run.mjs",
+      "sha256": "30df10df44ecb7aba30a696ff3e5ce68d981dd564247796a6fb19d9ae4b66393"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-add-editor-recovery-v1/editor.cjs",
+      "sha256": "61b093c09e677c2e925af570861dbaf6f7e8c1922d6b1f9112e65b05dec0d0fd"
+    }
+  ],
+  "scenarioSha256": "10e3e32502027260d16d65704482c08c18cc6ce18626046ef8c183ee6d4a4eb0",
+  "passed": 6,
+  "total": 6,
+  "assertions": {
+    "passed": 60,
+    "total": 60
+  },
+  "results": [
+    {
+      "id": "existing-command-rejection",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "nonzeroOriginalCollision": true,
+        "noSuccessAcknowledgement": true,
+        "oneActionableOriginalPath": true,
+        "completeDraftRetained": true,
+        "privateRecoveryFile": true,
+        "oneRetainedManagedDirectory": true,
+        "wholeLibraryExact": true,
+        "competingWriteCompleted": true,
+        "savedOwnerStillReusable": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": {
+          "args": [
+            "list"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+          "stderr": ""
+        },
+        "originalOwner": {
+          "args": [
+            "add",
+            "/fixed-add",
+            "--title",
+            "Existing owner",
+            "--content",
+            "EXISTING exact\n",
+            "--alias",
+            "/existing-owner"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Added /fixed-add (fixed-add).\n"
+        },
+        "competing": null,
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/existing-command-rejection/owned-editor-tmp/promptdeck-edit-qt5IjI/prompt.prompt.md",
+          "mode": "save",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24885) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nA prompt with id \"fixed-add\" already exists. Use \"edit\" to change it.\nYour edited draft is kept at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/existing-command-rejection/owned-editor-tmp/promptdeck-edit-qt5IjI/prompt.prompt.md. Open it to recover your changes before retrying.\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/existing-command-rejection/owned-editor-tmp/promptdeck-edit-qt5IjI/prompt.prompt.md",
+            "mode": "save",
+            "pid": 24886
+          }
+        ],
+        "entries": [
+          "promptdeck-edit-qt5IjI"
+        ],
+        "beforeExists": true,
+        "libraryExistsDuringEditor": true,
+        "beforeReleaseBytesSha256": "56356ff2831a76b6cb414ba93e24d60a8c125a7075ab3507c4db519ccb1f78e0",
+        "afterBytesSha256": "56356ff2831a76b6cb414ba93e24d60a8c125a7075ab3507c4db519ccb1f78e0",
+        "draftExists": true,
+        "directoryExists": true,
+        "retainedText": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+        "retainedMode": 384,
+        "retainedDirectoryMode": 448,
+        "reuse": {
+          "args": [
+            "print",
+            "/fixed-add",
+            "--exact"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "EXISTING exact\n",
+          "stderr": ""
+        },
+        "afterSavedOwner": {
+          "id": "fixed-add",
+          "title": "Existing owner",
+          "command": "/fixed-add",
+          "aliases": [
+            "/existing-owner"
+          ],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "fixed-add",
+              "label": "Original",
+              "content": "EXISTING exact\n",
+              "changelog": "Created prompt",
+              "createdAt": "2026-12-02T12:42:30.392Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T12:42:30.392Z",
+          "updatedAt": "2026-12-02T12:42:30.392Z",
+          "usageCount": 0,
+          "body": "EXISTING exact\n"
+        }
+      }
+    },
+    {
+      "id": "concurrent-command-rejection",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "nonzeroOriginalCollision": true,
+        "noSuccessAcknowledgement": true,
+        "oneActionableOriginalPath": true,
+        "completeDraftRetained": true,
+        "privateRecoveryFile": true,
+        "oneRetainedManagedDirectory": true,
+        "wholeLibraryExact": true,
+        "competingWriteCompleted": true,
+        "savedOwnerStillReusable": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": {
+          "args": [
+            "list"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+          "stderr": ""
+        },
+        "originalOwner": null,
+        "competing": {
+          "args": [
+            "add",
+            "/fixed-add",
+            "--title",
+            "Concurrent owner",
+            "--content",
+            "CONCURRENT exact\n",
+            "--alias",
+            "/concurrent-owner"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Added /fixed-add (fixed-add).\n"
+        },
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/concurrent-command-rejection/owned-editor-tmp/promptdeck-edit-GgIzmA/prompt.prompt.md",
+          "mode": "save",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24894) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nA prompt with id \"fixed-add\" already exists. Use \"edit\" to change it.\nYour edited draft is kept at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/concurrent-command-rejection/owned-editor-tmp/promptdeck-edit-GgIzmA/prompt.prompt.md. Open it to recover your changes before retrying.\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/concurrent-command-rejection/owned-editor-tmp/promptdeck-edit-GgIzmA/prompt.prompt.md",
+            "mode": "save",
+            "pid": 24895
+          }
+        ],
+        "entries": [
+          "promptdeck-edit-GgIzmA"
+        ],
+        "beforeExists": true,
+        "libraryExistsDuringEditor": true,
+        "beforeReleaseBytesSha256": "4e6d0e84d3282773333d6c51fab23be9e5d7ffccf33e327bf555302e3e616cad",
+        "afterBytesSha256": "4e6d0e84d3282773333d6c51fab23be9e5d7ffccf33e327bf555302e3e616cad",
+        "draftExists": true,
+        "directoryExists": true,
+        "retainedText": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+        "retainedMode": 384,
+        "retainedDirectoryMode": 448,
+        "reuse": {
+          "args": [
+            "print",
+            "/fixed-add",
+            "--exact"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "CONCURRENT exact\n",
+          "stderr": ""
+        },
+        "afterSavedOwner": {
+          "id": "fixed-add",
+          "title": "Concurrent owner",
+          "command": "/fixed-add",
+          "aliases": [
+            "/concurrent-owner"
+          ],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "fixed-add",
+              "label": "Original",
+              "content": "CONCURRENT exact\n",
+              "changelog": "Created prompt",
+              "createdAt": "2026-12-02T12:42:30.713Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T12:42:30.713Z",
+          "updatedAt": "2026-12-02T12:42:30.713Z",
+          "usageCount": 0,
+          "body": "CONCURRENT exact\n"
+        }
+      }
+    },
+    {
+      "id": "ordinary-add-success",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "oneSuccessAcknowledgement": true,
+        "oneExactV1": true,
+        "exactAuthoredMetadata": true,
+        "originalSavedRecordsExact": true,
+        "exactAliasReuse": true,
+        "draftCleaned": true,
+        "noFirstUseWriteBeforeEditorDone": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": {
+          "args": [
+            "list"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+          "stderr": ""
+        },
+        "originalOwner": null,
+        "competing": null,
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/ordinary-add-success/owned-editor-tmp/promptdeck-edit-dZ6o3S/prompt.prompt.md",
+          "mode": "save",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24900) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nAdded /fixed-add (fixed-add).\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/ordinary-add-success/owned-editor-tmp/promptdeck-edit-dZ6o3S/prompt.prompt.md",
+            "mode": "save",
+            "pid": 24901
+          }
+        ],
+        "entries": [],
+        "beforeExists": true,
+        "libraryExistsDuringEditor": true,
+        "beforeReleaseBytesSha256": "6b54461d6baf7401288c45a4117d2cfe2a33c748670a77261273bd415b0f1e97",
+        "afterBytesSha256": "6ae9e47c863870794cfd29fece207b24734326caa895b85090818c142a7984e7",
+        "draftExists": false,
+        "directoryExists": false,
+        "retainedText": null,
+        "retainedMode": null,
+        "retainedDirectoryMode": null,
+        "reuse": {
+          "args": [
+            "print",
+            "/fixed-add-alias",
+            "--exact"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "stderr": ""
+        },
+        "afterSavedOwner": {
+          "id": "fixed-add",
+          "title": "Authored Add recovery",
+          "command": "/fixed-add",
+          "aliases": [
+            "/fixed-add-alias"
+          ],
+          "tags": [
+            "private-authored-tag"
+          ],
+          "description": "Private authored description",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "fixed-add",
+              "label": "Original",
+              "content": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+              "changelog": "Created prompt",
+              "createdAt": "2026-12-02T12:42:30.935Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T12:42:30.935Z",
+          "updatedAt": "2026-12-02T12:42:30.935Z",
+          "usageCount": 0,
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline"
+        }
+      }
+    },
+    {
+      "id": "first-use-add-success",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "oneSuccessAcknowledgement": true,
+        "oneExactV1": true,
+        "exactAuthoredMetadata": true,
+        "originalSavedRecordsExact": true,
+        "exactAliasReuse": true,
+        "draftCleaned": true,
+        "noFirstUseWriteBeforeEditorDone": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": null,
+        "originalOwner": null,
+        "competing": null,
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/first-use-add-success/owned-editor-tmp/promptdeck-edit-a5foDA/prompt.prompt.md",
+          "mode": "save",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24903) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nAdded /fixed-add (fixed-add).\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/first-use-add-success/owned-editor-tmp/promptdeck-edit-a5foDA/prompt.prompt.md",
+            "mode": "save",
+            "pid": 24904
+          }
+        ],
+        "entries": [],
+        "beforeExists": false,
+        "libraryExistsDuringEditor": false,
+        "beforeReleaseBytesSha256": null,
+        "afterBytesSha256": "25412dd39c7419ae85a0852001a6d70694dca7513ef841d7c040d668a26719b7",
+        "draftExists": false,
+        "directoryExists": false,
+        "retainedText": null,
+        "retainedMode": null,
+        "retainedDirectoryMode": null,
+        "reuse": {
+          "args": [
+            "print",
+            "/fixed-add-alias",
+            "--exact"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "stderr": ""
+        },
+        "afterSavedOwner": {
+          "id": "fixed-add",
+          "title": "Authored Add recovery",
+          "command": "/fixed-add",
+          "aliases": [
+            "/fixed-add-alias"
+          ],
+          "tags": [
+            "private-authored-tag"
+          ],
+          "description": "Private authored description",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "fixed-add",
+              "label": "Original",
+              "content": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+              "changelog": "Created prompt",
+              "createdAt": "2026-12-02T12:42:31.059Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T12:42:31.059Z",
+          "updatedAt": "2026-12-02T12:42:31.059Z",
+          "usageCount": 0,
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline"
+        }
+      }
+    },
+    {
+      "id": "editor-cancel",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "existingOutcome": true,
+        "wholeLibraryExact": true,
+        "draftCleaned": true,
+        "noNewRecord": true,
+        "noRecoveryPathOnAbort": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": {
+          "args": [
+            "list"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+          "stderr": ""
+        },
+        "originalOwner": null,
+        "competing": null,
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/editor-cancel/owned-editor-tmp/promptdeck-edit-Pzo770/prompt.prompt.md",
+          "mode": "cancel",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: Authored Add recovery\naliases: [/fixed-add-alias]\ntags: [private-authored-tag]\ndescription: Private authored description\n---\nPRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24908) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nEditor exited without saving a prompt document.\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/editor-cancel/owned-editor-tmp/promptdeck-edit-Pzo770/prompt.prompt.md",
+            "mode": "cancel",
+            "pid": 24909
+          }
+        ],
+        "entries": [],
+        "beforeExists": true,
+        "libraryExistsDuringEditor": true,
+        "beforeReleaseBytesSha256": "9c708ee45c22aaa8ef19f9f21ca764e07b4c133fc111b8fdc6709c2b48a8587c",
+        "afterBytesSha256": "9c708ee45c22aaa8ef19f9f21ca764e07b4c133fc111b8fdc6709c2b48a8587c",
+        "draftExists": false,
+        "directoryExists": false,
+        "retainedText": null,
+        "retainedMode": null,
+        "retainedDirectoryMode": null
+      }
+    },
+    {
+      "id": "editor-unchanged",
+      "checks": {
+        "exactlyOneEditorOpen": true,
+        "assignedPrivateDraft": true,
+        "noDraftInFeedback": true,
+        "existingOutcome": true,
+        "wholeLibraryExact": true,
+        "draftCleaned": true,
+        "noNewRecord": true,
+        "noRecoveryPathOnAbort": true
+      },
+      "passed": true,
+      "evidence": {
+        "initialized": {
+          "args": [
+            "list"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+          "stderr": ""
+        },
+        "originalOwner": null,
+        "competing": null,
+        "ready": {
+          "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/editor-unchanged/owned-editor-tmp/promptdeck-edit-J15fbs/prompt.prompt.md",
+          "mode": "unchanged",
+          "initial": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "edited": "---\ncommand: /fixed-add\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+          "title": "Authored Add recovery",
+          "body": "PRIVATE-ADD-CONTENT α\r\nExact final line without newline",
+          "existsBeforeExit": true,
+          "initialMode": 384
+        },
+        "receipt": {
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:24911) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nAborted: prompt document was unchanged or empty.\n"
+        },
+        "openings": [
+          {
+            "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-fixed-njljUg/editor-unchanged/owned-editor-tmp/promptdeck-edit-J15fbs/prompt.prompt.md",
+            "mode": "unchanged",
+            "pid": 24912
+          }
+        ],
+        "entries": [],
+        "beforeExists": true,
+        "libraryExistsDuringEditor": true,
+        "beforeReleaseBytesSha256": "09be5d57d3766df7a524ebbde68e52ea7ce1bc39053d420a492cf4e5f42bb3f7",
+        "afterBytesSha256": "09be5d57d3766df7a524ebbde68e52ea7ce1bc39053d420a492cf4e5f42bb3f7",
+        "draftExists": false,
+        "directoryExists": false,
+        "retainedText": null,
+        "retainedMode": null,
+        "retainedDirectoryMode": null
+      }
+    }
+  ],
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "934c805828ef93469b71c5a0d0da80358009fbb5a1e88a4001094761223403de",
+    "compressedSha256": "480e4a96fa07cdae08bdfe4235b6226bb033c08d962d8b1f83d6cb6c9b8384b8",
+    "decodedBytes": 110645,
+    "compressedBytes": 6274
+  }
+}
