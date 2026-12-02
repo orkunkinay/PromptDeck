@@ -1,0 +1,386 @@
+{
+  "source": "0b1cd03fb6bacf7c6b50772107e3e1b598e3f90f",
+  "driver": "dd39cfd69c2689fcad63ea9c365c2d693b152d31",
+  "protocol": "94694e14615e8923353683afff0a8af7cbfc6878",
+  "outcome": "inconclusive",
+  "stop": {
+    "kind": "calibration",
+    "message": "100-row timing stability/difference gate failed"
+  },
+  "no5000Run": true,
+  "elapsedMs": 4559.87675,
+  "tracesRetainedBytes": 22827,
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "runs": [
+    {
+      "id": "100-U1",
+      "browser": "149.0.7827.55",
+      "inputToRowsMs": 22.799999952316284,
+      "rowsToTwoRafMs": 4.900000035762787,
+      "automationElapsedMs": 66.59987500000034,
+      "rows": 100,
+      "exactOrder": true,
+      "inputEventTrusted": false,
+      "clipboardCalls": []
+    },
+    {
+      "id": "100-T1",
+      "browser": "149.0.7827.55",
+      "inputToRowsMs": 2.099999964237213,
+      "rowsToTwoRafMs": 7.100000023841858,
+      "automationElapsedMs": 11.909541999999874,
+      "rows": 100,
+      "exactOrder": true,
+      "inputEventTrusted": false,
+      "clipboardCalls": [],
+      "traceComplete": true,
+      "traceSha256": "4ddfbe0c0ec297e5541dcc830962242d11bb4969df9ff33b01cc5ae165591e10",
+      "primaryUnknownSelfMsByName": {
+        "v8.callFunction": 2.049,
+        "v8.newInstance": 0.005
+      }
+    },
+    {
+      "id": "100-T2",
+      "browser": "149.0.7827.55",
+      "inputToRowsMs": 2.399999976158142,
+      "rowsToTwoRafMs": 9.300000011920929,
+      "automationElapsedMs": 13.217834000000039,
+      "rows": 100,
+      "exactOrder": true,
+      "inputEventTrusted": false,
+      "clipboardCalls": [],
+      "traceComplete": true,
+      "traceSha256": "7bc7c2abba6f40d5662575cb1e2e25c27cd5b6b159f426e2c4c9a0766d240527",
+      "primaryUnknownSelfMsByName": {
+        "v8.callFunction": 2.207,
+        "v8.newInstance": 0.004
+      }
+    },
+    {
+      "id": "100-U2",
+      "browser": "149.0.7827.55",
+      "inputToRowsMs": 2.199999988079071,
+      "rowsToTwoRafMs": 20.80000001192093,
+      "automationElapsedMs": 24.325458000000253,
+      "rows": 100,
+      "exactOrder": true,
+      "inputEventTrusted": false,
+      "clipboardCalls": []
+    }
+  ],
+  "gates": {
+    "timing": {
+      "pass": false,
+      "ordinary": [
+        22.799999952316284,
+        2.199999988079071
+      ],
+      "traced": [
+        2.099999964237213,
+        2.399999976158142
+      ],
+      "ordinaryMeanMs": 12.499999970197678,
+      "referenceRangeMs": 20.599999964237213,
+      "referenceRelativeRange": 1.6480000010681153,
+      "referenceExceedsRelative20Percent": true,
+      "referenceToleranceMs": 20,
+      "traceToleranceMs": 20,
+      "traceDifferences": [
+        {
+          "value": 2.099999964237213,
+          "signedMs": -10.400000005960464,
+          "absoluteMs": 10.400000005960464,
+          "relative": -0.8320000024604798,
+          "exceedsRelative20Percent": true,
+          "withinDeclaredTolerance": true
+        },
+        {
+          "value": 2.399999976158142,
+          "signedMs": -10.099999994039536,
+          "absoluteMs": 10.099999994039536,
+          "relative": -0.808000001449585,
+          "exceedsRelative20Percent": true,
+          "withinDeclaredTolerance": true
+        }
+      ],
+      "interpretation": "Paired differences include trace overhead, run variability and order. The absolute floor can pass samples outside 20% relatively."
+    },
+    "attribution": {
+      "windows": {
+        "primary": [
+          {
+            "id": "100-T1",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.9956374212312165,
+            "uncoveredShare": 0.02734559170202735,
+            "plurality": "other",
+            "pluralityShare": 0.9956374212312165
+          },
+          {
+            "id": "100-T2",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.9972936400541271,
+            "uncoveredShare": 0.030183727034120738,
+            "plurality": "other",
+            "pluralityShare": 0.9972936400541271
+          }
+        ],
+        "secondary": [
+          {
+            "id": "100-T1",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.1978798586572438,
+            "uncoveredShare": 0.3207680361428773,
+            "plurality": "style",
+            "pluralityShare": 0.28123051340677613
+          },
+          {
+            "id": "100-T2",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.14541336353340883,
+            "uncoveredShare": 0.5274031256690216,
+            "plurality": "style",
+            "pluralityShare": 0.3279728199320498
+          }
+        ],
+        "combined": [
+          {
+            "id": "100-T1",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.4372999709048589,
+            "uncoveredShare": 0.2531508039982616,
+            "plurality": "other",
+            "pluralityShare": 0.4372999709048589
+          },
+          {
+            "id": "100-T2",
+            "pass": false,
+            "arithmetic": true,
+            "otherShare": 0.4301869722557298,
+            "uncoveredShare": 0.4296525627794978,
+            "plurality": "other",
+            "pluralityShare": 0.4301869722557298
+          }
+        ]
+      },
+      "primaryPhaseConsistent": false,
+      "combinedConsistent": false,
+      "wholeRevealCategory": null,
+      "interpretation": "Primary is phase-specific. A whole-reveal hypothesis requires the combined window and separate stable timing/correctness gates."
+    }
+  },
+  "provenance": {
+    "files": {
+      "protocol.json": "e6c572860e88aaee5cff93663f1af1db63f1253bcbe49d359bea49d0b8575b81",
+      "observer.mjs": "126388262bc05def1f3c611c7bf2a0758eb06bf89e69a0e1af08215fdae3a2ed",
+      "run.mjs": "cc3e4b0469e39410b617faaa979c4e5470323339740ab442eef7df9aa0d9e036",
+      "setup.mjs": "131ec6de60f7947a111d7a2fbc5e9c0224b67ba3e8703a8493e31c53ff510bbc",
+      "gates.mjs": "e40251d89c5e175ad676e6ea3957452009d0f5c832aeea2b09cb1eb9a906c74d",
+      "trace.mjs": "2522e95a3153f70024f5eeab5fd423093478ef2293fb0a823bbf499294aac3bc"
+    },
+    "fixtureGeneratorSha256": "b63d079b7b8b72feeaa34e91918a9e289876c9229a6b500d95911bbaf253ac48",
+    "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7",
+    "playwrightVersion": "1.61.0",
+    "packageManifest": [
+      {
+        "name": "assets/fuzzySearch-CcG2y_2a.js",
+        "size": 2454,
+        "sha256": "fe91bf63e73ade8b4ebb4c9a607559d71a0ea9edb42451b72aa1a8c3c1b6023d"
+      },
+      {
+        "name": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "size": 25960,
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+      },
+      {
+        "name": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "size": 18748,
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+      },
+      {
+        "name": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "size": 11232,
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+      },
+      {
+        "name": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "size": 18996,
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+      },
+      {
+        "name": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "size": 85068,
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+      },
+      {
+        "name": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "size": 48256,
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "name": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "size": 10252,
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+      },
+      {
+        "name": "assets/options-CORwLQCv.js",
+        "size": 72091,
+        "sha256": "4f36dc3489187ef8652c2f20d19fb70c0045007d653e562fcf5f98507ef24a72"
+      },
+      {
+        "name": "assets/popup-Dolkr8dz.js",
+        "size": 2143,
+        "sha256": "983e98cf00e5fc56e2135be41a3475dbfdfd30eae45cc84288b1378d34dc1ada"
+      },
+      {
+        "name": "assets/promptRepository-DuhLHg8d.js",
+        "size": 107033,
+        "sha256": "62458952bbe412633d54ec09c4488a84148c2e290d4f90f434fc521cd90d27be"
+      },
+      {
+        "name": "assets/settingsService-B3vcICDU.js",
+        "size": 4013,
+        "sha256": "b75271eac7d4428ea86d85528aba7bd9fe0b89f9e5ff3121dbd1dd04e8de748e"
+      },
+      {
+        "name": "assets/styles-Cn7OBQaJ.css",
+        "size": 33773,
+        "sha256": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+      },
+      {
+        "name": "assets/styles-CuvOFuqF.js",
+        "size": 143663,
+        "sha256": "90c20a8c6c20a0284f60988b45b5105c71267069fa727dc2dfb3a3e02d8b6834"
+      },
+      {
+        "name": "autocomplete_helper.png",
+        "size": 76120,
+        "sha256": "69aa1bf267ded72732380400d8fa686bad3ddf6bf47de496a362814eee9a4895"
+      },
+      {
+        "name": "background/index.js",
+        "size": 5688,
+        "sha256": "1702957ef4429e288ccc23a377de03d32e3bf87eced2463ee3995bab1dc44575"
+      },
+      {
+        "name": "content/index.js",
+        "size": 34066,
+        "sha256": "727697638a7f676e30e9e7f7eb930b39d606557b9b6256ba994fcd3176ca808a"
+      },
+      {
+        "name": "icons/icon-1.png",
+        "size": 1152064,
+        "sha256": "407d206bef29b92936a54d16c6c74cee63d74a2fb40851697c9c3022127939e4"
+      },
+      {
+        "name": "icons/icon-128.png",
+        "size": 16728,
+        "sha256": "4253cc1387af67d4d94929615638ce8fa6534701ccb7a7e4c63b6fe866d24966"
+      },
+      {
+        "name": "icons/icon-16.png",
+        "size": 820,
+        "sha256": "5495ee6f7b18fbcbc7f018cf02791c2bad3cf22cbc1a36cbfb4b035efa7fdea6"
+      },
+      {
+        "name": "icons/icon-32.png",
+        "size": 1981,
+        "sha256": "aae052244837fd358bf99e6d297e5854129022a046c9679617092e6825a6bb70"
+      },
+      {
+        "name": "icons/icon-48.png",
+        "size": 3503,
+        "sha256": "3a95287a7df942d69012df0b1abc6f914d8f40050c6ec0cdb5cd0d43142d31c0"
+      },
+      {
+        "name": "logo.png",
+        "size": 1152064,
+        "sha256": "407d206bef29b92936a54d16c6c74cee63d74a2fb40851697c9c3022127939e4"
+      },
+      {
+        "name": "manager_ui.png",
+        "size": 592336,
+        "sha256": "55375a59b35591ac5090ea3e1df679253ae69589b7a8f7ec4ac508c13e8c04b6"
+      },
+      {
+        "name": "manifest.json",
+        "size": 1239,
+        "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+      },
+      {
+        "name": "promptdeck.mov",
+        "size": 795169,
+        "sha256": "b71d5184a68ed81bacee556f3bc48d3c96887569fee09f35ae0d45c394a1278d"
+      },
+      {
+        "name": "src/options/index.html",
+        "size": 738,
+        "sha256": "97c1e2083205178f8fa8aeb028bc11bdc0f4e65b87c05a9bdec9f0c8df749ed0"
+      },
+      {
+        "name": "src/popup/index.html",
+        "size": 646,
+        "sha256": "255b705266f55889ceca72ac7b6a78d9863d896ac7c51b223cc7c6ecb66dd0ee"
+      }
+    ],
+    "packageManifestSha256": "47e0d2b31b763f6aac2327c9b2d9d3671d481a6e3712aac1dc9f094904d420e9",
+    "expectedPackageHashes": {
+      "src/options/index.html": "97c1e2083205178f8fa8aeb028bc11bdc0f4e65b87c05a9bdec9f0c8df749ed0",
+      "assets/options-CORwLQCv.js": "4f36dc3489187ef8652c2f20d19fb70c0045007d653e562fcf5f98507ef24a72",
+      "assets/styles-Cn7OBQaJ.css": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+    }
+  },
+  "raw": [
+    {
+      "path": "first-results.json.gz",
+      "rawBytes": 121297,
+      "rawSha256": "f7989001f803977dce09ffb6fc385701ba1c8fb879bb1d49b0e5947be85b9452",
+      "gzipSha256": "62e8417a307b313f5b09455ebcfc4ccc5ad6aa03508d34992ce51d080e0cb9bb"
+    },
+    {
+      "path": "first-run-100-U1.json.gz",
+      "rawBytes": 18575,
+      "rawSha256": "9b21746c55f4f95e873d1dc41ad98339eb137d9dc588980bc051ae59dd31f8f5",
+      "gzipSha256": "1a667092742831095a326f946c4fc813d325da0478a176469ebab577cdc07dc6"
+    },
+    {
+      "path": "first-run-100-T1.json.gz",
+      "rawBytes": 30056,
+      "rawSha256": "6ef36f77d14da46522420cf827412a4ea1bca23dfeabc3204c4b3d14dd93c1fb",
+      "gzipSha256": "f902ef443207fc87b42fa27fdf9acaa5cb9e6bf14c26ad5e4face6ac7511a1fb"
+    },
+    {
+      "path": "first-run-100-T2.json.gz",
+      "rawBytes": 30055,
+      "rawSha256": "ba54710e073b157f2b7be68ab34dafbd1479e2a3499fe033136a1f865f41a47a",
+      "gzipSha256": "4df770f62ba3cae99b099634c10d3e2c2da0927a28b8d80bc2f2bed11d16b0aa"
+    },
+    {
+      "path": "first-run-100-U2.json.gz",
+      "rawBytes": 18528,
+      "rawSha256": "83be0cdad2f68b25c3b6c7f2a09e13d5d2f4264a740a1ae27b11bada5009a4c3",
+      "gzipSha256": "9a0cc481723d77d2e4a89b651c1c3feb6c6ee0b91f1d21928bb8f2941f812a3a"
+    },
+    {
+      "path": "first-trace-100-T1.json.gz",
+      "rawBytes": 11169,
+      "rawSha256": "4ddfbe0c0ec297e5541dcc830962242d11bb4969df9ff33b01cc5ae165591e10",
+      "gzipSha256": "57d85eba38ed8844809d5946defabec94e927355c0de888bdce1cb183571b7c1"
+    },
+    {
+      "path": "first-trace-100-T2.json.gz",
+      "rawBytes": 11658,
+      "rawSha256": "7bc7c2abba6f40d5662575cb1e2e25c27cd5b6b159f426e2c4c9a0766d240527",
+      "gzipSha256": "a1ffc5177c514fa6ae2d66c50fabe210fb7dc8c7a9d4f8d8f718c7b1d83caa72"
+    }
+  ]
+}
