@@ -1,0 +1,1230 @@
+{
+  "revision": "b181757207b215c8eb4188f03b1acbc723929b33",
+  "source": "/tmp/promptdeck-058-candidate-AiP33l",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual packaged CLI; owned fallback/explicit libraries and empty PATH; closed/synthetic stdin; no user environment/UI/clipboard",
+  "hashes": {
+    "run.mjs": "581fa87c182e180010b258fbdc7103751b1fb2f58e2f1d717eeb032667b4e949",
+    "scenarios.json": "6005ca7622d881d968230dd53c651f718cfff320ab2d05302749d4056c7b3073",
+    "source-library.json": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+  },
+  "bundleSha256": "404adc3608c1700217235142e9ded0ce49b5b76948388cda844f6d9052b99d57",
+  "passed": 12,
+  "total": 12,
+  "assertions": {
+    "passed": 44,
+    "total": 44
+  },
+  "results": [
+    {
+      "id": "missing-at-end",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes",
+          "--library"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "missing-before-flag",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--library",
+          "--yes"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "empty-separated",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes",
+          "--library",
+          ""
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "empty-equals",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes",
+          "--library="
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "invalid-before-stdin",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "import",
+          "--stdin",
+          "--library="
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "invalid-before-file",
+      "checks": {
+        "outcome": true,
+        "actionableTargetError": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--file",
+          "nonexistent-input.txt",
+          "--library"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--library requires a path value. Use --library=<path> when the path starts with '-'.\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "omitted-uses-owned-environment",
+      "checks": {
+        "outcome": true,
+        "selectedOnlyRemoval": true,
+        "otherLibrariesExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /stream-reuse (stream-reuse).\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": ".fallback.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "5269f3668e22262b8a755f511dd95af0fc6a2d045bcca1a684273449f192adbf"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 461,
+          "sha256": "5269f3668e22262b8a755f511dd95af0fc6a2d045bcca1a684273449f192adbf"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "repeated-valid-last-wins",
+      "checks": {
+        "outcome": true,
+        "selectedOnlyRemoval": true,
+        "otherLibrariesExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-library-target-fixed-weqKL9/repeated-valid-last-wins/fallback.json",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-library-target-fixed-weqKL9/repeated-valid-last-wins/explicit.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /stream-reuse (stream-reuse).\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": ".explicit.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "52ed0f73b1c25662f34647f83e395e7d81c8e5a22686ef4a71f791d5165a7eb9"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 461,
+          "sha256": "52ed0f73b1c25662f34647f83e395e7d81c8e5a22686ef4a71f791d5165a7eb9"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "earlier-malformed-superseded",
+      "checks": {
+        "outcome": true,
+        "selectedOnlyRemoval": true,
+        "otherLibrariesExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--library",
+          "--yes",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-library-target-fixed-weqKL9/earlier-malformed-superseded/explicit.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /stream-reuse (stream-reuse).\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": ".explicit.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "f078bc8178bd1a7a922dd37247e5e96f870dac2a811f8d44ce693b5a2ba81f21"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 461,
+          "sha256": "f078bc8178bd1a7a922dd37247e5e96f870dac2a811f8d44ce693b5a2ba81f21"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "equals-dash-filename",
+      "checks": {
+        "outcome": true,
+        "selectedOnlyRemoval": true,
+        "otherLibrariesExact": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/stream-reuse",
+          "--yes",
+          "--library=--owned-library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /stream-reuse (stream-reuse).\n"
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "7f0a974499c73150d75b48ff705b80e0fda199ab4f6f6bd4233cde07bbfa6753"
+        },
+        {
+          "name": ".--owned-library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 461,
+          "sha256": "7f0a974499c73150d75b48ff705b80e0fda199ab4f6f6bd4233cde07bbfa6753"
+        }
+      }
+    },
+    {
+      "id": "help-bypasses-library",
+      "checks": {
+        "outcome": true,
+        "ordinaryOutput": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "--help",
+          "--library"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "PromptDeck — local-first prompt library\n\nUsage:\n  promptdeck <command> [options]\n\nCommands:\n  list                          List all prompts.\n  search <query>                Search prompts by command, alias, title, tags, description.\n  show <token>                  Show a prompt and its resolved content.\n  copy <token>                  Copy resolved prompt content to the clipboard.\n  print <token>                 Print resolved prompt content to stdout (pipe-friendly).\n  add <command>                 Create a new prompt (content via --content/--file/stdin).\n  edit <token>                  Update a prompt's metadata and/or content.\n  rm <command-or-id>            Delete a prompt.\n  import <backup.json> | --stdin  Import a backup file or a complete backup from stdin.\n  export [output.json]          Export the local library as a PromptDeck backup (\"-\" for stdout).\n  pick                          Interactively search and copy a prompt.\n  doctor                        Report storage path, prompt count, schema, clipboard status.\n\nTokens:\n  A token is \"command[:suffix]\" where suffix selects a variant or version,\n  e.g. \"paper\", \"/paper-reading:short\", \"commit-message:v2\".\n\nOptions:\n  --json                        Machine-readable JSON output (list, search, show, doctor).\n  --limit <n>                   Limit search results.\n  --var name=value              Fill a {{placeholder}} (repeatable; copy/print).\n  --vars <file.json>            Fill placeholders from a JSON object of name/value pairs.\n  --strict                      Fail if required placeholders are left unfilled (copy/print).\n  --exact                       Print content without appending a newline (print).\n  --content <text>              Prompt body for add/edit.\n  --file <path>                 Read the prompt body from a file (\"-\" for stdin) for add/edit.\n  -e, --edit                    Open $EDITOR on a prompt document for add/edit.\n  --title <text>                Prompt title for add/edit.\n  --tags a,b,c                  Comma-separated tags for add/edit.\n  --alias <name>                Alias for add/edit (repeatable).\n  --desc <text>                 Description for add/edit.\n  --minor                       Edit the default version in place instead of versioning.\n  --new-version                 With edit --edit, save as a new version instead of in place.\n  --yes                         Skip delete confirmation.\n  --dry-run                     Preview an import without writing.\n  --mode <merge-safe|merge-update|replace>   Import strategy (default: merge-safe).\n  --library <path>              Use a specific library file.\n  -h, --help                    Show help.\n  --version                     Show version.\n\nStorage:\n  Default library: ~/.promptdeck/library.json\n  Override with PROMPTDECK_LIBRARY (file) or PROMPTDECK_HOME (directory).\n\n",
+        "stderr": ""
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    },
+    {
+      "id": "version-bypasses-library",
+      "checks": {
+        "outcome": true,
+        "ordinaryOutput": true,
+        "allLibrariesExact": true,
+        "wholeTreeExact": true
+      },
+      "receipt": {
+        "args": [
+          "--version",
+          "--library="
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "0.1.0\n",
+        "stderr": ""
+      },
+      "before": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "after": [
+        {
+          "name": "--owned-library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "empty-path",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "explicit.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "fallback.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "saved": {
+        "fallback": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "explicit": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        "dash": {
+          "bytes": 2179,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      }
+    }
+  ],
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "b4f28f5ef2351983ad5c6271d8e07c6abf5bf3f00a58f3824f13f3f61f937f35",
+    "compressedSha256": "e03a92e5eec19146bea5935ba57da44dd3189c97ab3af26f13ec5026a9545d16"
+  }
+}
