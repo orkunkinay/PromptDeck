@@ -1,0 +1,10 @@
+{
+ "version":1,
+ "cases":[
+  {"id":"unknown-alternate-enter-preserves-native-newline","trigger":"%%","key":"Enter","first":"PROMPTS_LIST","expectedKeyEffect":"newline"},
+  {"id":"unknown-disabled-tab-keeps-native-navigation","trigger":"@@","disabled":true,"key":"Tab","first":"PROMPTS_LIST","expectedKeyEffect":"next"},
+  {"id":"confirmed-configured-trigger-tab-awaits-library","trigger":"%%","key":"Tab","first":"SETTINGS_GET","typedTrigger":"%%","expectedKeyEffect":"pending-insertion"},
+  {"id":"confirmed-disabled-enter-with-library-held","trigger":";;","disabled":true,"key":"Enter","first":"SETTINGS_GET","expectedKeyEffect":"newline"},
+  {"id":"first-settings-failure-host-key-then-storage-recovery","trigger":"%%","key":"Enter","first":"PROMPTS_LIST","failFirstSettings":true,"expectedKeyEffect":"newline","recover":true}
+ ]
+}
