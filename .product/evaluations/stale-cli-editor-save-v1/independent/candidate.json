@@ -1,0 +1,298 @@
+{
+  "evidenceType": "synthetic actual built CLI with explicitly assigned held non-GUI EDITOR",
+  "revision": "17ce21f68bb9dba7d4abdc13655b5bc3af4a7231",
+  "source": "/tmp/promptdeck-046-candidate-30GYyX",
+  "node": "v24.18.0",
+  "passed": 4,
+  "total": 4,
+  "assertionsPassed": 35,
+  "assertionsTotal": 35,
+  "scripts": {
+    "run.mjs": "ef8e0ce9c457bf0fa1ce4653ff2f5d8e749e618f6aeed9f3d53bd49b4c34fa4f",
+    "editor.cjs": "bec475e414ef7c771fbbb99b725c638d7a81a7be302b4567503b779a71bb969e",
+    "write-observer.cjs": "f8a11c4a59517c149c84311e80519b6424cc0839ee9bfb3948cdc0cb9dbe0145",
+    "scenarios.json": "655e59814031724ee8d18829f0b37695949f1cbc5dcd9a5d8b4ff876ce731d00"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "5abf9b971b19a28d3db86a5d12ae21358dec31fd9dd91158d86d8e00f8e8a512",
+    "src/cli/run.ts": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202",
+    "src/core/library.ts": "d34f26977599d29eef8e23bd21edb3cc889ed1db8f0ce2d88610d1e091e7d695",
+    "src/core/fileStore.ts": "1fad6c43fe782e85797bc54ac6aec5b161b2aa46a0ef9432755df2ee19ca1e04"
+  },
+  "temporaryFilesRemoved": true,
+  "rawEvidence": {
+    "path": "candidate.raw.json.gz",
+    "decodedSha256": "11ae1abf4e2ab0fadd62f0f7124acd2a45c2f1675a333fc328c704cc455dcbd2",
+    "compressedSha256": "d9999ef17dd09703e84cc57ecb0cdf7c2c1e994d1a62be7c557c32e0e044fd85",
+    "decodedBytes": 176921,
+    "compressedBytes": 9636
+  },
+  "results": [
+    {
+      "id": "deleted-record-retains-local-draft",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": true,
+        "exactSavedState": true,
+        "zeroSavedMutations": true,
+        "oneAdvertisedExactPrivateDraft": true,
+        "competingRemovalCompleted": true
+      },
+      "pass": true,
+      "external": {
+        "args": [
+          "remove",
+          "/independent-editor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /independent-editor (independent-editor).\n"
+      },
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:91224) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nThis prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.\nYour edited draft is kept at /tmp/pd046-i-9Kpdsn/0/scratch/promptdeck-edit-3yHVR9/prompt.prompt.md. Open it to recover your changes before retrying.\n"
+      },
+      "hashes": {
+        "beforeRelease": "c7bc2f738a37e1a61fc0792fd124365288f93e2f85a8ed5a4d2d84556860a0fd",
+        "after": "c7bc2f738a37e1a61fc0792fd124365288f93e2f85a8ed5a4d2d84556860a0fd"
+      },
+      "retained": [
+        {
+          "filename": "/tmp/pd046-i-9Kpdsn/0/scratch/promptdeck-edit-3yHVR9/prompt.prompt.md",
+          "physical": "/private/tmp/pd046-i-9Kpdsn/0/scratch/promptdeck-edit-3yHVR9/prompt.prompt.md",
+          "content": "---\ncommand: /independent-editor\ntitle: Pending local title\naliases: [/external-origin]\ntags: [owned-editor]\ndescription: Independent external editor\n---\nINDEPENDENT LOCAL DRAFT\n",
+          "fileMode": 384,
+          "parentMode": 448,
+          "private": true,
+          "advertised": true,
+          "sameActualEditorPath": true
+        }
+      ],
+      "writes": [],
+      "libraryPresentAfter": true
+    },
+    {
+      "id": "same-command-new-id-and-explicit-fresh-edit",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": true,
+        "exactSavedState": true,
+        "zeroSavedMutations": true,
+        "oneAdvertisedExactPrivateDraft": true,
+        "freshEditUsesReplacement": true,
+        "recoveryRetainsHistory": true,
+        "originalRetainedDraftStillExact": true,
+        "freshSuccessCleaned": true
+      },
+      "pass": true,
+      "external": {
+        "controlledFixture": "same-command different persisted ID",
+        "oldId": "independent-editor",
+        "newId": "independent-replacement"
+      },
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:91228) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nThis prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.\nYour edited draft is kept at /tmp/pd046-i-9Kpdsn/1/scratch/promptdeck-edit-rN84aJ/prompt.prompt.md. Open it to recover your changes before retrying.\n"
+      },
+      "hashes": {
+        "beforeRelease": "a30d5e705710a45c7be96a1a77cdec7310b6c5c19184cdfce5dcf8157b2d9f58",
+        "after": "a30d5e705710a45c7be96a1a77cdec7310b6c5c19184cdfce5dcf8157b2d9f58"
+      },
+      "retained": [
+        {
+          "filename": "/tmp/pd046-i-9Kpdsn/1/scratch/promptdeck-edit-rN84aJ/prompt.prompt.md",
+          "physical": "/private/tmp/pd046-i-9Kpdsn/1/scratch/promptdeck-edit-rN84aJ/prompt.prompt.md",
+          "content": "---\ncommand: /independent-editor\ntitle: Pending local title\naliases: [/external-origin]\ntags: [owned-editor]\ndescription: Independent external editor\n---\nINDEPENDENT LOCAL DRAFT\n",
+          "fileMode": 384,
+          "parentMode": 448,
+          "private": true,
+          "advertised": true,
+          "sameActualEditorPath": true
+        }
+      ],
+      "writes": [],
+      "recovery": {
+        "freshReceipt": {
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "(node:91230) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nUpdated /independent-editor (independent-replacement).\n"
+        },
+        "retainedStillExact": true,
+        "writes": [
+          {
+            "phase": "attempt",
+            "payloadSha256": "310082fb286510bea0e3a01055a8d468acc1682e87ae9a940027f040d4845d50"
+          },
+          {
+            "phase": "committed",
+            "savedSha256": "310082fb286510bea0e3a01055a8d468acc1682e87ae9a940027f040d4845d50"
+          }
+        ]
+      },
+      "savedOrigin": {
+        "id": "independent-replacement",
+        "title": "Replacement origin",
+        "command": "/independent-editor",
+        "aliases": [
+          "/external-origin"
+        ],
+        "tags": [
+          "owned-editor"
+        ],
+        "description": "Independent external editor",
+        "defaultVersionId": "v-replacement",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-replacement",
+            "label": "Original",
+            "content": "BASE EXTERNAL BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:23:08.883Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v-replacement",
+            "promptId": "independent-replacement",
+            "label": "Replacement current",
+            "content": "REPLACEMENT CURRENT BODY\n",
+            "changelog": "Controlled replacement fixture",
+            "createdAt": "2026-04-09T11:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:23:08.883Z",
+        "updatedAt": "2026-12-02T12:23:08.883Z",
+        "usageCount": 0,
+        "body": "REPLACEMENT CURRENT BODY\n"
+      },
+      "libraryPresentAfter": true
+    },
+    {
+      "id": "whole-library-absent-does-not-initialize",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": true,
+        "exactSavedState": true,
+        "zeroSavedMutations": true,
+        "oneAdvertisedExactPrivateDraft": true
+      },
+      "pass": true,
+      "external": {
+        "controlledFixture": "unlink entire synthetic file after editor open"
+      },
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:91233) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nThis prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.\nYour edited draft is kept at /tmp/pd046-i-9Kpdsn/2/scratch/promptdeck-edit-YAaIht/prompt.prompt.md. Open it to recover your changes before retrying.\n"
+      },
+      "hashes": {},
+      "retained": [
+        {
+          "filename": "/tmp/pd046-i-9Kpdsn/2/scratch/promptdeck-edit-YAaIht/prompt.prompt.md",
+          "physical": "/private/tmp/pd046-i-9Kpdsn/2/scratch/promptdeck-edit-YAaIht/prompt.prompt.md",
+          "content": "---\ncommand: /independent-editor\ntitle: Pending local title\naliases: [/external-origin]\ntags: [owned-editor]\ndescription: Independent external editor\n---\nINDEPENDENT LOCAL DRAFT\n",
+          "fileMode": 384,
+          "parentMode": 448,
+          "private": true,
+          "advertised": true,
+          "sameActualEditorPath": true
+        }
+      ],
+      "writes": [],
+      "libraryPresentAfter": false
+    },
+    {
+      "id": "usage-only-ordinary-save",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "ordinarySaveAcknowledged": true,
+        "exactSavedBody": true,
+        "usagePreserved": true,
+        "oneSavedMutation": true,
+        "successDraftCleaned": true,
+        "historyAndSettings": true
+      },
+      "pass": true,
+      "external": {
+        "controlledFixture": "usage-only persisted fields",
+        "usageCount": 17,
+        "useCount": 13
+      },
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:91236) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nUpdated /independent-editor (independent-editor).\n"
+      },
+      "hashes": {
+        "beforeRelease": "8c98e38e5275fe3813e2ae985c280c5a93cd0da9c7b604ab5a1dd45b90bb0cb7",
+        "after": "53d606bcad4933cb79da3da559fe67f97d0a5c69a582801a679e5b567e5e6d54"
+      },
+      "retained": [],
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "53d606bcad4933cb79da3da559fe67f97d0a5c69a582801a679e5b567e5e6d54"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "53d606bcad4933cb79da3da559fe67f97d0a5c69a582801a679e5b567e5e6d54"
+        }
+      ],
+      "savedOrigin": {
+        "id": "independent-editor",
+        "title": "Pending local title",
+        "command": "/independent-editor",
+        "aliases": [
+          "/external-origin"
+        ],
+        "tags": [
+          "owned-editor"
+        ],
+        "description": "Independent external editor",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-editor",
+            "label": "Original",
+            "content": "INDEPENDENT LOCAL DRAFT\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:23:09.183Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:23:09.183Z",
+        "updatedAt": "2026-12-02T12:23:09.257Z",
+        "usageCount": 17,
+        "body": "INDEPENDENT LOCAL DRAFT\n",
+        "useCount": 13,
+        "lastUsedAt": "2026-12-02T12:00:00.000Z"
+      },
+      "libraryPresentAfter": true
+    }
+  ]
+}
