@@ -1,6 +1,6 @@
 # 071. Retain the trigger text while edited settings are saving
 
-Discovery and both unchanged before-state comparisons are complete. The first candidate is in progress.
+Both primary comparisons pass on the first candidate. A separate failed-save recovery case requires revision before acceptance.
 
 ## Evidence and hypothesis
 
@@ -19,3 +19,9 @@ Freeze actual trusted sequential typing plus a matching fill control. Separately
 Without holding any replies, the fixed suite scores 3/5 groups and 75/85 checks. Sequential `::` saves `;;:` and sequential `@!` saves `;;!`. Single-fill `::`, one native `!` key and the empty-to-default control pass. Each final advertised cue accurately reflects actual stored settings and inserts the exact body once. Correct cue rendering does not repair the lost user edit.
 
 The independent suite scores 2/3. While the first real save reply is held, the text field restores the old two semicolons after both keys. The second native input therefore builds `;;:`. That value persists while the desired `::` cue is absent. Fill and empty-to-default controls complete actual cue reuse with one saved use. Unrelated settings remain exact. No setup or observer fault occurred. [Fixed baseline](../evaluations/trigger-typing-v1/fixed/) · [Independent baseline](../evaluations/trigger-typing-v1/independent/)
+
+## First candidate and supplemental review
+
+The first candidate retains each trusted character while serializing settings writes, then advances the saved cue from actual confirmations. The natural comparison reaches 5/5 and 85/85. The independent held-reply comparison reaches 3/3 while keeping the previously confirmed cue before the first reply arrives. All final cues insert the exact saved body once. [Natural comparison](../evaluations/trigger-typing-v1/fixed/candidate-first.json) · [Held reply comparison](../evaluations/trigger-typing-v1/independent/)
+
+A separate recovery holdout froze before its first candidate run. One local save fails before any write, a separate options page saves `::` and dark appearance for real, then the local page retries `@!` through its visible trigger field. The first candidate correctly retains the failed draft, but masks the confirmed trigger cue and unrelated theme. Its retry restores the trigger and actually reverts the other tab's theme. The original build loses or corrupts the desired trigger but preserves the externally saved theme. Revise the local draft to cover edited fields and keep confirmed settings up to date after failed writes. Require the unchanged primary results and exact draft, confirmed cue, theme and true stored retry result in the supplemental case. [Failure holdout and raw comparisons](../evaluations/trigger-typing-v1/failure-recovery/)
