@@ -341,3 +341,12 @@ hidden ownership directories. Pair the result with deliberate apply on an
 equivalent initial library. Verify both exact filesystem state and summary
 accuracy. Keep seedless, corrupt-existing and existing-library controls so an
 empty preview cannot stand in for correct planning. [Import preview experiment](../experiments/047-read-only-import-preview.md)
+
+## 048. Bind confirmation to what the person was shown
+
+Capture the actual terminal question before changing its target. Compare a
+new authored version, a replacement that reuses the same ID, and an alias
+that resolves to a different prompt after confirmation opens. Verify zero
+saved writes and exact current state when the old answer is declined.
+Keep a fresh explicit confirmation and ordinary bypass controls. Write
+synthetic answers only to the owned pseudoterminal descriptor. [Terminal confirmation experiment](../experiments/048-cli-delete-confirmation-ownership.md)
