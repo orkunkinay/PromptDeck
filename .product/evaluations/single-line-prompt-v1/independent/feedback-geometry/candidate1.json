@@ -1,0 +1,292 @@
+{
+  "evidenceType": "synthetic actual MV3 single-line capability, real Ask controls, recorded clipboard mock only, actual persisted usage",
+  "source": "/tmp/promptdeck-070-candidate-cOAIfR",
+  "revision": "324804737d93d268f068f76eb2332602643cd561",
+  "contentSha256": "42fe059cdb29194b5289b1016aca50d13cd2ac38494956039958f475f49fb6a8",
+  "backgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+  "observers": {
+    "run.mjs": "d1fbf00a1b040891482a98b067b01c0e9d27efb60f715a028cfe012d16f44f17",
+    "scenarios.json": "01aae5ffe727d24c331e0fda0528e03db010c564c21375dfaeaba1d6b4b95ded",
+    "boundary-prefix.js": "bb4b90ae1751268dcaa9bab87b48ef7f556ebb3dfdab5026b4ce6c69f2818a9e"
+  },
+  "instrumentedContentSha256": "474d8a4a355404f0d17c43d38847d8891329fe9d0cdd5cde82cc46369e202fcf",
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "ownedFilesRemoved": true
+  },
+  "passed": 1,
+  "total": 1,
+  "assertionsPassed": 20,
+  "assertionsTotal": 20,
+  "geometryObserver": {
+    "parentSha256": "2d2dd3c649e1e5c0482270882315133c89288e3b7efb85398ed568dfc8046173",
+    "executedObserverSha256": "d1fbf00a1b040891482a98b067b01c0e9d27efb60f715a028cfe012d16f44f17",
+    "probeSha256": "dba23cc87e581146efbc24426fdaf05f53c1034597e124aa8183d5e072841a12",
+    "wrapperSha256": "dcbc3a8acd65aef32d2cc0af9dbce0816a872579f1d7a4c9375b90304cfc10c4",
+    "child": {
+      "code": 0,
+      "signal": null,
+      "stdout": "{\"passed\":1,\"total\":1,\"assertionsPassed\":20,\"assertionsTotal\":20}\n",
+      "stderr": ""
+    },
+    "temporaryObserverRemoved": true
+  },
+  "rawEvidence": {
+    "path": "candidate1.raw.json.gz",
+    "decodedSha256": "26a5fae0971963af4c2a3ef0bcb73d93b9255904a69e0e4a95f0d7351c48977c",
+    "compressedSha256": "aec3ffa8e1dc29be6e6c574999373fb92ed152b6c9ec617b45ed81969d3ce96d",
+    "decodedBytes": 37193,
+    "compressedBytes": 3227
+  },
+  "results": [
+    {
+      "id": "actual-ask-insert-search-refuses-multiline",
+      "pass": true,
+      "checks": {
+        "exactValue": true,
+        "exactSelection": true,
+        "focusAfterAction": true,
+        "askPath": true,
+        "noEarlyAskEffects": true,
+        "setterBoundary": true,
+        "inputBoundary": true,
+        "beforeinputBoundary": true,
+        "visibleRecovery": true,
+        "noFalseCopyFeedback": true,
+        "clipboardAuthority": true,
+        "fullLogicalClipboard": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "guard": true,
+        "noPageError": true
+      },
+      "askObserved": true,
+      "body": "First \u03a9\r\nSecond line\rFinal line\n",
+      "persistedCounters": [
+        {
+          "id": "independent-lines",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterEnter": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": true,
+        "clipboard": [],
+        "setters": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterAction": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Use a multiline editor",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterTab": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "other",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "target": "editor",
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "feedbackGeometry": {
+        "viewport": {
+          "width": 375,
+          "height": 640,
+          "documentWidth": 375
+        },
+        "rootHidden": false,
+        "rootBox": {
+          "x": 12,
+          "y": 12,
+          "width": 351,
+          "height": 38,
+          "right": 363,
+          "bottom": 50
+        },
+        "title": {
+          "text": "Use a multiline editor",
+          "visible": true,
+          "box": {
+            "x": 47.3125,
+            "y": 23.5,
+            "width": 118.296875,
+            "height": 15,
+            "right": 165.609375,
+            "bottom": 38.5
+          },
+          "clientWidth": 118,
+          "scrollWidth": 135,
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis",
+          "whiteSpace": "nowrap",
+          "textRuns": [
+            {
+              "x": 47.3125,
+              "y": 23.5,
+              "width": 134.8125,
+              "height": 15,
+              "right": 182.125,
+              "bottom": 38.5
+            },
+            {
+              "x": 47.3125,
+              "y": 23.5,
+              "width": 97.796875,
+              "height": 15,
+              "right": 145.109375,
+              "bottom": 38.5
+            }
+          ],
+          "estimatedVisiblePrefix": "Use a multiline edi",
+          "point": {
+            "x": 62.3125,
+            "y": 31
+          },
+          "topmostHost": true,
+          "topmostInner": "pd-title",
+          "insideViewport": true
+        },
+        "hint": {
+          "text": "Cmd+Enter copy \u00b7 Tab next",
+          "visible": true,
+          "box": {
+            "x": 173.609375,
+            "y": 24.5,
+            "width": 141.796875,
+            "height": 13,
+            "right": 315.40625,
+            "bottom": 37.5
+          },
+          "clientWidth": 142,
+          "scrollWidth": 142,
+          "overflowX": "visible",
+          "textOverflow": "clip",
+          "whiteSpace": "nowrap",
+          "textRuns": [
+            {
+              "x": 173.609375,
+              "y": 24.5,
+              "width": 141.796875,
+              "height": 13,
+              "right": 315.40625,
+              "bottom": 37.5
+            }
+          ],
+          "estimatedVisiblePrefix": "Cmd+Enter copy \u00b7 Tab next",
+          "point": {
+            "x": 188.609375,
+            "y": 31
+          },
+          "topmostHost": true,
+          "topmostInner": "pd-hint",
+          "insideViewport": true
+        },
+        "ask": {
+          "text": "InsertCopy",
+          "visible": false,
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "clientWidth": 0,
+          "scrollWidth": 0,
+          "overflowX": "visible",
+          "textOverflow": "clip",
+          "whiteSpace": "nowrap",
+          "textRuns": [],
+          "estimatedVisiblePrefix": "",
+          "point": {
+            "x": 0,
+            "y": 0
+          },
+          "topmostHost": false,
+          "topmostInner": "",
+          "insideViewport": true
+        },
+        "note": "Range prefix is geometric DOM observation, not an accessibility or human comprehension result; ellipsis may consume additional glyph width."
+      }
+    }
+  ]
+}
