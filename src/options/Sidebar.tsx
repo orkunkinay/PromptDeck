@@ -10,6 +10,7 @@ export function Sidebar({
   selected,
   query,
   settings,
+  settingsError,
   status,
   creatingPrompt,
   deletingPrompts,
@@ -28,6 +29,7 @@ export function Sidebar({
   selected?: Prompt;
   query: string;
   settings: PromptDeckSettings;
+  settingsError?: string;
   status: string;
   creatingPrompt?: boolean;
   deletingPrompts?: boolean;
@@ -115,6 +117,7 @@ export function Sidebar({
             <Settings size={15} className="text-[var(--pd-text-muted)]" />
             <h2 className="text-sm font-semibold text-[var(--pd-text)]">Workspace</h2>
           </div>
+          {settingsError ? <p role="alert" className="mb-3 text-xs leading-5 text-[var(--pd-danger)]">{settingsError}</p> : null}
           <div className="space-y-3">
             <Field label="Trigger">
               <TextInput value={settings.trigger} onChange={(event) => onSettings({ trigger: event.target.value || ";;" })} aria-label="PromptDeck trigger" />

@@ -43,6 +43,7 @@ import { Button, cx } from "./ui";
 import { createId } from "../shared/utils/id";
 
 const OPTIONS_STORAGE_RELOAD_DELAY_MS = 100;
+const SETTINGS_SAVE_ERROR = "Settings not saved. Edit the setting again to retry.";
 
 export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
@@ -52,6 +53,15 @@ export function App() {
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [confirmedSettings, setSettings] = useState<PromptDeckSettings>();
   const settings = confirmedSettings ?? defaultSettings;
+  const confirmedSettingsRef = useRef<PromptDeckSettings>(defaultSettings);
+  const [settingsDraft, setSettingsDraft] = useState<Partial<PromptDeckSettings>>();
+  const settingsDraftRef = useRef<Partial<PromptDeckSettings>>();
+  const settingsEditGeneration = useRef(0);
+  const settingsFieldGenerations = useRef<Partial<Record<keyof PromptDeckSettings, number>>>({});
+  const settingsReloadPending = useRef(false);
+  const [settingsError, setSettingsError] = useState<string>();
+  const settingsSaveTail = useRef(Promise.resolve());
+  const activeSettingsWrites = useRef(0);
   const confirmedBrowserTrigger = confirmedSettings ? confirmedSettings.trigger || defaultSettings.trigger : undefined;
   const [selectedId, setSelectedId] = useState<string>("");
   const [stagedPrompt, setStagedPrompt] = useState<Prompt>();
@@ -99,8 +109,11 @@ export function App() {
     setEditorSelection(undefined);
   };
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<Prompt[]> => {
     const request = ++latestLoadRequest.current;
+    const settingsGeneration = settingsEditGeneration.current;
+    const hadSettingsWrite = activeSettingsWrites.current > 0;
+    if (hadSettingsWrite) settingsReloadPending.current = true;
     const [nextPrompts, nextSettings] = await Promise.all([
       sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
       sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
@@ -121,7 +134,11 @@ export function App() {
       const local = railDrafts.current.get(item.id);
       return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
     }));
-    setSettings(nextSettings);
+    if (activeSettingsWrites.current > 0) settingsReloadPending.current = true;
+    if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
+      confirmedSettingsRef.current = nextSettings;
+      setSettings(nextSettings);
+    }
     setSelectedId((current) => {
       const editing = editorSelectionRef.current;
       const retainDraft = ((editing?.dirty || editing?.detached) && editing.prompt.id === current) ||
@@ -504,9 +521,44 @@ export function App() {
     }
   };
 
-  const updateSettings = async (patch: Partial<PromptDeckSettings>) => {
-    const next = await sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_SAVE", settings: { ...settings, ...patch } });
-    setSettings(next);
+  const updateSettings = (patch: Partial<PromptDeckSettings>) => {
+    const generation = ++settingsEditGeneration.current;
+    for (const key of Object.keys(patch) as Array<keyof PromptDeckSettings>) settingsFieldGenerations.current[key] = generation;
+    const desired = { ...settingsDraftRef.current, ...patch };
+    settingsDraftRef.current = desired;
+    setSettingsDraft(desired);
+    activeSettingsWrites.current += 1;
+    const save = settingsSaveTail.current.then(async () => {
+      const sent = { ...settingsDraftRef.current };
+      const sentGenerations = { ...settingsFieldGenerations.current };
+      const keys = Object.keys(sent) as Array<keyof PromptDeckSettings>;
+      if (!keys.length) return;
+      const next = await sendRuntimeMessage<PromptDeckSettings>({
+        type: "SETTINGS_SAVE", settings: { ...confirmedSettingsRef.current, ...sent }
+      });
+      confirmedSettingsRef.current = next;
+      setSettings(next);
+      const remaining = { ...settingsDraftRef.current };
+      for (const key of keys) {
+        if (settingsFieldGenerations.current[key] === sentGenerations[key]) {
+          delete remaining[key];
+          delete settingsFieldGenerations.current[key];
+        }
+      }
+      settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
+      setSettingsDraft(settingsDraftRef.current);
+      setSettingsError(undefined);
+    });
+    settingsSaveTail.current = save.catch(() => {
+      setSettingsError(SETTINGS_SAVE_ERROR);
+    }).finally(() => {
+      activeSettingsWrites.current -= 1;
+      if (activeSettingsWrites.current === 0 && settingsReloadPending.current) {
+        settingsReloadPending.current = false;
+        void load().catch(() => { /* Retain the last confirmed settings if this refresh fails. */ });
+      }
+    });
+    return settingsSaveTail.current;
   };
 
   const updateSelectedDraftFromRail = (prompt: Prompt, replaceContent = false) => {
@@ -602,7 +654,8 @@ export function App() {
           results={results}
           selected={selectedMissing || selectedNew ? undefined : selected}
           query={query}
-          settings={settings}
+          settings={settingsDraft ? { ...settings, ...settingsDraft } : settings}
+          settingsError={settingsError}
           status={status}
           onQuery={setQuery}
           onSelect={selectPrompt}
