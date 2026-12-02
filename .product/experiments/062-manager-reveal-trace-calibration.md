@@ -1,6 +1,6 @@
 # 062. Calibrate a manager rendering cost trace
 
-This is an evaluation experiment. It changes no product behavior.
+Observed and deferred. The calibration stopped before testing 5,000 rows.
 
 ## Research question
 
@@ -20,3 +20,13 @@ A production trace groups browser work and can show exclusive time by category. 
 2. Run repeated fresh 100-row and 5,000-row observations at 1,280 by 900 CSS pixels, with both traced and ordinary runs in counterbalanced order. Keep the 100-row range check ahead of interpreting the larger trace. Declare operation, trace and total resource caps before launch. Keep complete first observations and all incomplete outcomes.
 3. Use non-overlapping renderer intervals. Report scripting, garbage collection, style, layout, paint, other work and unattributed time separately. Report trace overhead and reference stability before making a claim about which category dominates. Independent review checks markers, data loss, result order, arithmetic and interpretation.
 4. Preserve cycle 030's stopped result and the original 011 and 014 product acceptance thresholds. A diagnostic run can support a later hypothesis or remain inconclusive. It cannot accept a rendering or retrieval change.
+
+## Results and decision
+
+All four fresh 100-row runs preserved exact query, row count and order. Both traced captures completed without reported data loss. The ordinary input-to-rows samples were 22.8 and 2.2 ms. Their 20.6 ms spread exceeded the preregistered 20 ms tolerance. The traced samples were 2.1 and 2.4 ms. They met the absolute trace-to-reference tolerance while differing by more than 80% from the ordinary mean. The driver stopped at this gate. No large-library timing or attribution was recorded.
+
+The trace categories were also insufficient for attribution. Unknown work accounted for about 99.6% and 99.7% of captured busy time before the rows marker, primarily `v8.callFunction`. Unknown work remained about 43% of each combined interval. A 13.2 ms observer interval appeared in the slower ordinary run. That observation alone cannot explain the difference. Preserve the frozen category decisions and capture a documented name map prospectively if a later diagnostic merits its cost.
+
+The measured sequence took 4.56 seconds and retained 22,827 trace bytes. All owned browser and server resources closed. The exact results and original trace data remain available. The current product and the 011 and 014 performance thresholds remain unchanged.
+
+[First execution and provenance](../evaluations/manager-render-diagnosis-v1/first-measurement.json) · [Independent result audit](../evaluations/manager-render-diagnosis-v1/independent-first-results-review.md)

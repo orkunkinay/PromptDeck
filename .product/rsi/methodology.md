@@ -465,3 +465,13 @@ reply. Add an existing equivalent stored representation before
 acceptance. A raw string comparison can retire a legitimate command even
 when the parser retains the same trigger.
 [Confirmed trigger experiment](../experiments/061-confirmed-palette-trigger.md)
+
+## 062. Calibrate both timing stability and trace coverage
+
+Check exact inputs and complete rows before interpreting elapsed time.
+Keep in-page input, DOM completion, frame opportunities and outer
+automation separate. Preserve absolute and relative variance and
+name-level unknown trace events. Offline arithmetic can verify that
+durations add up while the actual browser still leaves important work
+unclassified. A stopped calibration protects later conclusions.
+[Manager trace calibration](../experiments/062-manager-reveal-trace-calibration.md)
