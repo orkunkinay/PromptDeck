@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "cases": [
+    { "id": "missing-text-preview-and-repeat", "kind": "missingText" },
+    { "id": "configured-json-preview", "kind": "missingEnvironmentJson", "mode": "replace" },
+    { "id": "existing-library-exact", "kind": "existingJson" },
+    { "id": "corrupt-existing-library", "kind": "corruptExisting" },
+    { "id": "malformed-backup-missing-target", "kind": "malformedBackup" },
+    { "id": "deliberate-first-use-apply", "kind": "actualApply" },
+    { "id": "explicit-core-seedless", "kind": "controlledSeedless" }
+  ],
+  "seededSummary": { "promptCount": 4, "versionCount": 5, "newPromptCount": 1, "unchangedPromptCount": 1, "mergedPromptCount": 1, "conflictCount": 1, "newerLocalCount": 1 },
+  "seedlessSummary": { "promptCount": 4, "versionCount": 5, "newPromptCount": 4, "unchangedPromptCount": 0, "mergedPromptCount": 0, "conflictCount": 0, "newerLocalCount": 0 },
+  "rules": [
+    "Preview is observational for missing parents, destination files and ownership namespaces",
+    "Repeated text preview preserves original directory state and equivalent counts/output",
+    "Existing parse failures and invalid backup data do not become fresh libraries",
+    "Deliberate apply retains initial seed policy and matches planned new/unchanged/version/conflict categories",
+    "seed:false is a shared-core option, not a CLI flag",
+    "No UI, input, focus, clipboard or native hosting is used"
+  ]
+}
