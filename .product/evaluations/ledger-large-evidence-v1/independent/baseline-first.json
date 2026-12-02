@@ -1,0 +1,570 @@
+{
+  "evidenceType": "offline isolated Git and exact ledger with bounded child fault injection",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "source": "/private/tmp/pd066-checker-baseline-Ma1PUz",
+  "scriptSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc",
+  "gitVersion": "git version 2.45.0",
+  "largeBytes": 2097169,
+  "largeSha256": "3cad1a9b04e7712cb11a734a5efc1f9707e1e094f3d58a1e8ded9b62e432bef5",
+  "overSupportBytes": 4194305,
+  "results": [
+    {
+      "id": "large-unusual-binary-advance",
+      "checks": {
+        "advancePasses": false,
+        "recordsExactRevisionAndDigest": false,
+        "boundedWithoutObserverKill": true,
+        "ownedLockAndScratchClosed": true
+      },
+      "pass": false,
+      "setup": [
+        {
+          "pid": 17153,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:53:53.626Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03677708300529048
+        },
+        {
+          "pid": 17159,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:53:53.626Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03514095803257078
+        }
+      ],
+      "before": {
+        "stateSha256": "6577c757b86930e1e89f70ea48a0f63c801e468d0c1f7912a88cbfe87916cba9",
+        "head": "4334d912ee8fdd963ba6d4bc03cb783e7f3e731f",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17168,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 4334d912ee8fdd963ba6d4bc03cb783e7f3e731f:.product/evidence/large \u03a9\twith\nline.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.049184667004738
+      },
+      "after": {
+        "stateSha256": "6577c757b86930e1e89f70ea48a0f63c801e468d0c1f7912a88cbfe87916cba9",
+        "head": "4334d912ee8fdd963ba6d4bc03cb783e7f3e731f",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "recorded": {}
+    },
+    {
+      "id": "mixed-historical-large-small-check",
+      "checks": {
+        "expectedOutcome": false,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": false
+      },
+      "pass": false,
+      "before": {
+        "stateSha256": "1c488b9462886d57942bc38b1f66c2b4e46520685c4afeb05c9a419b2bfc8686",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17195,
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 4334d912ee8fdd963ba6d4bc03cb783e7f3e731f:.product/evidence/large.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.3525435409974307
+      },
+      "after": {
+        "stateSha256": "1c488b9462886d57942bc38b1f66c2b4e46520685c4afeb05c9a419b2bfc8686",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      }
+    },
+    {
+      "id": "repeated-large-wrong-second-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "before": {
+        "stateSha256": "3fa9aa1eaf3c63f2e4e7ec145b94d8c4d59d625c54b2eef153a668b826df23a7",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17215,
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 4334d912ee8fdd963ba6d4bc03cb783e7f3e731f:.product/evidence/large \u03a9\twith\nline.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.03706966602476314
+      },
+      "after": {
+        "stateSha256": "3fa9aa1eaf3c63f2e4e7ec145b94d8c4d59d625c54b2eef153a668b826df23a7",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      }
+    },
+    {
+      "id": "over-support-historical-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": false
+      },
+      "pass": false,
+      "before": {
+        "stateSha256": "a57d870f5d171010435f9eb8e9210f5c6be66823e7d474674a27f853b932beba",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17225,
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 4334d912ee8fdd963ba6d4bc03cb783e7f3e731f:.product/evidence/over-support.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.04377758299233392
+      },
+      "after": {
+        "stateSha256": "a57d870f5d171010435f9eb8e9210f5c6be66823e7d474674a27f853b932beba",
+        "head": "4fdb0c2ae38fb054893e8e46d4ffcd6b6932baa1",
+        "gitStatusSha256": "2ffca958e89c65dac82c04d698390c2466fedc62a5f48a87c1f90716cba4dd8e",
+        "lockBytes": null,
+        "scratch": []
+      }
+    },
+    {
+      "id": "over-support-advance",
+      "checks": {
+        "overLimitRejected": true,
+        "actionableResourceReason": false,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true
+      },
+      "pass": false,
+      "setup": [
+        {
+          "pid": 17242,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:53:54.466Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03577337501337752
+        },
+        {
+          "pid": 17248,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:53:54.466Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.0392299160012044
+        }
+      ],
+      "before": {
+        "stateSha256": "ddbfe4375b402a8269d93b34337f8964e5cfcf8efca2e4793c4517e7732f9123",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17256,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/over-support.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/over-support.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.04775583301670849
+      },
+      "after": {
+        "stateSha256": "ddbfe4375b402a8269d93b34337f8964e5cfcf8efca2e4793c4517e7732f9123",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      }
+    },
+    {
+      "id": "nonzero-after-valid-large-stdout-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "completeValidStdoutBeforeNonzero": false
+      },
+      "pass": false,
+      "setup": [
+        {
+          "pid": 17274,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:53:54.628Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03477562504122034
+        },
+        {
+          "pid": 17280,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:53:54.628Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03433837497141212
+        }
+      ],
+      "before": {
+        "stateSha256": "695aa54a5865493e3fdeece5e205fe1dd14c9eb3778ad6ec93f659ea5001c6bf",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17288,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/large \u03a9\twith\nline.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.34284545900300145
+      },
+      "after": {
+        "stateSha256": "695aa54a5865493e3fdeece5e205fe1dd14c9eb3778ad6ec93f659ea5001c6bf",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "child": {
+        "pid": 17291,
+        "args": [
+          "cat-file",
+          "blob",
+          "d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "mode": "nonzero",
+        "validBytes": 2097169,
+        "validSha256": "3cad1a9b04e7712cb11a734a5efc1f9707e1e094f3d58a1e8ded9b62e432bef5"
+      },
+      "closure": {
+        "closed": true,
+        "processState": ""
+      },
+      "observerOrphanCleanup": null
+    },
+    {
+      "id": "bounded-over-cap-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true
+      },
+      "pass": true,
+      "setup": [
+        {
+          "pid": 17296,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:53:55.152Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03744312498020008
+        },
+        {
+          "pid": 17303,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:53:55.152Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.0361402080161497
+        }
+      ],
+      "before": {
+        "stateSha256": "afddc8a64af640bd9e9369557a569c62178899417bc692c5c087a05d1b488604",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17313,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/large \u03a9\twith\nline.bin.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.13200337497983128
+      },
+      "after": {
+        "stateSha256": "afddc8a64af640bd9e9369557a569c62178899417bc692c5c087a05d1b488604",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "child": {
+        "pid": 17316,
+        "args": [
+          "cat-file",
+          "blob",
+          "d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "mode": "oversized",
+        "validBytes": 2097169,
+        "validSha256": "3cad1a9b04e7712cb11a734a5efc1f9707e1e094f3d58a1e8ded9b62e432bef5"
+      },
+      "closure": {
+        "closed": true,
+        "processState": ""
+      },
+      "observerOrphanCleanup": null
+    },
+    {
+      "id": "stalled-prefix-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": false,
+        "exactStateGitAndCleanup": false,
+        "childClosed": true,
+        "explicitReceipt": false,
+        "declaredDeadlineObserved": false,
+        "timeoutExplained": false
+      },
+      "pass": false,
+      "setup": [
+        {
+          "pid": 17342,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:53:55.382Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03546587500022724
+        },
+        {
+          "pid": 17348,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:53:55.382Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.035874416993465275
+        }
+      ],
+      "before": {
+        "stateSha256": "40579bdcdbbdd6772c7e39b36767d9d268d1c8f518264f9b49eafdadbdd7519b",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": null,
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17357,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "status": -15,
+        "stdout": "",
+        "stderr": "",
+        "observerTimeout": true,
+        "elapsedSeconds": 8.004107416025363
+      },
+      "after": {
+        "stateSha256": "40579bdcdbbdd6772c7e39b36767d9d268d1c8f518264f9b49eafdadbdd7519b",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": "31373335370a",
+        "scratch": []
+      },
+      "child": {
+        "pid": 17360,
+        "args": [
+          "cat-file",
+          "blob",
+          "d49af662afce0e5f7d408d17a09a04f645a6c687:.product/evidence/large \u03a9\twith\nline.bin"
+        ],
+        "mode": "timeout",
+        "validBytes": 2097169,
+        "validSha256": "3cad1a9b04e7712cb11a734a5efc1f9707e1e094f3d58a1e8ded9b62e432bef5",
+        "writtenBytes": 4096
+      },
+      "closure": {
+        "closed": true,
+        "processState": ""
+      },
+      "observerOrphanCleanup": null,
+      "observerFixtureCleanup": "Removed only the lock of the killed owned fixture process after recording failure."
+    },
+    {
+      "id": "foreign-lock-remains-owned",
+      "checks": {
+        "foreignLockRejected": true,
+        "foreignLockAndStateExact": true,
+        "boundedWithoutObserverKill": true
+      },
+      "pass": true,
+      "setup": [
+        {
+          "pid": 17469,
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 0/1 iterations\nDeadline: 2026-12-02T15:54:03.486Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.034891917021013796
+        },
+        {
+          "pid": 17475,
+          "arguments": [
+            "start",
+            "isolated-large-advance"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-large-advance \u00b7 next: remember\nSession 1 \u00b7 open \u00b7 0s elapsed \u00b7 1/1 iterations\nDeadline: 2026-12-02T15:54:03.486Z\n",
+          "stderr": "",
+          "observerTimeout": false,
+          "elapsedSeconds": 0.03474479098804295
+        }
+      ],
+      "before": {
+        "stateSha256": "7c91f938a0f6f946fd7e4c4ed9d7cdc5cedbe1db19a72046a240675eb2d8e00f",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": "666f726569676e2d6f776e65642d6d61726b65720a",
+        "scratch": []
+      },
+      "receipt": {
+        "pid": 17497,
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/small.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Ledger is locked at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd066ind-pn5pbvrm/repo/.git/promptdeck-rsi.lock. Check its owner before recovering it.\n",
+        "observerTimeout": false,
+        "elapsedSeconds": 0.03724183305166662
+      },
+      "after": {
+        "stateSha256": "7c91f938a0f6f946fd7e4c4ed9d7cdc5cedbe1db19a72046a240675eb2d8e00f",
+        "head": "d49af662afce0e5f7d408d17a09a04f645a6c687",
+        "gitStatusSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "lockBytes": "666f726569676e2d6f776e65642d6d61726b65720a",
+        "scratch": []
+      }
+    }
+  ],
+  "passed": 3,
+  "total": 9,
+  "temporaryFilesRemoved": true,
+  "scripts": {
+    "run.py": "4eb6b6518f3f3c92e40cd35057fe6256569f5f8b35080f70739db609f1f22296",
+    "git-child.py": "350696adf4e5a38e9c12a51cfbcab0623136c3d3b8a40ee2246e75356070a2e7",
+    "scenarios.json": "7c58e2485811e70f2560ac088b1336231338b2ea9ed8e64a85446358139128c6"
+  }
+}

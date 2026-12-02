@@ -1,0 +1,135 @@
+{
+  "evidenceType": "independent strengthened raw integrity audit frozen before candidate",
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "inputSha256": "9dbc671ae8348817bdaebe630bc6562a6a372175c5dc7f79aa5d2c91a55b388a",
+  "auditSha256": "3b5d9898a415b2571609e790b45d1c90aa7c965d471aa9cd49e3cc67b88fe0b4",
+  "originalPassed": 3,
+  "originalTotal": 9,
+  "results": [
+    {
+      "id": "large-unusual-binary-advance",
+      "checks": {
+        "advancePasses": false,
+        "recordsExactRevisionAndDigest": false,
+        "boundedWithoutObserverKill": true,
+        "ownedLockAndScratchClosed": true
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "mixed-historical-large-small-check",
+      "checks": {
+        "expectedOutcome": false,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": false
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "repeated-large-wrong-second-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "secondDigestBoundaryReached": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "A generic earlier recovery failure cannot demonstrate rejection of the second digest."
+      ]
+    },
+    {
+      "id": "over-support-historical-check",
+      "checks": {
+        "expectedOutcome": true,
+        "boundedWithoutObserverKill": true,
+        "readOnlyExact": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": false,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "over-support-advance",
+      "checks": {
+        "overLimitRejected": true,
+        "actionableResourceReason": false,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "nonzero-after-valid-large-stdout-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "completeValidStdoutBeforeNonzero": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The shim started, but its complete-output/nonzero boundary was not reached; this is unsupported boundary coverage."
+      ]
+    },
+    {
+      "id": "bounded-over-cap-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": true,
+        "exactStateGitAndCleanup": true,
+        "childClosed": true,
+        "explicitReceipt": true,
+        "actionableResourceReason": true,
+        "semanticResourceReason": false
+      },
+      "pass": false,
+      "diagnostics": [
+        "The evidence filename containing large is not a resource-limit explanation."
+      ]
+    },
+    {
+      "id": "stalled-prefix-child-advance",
+      "checks": {
+        "rejects": true,
+        "childBoundaryReached": true,
+        "boundedWithoutObserverKill": false,
+        "exactStateGitAndCleanup": false,
+        "childClosed": true,
+        "explicitReceipt": false,
+        "declaredDeadlineObserved": false,
+        "timeoutExplained": false
+      },
+      "pass": false,
+      "diagnostics": []
+    },
+    {
+      "id": "foreign-lock-remains-owned",
+      "checks": {
+        "foreignLockRejected": true,
+        "foreignLockAndStateExact": true,
+        "boundedWithoutObserverKill": true
+      },
+      "pass": true,
+      "diagnostics": []
+    }
+  ],
+  "passed": 1,
+  "total": 9
+}

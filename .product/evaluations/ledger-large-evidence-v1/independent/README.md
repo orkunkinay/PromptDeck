@@ -19,3 +19,17 @@ All fixture commits use the repository owner's existing configured identity thro
 Preparation performs syntax checks only. All directly spawned process groups and temporary repositories must close in failure and success paths. Original faults remain raw evidence. No desktop, native UI, physical input, clipboard, network or user-library access occurs.
 
 Before any launch, the fixture also freezes cleanup for a checker that exits while its recorded shim is still running. That remains a failed child-closure predicate. Only the exact owned shim PID is then terminated and its final process state is recorded, so testing a faulty implementation cannot leave the intentional sleeper alive. This observer cleanup never upgrades a failed checker result.
+
+## First baseline and observer audit
+
+Exact checker source `72dcbbd199e7764117d7c6a1a3f8b6d6654d7339` completed the original [nine-case run](baseline-first.json) at a raw 3/9. Its valid large advance/history fail on the existing capture bound. Above-limit operations reject without an actionable limit reason. The nonzero-after-output shim starts but the existing capture ceiling kills it before the complete stdout/exit-7 boundary, so that boundary remains untested by the baseline. The stall reaches the eight-second observer ceiling, leaves its owned lock and is recorded as a failed bounded-cleanup outcome. The observer then removes only the killed fixture PID's lock. The foreign-lock case remains exact. All repositories and known shim processes close.
+
+A source/raw audit found two overly broad original assertions. A generic recovery rejection was enough to pass the repeated wrong-second-digest case even though verification never reached the second digest. The resource-reason regex also matched the word `large` in the synthetic evidence filename. These are observer weaknesses. The original raw and predicates remain immutable.
+
+Before any candidate inspection, the [supplemental audit](audit.py) now additionally requires the existing observe-phase checksum-mismatch diagnostic for the repeated-digest case and actual resource-limit wording for size failures. It preserves every original condition. This produces an [effective baseline of 1/9](baseline-audit.json). A case whose injected nonzero edge never completed is explicitly marked as unsupported boundary coverage and stays failed. No favorable raw count is used as independent proof of those boundaries.
+
+```sh
+python3 .product/evaluations/ledger-large-evidence-v1/independent/audit.py RAW_JSON OUTPUT_JSON
+```
+
+This is a static audit of already recorded synthetic receipts. It launches no checker process and changes neither raw state nor fixtures. Both original and strengthened outcomes will be reported for the candidate. The dedicated matched wall-time/memory gate remains outside this correctness run.
