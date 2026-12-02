@@ -1,0 +1,809 @@
+{
+  "revision": "c17ecd85e999c08a69b2cbbea80043ab0e1a38d9",
+  "source": "/tmp/promptdeck-042-baseline-EWNmRk",
+  "evidenceType": "synthetic tracked CLI file-recorder IO and native Chromium IndexedDB",
+  "node": "v24.18.0",
+  "chromium": "149.0.7827.55",
+  "hashes": [
+    {
+      "path": "src/core/library.ts",
+      "sha256": "97d8b0120f75e2a30e50c49e1184f93b7473370fb9ab8f1ce94af7000ebc0369"
+    },
+    {
+      "path": "src/cli/run.ts",
+      "sha256": "9b28c3a4d0b9675a0977751e825f4e29c805e956c12880f2160b120a576fca42"
+    },
+    {
+      "path": "src/shared/storage/promptRepository.ts",
+      "sha256": "fead275b48f1aa357c614109f228684b6f95f9f3a2ed8d97d76d4fcab317075c"
+    },
+    {
+      "path": "src/shared/search/fuzzySearch.ts",
+      "sha256": "5948fc893f4c6c93a27689f602f1e4a321d0a71c82a30b3b43aebb23234dc9f8"
+    }
+  ],
+  "runnerSha256": "0c8ac320582692f4460b49f2797ac72455e28738f956fc59c4f43c66003eac7c",
+  "driverSha256": "b6201b1de0c9ef44deab5b87b741fdf3228f801dc1cd429c8b749062a7e6301b",
+  "scenarioSha256": "bcef93cf93bf2bbd0bda55c617b661bf90545629726597e075fd7360fea1d71f",
+  "fixtureSha256": "96a17daa9bf2ed7f82612201e4df3f57b275ccbb5606c220d32f0ec1fd9a3960",
+  "passed": 3,
+  "total": 9,
+  "assertions": {
+    "passed": 83,
+    "total": 99
+  },
+  "raw": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "94a93cd3015be2ec5ebcfe3c56e4f0c99b7d99b85da9b6eb909346d1d1ee5b8a",
+    "compressedSha256": "05fd4bc729c3de1ef40690503e33b125f227b3fc60d5a246006825b87c80b5ab",
+    "decodedBytes": 276529,
+    "compressedBytes": 5788
+  },
+  "results": [
+    {
+      "id": "usage-0-use-absent",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": false
+      },
+      "first": {
+        "file": {
+          "usageCount": 1,
+          "useCount": 2,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 430,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 1,
+          "useCount": 1,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 2,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 2,
+          "useCount": 2,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 430,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-0-use-0",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": false
+      },
+      "first": {
+        "file": {
+          "usageCount": 1,
+          "useCount": 2,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 430,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 1,
+          "useCount": 1,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 2,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 2,
+          "useCount": 2,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 430,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 427,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-0-use-2",
+      "passed": true,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": true,
+        "exactExpectedNextCounts": true,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": true
+      },
+      "first": {
+        "file": {
+          "usageCount": 1,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 1,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 2,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 2,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-5-use-absent",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": false
+      },
+      "first": {
+        "file": {
+          "usageCount": 6,
+          "useCount": 7,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 445,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 6,
+          "useCount": 6,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 7,
+          "useCount": 8,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 448,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 7,
+          "useCount": 7,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 445,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-5-use-0",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": false
+      },
+      "first": {
+        "file": {
+          "usageCount": 6,
+          "useCount": 7,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 445,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 6,
+          "useCount": 6,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 7,
+          "useCount": 8,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 448,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 7,
+          "useCount": 7,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 445,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 442,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-5-use-2",
+      "passed": true,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": true,
+        "exactExpectedNextCounts": true,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": true
+      },
+      "first": {
+        "file": {
+          "usageCount": 6,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 6,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 7,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 7,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-20-use-absent",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": true
+      },
+      "first": {
+        "file": {
+          "usageCount": 21,
+          "useCount": 22,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 21,
+          "useCount": 21,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 22,
+          "useCount": 23,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 22,
+          "useCount": 22,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-20-use-0",
+      "passed": false,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": false,
+        "exactExpectedNextCounts": false,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": true
+      },
+      "first": {
+        "file": {
+          "usageCount": 21,
+          "useCount": 22,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 21,
+          "useCount": 21,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 22,
+          "useCount": 23,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 22,
+          "useCount": 22,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 484,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 484,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "usage-20-use-2",
+      "passed": true,
+      "checks": {
+        "readsAreObservational": true,
+        "printAndResolutionExact": true,
+        "initialSearchesMatch": true,
+        "twoSuccessfulSingleCopies": true,
+        "counterParity": true,
+        "exactExpectedNextCounts": true,
+        "secondIncrementsOnce": true,
+        "authoredAndHistoryExact": true,
+        "settingsExact": true,
+        "timestampSemantics": true,
+        "actualSearchParity": true
+      },
+      "first": {
+        "file": {
+          "usageCount": 21,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 21,
+          "useCount": 3,
+          "search": [
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-target",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      },
+      "second": {
+        "file": {
+          "usageCount": 22,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        },
+        "browser": {
+          "usageCount": 22,
+          "useCount": 4,
+          "search": [
+            {
+              "id": "usage-target",
+              "score": 436,
+              "reason": "title prefix"
+            },
+            {
+              "id": "usage-companion",
+              "score": 433,
+              "reason": "title prefix"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
