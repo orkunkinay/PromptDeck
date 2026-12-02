@@ -1,0 +1,149 @@
+{
+  "evidenceType": "separate isolated real Git output-buffer split correctness supplement",
+  "source": "/private/tmp/promptdeck-050-candidate-UgNK8z",
+  "revision": "930d5a8bf45507f2e1d00ca420a16c0eb21fac15",
+  "scriptSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc",
+  "payloads": [
+    {
+      "path": ".product/evidence/group-0.bin",
+      "bytes": 327680,
+      "sha256": "b954b55588b5d974261fcd36397cd4486b13ca58a3398047a8ac490809a5df43"
+    },
+    {
+      "path": ".product/evidence/group-1.bin",
+      "bytes": 327680,
+      "sha256": "66adda8267173ba8c7f1404357ffe858d9628ca8df1483f009e2cec65c00c2d2"
+    },
+    {
+      "path": ".product/evidence/group-2.bin",
+      "bytes": 327680,
+      "sha256": "390557496ff7c8bbf75c0916c44a5a95f2f8255ddca7abd17e0129ba7e5558fb"
+    },
+    {
+      "path": ".product/evidence/group-3.bin",
+      "bytes": 327680,
+      "sha256": "2ced05c0a54e6574a40ba26fc061f298168fa420790c2b377006c0e84b899c35"
+    }
+  ],
+  "results": [
+    {
+      "id": "healthy",
+      "checks": {
+        "expectedOutcome": true,
+        "unchangedLedgerAndGit": true,
+        "clearReceipt": true,
+        "individualBlobsUnderOriginalLimit": true,
+        "constructedGroupExceedsLimit": true,
+        "realOversizedGroupThenBoundedSplit": true
+      },
+      "pass": true,
+      "before": {
+        "state": "6fdb4b7b26ebd153048cb3481ff82301970753a79fd9f6556e647e0dd38d52ea",
+        "head": "f0435dcb1d372d5172a962b838ef0db842a0ea1c",
+        "status": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad"
+      },
+      "status": 0,
+      "stdout": "Ledger checks passed.\n",
+      "stderr": "",
+      "after": {
+        "state": "6fdb4b7b26ebd153048cb3481ff82301970753a79fd9f6556e647e0dd38d52ea",
+        "head": "f0435dcb1d372d5172a962b838ef0db842a0ea1c",
+        "status": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad"
+      },
+      "gitCalls": [
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 4,
+          "stdoutBytes": 1310936,
+          "status": 0
+        },
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 2,
+          "stdoutBytes": 655468,
+          "status": 0
+        },
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 2,
+          "stdoutBytes": 655468,
+          "status": 0
+        }
+      ]
+    },
+    {
+      "id": "wrong-last-digest",
+      "checks": {
+        "expectedOutcome": true,
+        "unchangedLedgerAndGit": true,
+        "clearReceipt": true,
+        "individualBlobsUnderOriginalLimit": true,
+        "constructedGroupExceedsLimit": true,
+        "realOversizedGroupThenBoundedSplit": true
+      },
+      "pass": true,
+      "before": {
+        "state": "efdbf5e311fe92add84445b315bed247c12a835fec4994c6db1d96b514a0853e",
+        "head": "f0435dcb1d372d5172a962b838ef0db842a0ea1c",
+        "status": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad"
+      },
+      "status": 1,
+      "stdout": "",
+      "stderr": "Evidence checksum mismatch in bounded-group/prioritise.\n",
+      "after": {
+        "state": "efdbf5e311fe92add84445b315bed247c12a835fec4994c6db1d96b514a0853e",
+        "head": "f0435dcb1d372d5172a962b838ef0db842a0ea1c",
+        "status": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad"
+      },
+      "gitCalls": [
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 4,
+          "stdoutBytes": 1310936,
+          "status": 0
+        },
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 2,
+          "stdoutBytes": 655468,
+          "status": 0
+        },
+        {
+          "args": [
+            "cat-file",
+            "--batch"
+          ],
+          "requestCount": 2,
+          "stdoutBytes": 655468,
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "passed": 2,
+  "total": 2,
+  "assertionsPassed": 12,
+  "assertionsTotal": 12,
+  "measurementLimit": "No timings or memory claim. The Git shim captures at most this bounded synthetic group to record true bytes; it changes no child output or status.",
+  "temporaryFilesRemoved": true,
+  "scripts": {
+    "split-group.py": "4e922557abc45a1432aadef90f74a233e1a95c149b28f52652016ebce2a3d1d4",
+    "split-git.py": "799f2285dd3ce4a1a62dd08f0c507d0473c6f606a0ff139ce74bf92f6ce48490",
+    "split-criteria.md": "3997b6373bc4a6ee2d0b317981385871f9dfae9e63848f5f6c730484fb498a2a"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "evidenceType": "independent isolated Git and ledger command correctness",
+  "baselineRevision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "candidateRevision": "930d5a8bf45507f2e1d00ca420a16c0eb21fac15",
+  "baselineScriptSha256": "8c5d030c35209ac1040cdccd21af46bf232b4e694139955f3b02a11710346be7",
+  "candidateScriptSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc",
+  "scripts": {
+    "run.py": "c7249548f7f92336aebbd0a58729703cad8a8efbabc4ea8795e6dd0772fcea1d",
+    "git-child.py": "e5756e70223bd99edee65896bddf0b14de79d4baba772c40c3025fb68db7da91",
+    "scenarios.json": "2317f0256ab718c1d6e40f484bb44b420f79c9bae7a2da6efb154483ee08418e",
+    "split-group.py": "4e922557abc45a1432aadef90f74a233e1a95c149b28f52652016ebce2a3d1d4",
+    "split-git.py": "799f2285dd3ce4a1a62dd08f0c507d0473c6f606a0ff139ce74bf92f6ce48490",
+    "split-criteria.md": "3997b6373bc4a6ee2d0b317981385871f9dfae9e63848f5f6c730484fb498a2a"
+  },
+  "results": {
+    "baseline": "11/11 cases,47/47 checks",
+    "candidate": "11/11 cases,47/47 checks",
+    "splitBaseline": "2/2 cases,10/10 shared checks",
+    "splitCandidate": "2/2 cases,10/10 shared checks plus2/2 candidate-specific real-split trace checks"
+  },
+  "measurementLimits": "No independent timing sweep or memory claim. Split observer buffers only the frozen synthetic group to record actual Git response length.",
+  "safety": "Real product ledger never read or changed. Isolated fixture mutations/commits only. Configured Git identity read for local disposable commits. All owned process groups/files removed.",
+  "tokenConsumption": null,
+  "costUsd": null
+}
