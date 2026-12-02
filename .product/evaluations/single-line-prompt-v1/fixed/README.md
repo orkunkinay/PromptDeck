@@ -11,3 +11,9 @@ node .product/evaluations/single-line-prompt-v1/fixed/run.mjs SOURCE REVISION OU
 ```
 
 Full first raw before/after/afterTab values, proposal/actual input, native setter requested/actual, selection, palette text/visibility, clipboard MIME payloads and outgoing messages are retained with exact runner/scenario/content hashes. Fixed200ms correctness settle bound, not latency/adoption evidence. Explicit headless Chromium/owned loopback/profile only; finally closes context/server and verifies profile removal. Syntax-only preparation passes. No run yet; wait for post-O69 exact comparator. Beforeinput veto, generic/rich HTML and opaque clipboard paths are independently scoped regression controls. Preserve first observer fault before any correction.
+
+## Prelaunch source-based copy-control correction
+
+Original freeze725ac94 remains in history; exact original runner is also preserved as `prelaunch-original.run.mjs.gz`. No product or observer trial ran before this correction. Original prose claiming Copy preserves command/caret was an oracle error. Existing `src/content/index.ts` Copy button passes askChoice clipboard without preserveCommand; accepted `insertOrCopy` explicitly clears replaceRange via direct insertion text="" after successful explicit copy. This behavior must remain compatible.
+
+Corrected explicit-copy fixture starts`Prefix ;;alpha`. Expect full exact CRLF clipboard payload and one use as before, then exactly one setter/input clearing only the trigger, leaving`Prefix ` and caret7/focus host. Source action count is one clear event, not insertion of full multiline body. Other four scenarios, transport checks, blocking/feedback/native Tab criteria and total35 predicates stay unchanged. Initial no-trial freeze is preserved rather than represented as an observed baseline failure. Wait for named comparator before running corrected paired procedure.
