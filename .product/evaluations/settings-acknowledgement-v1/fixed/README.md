@@ -1,0 +1,22 @@
+# Fixed uncertain settings acknowledgement v1
+
+Prepared before O74 candidate inspection under preregistration1e3fd09. Four acceptance cases reuse the two existing discovery observers unchanged; no additional browser trial or copied runner was needed to freeze the scoring.
+
+| Observer | SHA-256 | Cases |
+| --- | --- | --- |
+| ../../settings-acknowledgement-discovery-v1/run.mjs | `dbaa56a03853bc3613d473a395d45a5eb67b2dc5616b54c0f637641d2c84e82d` | Lost real-write reply, no-dispatch rejection, ordinary success |
+| ../../settings-acknowledgement-discovery-v1/external-theme.mjs | `32f6a0e0045a05045a73f7f8b81bea4105a6c1c5cb48419e6a28c63d86bbc531` | Lost reply followed by actual external trigger and local Theme-only save |
+
+From repository root:
+
+```sh
+node .product/evaluations/settings-acknowledgement-discovery-v1/run.mjs EXACT_SOURCE_ROOT EXACT_REVISION NEW_MAIN_RAW
+node .product/evaluations/settings-acknowledgement-discovery-v1/external-theme.mjs EXACT_SOURCE_ROOT EXACT_REVISION NEW_FOLLOWUP_RAW
+node .product/evaluations/settings-acknowledgement-v1/fixed/score.mjs NEW_MAIN_RAW NEW_FOLLOWUP_RAW NEW_SCORE
+```
+
+Lost acknowledgements are synthesized only after actual successful background replies and durable writes. Held genuine storage notifications are restored for normal source refresh; no settings read is fabricated. No-dispatch failure explicitly has no real write or notification. Ordinary success remains distinct. Scoring requires exact saved/durable values, correct visible authored trigger and confirmed cue, retirement of false alerts after confirmation, no automatically resumed SETTINGS_SAVE, and unchanged guard/error controls. The follow-up requires that actual external:: remains visible/durable through a user edit only to Theme, and that its real subsequent save retains:: rather than replaying!?. Each user action's one SETTINGS_SAVE is counted, but no SETTINGS_GET count, read mechanism, error copy or response-latency target is prescribed.
+
+[Baseline score](baseline-score.json) reuses original accepted O72 observations, source90155f353d631751aa53f57d2d2a38c32c5fee1d/options SHA `a6fefbd3a191a289203b307283c0dd6ed32ac8b9d1230b34e9de5260fe66a0be`. Baseline2/4 cases,30/37 predicates: no-dispatch and ordinary controls pass; the lost-write alert and external-update replay cases fail. Raw byte hashes are recorded in the score and originals remain in the discovery directory. Exact accepted O73 browser bytes must be confirmed before reusing this baseline for an O74 comparison; otherwise run the unchanged observers on that exact comparator. No candidate has been inspected or run in preparing this suite.
+
+The inherited observers include ordinary two-frame/150ms settling but measure no latency. If a candidate exposes pending work at capture, preserve its first raw and diagnose observer completion before claiming a behavioral failure; do not select a favorable retry. The purpose is settled value/intent correctness, not a required response deadline. Independent pending-confirmation, newer deliberate edit and failed-read cases remain separate, as do O71 regressions. Source interfaces and a real owned MV3 store are exercised; the local response-delivery fault is synthetic. No real clipboard, OS input/focus, visible app, private profile or external service is involved. All original headless resources were closed; this freeze ran only offline scoring/syntax checks.
