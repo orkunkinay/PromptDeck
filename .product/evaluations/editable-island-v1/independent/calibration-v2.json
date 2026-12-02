@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "approvedBeforeCandidateTrial": true,
+  "originalRunner": "run.mjs",
+  "originalScenarios": "scenarios.json",
+  "originalPromptFixture": "fixture.json",
+  "originalRaw": "baseline-first.json",
+  "eventTaxonomy": "Positive controls require exactly one browser-native trusted input and exactly one extension synthetic input notification, alongside one persisted use and exact final content/caret. Original all-input count remains in baseline-first. Two events do not alone establish two document writes.",
+  "negativePredicates": "Unchanged zero effects, including every native/synthetic insertion input, clipboard-route attempt and persisted record change.",
+  "permanentDelimiters": {
+    "interiorRight": "id|POST",
+    "adjacentNeighbor": "|LOCKED|",
+    "adjacentTail": "POST",
+    "askTail": "|TAIL",
+    "reenabledMarker": "LOCKED-MARKER|",
+    "reenabledCommand": "PRE ;;orchid|POST"
+  },
+  "reason": "Real browser editing may canonicalize collapsible boundary spaces to NBSP. Fixed punctuation avoids normalization of observations and leaves the command preceded by valid ASCII space. No NBSP parsing assumption is introduced.",
+  "pairedReplay": "Entire exact accepted post-O65 baseline runs once with run-v2 before candidate. Preserve original negative corruption/guarded clipboard attempts and original0/6 score."
+}
