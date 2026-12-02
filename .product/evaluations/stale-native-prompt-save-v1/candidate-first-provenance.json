@@ -1,0 +1,44 @@
+{
+  "sourceRevision": "ea5593864e15816c19036b92efc3f05a6945e587",
+  "evidenceType": "synthetic actual native stale-document Save fixed journeys",
+  "fixedCases": {
+    "passed": 8,
+    "total": 9
+  },
+  "namedChecks": {
+    "passed": 82,
+    "total": 83
+  },
+  "nativeVersions": [
+    "1.147.0"
+  ],
+  "allNativeExitedZero": true,
+  "profileRemoved": true,
+  "rawSha256": "6401203f5a2d1e8260567665ffd43314a166ec57ce7b375e19299ebad3ad7f1e",
+  "scripts": {
+    "run.mjs": "f457c28674225b6831a5732876c45cfdcce451c44bd31561bf123b5a5d44ea3a",
+    "probe.cjs": "26dc66ea5ff9d6981e27f199a2cd20ffae2c71cdd244adcdf82998aa15671954",
+    "scenarios.json": "646c57d77e7bee18b8939aca3dd76107240bf83a86bb9da8a32faa34d303df4e"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "d3298799824229653816c51e7449e9d8c8a57a230f9bbd76e458a1be7587ab01",
+    "extensions/vscode/dist/extension.js": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+    "extensions/vscode/src/promptDocumentProvider.ts": "4135e77ce9ab3736b97319f105e248832905ae777a4f036b448995b051dee563",
+    "src/core/library.ts": "5dcca0bfcadc36e44b236f6954fe44938804d817ee3a9c306e7f59737fb1cb30",
+    "src/core/fileStore.ts": "eaf5ab0e82c3eba4622428f0b570269f9882768f7be449504b532d6b0cf5496a"
+  },
+  "observerRepairs": [],
+  "soleFailedPredicate": {
+    "name": "explicitReopenShowsLatest",
+    "originalClosed": false,
+    "oldDocumentVersion": 2,
+    "reloadedDocumentVersion": 3,
+    "reloadedDirty": false,
+    "reloadedLatestBody": true,
+    "freshSaveCheck": true,
+    "finalMutationCount": 1
+  },
+  "notes": [
+    "Original complete run retained. Explicit revert/close action reloaded latest CLI text but VS Code kept its native document object open; originalClosed predicate failed. No observer or product edits were made during this run."
+  ]
+}
