@@ -1,0 +1,1771 @@
+{
+  "source": "/tmp/promptdeck-074-candidate-fXzKoP",
+  "revision": "a53bd177991e2cc769b9700b8a611600b524eeec",
+  "comparatorLabel": "exact supplied O74 first candidate",
+  "optionsSha256": "8ddbc7b94f435843a08b1bfc585eb5834104a798fbf0135cf7d11f5613c7a197",
+  "runnerSha256": "034756db2507d16f74baf549be38a361a51a7f3f05b4abaad2a8599fb1816c8b",
+  "scenariosSha256": "5ecae536048e82d5adca5e871e71b32bdb92f12a2454cec40c868e2f29792fdc",
+  "evidenceType": "synthetic actual MV3 independent local callback boundaries with real background writes/independent reads",
+  "results": [
+    {
+      "id": "no-write-reject-explicit-recovery",
+      "states": [
+        {
+          "label": "initial",
+          "ui": {
+            "value": ";;",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [],
+            "trace": {
+              "faultSeq": null,
+              "saves": [],
+              "reads": [],
+              "events": []
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": ";;",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "unresolved-failure",
+          "ui": {
+            "value": "!?",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [
+              "Could not confirm settings. Edit the setting again to retry."
+            ],
+            "trace": {
+              "faultSeq": 3,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "noDispatch": true,
+                  "response": {
+                    "ok": false,
+                    "error": "Owned no-write rejection"
+                  }
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 4
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 2199.100000023842,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 2204.699999988079,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 2204.699999988079,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 4,
+                  "at": 2206.800000011921,
+                  "type": "postfault-read-request"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": ";;",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "explicit-recovery",
+          "ui": {
+            "value": "!?",
+            "command": "summarize-chapter",
+            "cues": [
+              "!?summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [],
+            "trace": {
+              "faultSeq": 3,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "noDispatch": true,
+                  "response": {
+                    "ok": false,
+                    "error": "Owned no-write rejection"
+                  }
+                },
+                {
+                  "index": 2,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 6,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "index": 3,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 9,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 4
+                },
+                {
+                  "requestSeq": 11
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 2199.100000023842,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 2204.699999988079,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 2204.699999988079,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 4,
+                  "at": 2206.800000011921,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 5,
+                  "at": 3027.699999988079,
+                  "type": "native-input",
+                  "value": "!",
+                  "data": "!",
+                  "trusted": true
+                },
+                {
+                  "seq": 6,
+                  "at": 3028.400000035763,
+                  "type": "save-request",
+                  "index": 2,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 7,
+                  "at": 3086.5,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "?",
+                  "trusted": true
+                },
+                {
+                  "seq": 8,
+                  "at": 3098.900000035763,
+                  "type": "real-save-response",
+                  "index": 2,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 9,
+                  "at": 3099.100000023842,
+                  "type": "save-request",
+                  "index": 3,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 10,
+                  "at": 3107.800000011921,
+                  "type": "real-save-response",
+                  "index": 3,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 11,
+                  "at": 3218,
+                  "type": "postfault-read-request"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "!?",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noWrite": true,
+        "draftRetained": true,
+        "noAutoRetry": true,
+        "noSpeculativeCue": true,
+        "actionableAlert": true,
+        "explicitRecovery": true,
+        "resolvedAlert": true,
+        "guards": true
+      },
+      "guard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "externalGuard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "passed": true,
+      "cleanup": {
+        "browserClosed": true,
+        "ownedProfileRemoved": true
+      }
+    },
+    {
+      "id": "newer-edit-during-postfault-confirmation",
+      "states": [
+        {
+          "label": "initial",
+          "ui": {
+            "value": ";;",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [],
+            "trace": {
+              "faultSeq": null,
+              "saves": [],
+              "reads": [],
+              "events": []
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": ";;",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "postfault-real-read-held-or-unreached",
+          "ui": {
+            "value": "!?",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [
+              "Could not confirm settings. Edit the setting again to retry."
+            ],
+            "trace": {
+              "faultSeq": 4,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "deliveredResponse": {
+                    "ok": false,
+                    "error": "Owned acknowledgement unavailable after actual save"
+                  }
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 5,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "heldSeq": 6
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 775.1000000238419,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 776.5,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 779.3000000119209,
+                  "type": "real-save-response",
+                  "index": 1,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 4,
+                  "at": 779.3000000119209,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 5,
+                  "at": 779.5,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 6,
+                  "at": 780.6999999880791,
+                  "type": "old-real-read-held",
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "!?",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "newer-input-before-old-read-release",
+          "ui": {
+            "value": "<>",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [
+              "Could not confirm settings. Edit the setting again to retry."
+            ],
+            "trace": {
+              "faultSeq": 4,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "deliveredResponse": {
+                    "ok": false,
+                    "error": "Owned acknowledgement unavailable after actual save"
+                  }
+                },
+                {
+                  "index": 2,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 8,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "held": true
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 5,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "heldSeq": 6
+                },
+                {
+                  "requestSeq": 10
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 775.1000000238419,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 776.5,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 779.3000000119209,
+                  "type": "real-save-response",
+                  "index": 1,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 4,
+                  "at": 779.3000000119209,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 5,
+                  "at": 779.5,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 6,
+                  "at": 780.6999999880791,
+                  "type": "old-real-read-held",
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 7,
+                  "at": 793.8999999761581,
+                  "type": "native-input",
+                  "value": "<>",
+                  "data": "<>",
+                  "trusted": true
+                },
+                {
+                  "seq": 8,
+                  "at": 794.6000000238419,
+                  "type": "save-request",
+                  "index": 2,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "<>",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 9,
+                  "at": 796.3000000119209,
+                  "type": "real-save-response",
+                  "index": 2,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 10,
+                  "at": 897.3000000119209,
+                  "type": "postfault-read-request"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "<>",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "old-read-released",
+          "ui": {
+            "value": "<>",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [
+              "Could not confirm settings. Edit the setting again to retry."
+            ],
+            "trace": {
+              "faultSeq": 4,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "deliveredResponse": {
+                    "ok": false,
+                    "error": "Owned acknowledgement unavailable after actual save"
+                  }
+                },
+                {
+                  "index": 2,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 8,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "held": true
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 5,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "heldSeq": 6,
+                  "released": true
+                },
+                {
+                  "requestSeq": 10
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 775.1000000238419,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 776.5,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 779.3000000119209,
+                  "type": "real-save-response",
+                  "index": 1,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 4,
+                  "at": 779.3000000119209,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 5,
+                  "at": 779.5,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 6,
+                  "at": 780.6999999880791,
+                  "type": "old-real-read-held",
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 7,
+                  "at": 793.8999999761581,
+                  "type": "native-input",
+                  "value": "<>",
+                  "data": "<>",
+                  "trusted": true
+                },
+                {
+                  "seq": 8,
+                  "at": 794.6000000238419,
+                  "type": "save-request",
+                  "index": 2,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "<>",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 9,
+                  "at": 796.3000000119209,
+                  "type": "real-save-response",
+                  "index": 2,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 10,
+                  "at": 897.3000000119209,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 11,
+                  "at": 956.3999999761581,
+                  "type": "old-real-read-released"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "<>",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "newest-settled",
+          "ui": {
+            "value": "<>",
+            "command": "summarize-chapter",
+            "cues": [
+              "<>summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [],
+            "trace": {
+              "faultSeq": 4,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "deliveredResponse": {
+                    "ok": false,
+                    "error": "Owned acknowledgement unavailable after actual save"
+                  }
+                },
+                {
+                  "index": 2,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 8,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "held": true,
+                  "released": true,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 5,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "heldSeq": 6,
+                  "released": true
+                },
+                {
+                  "requestSeq": 10
+                },
+                {
+                  "requestSeq": 13
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 775.1000000238419,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 776.5,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 779.3000000119209,
+                  "type": "real-save-response",
+                  "index": 1,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 4,
+                  "at": 779.3000000119209,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 5,
+                  "at": 779.5,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 6,
+                  "at": 780.6999999880791,
+                  "type": "old-real-read-held",
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 7,
+                  "at": 793.8999999761581,
+                  "type": "native-input",
+                  "value": "<>",
+                  "data": "<>",
+                  "trusted": true
+                },
+                {
+                  "seq": 8,
+                  "at": 794.6000000238419,
+                  "type": "save-request",
+                  "index": 2,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "<>",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 9,
+                  "at": 796.3000000119209,
+                  "type": "real-save-response",
+                  "index": 2,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "<>",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 10,
+                  "at": 897.3000000119209,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 11,
+                  "at": 956.3999999761581,
+                  "type": "old-real-read-released"
+                },
+                {
+                  "seq": 12,
+                  "at": 1093.6000000238419,
+                  "type": "newer-save-reply-released"
+                },
+                {
+                  "seq": 13,
+                  "at": 1093.800000011921,
+                  "type": "postfault-read-request"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "<>",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "timingProved": true,
+        "realFirstWrite": true,
+        "noAutoWriteBeforeEdit": true,
+        "newestRetained": true,
+        "noAutomaticWrites": true,
+        "latestExact": true,
+        "resolvedAlert": true,
+        "guards": true
+      },
+      "guard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "externalGuard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "passed": true,
+      "cleanup": {
+        "browserClosed": true,
+        "ownedProfileRemoved": true
+      }
+    },
+    {
+      "id": "actual-write-unconfirmed-read-unavailable",
+      "states": [
+        {
+          "label": "initial",
+          "ui": {
+            "value": ";;",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [],
+            "trace": {
+              "faultSeq": null,
+              "saves": [],
+              "reads": [],
+              "events": []
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": ";;",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        },
+        {
+          "label": "unresolved-failure",
+          "ui": {
+            "value": "!?",
+            "command": "summarize-chapter",
+            "cues": [
+              ";;summarize-chapter",
+              "{{audience}}",
+              "{{chapter_text}}",
+              "{{output_format}}"
+            ],
+            "alerts": [
+              "Could not confirm settings. Edit the setting again to retry."
+            ],
+            "trace": {
+              "faultSeq": 4,
+              "saves": [
+                {
+                  "index": 1,
+                  "message": {
+                    "type": "SETTINGS_SAVE",
+                    "settings": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "requestSeq": 2,
+                  "realResponse": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  },
+                  "deliveredResponse": {
+                    "ok": false,
+                    "error": "Owned acknowledgement unavailable after actual save"
+                  }
+                }
+              ],
+              "reads": [
+                {
+                  "requestSeq": 5,
+                  "blocked": true,
+                  "response": {
+                    "ok": false,
+                    "error": "Owned read unavailable"
+                  }
+                },
+                {
+                  "requestSeq": 7,
+                  "blocked": true,
+                  "response": {
+                    "ok": false,
+                    "error": "Owned read unavailable"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "seq": 1,
+                  "at": 849.2000000476837,
+                  "type": "native-input",
+                  "value": "!?",
+                  "data": "!?",
+                  "trusted": true
+                },
+                {
+                  "seq": 2,
+                  "at": 853.7000000476837,
+                  "type": "save-request",
+                  "index": 1,
+                  "settings": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "!?",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                {
+                  "seq": 3,
+                  "at": 866.3000000119209,
+                  "type": "real-save-response",
+                  "index": 1,
+                  "response": {
+                    "ok": true,
+                    "data": {
+                      "schemaVersion": 1,
+                      "theme": "light",
+                      "trigger": "!?",
+                      "insertionMode": "prefer-direct",
+                      "disabledHosts": [],
+                      "favoritePromptIdsByHost": {},
+                      "rememberVariableValues": true,
+                      "telemetryEnabled": false
+                    }
+                  }
+                },
+                {
+                  "seq": 4,
+                  "at": 866.3000000119209,
+                  "type": "fault-delivered"
+                },
+                {
+                  "seq": 5,
+                  "at": 866.7000000476837,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 6,
+                  "at": 866.7000000476837,
+                  "type": "postfault-read-unavailable"
+                },
+                {
+                  "seq": 7,
+                  "at": 1035.7000000476837,
+                  "type": "postfault-read-request"
+                },
+                {
+                  "seq": 8,
+                  "at": 1035.7000000476837,
+                  "type": "postfault-read-unavailable"
+                }
+              ]
+            },
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": {
+            "schemaVersion": 1,
+            "theme": "light",
+            "trigger": "!?",
+            "insertionMode": "prefer-direct",
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "rememberVariableValues": true,
+            "telemetryEnabled": false
+          }
+        }
+      ],
+      "errors": [
+        "Error: Owned read unavailable"
+      ],
+      "checks": {
+        "actualWrite": true,
+        "readBoundaryReached": true,
+        "draftRetained": true,
+        "noSpeculativeCue": true,
+        "noAutoWriteRetry": true,
+        "actionableAlert": true,
+        "honestUncertainty": true,
+        "guards": true
+      },
+      "guard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "externalGuard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      },
+      "passed": true,
+      "cleanup": {
+        "browserClosed": true,
+        "ownedProfileRemoved": true
+      }
+    }
+  ],
+  "browser": "149.0.7827.55",
+  "passed": 3,
+  "total": 3
+}
