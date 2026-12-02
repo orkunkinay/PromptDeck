@@ -1,0 +1,9 @@
+# First execution: provenance observer fault
+
+The unchanged observer frozen in `d06e284` executed once after release against exact accepted O76 `8e145e9f0dad71d3bc6882f2d78aa9e435d81a50`, archive `/tmp/promptdeck-076-accepted-Yg3djL/dist`. [Complete raw first receipt](first/results.json), SHA-256 `cdaa38f0e7b882d47ee8b0430b54092e06ae5b910e923e969ec30743a211e669`,6862bytes.
+
+The run stopped on the first100-row profile, before runtime seeding, clipboard preflight, idle calibration, trusted query input or any operation timing. Chromium149.0.7827.55 rejected `Browser.getBrowserCommandLine`: `Command line not returned because --enable-automation not set.` The accepted package digests and fixture generator had passed static checks; the failure concerns a protocol capability assumption in the observer, not product performance.
+
+No100-row timing,5000-row run, gap, responsiveness conclusion or product improvement is available. The one opened owned browser/profile closed and was removed according to cleanup receipts. There were no recorded page errors or blocked page-network requests; clipboard guards were installed, but preflight had not yet been reached, so do not claim a completed denial preflight. No existing user profile, desktop/device interaction or actual clipboard action occurred. Elapsed recorded wall time5699.993375ms; raw size stayed below1MiB.
+
+No rerun, threshold change, observer replacement or product modification followed. Preserve this first fault. A later version, if authorized, should treat unavailable actual-command-line introspection as a declared missing provenance field or register an explicit launch flag prospectively; it must not overwrite this receipt or claim that configured arguments reveal all Chromium flags. That would be an observer revision and a separately released measurement, not continuation of these missing samples.
