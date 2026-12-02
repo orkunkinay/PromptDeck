@@ -1,0 +1,161 @@
+{
+  "revision": "5d75f4e9e1c12eced64104a533be56466e35862b",
+  "artifactSha256": "1a179477c4bbccf76218630b50708684237c48c86b521521acd1eac6acbe1d4a",
+  "evidence": "Synthetic production browser content artifact with held, mocked runtime reply",
+  "headless": true,
+  "cases": [
+    {
+      "mode": "focus-only",
+      "expected": {
+        "a": [
+          ";;alpha",
+          7,
+          7
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "b",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "actual": {
+        "a": [
+          ";;alpha",
+          7,
+          7
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "b",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": true
+    },
+    {
+      "mode": "text-only",
+      "expected": {
+        "a": [
+          "newer draft",
+          7,
+          7
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "actual": {
+        "a": [
+          "newer draft",
+          7,
+          7
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": true
+    },
+    {
+      "mode": "selection-only",
+      "expected": {
+        "a": [
+          ";;alpha",
+          0,
+          3
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "actual": {
+        "a": [
+          ";;alpha",
+          0,
+          3
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": true
+    },
+    {
+      "mode": "unchanged",
+      "expected": {
+        "a": [
+          "BODY_alpha",
+          10,
+          10
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "a"
+        ],
+        "copies": 0
+      },
+      "actual": {
+        "a": [
+          "BODY_alpha",
+          10,
+          10
+        ],
+        "b": [
+          "Other draft",
+          0,
+          0
+        ],
+        "focus": "a",
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "a"
+        ],
+        "copies": 0
+      },
+      "pass": true
+    }
+  ],
+  "ownedResourcesClosed": true
+}

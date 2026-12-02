@@ -1,0 +1,94 @@
+{
+  "baseline": "5fd4390cd56f5e4190f8f1eadf917967d8ee843c",
+  "firstCandidate": "f66144fcea8e4f434923e45cd650996af7415109",
+  "revisedCandidate": "5d75f4e9e1c12eced64104a533be56466e35862b",
+  "integrated": "bfc9fe6e65de54204eec9861547a53f35789e9dd",
+  "checkedAt": "2026-12-02T13:59:24.987Z",
+  "integratedContentSha256": "1a179477c4bbccf76218630b50708684237c48c86b521521acd1eac6acbe1d4a",
+  "checkedAgainstCandidateBuild": true,
+  "groupOutcomes": {
+    "fixed": [
+      "2/5",
+      "5/5",
+      "5/5"
+    ],
+    "independent": [
+      "2/4",
+      "4/4",
+      "4/4"
+    ],
+    "eventless": [
+      "1/4",
+      "1/4",
+      "4/4"
+    ]
+  },
+  "regressions": {
+    "typecheck": "passed",
+    "unit": {
+      "passed": 257,
+      "skippedOptionalIndexedDb": 8
+    },
+    "cliBuild": "passed",
+    "browserBuildAndPackage": "passed",
+    "browserSmokeWithoutTwoUnmockedClipboardCases": "10/10",
+    "v1": {
+      "search": "9/10 with existing body-memory miss",
+      "cli": "4/4",
+      "browser": "6/6"
+    },
+    "hiddenAndAsk": "4/4, 40/40",
+    "textareaVeto": "3/3",
+    "richEditorVeto": "8/8",
+    "controlledClipboard": "6/6",
+    "visibleCredentials": "12/12, excludes previously documented opaque closed-password limitation",
+    "readyKeyboard": "5/5"
+  },
+  "limitation": "Synthetic headless browser evidence. The fixed and eventless suites report outgoing usage requests. Only independent MV3 holdouts inspect real persisted usage. User frequency and natural response probability remain unmeasured.",
+  "files": [
+    {
+      "path": "eventless-holdout.mjs",
+      "sha256": "a6bc14fbc59339aa519a6d377fd422cae5711d112b1cb0c57c1ba89282dce376"
+    },
+    {
+      "path": "eventless-baseline.json",
+      "sha256": "7ccd9ce8f92f47e69e2ac0a55a9b255c010784910bdc65b6ea24cbee99ab8af7"
+    },
+    {
+      "path": "eventless-candidate-first.json",
+      "sha256": "c02f73f17e956c1439abf2744949547cca65c292c6e0cdf7e0f8ba1ceeacb3ad"
+    },
+    {
+      "path": "eventless-final.json",
+      "sha256": "e357e582558dd280b70849e5df0570b3f20473cad6824470299a3250f36f3ccd"
+    },
+    {
+      "path": "hidden-regression.raw.json.gz",
+      "sha256": "118d54557465d3ac5d858fe3ceff287abbdc9f3d72106218f9266c4aa212bdd2"
+    },
+    {
+      "path": "veto.json",
+      "sha256": "15b95e072e8b7fc0a9a080cadf0a0760e43439bc2f0a194b93c7fb438708a30e"
+    },
+    {
+      "path": "rich-veto.json",
+      "sha256": "a5382658e55c8f0edc1ceca70b8a1b0ebf17f90bcf2c9ced68b39bb53b73d29f"
+    },
+    {
+      "path": "clipboard.json",
+      "sha256": "7366172a8d32fa29020071b07093ae1ab1527995745e384d7bfef8b64b6625c2"
+    },
+    {
+      "path": "credential.json",
+      "sha256": "1d3b44ae715231b034b0ff31dcc92e923784444eb88d01cd1e44fe1b1af626c5"
+    },
+    {
+      "path": "keyboard.json",
+      "sha256": "9c6f29067e9552c854bb7995c6834a4f7bf2f6643f9248c6d5539656c4c32d87"
+    },
+    {
+      "path": "regression-v1.json",
+      "sha256": "3d9db3f6e9db46bdcd3d9c312fc9159a6cae442694b8d2971fc6374fe6121484"
+    }
+  ]
+}
