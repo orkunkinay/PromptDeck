@@ -1,0 +1,16 @@
+{
+ "largeBytes":2097169,
+ "supportBytes":4194304,
+ "observerSeconds":8,
+ "cases":[
+  {"id":"large-unusual-binary-advance","expect":"pass"},
+  {"id":"mixed-historical-large-small-check","expect":"pass"},
+  {"id":"repeated-large-wrong-second-digest","expect":"reject"},
+  {"id":"over-support-advance","expect":"reject-resource"},
+  {"id":"over-support-historical-check","expect":"reject-resource"},
+  {"id":"nonzero-after-valid-large-stdout-advance","fault":"nonzero","expect":"reject"},
+  {"id":"bounded-over-cap-child-advance","fault":"oversized","expect":"reject-resource"},
+  {"id":"stalled-prefix-child-advance","fault":"timeout","expect":"reject-timeout"},
+  {"id":"foreign-lock-remains-owned","expect":"reject-foreign-lock"}
+ ]
+}
