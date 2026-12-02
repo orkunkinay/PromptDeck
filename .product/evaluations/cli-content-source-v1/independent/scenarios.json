@@ -1,0 +1,23 @@
+[
+ {"id":"edit-bare-content","verb":"edit","args":["--content"],"expect":"reject"},
+ {"id":"edit-bare-file","verb":"edit","args":["--file"],"expect":"reject"},
+ {"id":"edit-quoted-bullet-separated","verb":"edit","args":["--content","- retain context\n- inspect ownership"],"expect":"reject"},
+ {"id":"edit-missing-content-editor","verb":"edit","args":["--content","--edit"],"expect":"reject"},
+ {"id":"add-missing-file-editor","verb":"add","args":["--file","--edit"],"expect":"reject"},
+ {"id":"add-held-missing-content","verb":"add","args":["--content"],"expect":"reject","held":true},
+ {"id":"add-held-missing-file","verb":"add","args":["--file"],"expect":"reject","held":true},
+ {"id":"edit-valid-then-missing-content","verb":"edit","args":["--content","UNUSED-BODY","--content"],"expect":"reject"},
+ {"id":"edit-deliberate-empty","verb":"edit","args":["--content="],"expect":"edit","body":""},
+ {"id":"edit-equals-bullet","verb":"edit","args":["--content=- retain context\n- inspect ownership"],"expect":"edit","body":"- retain context\n- inspect ownership"},
+ {"id":"edit-separated-body","verb":"edit","args":["--content","Separated exact\nUnicode Ω"],"expect":"edit","body":"Separated exact\nUnicode Ω"},
+ {"id":"edit-literal-inline-hyphen","verb":"edit","args":["--content","-"],"expect":"edit","body":"-"},
+ {"id":"edit-file-body","verb":"edit","args":["--file","{bodyFile}"],"expect":"edit","body":"FILE-BODY\ntrailing\n"},
+ {"id":"edit-equals-dash-file","verb":"edit","args":["--file=--body-source"],"expect":"edit","body":"DASH-FILE-BODY\n"},
+ {"id":"edit-private-stream","verb":"edit","args":["--file","-"],"expect":"edit","body":"PRIVATE-EDIT-BODY\n","held":true},
+ {"id":"edit-omitted-source-noop","verb":"edit","args":[],"expect":"noop"},
+ {"id":"add-omitted-implicit-stream","verb":"add","args":[],"expect":"add","body":"IMPLICIT-ADD-BODY\n","stdin":"IMPLICIT-ADD-BODY\n"},
+ {"id":"edit-last-valid-inline","verb":"edit","args":["--content","--minor","--content=LAST-VALID-INLINE"],"expect":"edit","body":"LAST-VALID-INLINE","minor":true},
+ {"id":"edit-last-valid-file","verb":"edit","args":["--file","--minor","--file={bodyFile}"],"expect":"edit","body":"FILE-BODY\ntrailing\n","minor":true},
+ {"id":"edit-valid-dual-source-conflict","verb":"edit","args":["--content","INLINE","--file","{bodyFile}"],"expect":"conflict"},
+ {"id":"edit-real-owned-editor","verb":"edit","args":["--edit"],"expect":"edit","body":"EDITOR-BODY\n","minor":true,"editor":true}
+]
