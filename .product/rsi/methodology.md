@@ -375,3 +375,12 @@ Repeat the call to detect changes that an initial existence flag conceals.
 Test explicit configuration precedence and check the exact machine-readable
 fields. Run deliberate initialization separately. Preserve evidence when a
 suspected error-reporting problem is disproved. [Storage diagnosis experiment](../experiments/051-read-only-cli-doctor.md)
+
+## 052. Separate command readiness from the outcome of executing it
+
+Use a controlled executable search and an owned file recorder for copy.
+Regress absent and unusable candidates, search order, symlink traversal and a
+real failure receipt after launch. Keep an earlier composite oracle with its
+original outcome when one deliberately changed field makes it fail. Audit
+the other exact fields and use an independent holdout for the prior storage
+contract. [Clipboard readiness experiment](../experiments/052-cli-clipboard-tool-readiness.md)
