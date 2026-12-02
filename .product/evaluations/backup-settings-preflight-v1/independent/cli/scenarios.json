@@ -1,0 +1,17 @@
+[
+ {"id":"replace-existing-invalid-favorites-file","mode":"replace","source":"file","settings":"favoriteNumber","expect":"reject"},
+ {"id":"update-existing-invalid-remember-stdin","mode":"merge-update","source":"stdin","settings":"rememberString","expect":"reject"},
+ {"id":"replace-missing-invalid-insertion-file","mode":"replace","source":"file","settings":"insertionUnknown","missing":true,"expect":"reject"},
+ {"id":"update-missing-invalid-favorites-stdin","mode":"merge-update","source":"stdin","settings":"favoriteNumber","missing":true,"expect":"reject"},
+ {"id":"dry-replace-existing-invalid-file","mode":"replace","source":"file","settings":"favoriteNumber","dry":true,"expect":"reject"},
+ {"id":"dry-update-missing-invalid-stdin","mode":"merge-update","source":"stdin","settings":"rememberString","missing":true,"dry":true,"expect":"reject"},
+ {"id":"safe-existing-invalid-favorites-file","mode":"merge-safe","source":"file","settings":"favoriteNumber","expect":"safe"},
+ {"id":"safe-missing-invalid-insertion-stdin","mode":"merge-safe","source":"stdin","settings":"insertionUnknown","missing":true,"expect":"safe"},
+ {"id":"dry-safe-existing-invalid-stdin","mode":"merge-safe","source":"stdin","settings":"rememberString","dry":true,"expect":"dry-safe"},
+ {"id":"dry-safe-missing-invalid-file","mode":"merge-safe","source":"file","settings":"favoriteNumber","missing":true,"dry":true,"expect":"dry-safe"},
+ {"id":"replace-valid-partial-file","mode":"replace","source":"file","settings":"partial","expect":"valid"},
+ {"id":"update-legacy-empty-trigger-stdin","mode":"merge-update","source":"stdin","settings":"legacyEmpty","legacy":true,"expect":"valid"},
+ {"id":"update-omitted-settings-file","mode":"merge-update","source":"file","settings":"omitted","expect":"valid"},
+ {"id":"replace-omitted-settings-stdin","mode":"replace","source":"stdin","settings":"omitted","expect":"valid"},
+ {"id":"replace-future-field-telemetry-file","mode":"replace","source":"file","settings":"unknownTelemetry","expect":"valid"}
+]
