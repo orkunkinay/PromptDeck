@@ -1,0 +1,13 @@
+# Independent selected Markdown metadata holdouts v1
+
+Three actual MV3 options/download cases freeze before baseline and candidate. Real local runtime loads two distinguishable saved records per case; actual manager UI selects the intended record and clicks Export selected Markdown. A separate current nondefault version and unrelated synthetic sentinel catch scope/body mistakes. Empty aliases/tags are independent from scalar-like ID/defaultVersionId/tags; the third ordinary populated record preserves frozen literal Markdown bytes and the historical saved-versus-unsaved-editor contract. There is no new import/export feature or real data.
+
+Parse only the actual downloaded frontmatter through installed Ruby2.6.10/Psych3.1.0 safe_load, with no permitted classes/symbols and aliases disabled. This is independent of the fixed Node yaml1.10.2 parser. Parser errors/types/raw output are preserved, not treated as runner failures. Exact decoded string/array types, field order, selected saved heading/default body, filename, no unrelated/old-version data and unchanged repository/settings must hold. The ordinary case edits visible title/body without Save; export remains saved bytes and leaves the draft intact. Expected ordinary bytes are a separately frozen literal, not computed using the product formatter. YAML dialect/version differences remain explicit; selected null/true/0/012 forms deliberately test string preservation across both parsers.
+
+The expected options asset SHA is checked before launch; source Markdown module, options HTML/assets/preloads/background and observer hashes are recorded. Real download receipts include exact bytes/text/name/hash. Profile/browser downloads and saved copies stay inside owned temporary directories and are removed on exit; compressed result artifacts retain synthetic file evidence. Clipboard methods/copy/cut/paste reject before app startup. No physical/global input, OS focus, native/visible app/window, user profile/data or actual clipboard is allowed. Browser protocol clicks/fills remain in isolated explicit headless Chromium. No product source or real ledger is modified.
+
+```sh
+node .product/evaluations/markdown-export-metadata-v1/independent/run.mjs SOURCE FULL_REVISION EXPECTED_OPTIONS_SHA OUTPUT.json
+```
+
+Only syntax checked before freeze. Preserve initial observer faults and exact output if calibration is needed, before candidate execution. No new dependency is installed. Natural frequency, external Markdown app compatibility, human satisfaction and performance remain unmeasured. Existing O31 exact-empty-array comparison adjustments and broader export race/error/selection/backup gates are separately owned.
