@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "frozenBeforeCandidate": true,
+  "cases": [
+    {
+      "id": "favorite-array-replace",
+      "mode": "replace",
+      "kind": "malformed",
+      "requires": "Reject before prompt/settings/prior safety copy mutation or write dispatch; visible actionable settings/field guidance and safe Merge recovery, no raw canary"
+    },
+    {
+      "id": "favorite-array-merge-update",
+      "mode": "merge-update",
+      "kind": "malformed",
+      "requires": "Reject before prompt/settings/prior safety copy mutation or write dispatch; visible actionable settings/field guidance and safe Merge recovery, no raw canary"
+    },
+    {
+      "id": "favorite-array-merge-safe-history",
+      "mode": "merge-safe",
+      "kind": "malformed",
+      "requires": "Import exact new two-version Cedar, skip conflicting Orchid and retain both local prompts/preferences; safety copy captures exact pre-import state"
+    },
+    {
+      "id": "valid-merge-update",
+      "mode": "merge-update",
+      "kind": "valid",
+      "requires": "Exact incoming Orchid and Cedar history plus sentinel remain, incoming valid settings apply, safety copy captures before"
+    },
+    {
+      "id": "omitted-settings-replace",
+      "mode": "replace",
+      "kind": "omitted",
+      "requires": "Exact incoming records replace all, established defaults apply, safety copy captures before"
+    },
+    {
+      "id": "legacy-partial-empty-trigger-replace",
+      "mode": "replace",
+      "kind": "legacy",
+      "requires": "Schema0 partial settings import exact incoming records, empty trigger and unrelated field retained, omitted values defaulted, telemetry forced false, safety copy captures before"
+    }
+  ],
+  "uiContract": "No specific warning wording, dialog structure or disable mechanism required. Observe clear actionable early guidance and exact no-effect behavior. Never apply the default safe mode accidentally when attempting an unavailable settings mode.",
+  "evidence": "Actual isolated headless unpacked extension manager with real runtime handlers, IndexedDB prompts, local settings and exact local pre-import copy",
+  "limits": "Synthetic libraries, no user data or clipboard; no durable external adoption or real-user outcome claim"
+}
