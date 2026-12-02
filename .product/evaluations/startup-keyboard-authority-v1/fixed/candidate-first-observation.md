@@ -1,0 +1,9 @@
+# First O63 fixed candidate observation
+
+Exact candidate30a95c957a22ebf0a75bd3f7554766f5ad637cd1 content SHA9f74cf3004ae4490e4bf90b10fb5550a9a1a37e61d6d3de0f02245f06311ff13 completes the unchanged12-case runner. Eleven cases pass. There are no observer exceptions, page errors or post-preflight clipboard calls. All browser contexts, the headless browser and loopback server are closed.
+
+The sole failed safeKnownFailure check observes “Loading prompts…” instead of a failed-load label. The observer sequence delivers settings successfully and list failure before typing the current custom command. That input invokes the existing updateFromCaret automatic refresh for an unloaded library. By the first error snapshot a second list/settings pair is already pending. The later Enter and matching reply preserve draft, recover without insertion, and the final deliberate Enter inserts exactly once.
+
+This first result is preserved without alteration. It does not independently establish missing error feedback because the observer has initiated another load before attempting to observe the prior error. The frozen criterion calls for observing a known custom-host library failure and its retry. A prospective sequencing correction would type the known command while the initial list is held, then fail the list and observe the resulting error without another input. Product success criteria would stay unchanged and baseline would run before candidate. The first runner remains in Git and candidate-first.json retains its exact runner/scenario hashes.
+
+The other11 groups pass truthful host defaults, no provisional ownership, late-state preservation, default/custom pending insertion, confirmed disabled behavior, first-settings failure plus storage recovery, and known settings retained across later failure. This is a partial measurement, not final acceptance or a replacement for the original baseline.

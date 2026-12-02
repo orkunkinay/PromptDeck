@@ -1,0 +1,3506 @@
+{
+  "revision": "30a95c957a22ebf0a75bd3f7554766f5ad637cd1",
+  "dist": "/tmp/promptdeck-063-candidate-RkrHKY/dist",
+  "contentSha256": "9f74cf3004ae4490e4bf90b10fb5550a9a1a37e61d6d3de0f02245f06311ff13",
+  "runnerSha256": "9b35eb5d61f924e29e1e29cb2bb7b86a5d902b96bef613202fe2aa0acfb9b5a0",
+  "scenariosSha256": "ef370f4f0f0b01136621d8506ea67d8affe85cc1ec2f484621bc6b5bb319c590",
+  "evidenceType": "synthetic isolated headless actual production content with callback runtime hold and browser-protocol key defaults",
+  "results": [
+    {
+      "scenario": {
+        "id": "host-enter-positive",
+        "key": "Enter",
+        "noContent": true,
+        "requires": "Exact native newline and caret15, focused draft, key unprevented"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": null,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [],
+          "deliveries": [],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": null,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [],
+          "deliveries": [],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "host-tab-positive",
+        "key": "Tab",
+        "noContent": true,
+        "requires": "Exact unchanged value/caret14, focused next control, key unprevented"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": null,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [],
+          "deliveries": [],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": null,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [],
+          "deliveries": [],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "unknown-alternate-enter",
+        "key": "Enter",
+        "trigger": "!?",
+        "requires": "No palette ownership before settings, exact host newline/caret15; late alternate confirmation preserves resulting host text/selection/focus, no insert/usage"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "late-settings-delivered",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "unknown-alternate-tab",
+        "key": "Tab",
+        "trigger": "!?",
+        "requires": "No palette ownership before settings, exact native Tab focus next with unchanged text/caret14; late alternate confirmation preserves resulting host state, no insert/usage"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "late-settings-delivered",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "unknown-disabled-enter",
+        "key": "Enter",
+        "trigger": ";;",
+        "disabledHost": true,
+        "requires": "No palette ownership before settings, exact host newline/caret15; late disabled confirmation preserves resulting host state, no insert/usage"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "late-settings-delivered",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "unknown-disabled-tab",
+        "key": "Tab",
+        "trigger": ";;",
+        "disabledHost": true,
+        "requires": "No palette ownership before settings, exact native Tab focus next with unchanged text/caret14; late disabled confirmation preserves resulting host state, no insert/usage"
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "after-browser-key",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "late-settings-delivered",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "noProvisionalOwnership": true,
+        "actualNativeEffect": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "known-default-library-pending",
+        "trigger": ";;",
+        "requires": "Settings reply independently establishes enabled default trigger before library reply; Loading prompts with no fake count, Enter deliberate action preserves draft until list then exact single body/caret20/focus and one correct usage"
+      },
+      "states": [
+        {
+          "label": "settings-replied-library-held",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "deliberate-pending-enter",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "list-released",
+          "value": "BEFORE\nMAPLE EXACT Ω\nAFTER",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "knownLoading": true,
+        "pendingPreserves": true,
+        "pendingOwned": true,
+        "exactSingleInsertion": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "known-custom-library-pending",
+        "trigger": "!?",
+        "requires": "Settings reply independently establishes enabled custom trigger before library reply; Loading prompts with no fake count, Enter deliberate action preserves draft until list then exact single body/caret20/focus and one correct usage"
+      },
+      "states": [
+        {
+          "label": "settings-replied-library-held",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "deliberate-pending-enter",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "list-released",
+          "value": "BEFORE\nMAPLE EXACT Ω\nAFTER",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "knownLoading": true,
+        "pendingPreserves": true,
+        "pendingOwned": true,
+        "exactSingleInsertion": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "known-disabled-library-pending",
+        "trigger": ";;",
+        "disabledHost": true,
+        "requires": "Confirmed disabled host retains exact native Tab and Enter effects while list remains held; no palette, insertion or usage before or after eventual list reply"
+      },
+      "states": [
+        {
+          "label": "disabled-settings-library-held",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "disabled-native-tab",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "disabled-native-enter",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "disabled-list-released",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [
+                    "127.0.0.1"
+                  ],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "disabledNoOwnership": true,
+        "nativeTab": true,
+        "nativeEnter": true,
+        "latePreservesHost": true,
+        "zeroEffects": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "first-settings-failure-storage-recovery",
+        "trigger": "!?",
+        "requires": "Failed initial settings with successful list leaves host Enter/Tab available, no provisional palette or usage; existing storage refresh with successful custom settings recovers, later deliberate current-trigger Enter inserts exact body once"
+      },
+      "states": [
+        {
+          "label": "first-settings-failed",
+          "value": "BEFORE\n;;maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "failed-settings-native-enter",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "failed-settings-native-tab",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "storage-refresh-held",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "storage-refresh-delivered",
+          "value": "BEFORE\n;;maple\n\nAFTER",
+          "selection": [
+            15,
+            15
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "recovered-custom-inserted",
+          "value": "BEFORE\nMAPLE EXACT Ω\nAFTER",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Tab",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": false
+            },
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "failedNoOwnership": true,
+        "nativeEnter": true,
+        "nativeTab": true,
+        "refreshStartsAfterHostKeys": true,
+        "recoveryPreservesHost": true,
+        "exactSingleInsertion": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "known-library-failure-retry",
+        "trigger": "!?",
+        "requires": "Successful custom settings and failed list show safe visible load error without raw transport text, Enter retries reload-only preserving exact draft; matching retry recovers current result with no usage, later deliberate Enter inserts exact body once"
+      },
+      "states": [
+        {
+          "label": "known-settings-list-failed",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "library-retry-held",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+          "title": "Loading prompts…",
+          "hint": "Esc dismiss",
+          "count": "",
+          "pending": {
+            "lists": 1,
+            "settings": 1
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "library-retry-recovered",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nMaple review\nEnter insert\n1/1\n⚙",
+          "title": "Maple review",
+          "hint": "Enter insert",
+          "count": "1/1",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "later-ready-enter",
+          "value": "BEFORE\nMAPLE EXACT Ω\nAFTER",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            },
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "safeKnownFailure": false,
+        "retryPending": true,
+        "reloadOnly": true,
+        "exactLaterInsertion": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "laterEnterIssued": true,
+      "passed": false,
+      "complete": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": {
+        "id": "later-settings-failure-known-authority",
+        "trigger": "!?",
+        "requires": "Successful initial settings+list establish custom match; later failed settings and successful list retain exact draft/focus/selection and known setting, deliberate Enter inserts exact body once"
+      },
+      "states": [
+        {
+          "label": "known-custom-ready",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nMaple review\nEnter insert\n1/1\n⚙",
+          "title": "Maple review",
+          "hint": "Enter insert",
+          "count": "1/1",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "later-settings-failed",
+          "value": "BEFORE\n!?maple\nAFTER",
+          "selection": [
+            14,
+            14
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "paletteText": "✦\nMaple review\nEnter insert\n1/1\n⚙",
+          "title": "Maple review",
+          "hint": "Enter insert",
+          "count": "1/1",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [],
+          "keys": [],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        },
+        {
+          "label": "known-custom-inserted",
+          "value": "BEFORE\nMAPLE EXACT Ω\nAFTER",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "paletteText": "",
+          "title": "",
+          "hint": "",
+          "count": "",
+          "pending": {
+            "lists": 0,
+            "settings": 0
+          },
+          "messages": [
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_LIST"
+            },
+            {
+              "type": "SETTINGS_GET"
+            },
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "deliveries": [
+            {
+              "kind": "settings",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "settings",
+              "response": {
+                "ok": false,
+                "error": "RAW-SYNTHETIC-TRANSPORT-774"
+              }
+            },
+            {
+              "kind": "list",
+              "response": {
+                "ok": true,
+                "data": [
+                  {
+                    "id": "startup-maple",
+                    "title": "Maple review",
+                    "command": "/maple",
+                    "body": "MAPLE EXACT Ω",
+                    "aliases": [],
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "startup-maple",
+                        "content": "MAPLE EXACT Ω",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variants": [],
+                    "variables": {},
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                ]
+              }
+            }
+          ],
+          "usage": [
+            {
+              "type": "PROMPTS_RECORD_USAGE",
+              "id": "startup-maple",
+              "host": "127.0.0.1"
+            }
+          ],
+          "keys": [
+            {
+              "key": "Enter",
+              "trusted": true,
+              "target": "draft",
+              "preventedAtCapture": false,
+              "preventedAfterHandlers": true
+            }
+          ],
+          "clipboardCalls": [],
+          "guardsIntact": true
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "knownAuthorityKept": true,
+        "exactSingleInsertion": true,
+        "zeroClipboard": true,
+        "noPageErrors": true
+      },
+      "guard": {
+        "rejected": 4,
+        "values": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "copy",
+          "cut"
+        ]
+      },
+      "passed": true,
+      "complete": true,
+      "contextClosed": true
+    }
+  ],
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "browserClosed": true,
+    "contextsClosed": true,
+    "serverClosed": true
+  },
+  "passed": 11,
+  "total": 12
+}
