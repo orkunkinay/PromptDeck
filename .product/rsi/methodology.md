@@ -554,3 +554,13 @@ imports when reusing a pure helper across surfaces. The manager cue
 initially pulled in a standalone parser asset even though it needed only
 the established default. Rerun unchanged behavior against the reduced
 package. [Saved command cue](../experiments/069-first-capture-reuse.md)
+
+## 070. Evaluate visible recovery and continued navigation
+
+Prepare the intended interaction state before pressing a conditional
+control. Verify an Ask choice is open before selecting Copy. Keep the
+first observer fault and run the paired fixture after correction. Check
+the lexical predicate against captured text before attributing a mismatch
+to the interface. A DOM string can pass a semantic check while a narrow
+layout clips it. Record client width and text run width for the title and
+recovery hint, and verify the next real Tab. [Single-line insertion](../experiments/070-single-line-prompt-compatibility.md)
