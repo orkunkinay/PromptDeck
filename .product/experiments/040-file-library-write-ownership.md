@@ -1,6 +1,14 @@
 # 040. Keep overlapping file-library writes from losing acknowledged changes
 
-Status: prepared. Fixed baseline and product trial are unstarted.
+Status: accepted. Main source `31d5570` matches the audited candidate `9ba2fd1` across product code and tests.
+
+## Decision and measured outcomes
+
+The fixed suite improved from **5/17 to 17/17** and **65/85 to 85/85** assertions. Both add orders, settings and a merge-safe import now preserve the earlier acknowledged record. Competing operations can report busy before rename. Explicit retries after the first operation settles preserve both exact payloads. Already saved files remain available for list, export and dry-run reads during a held write. Initialization, ordinary exceptions, live paused owners, dead-owner recovery and malformed markers passed. An injected cleanup failure after native rename kept the successful result and the committed-outcome warning. File-only Copy succeeded once with exact output during contention and sent no usage write. [Fixed evidence](../evaluations/file-write-ownership-v1/)
+
+The paired independent mixed-interface checks improved from **0/2 to 2/2** with **16/16** final assertions. Before the change, VS Code actually saved its edit and marked the document clean. The held CLI command then committed its older snapshot and restored the old body on disk. With the guard, the native Save reports busy and retains the exact dirty editor while the CLI owner is alive. After the CLI commits, an explicit Save preserves both records. A separate abrupt-death case recovers the dead marker and saves without replay or a false CLI receipt. The independent observer needed a shorter macOS IPC path and exact canonical parent comparison for the rename barrier. The earlier attempts and unchanged paired outcomes are preserved. [Independent evidence](../evaluations/file-write-ownership-v1/independent/)
+
+The integrated build passed 243 unit tests and 12 Chromium smoke tests, with eight optional storage skips. CLI and native host bundles matched the tested builds byte for byte. Package and type checks passed. All experiments used synthetic local libraries. Shared filesystems, nonparticipating programs, old clients, mismatched process namespaces, power loss and stale same-record editor snapshots remain outside this verification. A reused PID can conservatively delay recovery. Exact tokens, cost, population frequency and UI latency were unavailable. [Build verification](../evaluations/file-write-ownership-v1/verification.json)
 
 ## Evidence and hypothesis
 

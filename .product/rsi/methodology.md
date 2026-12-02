@@ -267,3 +267,15 @@ actions win even when the user returns to the original selection or text.
 Wait for the selected editor's actual form to settle before capturing the
 reference. Preserve the early mixed observation and apply the same readiness
 step to both builds. [Guarded New experiment](../experiments/039-guarded-new-draft-focus.md)
+
+## 040. Verify acknowledged changes under overlapping local writes
+
+Observe the actual retained payload after every success receipt and after the
+next writer settles. A successful save and clean editor can conceal a later
+replacement of that edit. Allow a competing process to finish with a clear
+busy receipt and zero writes, rather than waiting for a barrier it should
+never reach. Retry explicitly after the owner settles. Canonicalize the
+observer's target path so two names for one file reach the same barrier.
+Hold a live owner, kill an isolated owner before and after commit, and compare
+exact saved bytes and later recovery. Keep copy success separate from its
+best-effort usage update. [File write experiment](../experiments/040-file-library-write-ownership.md)
