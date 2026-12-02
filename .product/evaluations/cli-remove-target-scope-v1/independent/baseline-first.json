@@ -1,0 +1,156 @@
+{
+  "evidenceType": "synthetic actual packaged CLI; private child PTY only",
+  "source": "/private/tmp/promptdeck-076-accepted-Yg3djL",
+  "revision": "8e145e9f0dad71d3bc6882f2d78aa9e435d81a50",
+  "cliSha256": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+  "python": "3.13.0 (main, Oct  7 2024, 05:02:14) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "observers": {
+    "run.py": "374441cf10bd99986dead411d86bf53d74f44b11aebf606688ba936e65202674",
+    "scenarios.json": "ab7ace582bf21c19fdc24550f81a95398d505257f7e26f1ee3dcf2af3a069f4d"
+  },
+  "artifacts": {
+    "src/cli/run.ts": "cf7b6e2195f820baacbcdaa5553afb2d00e7704db4754cc2528c0ae3d52377c9",
+    "src/core/library.ts": "cf662e184d06579ad5904038088d9038703ce21bfdc8c669baa7793be917c057",
+    "src/core/resolve.ts": "56ae1c682882bcc39e3144f0c7b6a0e71d9be6726d6e2094d7844ddf4b520638",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "cleanup": {
+    "ownedChildrenClosed": true,
+    "privatePtyDescriptorsClosed": true,
+    "ownedTemporaryFilesRemoved": true
+  },
+  "passed": 1,
+  "total": 4,
+  "assertionsPassed": 9,
+  "assertionsTotal": 22,
+  "rawEvidence": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "727708c85b04a8bbb421a0d00fd80d8c04c6f034237a24a9a5f9e28541290816",
+    "compressedSha256": "bd0c25924fecb71ac60bdfc2dba6b7ddec36193f31cbe14f06078473e80e673f",
+    "decodedBytes": 285886,
+    "compressedBytes": 12620
+  },
+  "results": [
+    {
+      "id": "confirmed-complete-legacy-colon-id",
+      "pass": false,
+      "checks": {
+        "canonicalNamedLiteral": false,
+        "literalExistsAtQuestion": true,
+        "successful": true,
+        "exactSurvivingBaseHistoryAndSettings": false,
+        "removedLiteralAck": false
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "LEGACY:V2"
+        ],
+        "status": 0,
+        "transcript": "Delete /legacy? [y/N] y\r\r\nRemoved /legacy (legacy).\r\n",
+        "canonicalQuestion": "/legacy",
+        "answer": "y"
+      },
+      "beforeIds": [
+        "legacy",
+        "legacy:v2",
+        "scope-other"
+      ],
+      "afterIds": [
+        "legacy:v2",
+        "scope-other"
+      ]
+    },
+    {
+      "id": "literal-colon-alias-reassigned-during-confirmation",
+      "pass": false,
+      "checks": {
+        "canonicalNamedLiteralA": false,
+        "literalOwnerBeforeQuestion": true,
+        "actualAliasTransferSucceeded": true,
+        "refusedStale": false,
+        "noRemovalAck": false,
+        "exactPostTransferBytesMtimeInode": false,
+        "allSavedHistorySettingsExact": false
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/handoff:literal"
+        ],
+        "status": 0,
+        "transcript": "Delete /base-owner? [y/N] y\r\r\nRemoved /base-owner (base-owner).\r\n",
+        "canonicalQuestion": "/base-owner",
+        "answer": "y"
+      },
+      "beforeIds": [
+        "base-owner",
+        "literal-a",
+        "literal-b",
+        "scope-other"
+      ],
+      "afterIds": [
+        "literal-a",
+        "literal-b",
+        "scope-other"
+      ]
+    },
+    {
+      "id": "missing-first-use-trailing-suffix-never-confirms",
+      "pass": false,
+      "checks": {
+        "nonzero": false,
+        "noConfirmation": false,
+        "suppliedTargetNamed": false,
+        "wholeAddressGuidance": false,
+        "noInitialization": false
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/paper-reading:"
+        ],
+        "status": 0,
+        "transcript": "Delete /paper-reading? [y/N] n\r\r\nAborted.\r\n",
+        "canonicalQuestion": "/paper-reading",
+        "answer": "n"
+      },
+      "beforeIds": [],
+      "afterIds": [
+        "paper-reading",
+        "blog-evolution",
+        "coding-agent-prod",
+        "research-critique",
+        "summarize-chapter"
+      ]
+    },
+    {
+      "id": "first-use-known-seed-affirmative-owner",
+      "pass": true,
+      "checks": {
+        "canonicalNamed": true,
+        "actualOwnerBeforeAffirmation": true,
+        "successful": true,
+        "allOtherSeedsAndSettingsExact": true,
+        "removedAck": true
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/paper-reading"
+        ],
+        "status": 0,
+        "transcript": "Delete /paper-reading? [y/N] y\r\r\nRemoved /paper-reading (paper-reading).\r\n",
+        "canonicalQuestion": "/paper-reading",
+        "answer": "y"
+      },
+      "beforeIds": [],
+      "afterIds": [
+        "blog-evolution",
+        "coding-agent-prod",
+        "research-critique",
+        "summarize-chapter"
+      ]
+    }
+  ]
+}
