@@ -485,3 +485,17 @@ browser key events to catch a lost first offer. Preserve original
 observers and freeze the expected differences where deliberately changing
 an earlier provisional behavior.
 [Startup keyboard experiment](../experiments/063-startup-keyboard-authority.md)
+
+## 064. Check modal feedback after the action scrolls
+
+The fixed import comparison found the guidance in rendered page text
+while the open dialog hid it. The first revision exposed it in the
+dialog's accessibility tree, but Replace still left it above the viewport
+after the real confirmation input scrolled. Preserve both trials. Check
+feedback ownership, viewport geometry and hit testing after each actual
+mode-specific action. Check keyboard recovery after a repeated rejection.
+[Import settings experiment](../experiments/064-backup-settings-preflight.md)
+
+Give each concurrent evaluator a separate surface-specific evidence path
+before creating or freezing fixtures. If writers overlap, recover and
+compare the original committed fixture bytes before running either suite.
