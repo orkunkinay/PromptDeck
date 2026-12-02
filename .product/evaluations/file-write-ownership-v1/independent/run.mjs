@@ -11,6 +11,8 @@ const source = resolve(sourceArg), here = dirname(fileURLToPath(import.meta.url)
 const scenarios = JSON.parse(await readFile(resolve(here, 'scenarios.json')));
 const temporary = await mkdtemp(resolve(tmpdir(), 'pd040-independent-'));
 const children = new Set(), results = [];
+const diagnostics = [];
+let currentDirectory;
 const pause = milliseconds => new Promise(done => setTimeout(done, milliseconds));
 async function within(promise, label, milliseconds = 30000) {
   let timer;
@@ -26,7 +28,7 @@ function start(command, args, env) {
   child.stderr.on('data', data => { stderr += data; });
   const completion = new Promise((done, reject) => {
     child.on('error', reject);
-    child.on('close', (status, signal) => { children.delete(child); done({ status, signal, stdout, stderr }); });
+    child.on('close', (status, signal) => { children.delete(child); const receipt = { status, signal, stdout, stderr }; diagnostics.push({ command, args, receipt }); done(receipt); });
   });
   return { child, completion };
 }
@@ -43,7 +45,7 @@ const bundle = resolve(source, 'bin/promptdeck.mjs');
 let report;
 try {
   for (const scenario of scenarios) {
-    const directory = resolve(temporary, scenario.id); await mkdir(directory);
+    const directory = resolve(temporary, scenario.id); currentDirectory = directory; await mkdir(directory);
     const library = resolve(directory, 'library.json'), marker = resolve(directory, 'cli-owner');
     const env = { ...process.env, PROMPTDECK_LIBRARY: library, PD040_DIRECTORY: directory, PD040_FEEDBACK: resolve(directory, 'feedback.jsonl'), PD040_COPIES: resolve(directory, 'copies.jsonl') };
     delete env.ELECTRON_RUN_AS_NODE;
@@ -105,6 +107,13 @@ try {
 finally {
   for (const child of children) { child.kill('SIGCONT'); child.kill('SIGTERM'); }
   await pause(200);
+  if (currentDirectory) {
+    report.earlyNative = {};
+    for (const name of ['native-result.json', 'feedback.jsonl', 'native-ready.json', 'save-first-result.json']) {
+      try { report.earlyNative[name] = await readFile(resolve(currentDirectory, name), 'utf8'); } catch {}
+    }
+  }
+  report.processDiagnostics = diagnostics;
   await rm(temporary, { recursive: true, force: true });
   report.profileRemoved = true;
   report.scripts = Object.fromEntries(await Promise.all(['run.mjs', 'probe.cjs', 'hold-rename.cjs', 'scenarios.json'].map(async name => [name, hash(await readFile(resolve(here, name)))])));
