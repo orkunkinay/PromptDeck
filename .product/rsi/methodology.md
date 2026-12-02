@@ -499,3 +499,13 @@ mode-specific action. Check keyboard recovery after a repeated rejection.
 Give each concurrent evaluator a separate surface-specific evidence path
 before creating or freezing fixtures. If writers overlap, recover and
 compare the original committed fixture bytes before running either suite.
+
+## 065. Check keyboard authority after the side effect is blocked
+
+The first insertion guard preserved text and stopped implicit copy. Its
+stale palette still consumed Enter and the next Tab. Independently check
+the first real host key and its native continuation as well as zero writes.
+Install the observer before the application capture listener and record
+cancellation after dispatch, since a later observer can miss a canceled
+event entirely. Keep the original mutation results and the failed observer.
+[Editor authority experiment](../experiments/065-contenteditable-authority.md)
