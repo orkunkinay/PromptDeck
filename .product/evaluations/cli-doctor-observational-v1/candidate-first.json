@@ -1,0 +1,397 @@
+{
+  "revision": "820590177e1c0f24bc8a5c9c9416d7a4eabb2322",
+  "source": "/tmp/promptdeck-051-candidate-1rODRF",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "evidenceType": "synthetic actual packaged CLI; isolated empty PATH; no clipboard or GUI",
+  "hashes": {
+    "run.mjs": "028fab4c8311a0745badd161d1e04b0b427e0ee3cb61c099f4bb9c19e1747836",
+    "scenarios.json": "158751ad1df490fd30c2d8f92ff2ebe670d28282c61b6c7cc91322dbc2411ba3",
+    "existing-library.json": "60f4997d9b4a626f9c505d446e4245fbbda1e61f23f6f94af450c349e3469d45"
+  },
+  "bundleSha256": "26f8a65a98b2a11be00ca259a15a2ae521af2565a6f7bae4f6038984c7d2dd46",
+  "passed": 7,
+  "total": 7,
+  "assertions": {
+    "passed": 28,
+    "total": 28
+  },
+  "results": [
+    {
+      "id": "missing-explicit-text",
+      "checks": {
+        "success": true,
+        "truthfulFields": true,
+        "observational": true,
+        "repeatEquivalent": true
+      },
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "first": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-text/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-text/library.json\nLibrary exists: no (will be created on first use)\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "afterFirst": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "repeat": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-text/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-text/library.json\nLibrary exists: no (will be created on first use)\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "afterRepeat": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      }
+    },
+    {
+      "id": "missing-explicit-json",
+      "checks": {
+        "success": true,
+        "truthfulFields": true,
+        "observational": true,
+        "repeatEquivalent": true
+      },
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "first": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-json/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-json/library.json\",\n  \"libraryExists\": false,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "afterFirst": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "repeat": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-json/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-explicit-json/library.json\",\n  \"libraryExists\": false,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "afterRepeat": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      }
+    },
+    {
+      "id": "missing-configured-text",
+      "checks": {
+        "success": true,
+        "truthfulFields": true,
+        "observational": true,
+        "repeatEquivalent": true
+      },
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "first": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-configured-text/library.json\nLibrary exists: no (will be created on first use)\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "afterFirst": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "repeat": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-configured-text/library.json\nLibrary exists: no (will be created on first use)\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "afterRepeat": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      }
+    },
+    {
+      "id": "missing-configured-json",
+      "checks": {
+        "success": true,
+        "truthfulFields": true,
+        "observational": true,
+        "repeatEquivalent": true
+      },
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "first": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-configured-json/library.json\",\n  \"libraryExists\": false,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "afterFirst": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      },
+      "repeat": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/missing-configured-json/library.json\",\n  \"libraryExists\": false,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "afterRepeat": {
+        "exists": false,
+        "parentExists": false,
+        "bytes": null,
+        "entries": []
+      }
+    },
+    {
+      "id": "existing-history-settings",
+      "checks": {
+        "success": true,
+        "fields": true,
+        "wholeFileExact": true,
+        "directoryExact": true
+      },
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 3251,
+          "sha256": "60f4997d9b4a626f9c505d446e4245fbbda1e61f23f6f94af450c349e3469d45"
+        },
+        "entries": [
+          "library.json"
+        ]
+      },
+      "text": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/existing/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/existing/library.json\nLibrary exists: yes\nPrompts:        1\nVersions:       2\nVariants:       1\nSchema version: 1\nTrigger:        ::\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "json": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/existing/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/existing/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"variantCount\": 1,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \"::\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 3251,
+          "sha256": "60f4997d9b4a626f9c505d446e4245fbbda1e61f23f6f94af450c349e3469d45"
+        },
+        "entries": [
+          "library.json"
+        ]
+      }
+    },
+    {
+      "id": "malformed-existing",
+      "checks": {
+        "nonzero": true,
+        "pathError": true,
+        "wholeFileExact": true,
+        "directoryExact": true
+      },
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 22,
+          "sha256": "271511faf1ffc91f30cab701d3150c364f3ef0620a31a1ae39aebd4b09072bdc"
+        },
+        "entries": [
+          "library.json"
+        ]
+      },
+      "text": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/malformed/library.json"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/malformed/library.json is not valid JSON.\n"
+      },
+      "json": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/malformed/library.json",
+          "--json"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/malformed/library.json is not valid JSON.\n"
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 22,
+          "sha256": "271511faf1ffc91f30cab701d3150c364f3ef0620a31a1ae39aebd4b09072bdc"
+        },
+        "entries": [
+          "library.json"
+        ]
+      }
+    },
+    {
+      "id": "deliberate-first-use-list",
+      "checks": {
+        "success": true,
+        "seedLibrary": true,
+        "existingFields": true,
+        "afterDiagnosisExact": true
+      },
+      "list": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "list",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/actual-first-use/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+        "stderr": ""
+      },
+      "created": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 11674,
+          "sha256": "0aad958f4db646300528c6a59334b9635cc72d88281066f1af95afc11ac7ef1e"
+        },
+        "entries": [
+          ".library.json.promptdeck-writers",
+          "library.json"
+        ]
+      },
+      "report": {
+        "args": [
+          "/tmp/promptdeck-051-candidate-1rODRF/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/actual-first-use/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-fixed-KiUPzn/actual-first-use/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "bytes": {
+          "length": 11674,
+          "sha256": "0aad958f4db646300528c6a59334b9635cc72d88281066f1af95afc11ac7ef1e"
+        },
+        "entries": [
+          ".library.json.promptdeck-writers",
+          "library.json"
+        ]
+      }
+    }
+  ],
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "dd712067885e0d0c62967642387918a15e36cbcd82a8b36db5e2681b75b0036a",
+    "compressedSha256": "b362e588d9da42e08936622828edcc5331b7b6a3fa8f9e87a1ce3131344eb46b",
+    "decodedBytes": 46353
+  }
+}
