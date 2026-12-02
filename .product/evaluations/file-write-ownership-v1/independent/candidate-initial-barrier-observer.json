@@ -1,0 +1,63 @@
+{
+  "evidenceType": "synthetic actual mixed CLI and native provider Save",
+  "revision": "9ba2fd171cdca191ff91865c7a09ea7f4627e8c7",
+  "source": "/tmp/promptdeck-040-candidate-UOqPNT",
+  "incomplete": true,
+  "error": "Error: Coordination timed out for /tmp/pd040-hpeLyN/0/cli-owner.ready.json: ENOENT: no such file or directory, access '/tmp/pd040-hpeLyN/0/cli-owner.ready.json'\n    at waitFor (file:///Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/run.mjs:38:40)\n    at async file:///Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/run.mjs:75:21",
+  "results": [],
+  "earlyNative": {
+    "native-ready.json": "{\"uri\":\"promptdeck:/mixed-beta.prompt.md\",\"dirty\":true}"
+  },
+  "processDiagnostics": [
+    {
+      "command": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+      "args": [
+        "/tmp/promptdeck-040-candidate-UOqPNT/bin/promptdeck.mjs",
+        "add",
+        "/mixed-beta",
+        "--content",
+        "B-BASE exact\n",
+        "--library",
+        "/tmp/pd040-hpeLyN/0/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /mixed-beta (mixed-beta).\n"
+      }
+    },
+    {
+      "command": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+      "args": [
+        "--require",
+        "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/independent/hold-rename.cjs",
+        "/tmp/promptdeck-040-candidate-UOqPNT/bin/promptdeck.mjs",
+        "add",
+        "/mixed-alpha",
+        "--content",
+        "A-ADD exact\n",
+        "--library",
+        "/tmp/pd040-hpeLyN/0/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /mixed-alpha (mixed-alpha).\n"
+      }
+    }
+  ],
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "c0e733b1faa003f1d92447b00af7d2a289167bf6083392baeda8743ceb5ff62f",
+    "probe.cjs": "3283e081c1005d11c3cbe8920cd39b55bd1d56c328a3e37992501f6012a04d73",
+    "hold-rename.cjs": "4f18f5449c36ad87452baf3d545c60660d79a02d4993ea598046b2217aa7ea7b",
+    "scenarios.json": "1d5fac22672bddc5795e8b7eb3024c74026891f875794d35602e04f293ec6b35"
+  },
+  "artifacts": {
+    "cli": "7b72be2ab7a4683fc6652bc45bc23d6b1ef26ccdbc4e901ac2fa8bf59515abdb",
+    "coreLibrary": "97d8b0120f75e2a30e50c49e1184f93b7473370fb9ab8f1ce94af7000ebc0369",
+    "fileStore": "eaf5ab0e82c3eba4622428f0b570269f9882768f7be449504b532d6b0cf5496a"
+  }
+}
