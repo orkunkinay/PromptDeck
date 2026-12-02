@@ -34,3 +34,5 @@ Before using an instrumented performance trace for attribution, preregister a re
 Use diagnostics that prove the intended failure boundary. Exclude the fixture pathname when matching an error's explanation. A filename can accidentally satisfy a size-limit predicate, and a missing object can produce a nonzero exit before a checksum is ever compared.
 
 Preflight the actual typed draft before scoring browser workflows that depend on a trigger boundary. A DOM fixture's trailing space may disappear on the first native key. Record that text, native input notifications, extension notifications and saved usage separately. Use a persistent delimiter that the tested grammar already supports.
+
+Keep each reviewed build in its own directory. Pin the expected revision and asset hashes when releasing that build, and compare the actual hashes before running. Deriving the expected hash from a shared build directory at launch missed one rebuild between sequential evaluations. Preserve mixed-build records as observer faults and exclude their scores. [Trigger comparison](../../../.product/evaluations/trigger-typing-v1/candidate-validation.md)

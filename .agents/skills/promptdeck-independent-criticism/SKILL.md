@@ -22,3 +22,5 @@ For an action waiting on data, distinguish the controller's recorded intent from
 For event filters, compare the actual focused editor, the event origin and temporary controls the application uses internally. Reuse fallback tests that exercise temporary focus and restoration. A direct change can pass its own holdouts while disrupting an unrelated draft or clipboard work.
 
 After a target loses authority, check both blocked side effects and the next ordinary host keys. Install trusted-key observation before the product capture listener and sample cancellation after dispatch. Verify the first key reaches the host and the next Tab reaches its real destination.
+
+For autosaved settings, keep three receipts distinct. Observe the edited local field, the confirmed value and the actual stored preferences. In one small ordering, acknowledge an earlier edit, reject a later edit before storage, then save the first preference elsewhere and retry. This reveals whether a successful field remains in a failed draft and silently overwrites a later confirmed change. [Settings recovery holdouts](../../../.product/evaluations/trigger-typing-v1/failure-recovery/)

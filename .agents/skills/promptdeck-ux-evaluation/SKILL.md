@@ -28,3 +28,5 @@ For loading and retry feedback, separate the waiting, failed and confirmed empty
 For a modal error, locate the recovery text inside the active dialog or verify it is genuinely unobscured. Check viewport bounds, the center hit target and the exposed accessibility tree. Background page text can remain in DOM queries while the modal makes it unavailable.
 
 Measure after the real action changes the dialog scroll position. Repeat an equivalent failed action with trusted keyboard steps, then complete the suggested recovery. The same message can stay rendered without receiving focus again when the UI batches a short busy state.
+
+For an inline setting failure, begin with the actual control visible and frontmost. Measure the alert after rejection without scrolling to it. A Workspace alert below all controls passed accessibility and recovery checks while remaining outside both tested viewports. Moving it above the controls made it visible while the trigger kept focus. [Viewport evidence](../../../.product/evaluations/trigger-typing-v1/failure-feedback/)
