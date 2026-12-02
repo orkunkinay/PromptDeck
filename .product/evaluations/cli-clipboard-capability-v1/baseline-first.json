@@ -1,0 +1,333 @@
+{
+  "revision": "6be0cf5baa753f7aa86b6f24b088fcdda7834443",
+  "source": "/tmp/promptdeck-052-baseline-6FXUCJ",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "evidenceType": "synthetic actual packaged CLI; owned PATH only; file recorder exclusively; no OS clipboard",
+  "hashes": {
+    "run.mjs": "803c15229bfa32a071f4c8b7eca1ce1a35b3af236166531d2dbf8d5f11b5bbae",
+    "scenarios.json": "6b7a5c61d3980666d067ac5b5be8433d91665b7a523ad50236cf4c90b4acd87e"
+  },
+  "bundleSha256": "26f8a65a98b2a11be00ca259a15a2ae521af2565a6f7bae4f6038984c7d2dd46",
+  "passed": 2,
+  "total": 4,
+  "assertions": {
+    "passed": 28,
+    "total": 32
+  },
+  "results": [
+    {
+      "id": "absent",
+      "checks": {
+        "diagnosisSuccess": true,
+        "diagnosisAvailability": false,
+        "diagnosisNoCalls": true,
+        "diagnosisBytesExact": true,
+        "copyStatusFeedback": false,
+        "copyStdoutEmpty": true,
+        "recorderEffect": true,
+        "usageEffect": true
+      },
+      "add": {
+        "args": [
+          "add",
+          "/capability-fixed",
+          "--title",
+          "Fixed capability fixture",
+          "--content",
+          "SYNTHETIC clipboard payload α\nExact final line"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /capability-fixed (capability-fixed).\n"
+      },
+      "doctorText": {
+        "args": [
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/absent/library.json\nLibrary exists: yes\nPrompts:        6\nVersions:       6\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "doctorJson": {
+        "args": [
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/absent/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "callsAfterDoctor": null,
+      "copy": {
+        "args": [
+          "copy",
+          "/capability-fixed"
+        ],
+        "status": 3,
+        "signal": null,
+        "stdout": "",
+        "stderr": "spawnSync pbcopy ENOENT\n"
+      },
+      "recorderCalls": [],
+      "captured": null,
+      "before": {
+        "bytes": 12497,
+        "sha256": "080ec5dd0b1454bbc17e771ec3c6969df30aa118f2bcfdadb3a128da5e844e91"
+      },
+      "afterDoctor": {
+        "bytes": 12497,
+        "sha256": "080ec5dd0b1454bbc17e771ec3c6969df30aa118f2bcfdadb3a128da5e844e91"
+      },
+      "after": {
+        "bytes": 12497,
+        "sha256": "080ec5dd0b1454bbc17e771ec3c6969df30aa118f2bcfdadb3a128da5e844e91"
+      },
+      "pathEntries": [],
+      "toolMode": null
+    },
+    {
+      "id": "nonexecutable",
+      "checks": {
+        "diagnosisSuccess": true,
+        "diagnosisAvailability": false,
+        "diagnosisNoCalls": true,
+        "diagnosisBytesExact": true,
+        "copyStatusFeedback": false,
+        "copyStdoutEmpty": true,
+        "recorderEffect": true,
+        "usageEffect": true
+      },
+      "add": {
+        "args": [
+          "add",
+          "/capability-fixed",
+          "--title",
+          "Fixed capability fixture",
+          "--content",
+          "SYNTHETIC clipboard payload α\nExact final line"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /capability-fixed (capability-fixed).\n"
+      },
+      "doctorText": {
+        "args": [
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/nonexecutable/library.json\nLibrary exists: yes\nPrompts:        6\nVersions:       6\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "doctorJson": {
+        "args": [
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/nonexecutable/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "callsAfterDoctor": null,
+      "copy": {
+        "args": [
+          "copy",
+          "/capability-fixed"
+        ],
+        "status": 3,
+        "signal": null,
+        "stdout": "",
+        "stderr": "spawnSync pbcopy EACCES\n"
+      },
+      "recorderCalls": [],
+      "captured": null,
+      "before": {
+        "bytes": 12497,
+        "sha256": "f8b53cdb25a2ebc4e31db97a5fb7460368253ab24a4a62551ca6090662025b91"
+      },
+      "afterDoctor": {
+        "bytes": 12497,
+        "sha256": "f8b53cdb25a2ebc4e31db97a5fb7460368253ab24a4a62551ca6090662025b91"
+      },
+      "after": {
+        "bytes": 12497,
+        "sha256": "f8b53cdb25a2ebc4e31db97a5fb7460368253ab24a4a62551ca6090662025b91"
+      },
+      "pathEntries": [
+        "pbcopy"
+      ],
+      "toolMode": 384
+    },
+    {
+      "id": "recorder-success",
+      "checks": {
+        "diagnosisSuccess": true,
+        "diagnosisAvailability": true,
+        "diagnosisNoCalls": true,
+        "diagnosisBytesExact": true,
+        "copyStatusFeedback": true,
+        "copyStdoutEmpty": true,
+        "recorderEffect": true,
+        "usageEffect": true
+      },
+      "add": {
+        "args": [
+          "add",
+          "/capability-fixed",
+          "--title",
+          "Fixed capability fixture",
+          "--content",
+          "SYNTHETIC clipboard payload α\nExact final line"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /capability-fixed (capability-fixed).\n"
+      },
+      "doctorText": {
+        "args": [
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/recorder-success/library.json\nLibrary exists: yes\nPrompts:        6\nVersions:       6\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "doctorJson": {
+        "args": [
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/recorder-success/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "callsAfterDoctor": null,
+      "copy": {
+        "args": [
+          "copy",
+          "/capability-fixed"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Copied /capability-fixed to the clipboard.\n"
+      },
+      "recorderCalls": [
+        {
+          "argv": [],
+          "bytes": 47
+        }
+      ],
+      "captured": "SYNTHETIC clipboard payload α\nExact final line",
+      "before": {
+        "bytes": 12497,
+        "sha256": "36c808c16a6d004ab9ef9294b26fd0840537697a176dc2f05af98a630c1ffa19"
+      },
+      "afterDoctor": {
+        "bytes": 12497,
+        "sha256": "36c808c16a6d004ab9ef9294b26fd0840537697a176dc2f05af98a630c1ffa19"
+      },
+      "after": {
+        "bytes": 12566,
+        "sha256": "a339c1c0c10bc42dcb0b8f9a3db496c6b418184230f02fd75fc78b4c3b87a00a"
+      },
+      "pathEntries": [
+        "pbcopy"
+      ],
+      "toolMode": 448
+    },
+    {
+      "id": "recorder-failure",
+      "checks": {
+        "diagnosisSuccess": true,
+        "diagnosisAvailability": true,
+        "diagnosisNoCalls": true,
+        "diagnosisBytesExact": true,
+        "copyStatusFeedback": true,
+        "copyStdoutEmpty": true,
+        "recorderEffect": true,
+        "usageEffect": true
+      },
+      "add": {
+        "args": [
+          "add",
+          "/capability-fixed",
+          "--title",
+          "Fixed capability fixture",
+          "--content",
+          "SYNTHETIC clipboard payload α\nExact final line"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /capability-fixed (capability-fixed).\n"
+      },
+      "doctorText": {
+        "args": [
+          "doctor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/recorder-failure/library.json\nLibrary exists: yes\nPrompts:        6\nVersions:       6\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "doctorJson": {
+        "args": [
+          "doctor",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-clipboard-fixed-lFYdXx/recorder-failure/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 6,\n  \"versionCount\": 6,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "callsAfterDoctor": null,
+      "copy": {
+        "args": [
+          "copy",
+          "/capability-fixed"
+        ],
+        "status": 3,
+        "signal": null,
+        "stdout": "",
+        "stderr": "pbcopy exited with code 7.\n"
+      },
+      "recorderCalls": [
+        {
+          "argv": [],
+          "bytes": 47
+        }
+      ],
+      "captured": "SYNTHETIC clipboard payload α\nExact final line",
+      "before": {
+        "bytes": 12497,
+        "sha256": "bb53452eab39925212af8e89d0a9fc713df715a7ac2951845cbfea4d29a1c76b"
+      },
+      "afterDoctor": {
+        "bytes": 12497,
+        "sha256": "bb53452eab39925212af8e89d0a9fc713df715a7ac2951845cbfea4d29a1c76b"
+      },
+      "after": {
+        "bytes": 12497,
+        "sha256": "bb53452eab39925212af8e89d0a9fc713df715a7ac2951845cbfea4d29a1c76b"
+      },
+      "pathEntries": [
+        "pbcopy"
+      ],
+      "toolMode": 448
+    }
+  ],
+  "raw": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "3ac3c7f5cb520199dc966cc92891c643a902415edd531e8d55eea16002324d14",
+    "compressedSha256": "100847f113beeea940dfed2ba41e8f52ddf4783799724d36425dd4e1d7908f4e"
+  }
+}
