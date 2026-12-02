@@ -1,0 +1,1058 @@
+{
+  "evidenceType": "synthetic independent actual packaged CLI content source selection",
+  "revision": "265646c4cb7238c4e2e2278a62b46d45e4ddaf4e",
+  "node": "v24.18.0",
+  "cliSha256": "c45b4fe3a6bb42fdfbcdd29a6893590de891a051ec00119b428380d0b024c392",
+  "seedSha256": "13da9a21f4850d6610c825e708dd7b85974f6bed4edd964232ed33232cf73c97",
+  "scenariosSha256": "6e87e747b550785733332f8a366b11ba85c11391e8040f061a08b93603043772",
+  "results": [
+    {
+      "id": "edit-bare-content",
+      "scenario": {
+        "id": "edit-bare-content",
+        "verb": "edit",
+        "args": [
+          "--content"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-bare-content/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-bare-file",
+      "scenario": {
+        "id": "edit-bare-file",
+        "verb": "edit",
+        "args": [
+          "--file"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--file",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-bare-file/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--file requires a non-empty path. Use --file=<path> for a path beginning with a dash, or --file - for stdin.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-quoted-bullet-separated",
+      "scenario": {
+        "id": "edit-quoted-bullet-separated",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "- retain context\n- inspect ownership"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "- retain context\n- inspect ownership",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-quoted-bullet-separated/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-missing-content-editor",
+      "scenario": {
+        "id": "edit-missing-content-editor",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "--edit"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "--edit",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-missing-content-editor/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "add-missing-file-editor",
+      "scenario": {
+        "id": "add-missing-file-editor",
+        "verb": "add",
+        "args": [
+          "--file",
+          "--edit"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "add",
+        "/new-owned",
+        "--file",
+        "--edit",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/add-missing-file-editor/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--file requires a non-empty path. Use --file=<path> for a path beginning with a dash, or --file - for stdin.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "add-held-missing-content",
+      "scenario": {
+        "id": "add-held-missing-content",
+        "verb": "add",
+        "args": [
+          "--content"
+        ],
+        "expect": "reject",
+        "held": true
+      },
+      "args": [
+        "add",
+        "/new-owned",
+        "--content",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/add-held-missing-content/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "add-held-missing-file",
+      "scenario": {
+        "id": "add-held-missing-file",
+        "verb": "add",
+        "args": [
+          "--file"
+        ],
+        "expect": "reject",
+        "held": true
+      },
+      "args": [
+        "add",
+        "/new-owned",
+        "--file",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/add-held-missing-file/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--file requires a non-empty path. Use --file=<path> for a path beginning with a dash, or --file - for stdin.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-valid-then-missing-content",
+      "scenario": {
+        "id": "edit-valid-then-missing-content",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "UNUSED-BODY",
+          "--content"
+        ],
+        "expect": "reject"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "UNUSED-BODY",
+        "--content",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-valid-then-missing-content/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "--content requires a text value. Use --content=<text> for text beginning with a dash, or --content= for empty text.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-deliberate-empty",
+      "scenario": {
+        "id": "edit-deliberate-empty",
+        "verb": "edit",
+        "args": [
+          "--content="
+        ],
+        "expect": "edit",
+        "body": ""
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content=",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-deliberate-empty/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "4d4120d75e74e6b88e60d55db4d71260b9cff888fdca80707db5f29daec61ab6",
+      "finalSha256": "d5a46ebccebb4d9ded307a372abf3ed410eee1e625be42d4a320a08783c044ac"
+    },
+    {
+      "id": "edit-equals-bullet",
+      "scenario": {
+        "id": "edit-equals-bullet",
+        "verb": "edit",
+        "args": [
+          "--content=- retain context\n- inspect ownership"
+        ],
+        "expect": "edit",
+        "body": "- retain context\n- inspect ownership"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content=- retain context\n- inspect ownership",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-equals-bullet/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "c7ce40f191999cb1b061335efc9a1813c6462a5dfb6603b88751ba5d1b388b5f",
+      "finalSha256": "7afb1e3048b2b16a533fb172ee254ed5d0309fd45e0db7e2730ab67cd0b6a498"
+    },
+    {
+      "id": "edit-separated-body",
+      "scenario": {
+        "id": "edit-separated-body",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "Separated exact\nUnicode Ω"
+        ],
+        "expect": "edit",
+        "body": "Separated exact\nUnicode Ω"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "Separated exact\nUnicode Ω",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-separated-body/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "8c0c98dccf4e2fc81514d62db0ced5e5295545985d179ca0c63e9e141755c345",
+      "finalSha256": "5ac158c59134989678ecb4c9558a5c8e2176bbda1ef4121e2d730b3177659c1e"
+    },
+    {
+      "id": "edit-literal-inline-hyphen",
+      "scenario": {
+        "id": "edit-literal-inline-hyphen",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "-"
+        ],
+        "expect": "edit",
+        "body": "-"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "-",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-literal-inline-hyphen/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "f2498a3f761992298958b3f1592e6f30eb3c11e6c129590bf04909a3b8fb5f77",
+      "finalSha256": "2d6c2a98a8409b1e6464ba39d4d848948e71821a62ca345d6cdfa82a1d2052d6"
+    },
+    {
+      "id": "edit-file-body",
+      "scenario": {
+        "id": "edit-file-body",
+        "verb": "edit",
+        "args": [
+          "--file",
+          "{bodyFile}"
+        ],
+        "expect": "edit",
+        "body": "FILE-BODY\ntrailing\n"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--file",
+        "/tmp/pd060ind-XVWTp4/edit-file-body/body-source.md",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-file-body/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "body",
+          "path": "/tmp/pd060ind-XVWTp4/edit-file-body/body-source.md"
+        }
+      ],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "853b67878f05d55a5fbf8d23c601b3874e22b76a878ce01b7758aa69d3df8497",
+      "finalSha256": "6923d96d0e0f856f390d9f37f9a6abb5a1c2e41253bb09cfdf6627b242125ecb"
+    },
+    {
+      "id": "edit-equals-dash-file",
+      "scenario": {
+        "id": "edit-equals-dash-file",
+        "verb": "edit",
+        "args": [
+          "--file=--body-source"
+        ],
+        "expect": "edit",
+        "body": "DASH-FILE-BODY\n"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--file=--body-source",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-equals-dash-file/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "782f2abd63abcddd3c83f10894c15614b4055224e1253ef66d929e3884ccf92c",
+      "finalSha256": "1d79ffb202a6d2976b33e3e75ee085d38c1942b769aa7f53e0ef5ff88f416db4"
+    },
+    {
+      "id": "edit-private-stream",
+      "scenario": {
+        "id": "edit-private-stream",
+        "verb": "edit",
+        "args": [
+          "--file",
+          "-"
+        ],
+        "expect": "edit",
+        "body": "PRIVATE-EDIT-BODY\n",
+        "held": true
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--file",
+        "-",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-private-stream/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "editors": [],
+      "stdinRead": true,
+      "bytesSent": 18,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true,
+        "privatePositive": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "6e9769e68f49a187dcc34cd26fb7738e824d6f90da41a2e7c3abde489baa1b22",
+      "finalSha256": "2cb6a9eb27de78d3d08549e1b6a1fe843b24116b4d755ac1fc9bb44f7e03e084"
+    },
+    {
+      "id": "edit-omitted-source-noop",
+      "scenario": {
+        "id": "edit-omitted-source-noop",
+        "verb": "edit",
+        "args": [],
+        "expect": "noop"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-omitted-source-noop/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "No changes submitted for /review-owned. Use --content, --file, --title, --tags, --alias, --desc, or --edit to edit the prompt.\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "library",
+          "path": "/tmp/pd060ind-XVWTp4/edit-omitted-source-noop/library.json"
+        }
+      ],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "noopSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "add-omitted-implicit-stream",
+      "scenario": {
+        "id": "add-omitted-implicit-stream",
+        "verb": "add",
+        "args": [],
+        "expect": "add",
+        "body": "IMPLICIT-ADD-BODY\n",
+        "stdin": "IMPLICIT-ADD-BODY\n"
+      },
+      "args": [
+        "add",
+        "/new-owned",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/add-omitted-implicit-stream/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /new-owned (new-owned).\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 18,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "newOnlyOnce": true,
+        "editorCount": true,
+        "implicitInputRead": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "fe132a16c07b10603c19504ce81057d6d37d8754ea6e9c8da82954771f7b8805",
+      "finalSha256": "acf63fda1762c362cb9d9714995ccfcd8b5ec4ff8f98d93188331ff8d8f8caf5"
+    },
+    {
+      "id": "edit-last-valid-inline",
+      "scenario": {
+        "id": "edit-last-valid-inline",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "--minor",
+          "--content=LAST-VALID-INLINE"
+        ],
+        "expect": "edit",
+        "body": "LAST-VALID-INLINE",
+        "minor": true
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "--minor",
+        "--content=LAST-VALID-INLINE",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-last-valid-inline/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "51cdb2f2dad16b0a43eacbf90c1ceecbd384a2e72dcb919d528f8c1df0bd2558",
+      "finalSha256": "d3f4996861c11a2c063641a7f5659aaaa0083c45ad54edd339ec0aae18eee25e"
+    },
+    {
+      "id": "edit-last-valid-file",
+      "scenario": {
+        "id": "edit-last-valid-file",
+        "verb": "edit",
+        "args": [
+          "--file",
+          "--minor",
+          "--file={bodyFile}"
+        ],
+        "expect": "edit",
+        "body": "FILE-BODY\ntrailing\n",
+        "minor": true
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--file",
+        "--minor",
+        "--file=/tmp/pd060ind-XVWTp4/edit-last-valid-file/body-source.md",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-last-valid-file/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /review-owned (review-owned).\n"
+      },
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "body",
+          "path": "/tmp/pd060ind-XVWTp4/edit-last-valid-file/body-source.md"
+        }
+      ],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "44221e4a9a22d8980781d6351f6e285ae98b6c7d404f9b2ec9172d2f6e3e80e6",
+      "finalSha256": "4a2e6c2ecb37aa74a5ec7942c141a6a7dbb356ecf547c9291a85c374c7fa6cb4"
+    },
+    {
+      "id": "edit-valid-dual-source-conflict",
+      "scenario": {
+        "id": "edit-valid-dual-source-conflict",
+        "verb": "edit",
+        "args": [
+          "--content",
+          "INLINE",
+          "--file",
+          "{bodyFile}"
+        ],
+        "expect": "conflict"
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--content",
+        "INLINE",
+        "--file",
+        "/tmp/pd060ind-XVWTp4/edit-valid-dual-source-conflict/body-source.md",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-valid-dual-source-conflict/library.json"
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Use either --content or --file, not both.\n"
+      },
+      "events": [],
+      "editors": [],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "nonzero": true,
+        "actionable": true,
+        "noSuccess": true,
+        "exactNamespace": true,
+        "noEditor": true,
+        "noSourceRead": true,
+        "privatePipeUntouched": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "finalSha256": "2f52d6c8a897cd8086a2710eb2f236e7893ff6bce5398b3d0f1d52416fc8bf4a"
+    },
+    {
+      "id": "edit-real-owned-editor",
+      "scenario": {
+        "id": "edit-real-owned-editor",
+        "verb": "edit",
+        "args": [
+          "--edit"
+        ],
+        "expect": "edit",
+        "body": "EDITOR-BODY\n",
+        "minor": true,
+        "editor": true
+      },
+      "args": [
+        "edit",
+        "/review-owned",
+        "--edit",
+        "--library",
+        "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/library.json"
+      ],
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:45865) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nUpdated /review-owned (review-owned).\n"
+      },
+      "events": [
+        {
+          "method": "existsSync",
+          "role": "library",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/library.json"
+        },
+        {
+          "method": "readFileSync",
+          "role": "library",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/library.json"
+        },
+        {
+          "method": "mkdtempSync",
+          "role": "scratch",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/scratch/promptdeck-edit-"
+        },
+        {
+          "method": "writeFileSync",
+          "role": "scratch",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/scratch/promptdeck-edit-zYZKD8/prompt.prompt.md"
+        },
+        {
+          "method": "readFileSync",
+          "role": "scratch",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/scratch/promptdeck-edit-zYZKD8/prompt.prompt.md"
+        },
+        {
+          "method": "rmSync",
+          "role": "scratch",
+          "path": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/scratch/promptdeck-edit-zYZKD8"
+        }
+      ],
+      "editors": [
+        {
+          "file": "/tmp/pd060ind-XVWTp4/edit-real-owned-editor/scratch/promptdeck-edit-zYZKD8/prompt.prompt.md",
+          "initial": "---\ncommand: /review-owned\ntitle: Owned authored prompt\naliases: [/owned-review]\ntags: [owned, review]\ndescription: Preserve metadata\n---\nAUTHORED-V2\n"
+        }
+      ],
+      "stdinRead": false,
+      "bytesSent": 0,
+      "killedForRead": false,
+      "checks": {
+        "noTimeout": true,
+        "inputFilesExact": true,
+        "success": true,
+        "exactStoredBody": true,
+        "correctReceipt": true,
+        "unrelatedExact": true,
+        "metadataExact": true,
+        "versionBehavior": true,
+        "editorCount": true
+      },
+      "pass": true,
+      "beforeSha256": "5b2c40e1c2437ca3e9bc0a0d6cdb12a730e4ebf19fe5103130d3fdcf5eb5a5fb",
+      "afterSha256": "803de705c6fe8eea461032d4f1ade011d85c16b9a33331e24bb2d5f70d58f384",
+      "finalSha256": "f7c24f2e63c2102febbcd42d8669db898a7835fc73030f6ebc566ed00c1e71a0"
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "temporaryRemoved": true,
+  "childrenRemaining": 0,
+  "scripts": {
+    "run.mjs": "5ff9c85f5246702c785684246fd7407d7177116c4edbb966ddb97788ca9f479b",
+    "observe-fs.cjs": "7b6f19acf43f9df1512b770e1e85785161191973e6329cfef0b09e8cc072575a",
+    "editor.cjs": "41791b57e797149a322d02eb2ca4907ee59e1e4f4f161d7bd062f29371759662",
+    "scenarios.json": "6e87e747b550785733332f8a366b11ba85c11391e8040f061a08b93603043772"
+  },
+  "raw": {
+    "path": "candidate.raw.json.gz",
+    "decodedSha256": "6c93b5849e734712fb0440130b2ccd1a00abc1c80b2c48c4fa435e8e4c6c1099",
+    "compressedSha256": "44f5cfa75b9abfe61cc3959da7c8c550f131aca61b17afd0409769de330f56c4"
+  }
+}
