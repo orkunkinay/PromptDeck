@@ -31,6 +31,7 @@ export function PromptEditor({
   persistedPrompt = prompt,
   missing = false,
   newPrompt = false,
+  focusTitleOnMount = false,
   creationUnconfirmed = false,
   railProposal,
   onDraftStateChange,
@@ -46,6 +47,7 @@ export function PromptEditor({
   persistedPrompt?: Prompt;
   missing?: boolean;
   newPrompt?: boolean;
+  focusTitleOnMount?: boolean;
   creationUnconfirmed?: boolean;
   railProposal?: { prompt: Prompt; replaceContent: boolean };
   onDraftStateChange?(baseline: Prompt, dirty: boolean, snapshotDraft: () => string): void;
@@ -56,6 +58,8 @@ export function PromptEditor({
   onSave(prompt: Prompt, content: string, minorEdit: boolean, changelog: string, expectedPrompt: Prompt | null): Promise<Prompt | void>;
   onDelete(id: string): Promise<void>;
 }) {
+  const titleInput = useRef<HTMLInputElement>(null);
+  const titleFocusRequested = useRef(focusTitleOnMount);
   const [draft, setDraft] = useState(prompt);
   const [content, setContent] = useState(currentContent(prompt));
   const [aliasesText, setAliasesText] = useState(prompt.aliases.join(", "));
@@ -88,6 +92,13 @@ export function PromptEditor({
   useLayoutEffect(() => {
     onDraftStateChange?.(draftBaseline.current, dirty, snapshotDraft);
   });
+
+  useLayoutEffect(() => {
+    if (!titleFocusRequested.current) return;
+    titleFocusRequested.current = false;
+    titleInput.current?.focus();
+    titleInput.current?.select();
+  }, []);
 
   const adopt = (saved: Prompt) => {
     draftBaseline.current = saved;
@@ -250,6 +261,7 @@ export function PromptEditor({
             {!newPrompt ? <Badge>{prompt.usageCount || 0} {prompt.usageCount === 1 ? "use" : "uses"}</Badge> : null}
           </div>
           <input
+            ref={titleInput}
             className="w-full border-0 bg-transparent p-0 text-3xl font-semibold tracking-[-0.04em] text-[var(--pd-text)] outline-none placeholder:text-[var(--pd-text-subtle)] focus:ring-0"
             value={draft.title}
             maxLength={MAX_PROMPT_TITLE_LENGTH}

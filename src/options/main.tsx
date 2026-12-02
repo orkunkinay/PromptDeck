@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
 import "../shared/styles.css";
 import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import type { FirstSaveResult } from "../shared/models/messages";
@@ -70,6 +71,7 @@ export function App() {
   const [applyingImport, setApplyingImport] = useState(false);
   const [deletingPrompts, setDeletingPrompts] = useState(false);
   const creatingPromptRef = useRef(false);
+  const cancelPendingNew = useRef<() => void>(() => {});
   const applyingImportRef = useRef(false);
   const deletingPromptsRef = useRef(false);
 
@@ -220,28 +222,56 @@ export function App() {
     }
   };
 
+  useEffect(() => () => cancelPendingNew.current(), []);
+
   const createPrompt = async () => {
     if (creatingPromptRef.current) return;
     if (!leaveDraft()) return;
 
+    const editing = editorSelectionRef.current;
+    const snapshot = editing?.snapshotDraft();
+    let superseded = false;
+    const cancel = () => {
+      superseded = true;
+      cleanup();
+    };
+    const cleanup = () => {
+      document.removeEventListener("focusin", cancel, true);
+      document.removeEventListener("input", cancel, true);
+      if (cancelPendingNew.current === cancel) cancelPendingNew.current = () => {};
+    };
+    cancelPendingNew.current = cancel;
+    document.addEventListener("focusin", cancel, true);
+    document.addEventListener("input", cancel, true);
     creatingPromptRef.current = true;
     setCreatingPrompt(true);
     setStatus("Creating...");
 
     try {
       const latestPrompts = await sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
+      const current = editorSelectionRef.current;
+      if (superseded || (editing && (current?.snapshotDraft !== editing.snapshotDraft || current?.snapshotDraft() !== snapshot))) {
+        cancel();
+        return;
+      }
       const prompt = createPromptFromCommand(nextBlankPromptCommand(latestPrompts));
       const id = createId("prompt");
       const staged = { ...prompt, id, versions: prompt.versions.map((version) => ({ ...version, promptId: id })) };
-      stagedPromptRef.current = staged;
-      setStagedPrompt(staged);
-      setUnconfirmedCreation(undefined);
-      setSelectedId(id);
-      setQuery("");
-      setStatus("");
+      cleanup();
+      flushSync(() => {
+        stagedPromptRef.current = staged;
+        setStagedPrompt(staged);
+        setUnconfirmedCreation(undefined);
+        setSelectedId(id);
+        setEditorSession((current) => current + 1);
+        setQuery("");
+        setStatus("");
+      });
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Create failed");
+      if (!superseded) setStatus(error instanceof Error ? error.message : "Create failed");
     } finally {
+      cleanup();
+      if (superseded) setStatus((current) => current === "Creating..." ? "" : current);
       creatingPromptRef.current = false;
       setCreatingPrompt(false);
     }
@@ -278,6 +308,7 @@ export function App() {
 
   const selectPrompt = (id: string) => {
     if (!leaveDraft()) return;
+    cancelPendingNew.current();
     if (id !== selectedId && pendingCreations.current.has(selectedId)) setStatus("");
     setSelectedId(id);
   };
@@ -583,7 +614,7 @@ export function App() {
       rail={selected && !selectedMissing && !selectedNew ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor key={editorSession} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor key={editorSession} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} focusTitleOnMount={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
       {feedback ? (
         <div className={cx(
           "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",
