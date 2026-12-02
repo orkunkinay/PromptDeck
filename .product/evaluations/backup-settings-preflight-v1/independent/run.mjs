@@ -1,107 +1,23 @@
-import { spawn } from 'node:child_process';
-import { mkdtemp,mkdir,readFile,writeFile,rm,readdir,stat } from 'node:fs/promises';
-import { resolve,dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
-import { isDeepStrictEqual } from 'node:util';
-import { defaults,currentSettings,currentPrompt,incomingPrompt,backup,settingsCases } from './fixture.mjs';
-
-const [cliArg,revision,output]=process.argv.slice(2);
-if(!output)throw Error('Usage: run.mjs PACKAGED_CLI REVISION OUTPUT_JSON');
-const cli=resolve(cliArg),here=dirname(fileURLToPath(import.meta.url));
-const scenarioBytes=await readFile(resolve(here,'scenarios.json')),scenarios=JSON.parse(scenarioBytes);
-const temporary=await mkdtemp('/tmp/pd064ind-'),children=new Set(),results=[];
-const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const pause=milliseconds=>new Promise(done=>setTimeout(done,milliseconds));
-let report;
-function start(args,{cwd=temporary,env=process.env,observed=false}={}){
- const child=spawn(process.execPath,[...(observed?['--require',resolve(here,'observe-fs.cjs')]:[]),cli,...args],{cwd,env,stdio:['pipe','pipe','pipe']});
- children.add(child);let stdout='',stderr='';
- child.stdout.on('data',data=>{stdout+=data;});child.stderr.on('data',data=>{stderr+=data;});
- const completion=new Promise((done,reject)=>{child.on('error',reject);child.on('close',(status,signal)=>{children.delete(child);done({status,signal,stdout,stderr});});});
- return {child,completion};
-}
-async function readEvents(file){
- try{return(await readFile(file,'utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);}
- catch(error){if(error.code==='ENOENT')return[];throw error;}
-}
-async function snapshot(directory){
- const result={};
- for(const name of(await readdir(directory)).sort()){
-  const file=resolve(directory,name);
-  if((await stat(file)).isDirectory())result[name]=await snapshot(file);
-  else{const bytes=await readFile(file);result[name]={bytes:bytes.toString('base64'),sha256:hash(bytes)};}
- }
- return result;
-}
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {isDeepStrictEqual as equal} from 'node:util';
+import {chromium} from 'playwright-core';
+import {installGuards,verifyGuards} from '../../manager-render-diagnosis-v1/observer.mjs';
+const [distArg,revision,output,expectedOptionsSha]=process.argv.slice(2);if(!expectedOptionsSha)throw Error('DIST REVISION OUTPUT EXPECTED_OPTIONS_SHA required');const dist=path.resolve(distArg),hash=b=>createHash('sha256').update(b).digest('hex');const html=await fs.readFile(path.join(dist,'src/options/index.html'),'utf8'),asset=html.match(/src="([^"]+\.js)"/)?.[1];if(!asset)throw Error('Options script not found');const optionsPath=path.join(dist,asset.replace(/^\//,'')),optionsSha=hash(await fs.readFile(optionsPath));if(optionsSha!==expectedOptionsSha)throw Error('Approved options artifact mismatch, no browser launched');const here=path.dirname(new URL(import.meta.url).pathname),fixtureBytes=await fs.readFile(path.join(here,'fixture.json')),f=JSON.parse(fixtureBytes),scenarioBytes=await fs.readFile(path.join(here,'scenarios.json')),spec=JSON.parse(scenarioBytes);const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'pd064-independent-')),key='promptdeck:last-pre-import-backup';
+const backup=(prompts,settings,schemaVersion=1)=>({kind:'promptdeck.backup',schemaVersion,appVersion:'0.1.0',exportedAt:f.stamp,data:{prompts,...settings===undefined?{}:{settings}}});
+const defaults={schemaVersion:1,theme:'system',trigger:';;',insertionMode:'prefer-direct',disabledHosts:[],favoritePromptIdsByHost:{},rememberVariableValues:true,telemetryEnabled:false};
+const report={revision,dist,optionsPath,optionsSha256:optionsSha,fixtureSha256:hash(fixtureBytes),scenariosSha256:hash(scenarioBytes),runnerSha256:hash(await fs.readFile(new URL(import.meta.url))),evidenceType:'synthetic actual unpacked extension headless manager, real runtime handlers/IndexedDB/local storage',results:[],controls:{headless:true,userProfile:false,osInput:false,osFocus:false,clipboardBackend:false}};let context;
+const save=()=>fs.writeFile(output,JSON.stringify(report,null,2)+'\n'),sort=prompts=>[...prompts].sort((a,b)=>a.id.localeCompare(b.id));
 try{
- const setup=resolve(temporary,'setup');await mkdir(setup);
- const seedLibrary=resolve(setup,'library.json'),seedBackup=resolve(setup,'initial.json');
- const initialBackup={kind:'promptdeck.backup',schemaVersion:1,appVersion:'0.1.0',exportedAt:'2026-01-01T00:00:00.000Z',data:{prompts:[currentPrompt],settings:currentSettings}};
- await writeFile(seedBackup,JSON.stringify(initialBackup));
- const seedEnv={...process.env,PROMPTDECK_LIBRARY:seedLibrary,PROMPTDECK_HOME:resolve(setup,'safe-home')};
- const seedJob=start(['import',seedBackup,'--mode','replace','--library',seedLibrary],{env:seedEnv});seedJob.child.stdin.end();
- const seedReceipt=await seedJob.completion;if(seedReceipt.status!==0)throw Error('Valid initial fixture import failed');
- const seedBytes=await readFile(seedLibrary),seedPayload=JSON.parse(seedBytes);
- for(const scenario of scenarios){
-  const directory=resolve(temporary,scenario.id),storage=resolve(directory,'storage');await mkdir(storage,{recursive:true});
-  const library=resolve(storage,'library.json'),input=resolve(directory,'private-backup.json'),log=resolve(directory,'access.jsonl');
-  if(!scenario.missing)await writeFile(library,seedBytes);
-  const raw=backup(structuredClone(settingsCases[scenario.settings]),scenario.legacy);
-  const inputBytes=Buffer.from(JSON.stringify(raw));await writeFile(input,inputBytes);
-  const before=await snapshot(storage);
-  const env={...process.env,PROMPTDECK_LIBRARY:library,PROMPTDECK_HOME:resolve(storage,'fallback-home'),PD064_STORAGE:storage,PD064_ACCESS:log};
-  const args=['import',...(scenario.source==='stdin'?['--stdin']:[input]),'--mode',scenario.mode,...(scenario.dry?['--dry-run','--json']:[]),'--library',library];
-  const job=start(args,{cwd:directory,env,observed:true});
-  job.child.stdin.end(scenario.source==='stdin'?inputBytes:Buffer.from('unused file-route stdin'));
-  const receipt=await job.completion,events=await readEvents(log),after=await snapshot(storage);
-  let persisted;try{persisted=JSON.parse(await readFile(library,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
-  const mutations=events.filter(event=>/^(writeFileSync|appendFileSync|mkdirSync|mkdtempSync|rmdirSync|unlinkSync|rmSync|renameSync)/.test(event.method));
-  const checks={inputBackupExact:Buffer.compare(inputBytes,await readFile(input))===0};
-  let exportReceipt,exported,printReceipt;
-  if(scenario.expect==='reject'){
-   checks.rejected=receipt.status!==0;
-   checks.actionable=/settings|preferences|favoritePromptIdsByHost|rememberVariableValues|insertionMode/i.test(receipt.stderr)&&/invalid|malformed|must|valid|merge.safe|cannot|expected/i.test(receipt.stderr);
-   checks.noSuccess=receipt.stdout===''&&!/Imported \(/.test(receipt.stderr);
-   checks.namespaceExact=isDeepStrictEqual(before,after);
-   checks.noMutationAttempts=mutations.length===0;
-   checks.missingStaysAbsent=!scenario.missing||persisted===undefined;
-  }else if(scenario.expect==='dry-safe'){
-   let plan;try{plan=JSON.parse(receipt.stdout);}catch{}
-   checks.success=receipt.status===0;
-   checks.safePlan=plan?.mode==='merge-safe'&&typeof plan.newPromptCount==='number';
-   checks.namespaceExact=isDeepStrictEqual(before,after);
-   checks.noMutationAttempts=mutations.length===0;
-  }else{
-   checks.success=receipt.status===0&&/Imported \(/.test(receipt.stderr);
-   const actual=persisted?.prompts.find(prompt=>prompt.id===incomingPrompt.id);
-   checks.exactIncomingPrompt=isDeepStrictEqual(actual,incomingPrompt);
-   checks.previousPromptMode=scenario.mode==='replace'
-    ?!persisted?.prompts.some(prompt=>prompt.id===currentPrompt.id)
-    :scenario.missing||isDeepStrictEqual(persisted?.prompts.find(prompt=>prompt.id===currentPrompt.id),seedPayload.prompts.find(prompt=>prompt.id===currentPrompt.id));
-   let expected;
-   if(scenario.expect==='safe')expected=scenario.missing?defaults:currentSettings;
-   else if(scenario.settings==='omitted')expected=scenario.mode==='replace'?defaults:currentSettings;
-   else expected={...defaults,...settingsCases[scenario.settings],telemetryEnabled:false};
-   checks.settingsExact=isDeepStrictEqual(persisted?.settings,expected);
-   const exportJob=start(['export','--library',library],{env});exportJob.child.stdin.end();exportReceipt=await exportJob.completion;
-   try{exported=JSON.parse(exportReceipt.stdout);}catch{}
-   checks.exportExact=exportReceipt.status===0&&isDeepStrictEqual(exported?.data.prompts,persisted.prompts)&&isDeepStrictEqual(exported?.data.settings,persisted.settings);
-   const printJob=start(['print','/incoming-owned-alias','--exact','--library',library],{env});printJob.child.stdin.end();printReceipt=await printJob.completion;
-   checks.reuseExact=printReceipt.status===0&&printReceipt.stdout===incomingPrompt.body;
-  }
-  checks.nativeStream=scenario.source!=='stdin'||events.some(event=>event.role==='stdin');
-  results.push({id:scenario.id,scenario,args,receipt,input:raw,events,mutations,before,after,persisted,exportReceipt,exported,printReceipt,checks,pass:Object.values(checks).every(Boolean)});
+ context=await chromium.launchPersistentContext(path.join(tmp,'profile'),{headless:true,executablePath:chromium.executablePath(),permissions:[],viewport:{width:960,height:800},args:[`--disable-extensions-except=${dist}`,`--load-extension=${dist}`]});report.browser=context.browser()?.version();await installGuards(context);await context.addInitScript(()=>{const native=chrome.runtime.sendMessage.bind(chrome.runtime);window.__receipts=[];window.__phase='boot';chrome.runtime.sendMessage=(message,...args)=>{const entry={phase:window.__phase,message:structuredClone(message)};window.__receipts.push(entry);if(typeof args.at(-1)==='function'){const callback=args.pop();return native(message,...args,response=>{entry.response=structuredClone(response);entry.lastError=chrome.runtime.lastError?.message;callback(response)})}return native(message,...args).then(response=>{entry.response=structuredClone(response);return response})}});const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker',{timeout:10000}),manager=`chrome-extension://${new URL(worker.url()).host}/src/options/index.html`;
+ for(const scenario of spec.cases){const g={scenario,errors:[],checks:{}};report.results.push(g);const page=await context.newPage();page.setDefaultTimeout(5000);page.on('pageerror',e=>g.errors.push(String(e)));await page.goto(manager);await page.getByLabel('Prompt title',{exact:true}).waitFor();g.guard=await verifyGuards(page);const send=m=>page.evaluate(async m=>{const r=await chrome.runtime.sendMessage(m);if(!r.ok)throw Error(r.error);return r.data},m);await send({type:'PROMPTS_REPLACE_ALL',prompts:f.beforePrompts});await send({type:'SETTINGS_SAVE',settings:f.beforeSettings});await page.evaluate(({key,value})=>chrome.storage.local.set({[key]:value}),{key,value:JSON.stringify(backup(f.safetyPrompts,f.beforeSettings))});await page.waitForTimeout(150);await page.evaluate(()=>{window.__receipts=[];window.__phase='before'});
+  async function snapshot(phase){return page.evaluate(async({phase,key})=>{window.__phase=phase;const prompts=await chrome.runtime.sendMessage({type:'PROMPTS_LIST'}),settings=await chrome.runtime.sendMessage({type:'SETTINGS_GET'}),stored=await chrome.storage.local.get([key,'promptdeck.settings']);const rawPrompts=await new Promise((resolve,reject)=>{const r=indexedDB.open('PromptDeckDB');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,t=db.transaction('prompts','readonly').objectStore('prompts').getAll();t.onsuccess=()=>{db.close();resolve(t.result)};t.onerror=()=>{db.close();reject(t.error)}}});return{prompts,settings,stored,rawPrompts,safetyData:stored[key]?JSON.parse(stored[key]).data:null,text:document.body.innerText,dialogOpen:Boolean(document.querySelector('dialog[open]')),buttons:[...document.querySelectorAll('dialog button')].map(b=>({text:b.textContent.trim(),disabled:b.disabled,pressed:b.getAttribute('aria-pressed'),selected:b.classList.contains('ring-4')})),receipts:structuredClone(window.__receipts),guardsIntact:window.__pd062Guard.intact(),clipboardCalls:[...window.__pd062Guard.calls]}},{phase,key})}
+  g.before=await snapshot('before');g.backup=backup(f.incomingPrompts,scenario.kind==='malformed'?f.malformedSettings:scenario.kind==='valid'?f.validSettings:scenario.kind==='legacy'?f.legacySettings:undefined,scenario.kind==='legacy'?0:1);await page.evaluate(raw=>{window.__phase='preview';const input=document.querySelector('input[type=file]'),t=new DataTransfer();t.items.add(new File([JSON.stringify(raw)],'independent-settings.json',{type:'application/json'}));input.files=t.files;input.dispatchEvent(new Event('change',{bubbles:true}))},g.backup);await page.waitForFunction(()=>document.querySelector('dialog[open]')||/damaged|invalid|not supported|could not|missing|failed|settings/i.test(document.body.innerText));await page.waitForTimeout(150);g.preview=await snapshot('preview');
+  const labels={replace:'Replace all local data','merge-update':'Merge and update','merge-safe':'Merge safely'};g.selection={clicked:false};if(g.preview.dialogOpen){g.selection=await page.evaluate(label=>{const b=[...document.querySelectorAll('dialog button')].find(b=>b.textContent.includes(label));if(!b)return{found:false,clicked:false};const disabled=b.disabled;if(!disabled)b.click();return{found:true,disabled,clicked:!disabled}},labels[scenario.mode]);await page.waitForTimeout(40);const confirm=page.locator('dialog input[placeholder="REPLACE"]');if(scenario.mode==='replace'&&await confirm.count())await confirm.fill('REPLACE');g.mode=await snapshot('mode-attempt');const selected=g.mode.buttons.find(b=>b.text.includes(labels[scenario.mode]));g.selection.confirmed=Boolean(selected&&(selected.selected||selected.pressed==='true'));const apply=g.mode.buttons.find(b=>b.text==='Apply import');g.applyClicked=false;if(g.selection.clicked&&g.selection.confirmed&&apply&&!apply.disabled){await page.evaluate(()=>{window.__phase='apply';[...document.querySelectorAll('dialog button')].find(b=>b.textContent.trim()==='Apply import').click()});g.applyClicked=true;await page.waitForTimeout(300)}}
+  g.after=await snapshot('after');const stable=(a,b)=>equal(sort(a.rawPrompts),sort(b.rawPrompts))&&equal(a.stored,b.stored);const writes=g.after.receipts.filter(e=>['PROMPTS_REPLACE_ALL','SETTINGS_SAVE'].includes(e.message.type));const snapshotBefore=equal(sort(g.after.safetyData?.prompts??[]),sort(g.before.prompts.data))&&equal(g.after.safetyData?.settings,g.before.settings.data);g.checks.previewReadOnly=stable(g.before,g.preview);if(scenario.kind==='malformed'&&scenario.mode!=='merge-safe'){const guidance=[g.preview.text,g.mode?.text??'',g.after.text].join('\n');g.checks={...g.checks,rejectedBeforeEffects:stable(g.before,g.after)&&writes.length===0,actionableRecovery:/settings|preferences|favorite/i.test(guidance)&&/merge safely/i.test(guidance),noInputLeak:!guidance.includes('SYNTHETIC-BACKUP-SECRET-774')}}else{let expectedPrompts,expectedSettings;if(scenario.mode==='merge-safe'){expectedPrompts=[...f.beforePrompts,f.incomingPrompts[1]];expectedSettings=f.beforeSettings}else if(scenario.mode==='merge-update'){expectedPrompts=[f.beforePrompts[1],...f.incomingPrompts];expectedSettings=f.validSettings}else{expectedPrompts=f.incomingPrompts;expectedSettings=scenario.kind==='legacy'?{...defaults,...f.legacySettings,telemetryEnabled:false}:defaults}g.checks={...g.checks,actualApply:g.applyClicked===true,exactSavedPrompts:equal(sort(g.after.rawPrompts),sort(expectedPrompts)),exactPreferences:equal(g.after.settings.data,expectedSettings)&&equal(g.after.stored['promptdeck.settings'],expectedSettings),exactSafetyCopy:snapshotBefore}}
+  g.checks.guard=g.after.guardsIntact&&g.after.clipboardCalls.length===0;g.checks.noPageErrors=g.errors.length===0;g.passed=Object.values(g.checks).every(Boolean);await page.close();await save();
  }
- report={evidenceType:'synthetic independent actual CLI settings import preflight',revision,node:process.version,cliSha256:hash(await readFile(cli)),seedSha256:hash(seedBytes),scenariosSha256:hash(scenarioBytes),results,passed:results.filter(row=>row.pass).length,total:results.length};
-}catch(error){report={revision,incomplete:true,error:String(error.stack||error),results};}
-finally{
- for(const child of children){child.stdin.destroy();child.kill('SIGTERM');}await pause(50);await rm(temporary,{recursive:true,force:true});
- report.temporaryRemoved=true;report.childrenRemaining=children.size;
- report.scripts=Object.fromEntries(await Promise.all(['run.mjs','observe-fs.cjs','fixture.mjs','scenarios.json'].map(async name=>[name,hash(await readFile(resolve(here,name)))])));
- const bytes=Buffer.from(JSON.stringify(report)),compressed=gzipSync(bytes),rawPath=output.replace(/\.json$/,'.raw.json.gz');await writeFile(rawPath,compressed);
- const summary={...report,results:report.results.map(({before,after,persisted,exported,input,...row})=>({...row,beforeSha256:hash(JSON.stringify(before)),afterSha256:hash(JSON.stringify(after)),inputSha256:hash(JSON.stringify(input)),persistedSha256:persisted?hash(JSON.stringify(persisted)):null})),raw:{path:rawPath.split('/').at(-1),decodedSha256:hash(bytes),compressedSha256:hash(compressed)}};
- await writeFile(output,JSON.stringify(summary,null,2)+'\n');
-}
-console.log(JSON.stringify({output,passed:report.passed,total:report.total,incomplete:report.incomplete,error:report.error}));
+}catch(e){report.observerFailure=String(e.stack??e)}finally{await context?.close();report.cleanup={browserClosed:true};await fs.rm(tmp,{recursive:true,force:true});report.cleanup.ownedProfileRemoved=true;report.passed=report.results.filter(g=>g.passed).length;report.total=report.results.length;await save()}
+console.log(JSON.stringify({passed:report.passed,total:report.total,observerFailure:report.observerFailure,results:report.results.map(g=>({id:g.scenario.id,checks:g.checks})),cleanup:report.cleanup},null,2));
