@@ -1,0 +1,16 @@
+[
+  {"id":"replace-missing-final-target","args":["import","{backup}","--mode","replace","--library"],"expect":"reject"},
+  {"id":"replace-empty-final-target","args":["import","{backup}","--mode","replace","--library="],"expect":"reject"},
+  {"id":"doctor-valid-then-missing-target","args":["doctor","--json","--library","{a}","--library"],"expect":"reject"},
+  {"id":"print-empty-final-target","args":["print","/fallback-owned","--exact","--library="],"expect":"reject"},
+  {"id":"held-stdin-invalid-target","args":["import","--stdin","--mode","replace","--library="],"expect":"reject","held":true},
+  {"id":"replace-explicit-target","args":["import","{backup}","--mode","replace","--library","{a}"],"expect":"replace","target":"a"},
+  {"id":"replace-omitted-target","args":["import","{backup}","--mode","replace"],"expect":"replace","target":"fallback"},
+  {"id":"repeated-valid-target-last-wins","args":["doctor","--json","--library","{a}","--library={b}"],"expect":"doctor","target":"b"},
+  {"id":"earlier-missing-final-valid-target","args":["doctor","--library","--json","--library","{a}"],"expect":"doctor","target":"a"},
+  {"id":"earlier-empty-final-valid-target","args":["doctor","--json","--library=","--library={b}"],"expect":"doctor","target":"b"},
+  {"id":"literal-equals-dash-path","args":["import","{backup}","--mode","replace","--library=--selected-file"],"expect":"replace","target":"dash"},
+  {"id":"help-with-missing-target","args":["import","{backup}","--library","--help"],"expect":"help"},
+  {"id":"version-with-empty-target","args":["doctor","--library=","--version"],"expect":"version"},
+  {"id":"held-stdin-explicit-target","args":["import","--stdin","--mode","replace","--library","{a}"],"expect":"replace","target":"a","held":true}
+]
