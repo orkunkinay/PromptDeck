@@ -22,6 +22,7 @@ export const window = {
   showErrorMessage: message => { feedback.push(message); return Promise.resolve(undefined); }
 };
 export const FileType = { File: 1 };
+export const FileChangeType = { Changed: 1, Created: 2, Deleted: 3 };
 export const FileSystemError = {
   FileNotFound: value => Object.assign(Error('File not found ' + value.toString()), {code:'FileNotFound'}),
   NoPermissions: message => Object.assign(Error(message), {code:'NoPermissions'})
