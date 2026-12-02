@@ -1,0 +1,326 @@
+{
+  "evidenceType": "synthetic actual headless MV3 independent readonly holdouts with actual persisted counters",
+  "source": "/tmp/promptdeck-057-accepted-rkjrbJ",
+  "revision": "b5429fc2d64b3f5d121eac7e1270f9495e3ac1c9",
+  "node": "v24.18.0",
+  "artifacts": {
+    "content": "afb4d0180b74028153fb587f825ce1e19ad1e1fc2515e69da7b5ef30ffa0fd18",
+    "background": "1702957ef4429e288ccc23a377de03d32e3bf87eced2463ee3995bab1dc44575"
+  },
+  "observers": {
+    "run.mjs": "ec5250739dc40f0a852e785cb77ce63846ccac03aec8f47b7595154ba6a4b373",
+    "scenarios.json": "e626de4b010c7e50bbd2ec85f15eaf022b043859b8aa39891487ecea8c4dff43",
+    "boundary-prefix.js": "8524f45065da4aea566b24f4caa346d2977343ef0ebe5e49e14f8f2216cd755e"
+  },
+  "instrumentedContent": "d8332193c92587217ad71d150d806c6fa61529e368db4ac390952570ed8da4c0",
+  "browserVersion": "149.0.7827.55",
+  "temporaryFilesRemoved": true,
+  "serverClosed": true,
+  "passed": 0,
+  "total": 4,
+  "assertionsPassed": 42,
+  "assertionsTotal": 68,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "291353eef1540e4e22cba61d785775f5b35a30f2efae9c09544948b22ed0829b",
+    "compressedSha256": "3e1953e40ad234a51e612bd44ef50e6d9e4b96198381638b0d069a7e137077f4",
+    "decodedBytes": 188024,
+    "compressedBytes": 6580
+  },
+  "results": [
+    {
+      "id": "queued-textarea-action-becomes-readonly",
+      "pass": false,
+      "checks": {
+        "exactDrafts": false,
+        "exactCaret": false,
+        "expectedReadonly": true,
+        "extensionInputCount": false,
+        "activeElement": true,
+        "exactInsertionCount": false,
+        "exactInsertionTarget": true,
+        "usageRequestCount": false,
+        "usageReplySuccess": false,
+        "exactUsageRequests": true,
+        "persistedUsage": false,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "recoveryBlockedCheckpoint": true,
+        "noFalseSuccess": true,
+        "noRuntimeErrors": true
+      },
+      "after": {
+        "a": "BODY_independent-alpha",
+        "b": "",
+        "active": "a",
+        "readonly": true,
+        "clipboardGuard": "installed",
+        "blockedClipboard": [],
+        "selection": [
+          {
+            "id": "a",
+            "start": 22,
+            "end": 22
+          },
+          {
+            "id": "b",
+            "start": 0,
+            "end": 0
+          }
+        ],
+        "actualInputs": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "insertions": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "clipboardCalls": [],
+        "held": "0"
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-bravo",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "independent-alpha",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ]
+    },
+    {
+      "id": "ready-native-text-input-becomes-readonly",
+      "pass": false,
+      "checks": {
+        "exactDrafts": false,
+        "exactCaret": false,
+        "expectedReadonly": true,
+        "extensionInputCount": false,
+        "activeElement": true,
+        "exactInsertionCount": false,
+        "exactInsertionTarget": true,
+        "usageRequestCount": false,
+        "usageReplySuccess": false,
+        "exactUsageRequests": true,
+        "persistedUsage": false,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "recoveryBlockedCheckpoint": true,
+        "noFalseSuccess": true,
+        "noRuntimeErrors": true
+      },
+      "after": {
+        "a": "BODY_independent-alpha",
+        "b": "",
+        "active": "a",
+        "readonly": true,
+        "clipboardGuard": "installed",
+        "blockedClipboard": [],
+        "selection": [
+          {
+            "id": "a",
+            "start": 22,
+            "end": 22
+          },
+          {
+            "id": "b",
+            "start": 0,
+            "end": 0
+          }
+        ],
+        "actualInputs": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "insertions": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "clipboardCalls": [],
+        "held": "0"
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-bravo",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "independent-alpha",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ]
+    },
+    {
+      "id": "host-beforeinput-turns-textarea-readonly",
+      "pass": false,
+      "checks": {
+        "exactDrafts": false,
+        "exactCaret": false,
+        "expectedReadonly": true,
+        "extensionInputCount": false,
+        "activeElement": true,
+        "exactInsertionCount": true,
+        "exactInsertionTarget": true,
+        "usageRequestCount": false,
+        "usageReplySuccess": false,
+        "exactUsageRequests": true,
+        "persistedUsage": false,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "recoveryBlockedCheckpoint": true,
+        "noFalseSuccess": true,
+        "noRuntimeErrors": true
+      },
+      "after": {
+        "a": "BODY_independent-alpha",
+        "b": "",
+        "active": "a",
+        "readonly": true,
+        "clipboardGuard": "installed",
+        "blockedClipboard": [],
+        "selection": [
+          {
+            "id": "a",
+            "start": 22,
+            "end": 22
+          },
+          {
+            "id": "b",
+            "start": 0,
+            "end": 0
+          }
+        ],
+        "actualInputs": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "insertions": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "clipboardCalls": [],
+        "held": "0"
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-bravo",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "independent-alpha",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ]
+    },
+    {
+      "id": "blocked-then-deliberately-reopened-writable",
+      "pass": false,
+      "checks": {
+        "exactDrafts": true,
+        "exactCaret": true,
+        "expectedReadonly": true,
+        "extensionInputCount": false,
+        "activeElement": true,
+        "exactInsertionCount": false,
+        "exactInsertionTarget": true,
+        "usageRequestCount": false,
+        "usageReplySuccess": false,
+        "exactUsageRequests": true,
+        "persistedUsage": false,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "recoveryBlockedCheckpoint": false,
+        "noFalseSuccess": true,
+        "noRuntimeErrors": true
+      },
+      "after": {
+        "a": "BODY_independent-alpha",
+        "b": "",
+        "active": "a",
+        "readonly": false,
+        "clipboardGuard": "installed",
+        "blockedClipboard": [],
+        "selection": [
+          {
+            "id": "a",
+            "start": 22,
+            "end": 22
+          },
+          {
+            "id": "b",
+            "start": 0,
+            "end": 0
+          }
+        ],
+        "actualInputs": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          },
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "insertions": [
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          },
+          {
+            "target": "a",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "clipboardCalls": [],
+        "held": "0"
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-bravo",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "independent-alpha",
+          "usageCount": 2,
+          "useCount": 2
+        }
+      ]
+    }
+  ]
+}
