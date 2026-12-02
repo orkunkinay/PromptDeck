@@ -1,0 +1,824 @@
+{
+  "revision": "ede7a6d22abbb1220a38dbb24f7adfe35254ce25",
+  "source": "/tmp/promptdeck-040-baseline-kPvYLn",
+  "evidenceType": "synthetic tracked CLI IO with file-only copy boundary plus native Chromium IndexedDB repository",
+  "node": "v24.18.0",
+  "chromium": "149.0.7827.55",
+  "hashes": [
+    {
+      "path": "src/core/library.ts",
+      "sha256": "dec5bb43ed47d2ac2be510573f231a38f7fd8008c088dee12b99bd697747506f"
+    },
+    {
+      "path": "src/cli/run.ts",
+      "sha256": "9b28c3a4d0b9675a0977751e825f4e29c805e956c12880f2160b120a576fca42"
+    },
+    {
+      "path": "src/shared/storage/promptRepository.ts",
+      "sha256": "fead275b48f1aa357c614109f228684b6f95f9f3a2ed8d97d76d4fcab317075c"
+    },
+    {
+      "path": "src/shared/search/fuzzySearch.ts",
+      "sha256": "5948fc893f4c6c93a27689f602f1e4a321d0a71c82a30b3b43aebb23234dc9f8"
+    }
+  ],
+  "runnerSha256": "c39508cf555fc91549b39ff1fd8e51f890197a3702dd98455731ddd6fcb09bd5",
+  "controlledDriverSha256": "7d45b11b1e0c2712486965fca6b72552c29ede73aeafafe9715123a0f48503f4",
+  "fixtureSha256": "982a2fa36b1ccef5c026ce23538fa759d73fee6de3c47b7a6c01d982c266dd9c",
+  "summary": {
+    "cases": 9,
+    "successfulSingleCopies": 9,
+    "counterDiscrepancies": 6,
+    "orderingDifferences": 4
+  },
+  "authoredValuesPreserved": true,
+  "raw": {
+    "path": "discovery.raw.json.gz",
+    "decodedSha256": "846d91459aefb820eea0e206e16325981fe41c5d5f292e847d8eea22d5b04ffc",
+    "compressedSha256": "31cab9e696f39d8b2466ee7f5e6e2aae463e2a32e17b77ece1f7fc9bbceb705f",
+    "decodedBytes": 96391,
+    "compressedBytes": 2749
+  },
+  "comparisons": [
+    {
+      "id": "usage-0-use-absent",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 0,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 1,
+          "useCount": 1,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 2,
+            "lastUsedAt": "2026-12-02T11:30:56.684Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-target",
+            "score": 430,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-companion",
+            "score": 427,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:57.267Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 427,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 427,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": false
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-0-use-0",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 0,
+          "useCount": 0,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 1,
+          "useCount": 1,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 2,
+            "lastUsedAt": "2026-12-02T11:30:56.684Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-target",
+            "score": 430,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-companion",
+            "score": 427,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:57.272Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 1,
+            "useCount": 1,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 427,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 427,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": false
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-0-use-2",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 0,
+          "useCount": 2,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 3,
+          "useCount": 3,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.685Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 1,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:57.273Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": true,
+        "rankingMatches": true
+      },
+      "useCountDifference": 0
+    },
+    {
+      "id": "usage-5-use-absent",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 5,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 6,
+          "useCount": 6,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 7,
+            "lastUsedAt": "2026-12-02T11:30:56.691Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-target",
+            "score": 445,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-companion",
+            "score": 442,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:57.274Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 442,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 442,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": false
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-5-use-0",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 5,
+          "useCount": 0,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 6,
+          "useCount": 6,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 7,
+            "lastUsedAt": "2026-12-02T11:30:56.692Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-target",
+            "score": 445,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-companion",
+            "score": 442,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:57.275Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 6,
+            "useCount": 6,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 442,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 442,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": false
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-5-use-2",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 5,
+          "useCount": 2,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 3,
+          "useCount": 3,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.693Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 6,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:57.276Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": true,
+        "rankingMatches": true
+      },
+      "useCountDifference": 0
+    },
+    {
+      "id": "usage-20-use-absent",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 20,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 21,
+          "useCount": 21,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 22,
+            "lastUsedAt": "2026-12-02T11:30:56.694Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 484,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 484,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:57.277Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 484,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 484,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": true
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-20-use-0",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 20,
+          "useCount": 0,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 21,
+          "useCount": 21,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 22,
+            "lastUsedAt": "2026-12-02T11:30:56.695Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 484,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 484,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:57.279Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 21,
+            "useCount": 21,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 484,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 484,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": false,
+        "rankingMatches": true
+      },
+      "useCountDifference": 1
+    },
+    {
+      "id": "usage-20-use-2",
+      "input": [
+        {
+          "id": "usage-target",
+          "usageCount": 20,
+          "useCount": 2,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        },
+        {
+          "id": "usage-companion",
+          "usageCount": 3,
+          "useCount": 3,
+          "lastUsedAt": "2026-12-02T11:30:56.590Z"
+        }
+      ],
+      "file": {
+        "status": 0,
+        "copies": [
+          "EXACT copied body\n"
+        ],
+        "stderr": [
+          "Copied /usage-target to the clipboard."
+        ],
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.695Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "browser": {
+        "counters": [
+          {
+            "id": "usage-target",
+            "usageCount": 21,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:57.280Z"
+          },
+          {
+            "id": "usage-companion",
+            "usageCount": 3,
+            "useCount": 3,
+            "lastUsedAt": "2026-12-02T11:30:56.590Z"
+          }
+        ],
+        "ranking": [
+          {
+            "id": "usage-companion",
+            "score": 433,
+            "reason": "title prefix"
+          },
+          {
+            "id": "usage-target",
+            "score": 433,
+            "reason": "title prefix"
+          }
+        ]
+      },
+      "checks": {
+        "oneSuccessfulCopy": true,
+        "usageCountMatches": true,
+        "useCountMatches": true,
+        "rankingMatches": true
+      },
+      "useCountDifference": 0
+    }
+  ]
+}
