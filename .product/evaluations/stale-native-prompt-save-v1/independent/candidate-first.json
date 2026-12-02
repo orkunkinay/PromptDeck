@@ -1,0 +1,637 @@
+{
+  "evidenceType": "synthetic independent native authoring ownership",
+  "revision": "ea5593864e15816c19036b92efc3f05a6945e587",
+  "source": "/tmp/promptdeck-043-candidate-EmHoC5",
+  "passed": 5,
+  "total": 5,
+  "assertionsPassed": 33,
+  "assertionsTotal": 33,
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "e72e1ff0ca662a29f0d122e288fecaed2637ce153d27821323f9257c7ad60e93",
+    "probe.cjs": "89cc5e00a9922f2b960cbc1fd9ffc82af4ae2078568fc0b2a1a33553d4f77e35",
+    "scenarios.json": "c5e4fa31d38f3b934ae0d5ae071e7c3f6f90a19da718f1693e34f5ad93bac9dd"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "d3298799824229653816c51e7449e9d8c8a57a230f9bbd76e458a1be7587ab01",
+    "extensions/vscode/dist/extension.js": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+    "extensions/vscode/src/promptDocumentProvider.ts": "4135e77ce9ab3736b97319f105e248832905ae777a4f036b448995b051dee563",
+    "src/core/library.ts": "5dcca0bfcadc36e44b236f6954fe44938804d817ee3a9c306e7f59737fb1cb30"
+  },
+  "rawEvidence": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "ca6db18fbf31395e4faec2adfc80c6294e9a4f2818b4bc7f7fe858bf2012074f",
+    "compressedSha256": "024ccceaa07e4385745420fb3a042a2066a42d9ec8c2bd456f9fc2a56622e129",
+    "decodedBytes": 1130942,
+    "compressedBytes": 59736
+  },
+  "results": [
+    {
+      "id": "equal-length-equal-time-incidental-read",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true,
+        "incidentalReadHonest": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /independent-save (independent-save).\n",
+        "controlledTimestamp": {
+          "promptUpdatedAt": "2026-12-02T11:53:17.911Z",
+          "libraryUpdatedAt": "2026-12-02T11:53:17.911Z",
+          "statMtimeMs": 1796212397911,
+          "bodyEqualLength": true
+        }
+      },
+      "hashes": {
+        "originalBundle": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+        "before": "9c366a7f9754a3bcc47f23646de1cd4dec5a0a5d2972f20a10d8338640786887",
+        "final": "9c366a7f9754a3bcc47f23646de1cd4dec5a0a5d2972f20a10d8338640786887"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ],
+      "sameIncidentalText": false,
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:17.911Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:17.911Z",
+        "updatedAt": "2026-12-02T11:53:17.911Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "NEXT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:17.911Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:17.911Z",
+        "updatedAt": "2026-12-02T11:53:17.911Z",
+        "usageCount": 0,
+        "body": "NEXT-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "NEXT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:17.911Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:17.911Z",
+        "updatedAt": "2026-12-02T11:53:17.911Z",
+        "usageCount": 0,
+        "body": "NEXT-BODY\n"
+      }
+    },
+    {
+      "id": "deleted-origin",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /independent-save (independent-save).\n"
+      },
+      "hashes": {
+        "originalBundle": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+        "before": "8519503e307d0ba535b44a5687f13579fdf2485073367a63a53f35e25bc9ea45",
+        "final": "8519503e307d0ba535b44a5687f13579fdf2485073367a63a53f35e25bc9ea45"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ],
+      "sameIncidentalText": false,
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:23.072Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:23.072Z",
+        "updatedAt": "2026-12-02T11:53:23.072Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      }
+    },
+    {
+      "id": "replaced-origin-identity",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true
+      },
+      "pass": true,
+      "external": {
+        "controlledReplacement": true,
+        "oldId": "independent-save",
+        "newId": "replacement-origin"
+      },
+      "hashes": {
+        "originalBundle": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+        "before": "8b2a3f1328f1061c2c9e601163681c0fd0bd86bc4475ce2b656d04a88ee71790",
+        "final": "8b2a3f1328f1061c2c9e601163681c0fd0bd86bc4475ce2b656d04a88ee71790"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ],
+      "sameIncidentalText": false,
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:27.323Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:27.323Z",
+        "updatedAt": "2026-12-02T11:53:27.323Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "replacement-origin",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "replacement-origin",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:27.323Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:27.323Z",
+        "updatedAt": "2026-12-02T11:53:27.323Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "replacement-origin",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "replacement-origin",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:27.323Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:27.323Z",
+        "updatedAt": "2026-12-02T11:53:27.323Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      }
+    },
+    {
+      "id": "configured-library-swap",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true,
+        "secondFileExact": true
+      },
+      "pass": true,
+      "external": {
+        "configurationSwap": true,
+        "secondLibrary": "/tmp/pd043-i-FTlxqM/3/second.json"
+      },
+      "hashes": {
+        "originalBundle": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+        "before": "5e3fa67ce50e72dbd94b4fd389204cad7fa5339056a15fdbbefa85e388b8f3c9",
+        "final": "5e3fa67ce50e72dbd94b4fd389204cad7fa5339056a15fdbbefa85e388b8f3c9",
+        "beforeSecond": "01c3314b0055ac250fcf4795fcd94bc183a272466cb2724ab6acefb3d6aaaf5d",
+        "finalSecond": "01c3314b0055ac250fcf4795fcd94bc183a272466cb2724ab6acefb3d6aaaf5d"
+      },
+      "providerWriteCalls": 1,
+      "nativeAttempts": 1,
+      "dirtyBefore": true,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: The active library changed. Your draft is kept in this editor. Reopen the prompt from the intended library before saving."
+        }
+      ],
+      "sameIncidentalText": false,
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:31.760Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:31.760Z",
+        "updatedAt": "2026-12-02T11:53:31.760Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:31.760Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:31.760Z",
+        "updatedAt": "2026-12-02T11:53:31.760Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:31.760Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:31.760Z",
+        "updatedAt": "2026-12-02T11:53:31.760Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "secondFinal": {
+        "id": "independent-save",
+        "title": "Other library origin",
+        "command": "/independent-save",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "OTHER-FILE\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:31.799Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:31.799Z",
+        "updatedAt": "2026-12-02T11:53:31.799Z",
+        "usageCount": 0,
+        "body": "OTHER-FILE\n"
+      }
+    },
+    {
+      "id": "usage-and-repeated-save",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "bothSavesClean": true,
+        "exactFinalBody": true,
+        "usagePreserved": true,
+        "minorVersionRetained": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": ""
+      },
+      "hashes": {
+        "originalBundle": "f27c5bf16691b95e751488478604f4ebac2b872a7f0c56dda41faf7e3fb69273",
+        "before": "7370b6b22bcfadfefa84225fa0e31caa90186b88ff7555c4ee49900ca87b999c",
+        "final": "7c5f6081d8478fb7c31e780e758e8310ceb74599d8426b5ef31877bc03fc4a22"
+      },
+      "providerWriteCalls": 2,
+      "nativeAttempts": 2,
+      "dirtyBefore": true,
+      "dirtyAfter": false,
+      "feedback": [],
+      "sameIncidentalText": false,
+      "initialOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:34.271Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:34.271Z",
+        "updatedAt": "2026-12-02T11:53:34.271Z",
+        "usageCount": 0,
+        "body": "BASE-BODY\n"
+      },
+      "latestBeforeAttempt": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "BASE-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:34.271Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:34.271Z",
+        "updatedAt": "2026-12-02T11:53:34.271Z",
+        "usageCount": 1,
+        "body": "BASE-BODY\n",
+        "useCount": 1,
+        "lastUsedAt": "2026-12-02T11:53:35.961Z"
+      },
+      "finalOrigin": {
+        "id": "independent-save",
+        "title": "Independent origin",
+        "command": "/independent-save",
+        "aliases": [
+          "/independent-origin"
+        ],
+        "tags": [
+          "independent-tag"
+        ],
+        "description": "Independent description",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-save",
+            "label": "Original",
+            "content": "SECOND-DRAFT-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T11:53:34.271Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T11:53:34.271Z",
+        "updatedAt": "2026-12-02T11:53:36.302Z",
+        "usageCount": 1,
+        "body": "SECOND-DRAFT-BODY\n",
+        "useCount": 1,
+        "lastUsedAt": "2026-12-02T11:53:35.961Z"
+      }
+    }
+  ]
+}
