@@ -1,0 +1,77 @@
+{
+  "evidenceType": "synthetic-packaged-CLI-variable-parity",
+  "source": "/tmp/promptdeck-043-baseline-yGMnsf",
+  "revision": "9bc0312e0128566a2319d87b78941deec9817587",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "ordinary",
+      "args": [
+        "print",
+        "/o44-ordinary",
+        "--exact",
+        "--strict",
+        "--var",
+        "subject=ORDINARY-VALUE"
+      ],
+      "status": 0,
+      "stdout": "ORDINARY-VALUE",
+      "stderr": "",
+      "expected": "ORDINARY-VALUE",
+      "pass": true
+    },
+    {
+      "id": "constructor",
+      "args": [
+        "print",
+        "/o44-constructor",
+        "--exact",
+        "--strict",
+        "--var",
+        "constructor=CONSTRUCTOR-VALUE"
+      ],
+      "status": 0,
+      "stdout": "CONSTRUCTOR-VALUE",
+      "stderr": "",
+      "expected": "CONSTRUCTOR-VALUE",
+      "pass": true
+    },
+    {
+      "id": "proto",
+      "args": [
+        "print",
+        "/o44-proto",
+        "--exact",
+        "--strict",
+        "--var",
+        "__proto__=PROTO-VALUE"
+      ],
+      "status": 0,
+      "stdout": "PROTO-VALUE",
+      "stderr": "",
+      "expected": "PROTO-VALUE",
+      "pass": true
+    },
+    {
+      "id": "mixed",
+      "args": [
+        "print",
+        "/o44-mixed",
+        "--exact",
+        "--strict",
+        "--var",
+        "subject=ORDINARY-MIX",
+        "--var",
+        "__proto__=PROTO-MIX",
+        "--var",
+        "constructor=CONSTRUCTOR-MIX"
+      ],
+      "status": 0,
+      "stdout": "ORDINARY-MIX|PROTO-MIX|CONSTRUCTOR-MIX",
+      "stderr": "",
+      "expected": "ORDINARY-MIX|PROTO-MIX|CONSTRUCTOR-MIX",
+      "pass": true
+    }
+  ]
+}
