@@ -21,7 +21,7 @@ const started = performance.now(),
   deadline = started + protocol.caps.totalMs;
 const report = {
   kind: protocol.kind,
-  observerVersion: 2,
+  observerVersion: 3,
   revision,
   packageManifest: packaged.manifest,
   packageManifestSha: packaged.manifestSha256,
@@ -224,16 +224,45 @@ try {
       exact: true
     }).waitFor();
     current.reloadedClipboardPreflight = await verifyGuards(page);
-    const search = page.getByLabel('Search prompts', {
-      exact: true
-    });
-    await search.fill(protocol.missingQuery);
-    await page.waitForFunction(() => document.querySelector('.pd-sidebar-prompts > .space-y-1')?.firstElementChild?.tagName !== 'BUTTON');
     const selected = () => page.evaluate(() => ({
       title: document.querySelector('[aria-label="Prompt title"]')?.value,
       command: document.querySelector('[aria-label="Command"]')?.value,
       body: document.querySelector('[aria-label="Prompt content"]')?.value
     }));
+    const automatic = await selected();
+    current.automaticInitialSelection = {
+      title: automatic.title,
+      command: automatic.command,
+      bodySha: hash(automatic.body ?? ''),
+      matchingFixtureId: library.find(prompt => prompt.command === '/' + automatic.command)?.id ?? null
+    };
+    current.libraryBeforeSelectionSha = hash(JSON.stringify(await send({ type: 'PROMPTS_LIST' })));
+    const chosenRow = page.locator('.pd-sidebar-prompts button').filter({
+      has: page.getByText(expected[0].command, { exact: true })
+    });
+    await chosenRow.click();
+    await page.waitForFunction(chosen =>
+      document.querySelector('[aria-label="Prompt title"]')?.value === chosen.title &&
+      document.querySelector('[aria-label="Command"]')?.value === chosen.command.slice(1) &&
+      document.querySelector('[aria-label="Prompt content"]')?.value === chosen.body,
+      { title: expected[0].title, command: expected[0].command, body: expected[0].body }
+    );
+    const deliberate = await selected();
+    current.deliberateSelection = {
+      id: expected[0].id,
+      title: deliberate.title,
+      command: deliberate.command,
+      bodySha: hash(deliberate.body ?? '')
+    };
+    current.libraryAfterSelectionSha = hash(JSON.stringify(await send({ type: 'PROMPTS_LIST' })));
+    current.selectionLeavesLibraryExact = current.libraryBeforeSelectionSha === current.libraryAfterSelectionSha;
+    if (!current.selectionLeavesLibraryExact) throw Error('Setup selection changed the saved library');
+    await save();
+    const search = page.getByLabel('Search prompts', {
+      exact: true
+    });
+    await search.fill(protocol.missingQuery);
+    await page.waitForFunction(() => document.querySelector('.pd-sidebar-prompts > .space-y-1')?.firstElementChild?.tagName !== 'BUTTON');
     const beforeSelected = await selected();
     current.selectedBefore = {
       title: beforeSelected.title,
