@@ -1,0 +1,3786 @@
+{
+  "revision": "3958d1984227fda6c25b009c134cd71135eca5a9",
+  "dist": "/tmp/promptdeck-067-accepted-Biv39q/dist",
+  "evidenceType": "informed synthetic actual UI capture-to-reuse journey in isolated headless MV3",
+  "startedAt": "2026-12-02T16:12:26.946Z",
+  "setupErrors": [
+    {
+      "error": "The requested module './index.js' does not provide an export named 'default'",
+      "stage": "playwright module import before any browser/profile creation",
+      "correction": "Loaded installed playwright-core through Node createRequire, same package"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "popup",
+      "text": "PromptDeck\n\nType “;;” in an editor.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nPaper Reading Framework\n/paper-reading\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nLocal-first. No prompt telemetry.",
+      "buttons": [
+        {
+          "text": "",
+          "aria": "Open manager"
+        }
+      ]
+    },
+    {
+      "stage": "manager-open",
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions.",
+      "buttons": [
+        {
+          "text": "",
+          "aria": "New prompt",
+          "title": ""
+        },
+        {
+          "text": "Blog Evolution/blog-evolution",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Coding Agent Production Brief/coding-agent-prod",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Paper Reading Framework/paper-reading",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Research Critique/research-critique",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Summarize Chapter/summarize-chapter",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Workspace & backups",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Export backup",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Import backup",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Export selected Markdown",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Delete all library prompts",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Delete",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Save",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Add variant",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Remove",
+          "aria": null,
+          "title": ""
+        },
+        {
+          "text": "Default",
+          "aria": "Set v1 as default version",
+          "title": ""
+        },
+        {
+          "text": "Restore",
+          "aria": "Restore v1 as latest version",
+          "title": ""
+        },
+        {
+          "text": "Delete",
+          "aria": "Delete v1",
+          "title": "A prompt must keep at least one version"
+        }
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "aria": "Search prompts",
+          "placeholder": "Search prompts",
+          "value": "",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "PromptDeck trigger",
+          "placeholder": null,
+          "value": ";;",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": null,
+          "placeholder": null,
+          "value": "",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Prompt title",
+          "placeholder": null,
+          "value": "Summarize Chapter",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Command",
+          "placeholder": null,
+          "value": "summarize-chapter",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Aliases",
+          "placeholder": null,
+          "value": "/chapter-summary",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": null,
+          "placeholder": null,
+          "value": "reading, summary",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": null,
+          "placeholder": null,
+          "value": "Summarize a book chapter into notes and reusable takeaways.",
+          "id": ""
+        },
+        {
+          "tag": "TEXTAREA",
+          "aria": "Prompt content",
+          "placeholder": null,
+          "value": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Changelog",
+          "placeholder": null,
+          "value": "Saved edit",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": null,
+          "placeholder": null,
+          "value": "on",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Default value for audience",
+          "placeholder": "Default value metadata",
+          "value": "",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Default value for chapter_text",
+          "placeholder": "Default value metadata",
+          "value": "",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Default value for output_format",
+          "placeholder": "Default value metadata",
+          "value": "",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Variant name",
+          "placeholder": null,
+          "value": "Notes",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "Variant suffix",
+          "placeholder": null,
+          "value": "notes",
+          "id": ""
+        },
+        {
+          "tag": "TEXTAREA",
+          "aria": "Variant content for Notes (notes)",
+          "placeholder": null,
+          "value": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "aria": "v1 label",
+          "placeholder": null,
+          "value": "Original",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "stage": "new-draft",
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+      "focus": {
+        "tag": "INPUT",
+        "label": "Prompt title",
+        "value": "New Prompt",
+        "selection": [
+          0,
+          10
+        ]
+      },
+      "fields": [
+        {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "label": "PromptDeck trigger",
+          "value": ";;"
+        },
+        {
+          "tag": "INPUT",
+          "label": "Prompt title",
+          "value": "New Prompt"
+        },
+        {
+          "tag": "INPUT",
+          "label": "Command",
+          "value": "new-prompt"
+        },
+        {
+          "tag": "INPUT",
+          "label": "Aliases",
+          "value": ""
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": "Prompt content",
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "label": "Changelog",
+          "value": "Saved edit"
+        }
+      ]
+    },
+    {
+      "stage": "authored-draft",
+      "title": "Review code carefully",
+      "command": "new-prompt",
+      "body": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+      "saveText": [
+        {
+          "text": " Save",
+          "disabled": false
+        }
+      ],
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet."
+    },
+    {
+      "stage": "saved",
+      "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n6\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nReview code carefully\n/new-prompt\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\n\nSaved locally\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved locally\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed and can't be edited or removed. Only letters, numbers, hyphens, and underscores are allowed — spaces and other symbols are stripped as you type. The browser trigger remains configurable, default ;;.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSaved edit\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+      "title": "Review code carefully",
+      "commandField": "new-prompt",
+      "renderedCommands": [
+        "Review code carefully/new-prompt"
+      ],
+      "titleFocused": null
+    },
+    {
+      "stage": "reuse-offer",
+      "value": ";;new-prompt",
+      "selection": [
+        12,
+        12
+      ],
+      "focus": "message",
+      "palette": "✦\nReview code carefully\nEnter insert\n1/1\n⚙"
+    },
+    {
+      "stage": "completed-reuse",
+      "value": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+      "selection": [
+        99,
+        99
+      ],
+      "focus": "message",
+      "paletteHidden": true
+    }
+  ],
+  "actions": [
+    {
+      "action": "click Open manager",
+      "source": "actual popup accessible label",
+      "at": "2026-12-02T16:12:44.017Z"
+    },
+    {
+      "action": "click New prompt",
+      "source": "actual manager accessible label",
+      "at": "2026-12-02T16:12:52.066Z"
+    },
+    {
+      "action": "type title into automatically selected title",
+      "text": "Review code carefully",
+      "chars": 21,
+      "at": "2026-12-02T16:13:13.651Z"
+    },
+    {
+      "action": "click Prompt content",
+      "source": "actual rendered field label",
+      "at": "2026-12-02T16:13:13.674Z"
+    },
+    {
+      "action": "type prompt body",
+      "text": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+      "chars": 99,
+      "at": "2026-12-02T16:13:13.723Z"
+    },
+    {
+      "action": "click Save",
+      "source": "actual enabled rendered button",
+      "at": "2026-12-02T16:13:38.233Z"
+    },
+    {
+      "action": "click ordinary Message composer",
+      "source": "owned visible label",
+      "at": "2026-12-02T16:14:09.256Z"
+    },
+    {
+      "action": "type inferred executable command",
+      "text": ";;new-prompt",
+      "chars": 12,
+      "at": "2026-12-02T16:14:09.296Z"
+    },
+    {
+      "action": "press Enter after visible Enter insert offer",
+      "at": "2026-12-02T16:14:38.216Z"
+    }
+  ],
+  "errors": [],
+  "contentSha256": "793deb7eaa9fb7574da99747fbe84215b7d44bbd572b0c129ac87088029daa36",
+  "popupGuard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "managerGuard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "commandInference": {
+    "renderedCommand": "/new-prompt",
+    "popupTrigger": ";;",
+    "executable": ";;new-prompt",
+    "method": "Combine popup trigger with the manager command name; leading slash is manager display syntax. No exact executable phrase was supplied after Save."
+  },
+  "composerMainGuard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "composerIsolatedGuard": {
+    "runtimeId": "gfgejpdfpipehbjjhafgdjoaghkajoec",
+    "rejected": 4,
+    "cmd": [
+      false,
+      false,
+      false
+    ],
+    "observed": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "copy",
+      "cut",
+      "paste"
+    ]
+  },
+  "independentFinal": {
+    "promptCount": 6,
+    "saved": {
+      "id": "prompt_9bbabf9d-a21f-4ab4-beed-0a8ab3d5f546",
+      "title": "Review code carefully",
+      "command": "/new-prompt",
+      "aliases": [],
+      "tags": [],
+      "description": "",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "prompt_9bbabf9d-a21f-4ab4-beed-0a8ab3d5f546",
+          "label": "Original",
+          "content": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+          "changelog": "Saved edit",
+          "createdAt": "2026-12-02T16:12:52.041Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-12-02T16:12:52.041Z",
+      "updatedAt": "2026-12-02T16:13:38.232Z",
+      "usageCount": 1,
+      "body": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+      "useCount": 1,
+      "lastUsedAt": "2026-12-02T16:14:38.218Z",
+      "hostUseStats": {
+        "127.0.0.1": {
+          "useCount": 1,
+          "lastUsedAt": "2026-12-02T16:14:38.218Z"
+        }
+      }
+    }
+  },
+  "events": {
+    "popup": {
+      "clicks": [
+        {
+          "at": 1796227964006,
+          "trusted": true,
+          "target": {
+            "tag": "path",
+            "id": "",
+            "label": null,
+            "text": ""
+          }
+        }
+      ],
+      "pointerdowns": [
+        {
+          "at": 1796227964006,
+          "trusted": true,
+          "target": {
+            "tag": "path",
+            "id": "",
+            "label": null,
+            "text": ""
+          }
+        }
+      ],
+      "keys": [],
+      "inputs": []
+    },
+    "manager": {
+      "clicks": [
+        {
+          "at": 1796227972039,
+          "trusted": true,
+          "target": {
+            "tag": "path",
+            "id": "",
+            "label": null,
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993674,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228018231,
+          "trusted": true,
+          "target": {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Save"
+          }
+        }
+      ],
+      "pointerdowns": [
+        {
+          "at": 1796227972038,
+          "trusted": true,
+          "target": {
+            "tag": "path",
+            "id": "",
+            "label": null,
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993672,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228018231,
+          "trusted": true,
+          "target": {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Save"
+          }
+        }
+      ],
+      "keys": [
+        {
+          "at": 1796227993632,
+          "trusted": true,
+          "key": "R",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993637,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993638,
+          "trusted": true,
+          "key": "v",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993639,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993640,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993641,
+          "trusted": true,
+          "key": "w",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993642,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993642,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993643,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993644,
+          "trusted": true,
+          "key": "d",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993644,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993645,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993646,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993647,
+          "trusted": true,
+          "key": "a",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993648,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993648,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993649,
+          "trusted": true,
+          "key": "f",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993649,
+          "trusted": true,
+          "key": "u",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993650,
+          "trusted": true,
+          "key": "l",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993650,
+          "trusted": true,
+          "key": "l",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993651,
+          "trusted": true,
+          "key": "y",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993675,
+          "trusted": true,
+          "key": "R",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993675,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "R"
+          }
+        },
+        {
+          "at": 1796227993676,
+          "trusted": true,
+          "key": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Re"
+          }
+        },
+        {
+          "at": 1796227993677,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Rev"
+          }
+        },
+        {
+          "at": 1796227993677,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Revi"
+          }
+        },
+        {
+          "at": 1796227993678,
+          "trusted": true,
+          "key": "w",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Revie"
+          }
+        },
+        {
+          "at": 1796227993678,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review"
+          }
+        },
+        {
+          "at": 1796227993680,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review "
+          }
+        },
+        {
+          "at": 1796227993680,
+          "trusted": true,
+          "key": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review t"
+          }
+        },
+        {
+          "at": 1796227993681,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review th"
+          }
+        },
+        {
+          "at": 1796227993681,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review thi"
+          }
+        },
+        {
+          "at": 1796227993682,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this"
+          }
+        },
+        {
+          "at": 1796227993682,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this "
+          }
+        },
+        {
+          "at": 1796227993683,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this c"
+          }
+        },
+        {
+          "at": 1796227993683,
+          "trusted": true,
+          "key": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this co"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this cod"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "key": "f",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code "
+          }
+        },
+        {
+          "at": 1796227993685,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code f"
+          }
+        },
+        {
+          "at": 1796227993685,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code fo"
+          }
+        },
+        {
+          "at": 1796227993686,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for"
+          }
+        },
+        {
+          "at": 1796227993686,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for "
+          }
+        },
+        {
+          "at": 1796227993687,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for c"
+          }
+        },
+        {
+          "at": 1796227993688,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for co"
+          }
+        },
+        {
+          "at": 1796227993689,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for cor"
+          }
+        },
+        {
+          "at": 1796227993690,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for corr"
+          }
+        },
+        {
+          "at": 1796227993690,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for corre"
+          }
+        },
+        {
+          "at": 1796227993691,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correc"
+          }
+        },
+        {
+          "at": 1796227993691,
+          "trusted": true,
+          "key": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correct"
+          }
+        },
+        {
+          "at": 1796227993692,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctn"
+          }
+        },
+        {
+          "at": 1796227993692,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctne"
+          }
+        },
+        {
+          "at": 1796227993693,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctnes"
+          }
+        },
+        {
+          "at": 1796227993693,
+          "trusted": true,
+          "key": ",",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness"
+          }
+        },
+        {
+          "at": 1796227993694,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness,"
+          }
+        },
+        {
+          "at": 1796227993694,
+          "trusted": true,
+          "key": "m",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, "
+          }
+        },
+        {
+          "at": 1796227993694,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, m"
+          }
+        },
+        {
+          "at": 1796227993695,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, mi"
+          }
+        },
+        {
+          "at": 1796227993696,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, mis"
+          }
+        },
+        {
+          "at": 1796227993697,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, miss"
+          }
+        },
+        {
+          "at": 1796227993697,
+          "trusted": true,
+          "key": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missi"
+          }
+        },
+        {
+          "at": 1796227993698,
+          "trusted": true,
+          "key": "g",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missin"
+          }
+        },
+        {
+          "at": 1796227993698,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing"
+          }
+        },
+        {
+          "at": 1796227993699,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing "
+          }
+        },
+        {
+          "at": 1796227993699,
+          "trusted": true,
+          "key": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing e"
+          }
+        },
+        {
+          "at": 1796227993700,
+          "trusted": true,
+          "key": "g",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing ed"
+          }
+        },
+        {
+          "at": 1796227993700,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edg"
+          }
+        },
+        {
+          "at": 1796227993701,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge"
+          }
+        },
+        {
+          "at": 1796227993701,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge "
+          }
+        },
+        {
+          "at": 1796227993702,
+          "trusted": true,
+          "key": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge c"
+          }
+        },
+        {
+          "at": 1796227993702,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge ca"
+          }
+        },
+        {
+          "at": 1796227993703,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cas"
+          }
+        },
+        {
+          "at": 1796227993703,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge case"
+          }
+        },
+        {
+          "at": 1796227993704,
+          "trusted": true,
+          "key": ",",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases"
+          }
+        },
+        {
+          "at": 1796227993704,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases,"
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "key": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, "
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "key": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, a"
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "key": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, an"
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and"
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "key": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and "
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and p"
+          }
+        },
+        {
+          "at": 1796227993707,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993707,
+          "trusted": true,
+          "key": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993707,
+          "trusted": true,
+          "key": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "key": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "key": "y",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993710,
+          "trusted": true,
+          "key": "u",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993710,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "key": ".",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993712,
+          "trusted": true,
+          "key": "G",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993713,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993714,
+          "trusted": true,
+          "key": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993714,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993715,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993715,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "key": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993717,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993717,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993717,
+          "trusted": true,
+          "key": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993718,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993718,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "key": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993720,
+          "trusted": true,
+          "key": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993720,
+          "trusted": true,
+          "key": "f",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993721,
+          "trusted": true,
+          "key": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993722,
+          "trusted": true,
+          "key": "x",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993722,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993722,
+          "trusted": true,
+          "key": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993723,
+          "trusted": true,
+          "key": ".",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "at": 1796227993634,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "R",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993637,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993638,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "v",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993640,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993640,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993641,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "w",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993642,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993643,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993643,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993644,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "d",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993644,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993645,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993647,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993647,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "a",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993648,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993648,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993649,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "f",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993649,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "u",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993650,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "l",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993650,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "l",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993651,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "y",
+          "target": {
+            "tag": "INPUT",
+            "id": "",
+            "label": "Prompt title",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993675,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "R",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796227993676,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "R"
+          }
+        },
+        {
+          "at": 1796227993676,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Re"
+          }
+        },
+        {
+          "at": 1796227993677,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Rev"
+          }
+        },
+        {
+          "at": 1796227993677,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Revi"
+          }
+        },
+        {
+          "at": 1796227993678,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "w",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Revie"
+          }
+        },
+        {
+          "at": 1796227993679,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review"
+          }
+        },
+        {
+          "at": 1796227993680,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review "
+          }
+        },
+        {
+          "at": 1796227993680,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review t"
+          }
+        },
+        {
+          "at": 1796227993681,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review th"
+          }
+        },
+        {
+          "at": 1796227993681,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review thi"
+          }
+        },
+        {
+          "at": 1796227993682,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this"
+          }
+        },
+        {
+          "at": 1796227993682,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this "
+          }
+        },
+        {
+          "at": 1796227993683,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this c"
+          }
+        },
+        {
+          "at": 1796227993683,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this co"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this cod"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code"
+          }
+        },
+        {
+          "at": 1796227993684,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "f",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code "
+          }
+        },
+        {
+          "at": 1796227993685,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code f"
+          }
+        },
+        {
+          "at": 1796227993685,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code fo"
+          }
+        },
+        {
+          "at": 1796227993686,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for"
+          }
+        },
+        {
+          "at": 1796227993686,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for "
+          }
+        },
+        {
+          "at": 1796227993687,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for c"
+          }
+        },
+        {
+          "at": 1796227993689,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for co"
+          }
+        },
+        {
+          "at": 1796227993689,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for cor"
+          }
+        },
+        {
+          "at": 1796227993690,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for corr"
+          }
+        },
+        {
+          "at": 1796227993690,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for corre"
+          }
+        },
+        {
+          "at": 1796227993691,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correc"
+          }
+        },
+        {
+          "at": 1796227993691,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correct"
+          }
+        },
+        {
+          "at": 1796227993692,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctn"
+          }
+        },
+        {
+          "at": 1796227993692,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctne"
+          }
+        },
+        {
+          "at": 1796227993693,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctnes"
+          }
+        },
+        {
+          "at": 1796227993693,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ",",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness"
+          }
+        },
+        {
+          "at": 1796227993694,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness,"
+          }
+        },
+        {
+          "at": 1796227993694,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "m",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, "
+          }
+        },
+        {
+          "at": 1796227993695,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, m"
+          }
+        },
+        {
+          "at": 1796227993696,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, mi"
+          }
+        },
+        {
+          "at": 1796227993696,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, mis"
+          }
+        },
+        {
+          "at": 1796227993697,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, miss"
+          }
+        },
+        {
+          "at": 1796227993697,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missi"
+          }
+        },
+        {
+          "at": 1796227993698,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "g",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missin"
+          }
+        },
+        {
+          "at": 1796227993698,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing"
+          }
+        },
+        {
+          "at": 1796227993699,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing "
+          }
+        },
+        {
+          "at": 1796227993699,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing e"
+          }
+        },
+        {
+          "at": 1796227993700,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "g",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing ed"
+          }
+        },
+        {
+          "at": 1796227993700,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edg"
+          }
+        },
+        {
+          "at": 1796227993701,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge"
+          }
+        },
+        {
+          "at": 1796227993701,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge "
+          }
+        },
+        {
+          "at": 1796227993702,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge c"
+          }
+        },
+        {
+          "at": 1796227993702,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge ca"
+          }
+        },
+        {
+          "at": 1796227993703,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cas"
+          }
+        },
+        {
+          "at": 1796227993703,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge case"
+          }
+        },
+        {
+          "at": 1796227993704,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ",",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases"
+          }
+        },
+        {
+          "at": 1796227993704,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases,"
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, "
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, a"
+          }
+        },
+        {
+          "at": 1796227993705,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "d",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, an"
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and"
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and "
+          }
+        },
+        {
+          "at": 1796227993706,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and p"
+          }
+        },
+        {
+          "at": 1796227993707,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993707,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "a",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "c",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993708,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "y",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993709,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993710,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993710,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "u",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993710,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ".",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993711,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993712,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "G",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993713,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993714,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "v",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993714,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993715,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993715,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993716,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993717,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993717,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993718,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993718,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993718,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "h",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993719,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993720,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993720,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": " ",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993720,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "f",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993721,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "i",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993722,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "x",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993722,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993723,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "s",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        },
+        {
+          "at": 1796227993723,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ".",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "",
+            "label": "Prompt content",
+            "text": "Review this code for correctness, missing edge cases, and pr"
+          }
+        }
+      ]
+    },
+    "composer": {
+      "clicks": [
+        {
+          "at": 1796228049256,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        }
+      ],
+      "pointerdowns": [
+        {
+          "at": 1796228049255,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        }
+      ],
+      "keys": [
+        {
+          "at": 1796228049257,
+          "trusted": true,
+          "key": ";",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049258,
+          "trusted": true,
+          "key": ";",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049289,
+          "trusted": true,
+          "key": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049290,
+          "trusted": true,
+          "key": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049291,
+          "trusted": true,
+          "key": "w",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049292,
+          "trusted": true,
+          "key": "-",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049292,
+          "trusted": true,
+          "key": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "key": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "key": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "key": "m",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049295,
+          "trusted": true,
+          "key": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049295,
+          "trusted": true,
+          "key": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228078214,
+          "trusted": true,
+          "key": "Enter",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "at": 1796228049257,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ";",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049258,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": ";",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049290,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "n",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049290,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "e",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049291,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "w",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049292,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "-",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049292,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "r",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "o",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049293,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "m",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049295,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "p",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228049295,
+          "trusted": true,
+          "inputType": "insertText",
+          "data": "t",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        },
+        {
+          "at": 1796228078215,
+          "trusted": false,
+          "inputType": "insertText",
+          "data": "Review this code for correctness, missing edge cases, and privacy issues. Give the top three fixes.",
+          "target": {
+            "tag": "TEXTAREA",
+            "id": "message",
+            "label": "Message",
+            "text": ""
+          }
+        }
+      ]
+    }
+  },
+  "eventCounts": {
+    "popup": {
+      "pointerdowns": 1,
+      "clicks": 1,
+      "trustedClicks": 1,
+      "keydowns": 0,
+      "trustedKeydowns": 0,
+      "inputs": 0
+    },
+    "manager": {
+      "pointerdowns": 3,
+      "clicks": 3,
+      "trustedClicks": 3,
+      "keydowns": 120,
+      "trustedKeydowns": 120,
+      "inputs": 120
+    },
+    "composer": {
+      "pointerdowns": 1,
+      "clicks": 1,
+      "trustedClicks": 1,
+      "keydowns": 13,
+      "trustedKeydowns": 13,
+      "inputs": 13
+    }
+  },
+  "typedCharacters": 132,
+  "completion": {
+    "exactBody": true,
+    "exactCaret": true,
+    "focusedComposer": true,
+    "savedExactBody": true,
+    "oneVersion": true,
+    "onePersistedUsage": true
+  },
+  "guards": {
+    "popup": {
+      "intact": true,
+      "calls": []
+    },
+    "manager": {
+      "intact": true,
+      "calls": []
+    },
+    "composer": {
+      "intact": true,
+      "calls": []
+    },
+    "content": {
+      "intact": true,
+      "calls": []
+    }
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true,
+    "ownedProfileRemoved": true
+  },
+  "finishedAt": "2026-12-02T16:14:38.360Z",
+  "browser": "149.0.7827.55",
+  "method": {
+    "actionSelection": "Actual visible text/labels and provided task only. No README, source-code feature instructions or hidden runtime API used to choose journey actions.",
+    "initialEntry": "Manifest popup document opened in headless tab at380x580, not native Chrome action popup lifecycle.",
+    "managerViewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "composerViewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "counts": "Observed trusted pointerdown/click/keydown events across three actual documents.132 ASCII characters plus Enter. Automatic locator scrolling is not recorded as user wheel actions; counts are not human cost or optimality.",
+    "finalRead": "PROMPTS_LIST only after completed insertion, permitted independent durable-state validation.",
+    "time": "Timestamps include tool/observer pauses and are not a human task completion-time metric.",
+    "repetitions": "One fresh-profile journey; no alternate input path or favorable rerun."
+  }
+}
