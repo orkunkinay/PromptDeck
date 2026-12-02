@@ -1,0 +1,266 @@
+{
+  "evidenceType": "synthetic actual built CLI with explicitly assigned held non-GUI EDITOR",
+  "revision": "ee101f6689e606880dc56b4ca360210324e99e23",
+  "source": "/tmp/promptdeck-046-baseline-hlJhnT",
+  "node": "v24.18.0",
+  "passed": 1,
+  "total": 4,
+  "assertionsPassed": 23,
+  "assertionsTotal": 35,
+  "scripts": {
+    "run.mjs": "ef8e0ce9c457bf0fa1ce4653ff2f5d8e749e618f6aeed9f3d53bd49b4c34fa4f",
+    "editor.cjs": "bec475e414ef7c771fbbb99b725c638d7a81a7be302b4567503b779a71bb969e",
+    "write-observer.cjs": "f8a11c4a59517c149c84311e80519b6424cc0839ee9bfb3948cdc0cb9dbe0145",
+    "scenarios.json": "655e59814031724ee8d18829f0b37695949f1cbc5dcd9a5d8b4ff876ce731d00"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "a3e86f34047319494b2919c6ffa94d06da40eddda5ab3c25f2d12831e4e1bf55",
+    "src/cli/run.ts": "0681eeb0ff2bc5ca8ba30370a23836305efd1cfb1e4c17439d8e392a1676a5c8",
+    "src/core/library.ts": "c9848cdd573b58ecec2965e5c21f517356b43c4be6939d6815917bbf5dd0d5fc",
+    "src/core/fileStore.ts": "eaf5ab0e82c3eba4622428f0b570269f9882768f7be449504b532d6b0cf5496a"
+  },
+  "temporaryFilesRemoved": true,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "7905f2a69fff6b6d00dc9ff037fc822a3940acbdeddf2f80623fe3b3a47c935b",
+    "compressedSha256": "a832c22b8ec90607ee47e09db3f8f0323a91874ea832a65575fcd3fe175a32c3",
+    "decodedBytes": 171268,
+    "compressedBytes": 8241
+  },
+  "results": [
+    {
+      "id": "deleted-record-retains-local-draft",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": true,
+        "exactSavedState": true,
+        "zeroSavedMutations": true,
+        "oneAdvertisedExactPrivateDraft": false,
+        "competingRemovalCompleted": true
+      },
+      "pass": false,
+      "external": {
+        "args": [
+          "remove",
+          "/independent-editor"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /independent-editor (independent-editor).\n"
+      },
+      "receipt": {
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:85556) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nNo prompt found for \"/independent-editor\".\n"
+      },
+      "hashes": {
+        "beforeRelease": "780f6e17dda6397cea0bb557d0030cacad6643b476d8b512109449b13b5e2087",
+        "after": "780f6e17dda6397cea0bb557d0030cacad6643b476d8b512109449b13b5e2087"
+      },
+      "retained": [],
+      "writes": [],
+      "libraryPresentAfter": true
+    },
+    {
+      "id": "same-command-new-id-and-explicit-fresh-edit",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": false,
+        "exactSavedState": false,
+        "zeroSavedMutations": false,
+        "oneAdvertisedExactPrivateDraft": false,
+        "freshEditUsesReplacement": false,
+        "recoveryRetainsHistory": false,
+        "originalRetainedDraftStillExact": false,
+        "freshSuccessCleaned": false
+      },
+      "pass": false,
+      "external": {
+        "controlledFixture": "same-command different persisted ID",
+        "oldId": "independent-editor",
+        "newId": "independent-replacement"
+      },
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:85560) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nUpdated /independent-editor (independent-replacement).\n"
+      },
+      "hashes": {
+        "beforeRelease": "cfbc558445d3b66c173f9f905fa71c97069f950c195bb4352da0c1ffdbe78a1b",
+        "after": "fbdc503f48053d375c3a59f860cd9d10be376a33c43b61f92131c5cfd9fe01c3"
+      },
+      "retained": [],
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "fbdc503f48053d375c3a59f860cd9d10be376a33c43b61f92131c5cfd9fe01c3"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "fbdc503f48053d375c3a59f860cd9d10be376a33c43b61f92131c5cfd9fe01c3"
+        }
+      ],
+      "savedOrigin": {
+        "id": "independent-replacement",
+        "title": "Pending local title",
+        "command": "/independent-editor",
+        "aliases": [
+          "/external-origin"
+        ],
+        "tags": [
+          "owned-editor"
+        ],
+        "description": "Independent external editor",
+        "defaultVersionId": "v-replacement",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-replacement",
+            "label": "Original",
+            "content": "BASE EXTERNAL BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:19:05.475Z",
+            "createdBy": "local user",
+            "isDefault": false
+          },
+          {
+            "id": "v-replacement",
+            "promptId": "independent-replacement",
+            "label": "Replacement current",
+            "content": "INDEPENDENT LOCAL DRAFT\n",
+            "changelog": "Controlled replacement fixture",
+            "createdAt": "2026-04-09T11:00:00.000Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:19:05.475Z",
+        "updatedAt": "2026-12-02T12:19:05.568Z",
+        "usageCount": 0,
+        "body": "INDEPENDENT LOCAL DRAFT\n"
+      },
+      "libraryPresentAfter": true
+    },
+    {
+      "id": "whole-library-absent-does-not-initialize",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "explicitConflict": true,
+        "exactSavedState": false,
+        "zeroSavedMutations": false,
+        "oneAdvertisedExactPrivateDraft": false
+      },
+      "pass": false,
+      "external": {
+        "controlledFixture": "unlink entire synthetic file after editor open"
+      },
+      "receipt": {
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:85563) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nNo prompt found for \"/independent-editor\".\n"
+      },
+      "hashes": {
+        "after": "0582dd8c3a88f0bdef1817bc557f0e2194a372adde4f5dee98738a221488af71"
+      },
+      "retained": [],
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "0582dd8c3a88f0bdef1817bc557f0e2194a372adde4f5dee98738a221488af71"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "0582dd8c3a88f0bdef1817bc557f0e2194a372adde4f5dee98738a221488af71"
+        }
+      ],
+      "libraryPresentAfter": true
+    },
+    {
+      "id": "usage-only-ordinary-save",
+      "checks": {
+        "editorOpenedSavedDocument": true,
+        "editorSavedOnce": true,
+        "noDraftContentInLogs": true,
+        "ordinarySaveAcknowledged": true,
+        "exactSavedBody": true,
+        "usagePreserved": true,
+        "oneSavedMutation": true,
+        "successDraftCleaned": true,
+        "historyAndSettings": true
+      },
+      "pass": true,
+      "external": {
+        "controlledFixture": "usage-only persisted fields",
+        "usageCount": 17,
+        "useCount": 13
+      },
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:85567) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nUpdated /independent-editor (independent-editor).\n"
+      },
+      "hashes": {
+        "beforeRelease": "9f86b015dbd444ab88207d11ac73b860c6bf4ba21fea9e0b1118758ea394feb8",
+        "after": "ce38e16585241ab0cb73c9e7236acbb520457bee50f818de5319c3ac999f4bf1"
+      },
+      "retained": [],
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "ce38e16585241ab0cb73c9e7236acbb520457bee50f818de5319c3ac999f4bf1"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "ce38e16585241ab0cb73c9e7236acbb520457bee50f818de5319c3ac999f4bf1"
+        }
+      ],
+      "savedOrigin": {
+        "id": "independent-editor",
+        "title": "Pending local title",
+        "command": "/independent-editor",
+        "aliases": [
+          "/external-origin"
+        ],
+        "tags": [
+          "owned-editor"
+        ],
+        "description": "Independent external editor",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "independent-editor",
+            "label": "Original",
+            "content": "INDEPENDENT LOCAL DRAFT\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:19:05.714Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:19:05.714Z",
+        "updatedAt": "2026-12-02T12:19:05.786Z",
+        "usageCount": 17,
+        "body": "INDEPENDENT LOCAL DRAFT\n",
+        "useCount": 13,
+        "lastUsedAt": "2026-12-02T12:00:00.000Z"
+      },
+      "libraryPresentAfter": true
+    }
+  ]
+}
