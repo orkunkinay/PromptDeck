@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PromptLibrary } from "../core/library";
 import { createBackup } from "../shared/backup";
-import { EXIT_CLIPBOARD, EXIT_NOT_FOUND, EXIT_OK, run, type CliIO } from "../cli/run";
+import { EXIT_CLIPBOARD, EXIT_ERROR, EXIT_NOT_FOUND, EXIT_OK, run, type CliIO } from "../cli/run";
 import type { ClipboardResult } from "../core/clipboard";
 
 let tmpDir: string;
@@ -233,6 +233,22 @@ describe("cli run", () => {
     expect(code).toBe(EXIT_OK);
     expect(h.err.join("\n")).toContain("1 added");
     expect(new PromptLibrary({ path: libPath }).resolve("/commit-message")).toBeTruthy();
+  });
+
+  it("rejects export to the active library while keeping its exact saved bytes", async () => {
+    await addNote();
+    const before = fs.readFileSync(libPath, "utf8");
+    const h = makeHarness();
+    expect(await run(["export", libPath], h.io)).toBe(EXIT_ERROR);
+    expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+    expect(h.err.join("\n")).toContain("different backup path");
+    expect(h.err.join("\n")).not.toContain("Exported backup");
+  });
+
+  it("rejects first-use export to its own path before creating the library", async () => {
+    const h = makeHarness();
+    expect(await run(["export", libPath], h.io)).toBe(EXIT_ERROR);
+    expect(fs.readdirSync(tmpDir)).toEqual([]);
   });
 
   it("exports a backup to stdout", async () => {

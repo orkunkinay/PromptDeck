@@ -608,14 +608,59 @@ function cmdImport(io: CliIO, positionals: string[], flags: Record<string, strin
   }
 }
 
+function physicalExportPath(filePath: string): string {
+  try {
+    return fs.realpathSync.native(filePath);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    try {
+      const link = fs.readlinkSync(filePath);
+      return physicalExportPath(path.isAbsolute(link) ? link : `${path.dirname(filePath)}${path.sep}${link}`);
+    } catch (linkError) {
+      if ((linkError as NodeJS.ErrnoException).code !== "ENOENT") throw linkError;
+    }
+    return path.join(physicalExportPath(path.dirname(filePath)), path.basename(filePath));
+  }
+}
+
+function exportTargetsLibrary(libraryPath: string, target: string): boolean {
+  const source = fs.statSync(libraryPath, { bigint: true, throwIfNoEntry: false });
+  const destination = fs.statSync(target, { bigint: true, throwIfNoEntry: false });
+  if (source && destination && source.dev === destination.dev && source.ino === destination.ino) return true;
+
+  const sourceEntry = path.join(physicalExportPath(path.dirname(libraryPath)), path.basename(libraryPath));
+  const destinationEntry = path.join(physicalExportPath(path.dirname(target)), path.basename(target));
+  if (sourceEntry === destinationEntry) return true;
+
+  // First-use creation replaces the final library entry, including a dangling symlink.
+  const sourcePath = source ? physicalExportPath(libraryPath) : sourceEntry;
+  return sourcePath === physicalExportPath(target);
+}
+
 function cmdExport(io: CliIO, positionals: string[], flags: Record<string, string | boolean>): number {
   const target = positionals[0];
-  const data = libraryFrom(io, flags).exportBackupString();
+  const library = libraryFrom(io, flags);
   if (!target || target === "-") {
-    io.stdout(data);
+    io.stdout(library.exportBackupString());
     return EXIT_OK;
   }
+  const conflictMessage = "Choose a different backup path or use '-' for stdout. Export cannot overwrite the active library.";
   try {
+    if (exportTargetsLibrary(library.path, target)) {
+      io.stderr(conflictMessage);
+      return EXIT_ERROR;
+    }
+  } catch (error) {
+    io.stderr(error instanceof Error ? error.message : `Could not resolve ${target}.`);
+    return EXIT_ERROR;
+  }
+  const missingLibrary = !library.store.exists();
+  const data = library.exportBackupString();
+  try {
+    if (missingLibrary && exportTargetsLibrary(library.path, target)) {
+      io.stderr(conflictMessage);
+      return EXIT_ERROR;
+    }
     io.writeFile(target, `${data}\n`);
     io.stderr(`Exported backup to ${target}.`);
     return EXIT_OK;
