@@ -1,0 +1,664 @@
+{
+  "evidenceType": "synthetic actual MV3 single-line capability, real Ask controls, recorded clipboard mock only, actual persisted usage",
+  "source": "/tmp/promptdeck-069-final-accepted-X5xLoK",
+  "revision": "ae37079a92d48fe03ad9227efa232f6390169ea6",
+  "contentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+  "backgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+  "observers": {
+    "run.mjs": "2d2dd3c649e1e5c0482270882315133c89288e3b7efb85398ed568dfc8046173",
+    "scenarios.json": "98b0b0964900333b18f0afc318c921a68e7521c385dc4e77a388a5bb37069240",
+    "boundary-prefix.js": "bb4b90ae1751268dcaa9bab87b48ef7f556ebb3dfdab5026b4ce6c69f2818a9e"
+  },
+  "instrumentedContentSha256": "06c0efe870c30f62235a7093749fff0cf1b0feadc3d3d70572fedf13e4afa32d",
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "ownedFilesRemoved": true
+  },
+  "passed": 3,
+  "total": 4,
+  "assertionsPassed": 70,
+  "assertionsTotal": 80,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "505e314bd73f62ee79b08bcc77c8ed0a405a6f480952437cd36cfc0b74c599f5",
+    "compressedSha256": "73f87055c37d0cfbf49fd40f78abed7cd9a3be276fda69f1cc31042aac5bfc5e",
+    "decodedBytes": 165418,
+    "compressedBytes": 5622
+  },
+  "results": [
+    {
+      "id": "actual-ask-insert-search-refuses-multiline",
+      "pass": false,
+      "checks": {
+        "exactValue": false,
+        "exactSelection": false,
+        "focusAfterAction": true,
+        "askPath": true,
+        "noEarlyAskEffects": true,
+        "setterBoundary": false,
+        "inputBoundary": false,
+        "beforeinputBoundary": false,
+        "visibleRecovery": false,
+        "noFalseCopyFeedback": false,
+        "clipboardAuthority": false,
+        "fullLogicalClipboard": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "nativeTab": false,
+        "noStalePalette": false,
+        "guard": true,
+        "noPageError": true
+      },
+      "askObserved": true,
+      "body": "First \u03a9\r\nSecond line\rFinal line\n",
+      "persistedCounters": [
+        {
+          "id": "independent-lines",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterEnter": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": true,
+        "clipboard": [],
+        "setters": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterAction": {
+        "value": "First \u03a9Second lineFinal line",
+        "selection": [
+          28,
+          28
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Couldn't copy. Try again.",
+        "askVisible": false,
+        "clipboard": [
+          {
+            "api": "write",
+            "allowed": false
+          },
+          {
+            "api": "copy",
+            "allowed": false
+          },
+          {
+            "api": "writeText",
+            "allowed": false
+          }
+        ],
+        "setters": [
+          {
+            "type": "search",
+            "tag": "INPUT",
+            "requested": "First \u03a9\r\nSecond line\rFinal line\n",
+            "before": ";;independent-lines",
+            "after": "First \u03a9Second lineFinal line"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      },
+      "afterTab": {
+        "value": "First \u03a9Second lineFinal line",
+        "selection": [
+          28,
+          28
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": true,
+        "clipboard": [
+          {
+            "api": "write",
+            "allowed": false
+          },
+          {
+            "api": "copy",
+            "allowed": false
+          },
+          {
+            "api": "writeText",
+            "allowed": false
+          }
+        ],
+        "setters": [
+          {
+            "type": "search",
+            "tag": "INPUT",
+            "requested": "First \u03a9\r\nSecond line\rFinal line\n",
+            "before": ";;independent-lines",
+            "after": "First \u03a9Second lineFinal line"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      }
+    },
+    {
+      "id": "deliberate-ask-copy-full-logical-multiline",
+      "pass": true,
+      "checks": {
+        "exactValue": true,
+        "exactSelection": true,
+        "focusAfterAction": true,
+        "askPath": true,
+        "noEarlyAskEffects": true,
+        "setterBoundary": true,
+        "inputBoundary": true,
+        "beforeinputBoundary": true,
+        "visibleRecovery": true,
+        "noFalseCopyFeedback": true,
+        "clipboardAuthority": true,
+        "fullLogicalClipboard": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "guard": true,
+        "noPageError": true
+      },
+      "askObserved": true,
+      "body": "First \u03a9\r\nSecond line\rFinal line\n",
+      "persistedCounters": [
+        {
+          "id": "independent-lines",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "before": {
+        "value": "BEFORE ;;independent-lines AFTER",
+        "selection": [
+          26,
+          26
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [],
+        "inputCount": 33,
+        "beforeinputCount": 32
+      },
+      "afterEnter": {
+        "value": "BEFORE ;;independent-lines AFTER",
+        "selection": [
+          26,
+          26
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": true,
+        "clipboard": [],
+        "setters": [],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 33,
+        "beforeinputCount": 32
+      },
+      "afterAction": {
+        "value": "BEFORE  AFTER",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "editor",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [
+          {
+            "api": "write",
+            "allowed": true,
+            "items": [
+              {
+                "text/plain": "First \u03a9\r\nSecond line\r\nFinal line\r\n",
+                "text/html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">First \u03a9</p><p style=\"margin: 0; white-space: pre-wrap;\">Second line</p><p style=\"margin: 0; white-space: pre-wrap;\">Final line</p><p style=\"margin: 0; white-space: pre-wrap;\">&nbsp;</p><!--EndFragment-->"
+              }
+            ]
+          }
+        ],
+        "setters": [
+          {
+            "type": "text",
+            "tag": "INPUT",
+            "requested": "BEFORE  AFTER",
+            "before": "BEFORE ;;independent-lines AFTER",
+            "after": "BEFORE  AFTER"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 34,
+        "beforeinputCount": 33
+      },
+      "afterTab": {
+        "value": "BEFORE  AFTER",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "other",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [
+          {
+            "api": "write",
+            "allowed": true,
+            "items": [
+              {
+                "text/plain": "First \u03a9\r\nSecond line\r\nFinal line\r\n",
+                "text/html": "<meta charset=\"utf-8\"><!--StartFragment--><p style=\"margin: 0; white-space: pre-wrap;\">First \u03a9</p><p style=\"margin: 0; white-space: pre-wrap;\">Second line</p><p style=\"margin: 0; white-space: pre-wrap;\">Final line</p><p style=\"margin: 0; white-space: pre-wrap;\">&nbsp;</p><!--EndFragment-->"
+              }
+            ]
+          }
+        ],
+        "setters": [
+          {
+            "type": "text",
+            "tag": "INPUT",
+            "requested": "BEFORE  AFTER",
+            "before": "BEFORE ;;independent-lines AFTER",
+            "after": "BEFORE  AFTER"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "target": "editor",
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "inputCount": 34,
+        "beforeinputCount": 33
+      }
+    },
+    {
+      "id": "textarea-mixed-lines-preserves-native-lf",
+      "pass": true,
+      "checks": {
+        "exactValue": true,
+        "exactSelection": true,
+        "focusAfterAction": true,
+        "askPath": true,
+        "noEarlyAskEffects": true,
+        "setterBoundary": true,
+        "inputBoundary": true,
+        "beforeinputBoundary": true,
+        "visibleRecovery": true,
+        "noFalseCopyFeedback": true,
+        "clipboardAuthority": true,
+        "fullLogicalClipboard": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "guard": true,
+        "noPageError": true
+      },
+      "askObserved": null,
+      "body": "First \u03a9\r\nSecond line\rFinal line\n",
+      "persistedCounters": [
+        {
+          "id": "independent-lines",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "before": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterEnter": {
+        "value": "First \u03a9\nSecond line\nFinal line\n",
+        "selection": [
+          31,
+          31
+        ],
+        "focus": "editor",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "textarea",
+            "tag": "TEXTAREA",
+            "requested": "First \u03a9\r\nSecond line\rFinal line\n",
+            "before": ";;independent-lines",
+            "after": "First \u03a9\nSecond line\nFinal line\n"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      },
+      "afterAction": {
+        "value": "First \u03a9\nSecond line\nFinal line\n",
+        "selection": [
+          31,
+          31
+        ],
+        "focus": "editor",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "textarea",
+            "tag": "TEXTAREA",
+            "requested": "First \u03a9\r\nSecond line\rFinal line\n",
+            "before": ";;independent-lines",
+            "after": "First \u03a9\nSecond line\nFinal line\n"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      },
+      "afterTab": {
+        "value": "First \u03a9\nSecond line\nFinal line\n",
+        "selection": [
+          31,
+          31
+        ],
+        "focus": "other",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "textarea",
+            "tag": "TEXTAREA",
+            "requested": "First \u03a9\r\nSecond line\rFinal line\n",
+            "before": ";;independent-lines",
+            "after": "First \u03a9\nSecond line\nFinal line\n"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "target": "editor",
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      }
+    },
+    {
+      "id": "compatible-single-line-text-positive",
+      "pass": true,
+      "checks": {
+        "exactValue": true,
+        "exactSelection": true,
+        "focusAfterAction": true,
+        "askPath": true,
+        "noEarlyAskEffects": true,
+        "setterBoundary": true,
+        "inputBoundary": true,
+        "beforeinputBoundary": true,
+        "visibleRecovery": true,
+        "noFalseCopyFeedback": true,
+        "clipboardAuthority": true,
+        "fullLogicalClipboard": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "guard": true,
+        "noPageError": true
+      },
+      "askObserved": null,
+      "body": "First \u03a9 Second line Final line",
+      "persistedCounters": [
+        {
+          "id": "independent-lines",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "before": {
+        "value": ";;independent-lines",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "rootHidden": false,
+        "title": "Independent lines",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [],
+        "keys": [],
+        "inputCount": 19,
+        "beforeinputCount": 19
+      },
+      "afterEnter": {
+        "value": "First \u03a9 Second line Final line",
+        "selection": [
+          30,
+          30
+        ],
+        "focus": "editor",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "text",
+            "tag": "INPUT",
+            "requested": "First \u03a9 Second line Final line",
+            "before": ";;independent-lines",
+            "after": "First \u03a9 Second line Final line"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      },
+      "afterAction": {
+        "value": "First \u03a9 Second line Final line",
+        "selection": [
+          30,
+          30
+        ],
+        "focus": "editor",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "text",
+            "tag": "INPUT",
+            "requested": "First \u03a9 Second line Final line",
+            "before": ";;independent-lines",
+            "after": "First \u03a9 Second line Final line"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      },
+      "afterTab": {
+        "value": "First \u03a9 Second line Final line",
+        "selection": [
+          30,
+          30
+        ],
+        "focus": "other",
+        "rootHidden": true,
+        "title": "",
+        "askVisible": false,
+        "clipboard": [],
+        "setters": [
+          {
+            "type": "text",
+            "tag": "INPUT",
+            "requested": "First \u03a9 Second line Final line",
+            "before": ";;independent-lines",
+            "after": "First \u03a9 Second line Final line"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "target": "editor",
+            "trusted": true,
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "target": "editor",
+            "trusted": true,
+            "prevented": false
+          }
+        ],
+        "inputCount": 20,
+        "beforeinputCount": 20
+      }
+    }
+  ]
+}
