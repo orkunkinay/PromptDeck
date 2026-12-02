@@ -1,0 +1,81 @@
+{
+  "kind": "Synthetic headless verification of native single-line compatibility and feedback",
+  "baseline": "ae37079a92d48fe03ad9227efa232f6390169ea6",
+  "firstCandidate": "324804737d93d268f068f76eb2332602643cd561",
+  "finalCandidate": "cf90da1307591e2697a6ff91502af521bb0525a6",
+  "integrated": "7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229",
+  "artifact": {
+    "contentSha256": "237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05",
+    "fullDistMatchesCandidate": true,
+    "managerCliAndVscodeEntriesMatchBaseline": true
+  },
+  "fixed": {
+    "baselineCalibrated": "3/5,23/35",
+    "firstRaw": "3/5,33/35",
+    "finalFrozenCorrected": "5/5,35/35",
+    "qualification": "Static complementary review confirms the first predicate missed joined multiline wording. The original raw remains."
+  },
+  "independent": {
+    "baseline": "3/4,70/80",
+    "first": "4/4,80/80",
+    "final": "4/4,80/80",
+    "evidence": "independent/independent-review.md"
+  },
+  "geometry375": {
+    "firstTitle": {
+      "client": 118,
+      "scroll": 135
+    },
+    "firstHint": {
+      "client": 142,
+      "scroll": 142
+    },
+    "finalTitle": {
+      "client": 135,
+      "scroll": 135
+    },
+    "finalHint": {
+      "client": 88,
+      "scroll": 88
+    },
+    "nativeTab": true,
+    "frontmost": true
+  },
+  "regressions": {
+    "v1": {
+      "searchPassed": 9,
+      "searchTotal": 10,
+      "cliPassed": 4,
+      "cliTotal": 4,
+      "browserPassed": 6,
+      "browserTotal": 6
+    },
+    "rootTypecheck": "pass",
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "browserBuildAndPackage": "pass",
+    "cliBuild": "pass",
+    "vscodeBuildAndTypecheck": "pass offline",
+    "headlessSmoke": {
+      "passed": 10,
+      "total": 10,
+      "seconds": 5.7
+    },
+    "readonly": "6/6",
+    "controlledClipboard": "6/6",
+    "richVeto": "8/8",
+    "textVeto": "3/3",
+    "email": "8/8",
+    "locked": "9/9",
+    "credentials": "12/12",
+    "trustedEarlyTyping": "5/5"
+  },
+  "archive": {
+    "path": "final-regressions.raw.json.gz",
+    "sha256": "b1e4e811d00b4a9107ba1442c32711eb1c2a41f8f190b27249adc89e0d8884fa",
+    "decodedSha256": "3f29dbeac822ce7c67f324d9acaeb32b642d42de5c40c81e34c3abbf29091230"
+  },
+  "scope": "Owned synthetic editor fixtures and isolated headless browsers. Deliberate clipboard controls capture payloads without reaching the OS. Native VS Code UI and human outcomes were outside the trial."
+}
