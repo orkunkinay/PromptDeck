@@ -26,3 +26,9 @@ The fixed exact-build comparison passes 4/12 cases. Host-only Enter and Tab, a p
 The independent actual MV3 comparison passes 1/5 groups and 42/61 checks after an event-observer calibration. The original sampling observed the event during the capture turn and missed later default prevention in three receipts. The timer-after-dispatch version was frozen before implementation and preserves the exact host and saved-state comparisons. Actual storage refresh recovery inserts once after a fresh configured action. The original observer and results remain available.
 
 [Fixed baseline](../evaluations/startup-keyboard-authority-v1/) · [Independent baseline](../evaluations/startup-keyboard-authority-v1/independent/baseline.md)
+
+## Late response holdout
+
+If the list fails first, an unsuperseded valid settings reply can still establish initial command authority. A later deliberate command can recover through a list retry. If a newer refresh has already started, the older settings reply cannot make its trigger active. Preserve real Tab navigation during that wait. Require exact one-time insertion under the subsequently confirmed new settings.
+
+[Late settings holdout](../evaluations/startup-keyboard-authority-v1/late-settings-holdout.mjs)
