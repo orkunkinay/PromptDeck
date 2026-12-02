@@ -1,0 +1,330 @@
+{
+  "revision": "31d5570a2c6e9ecae53502896edfc1287c9ce645",
+  "dist": "/tmp/promptdeck-041-baseline-dWIvXp/dist",
+  "browser": "149.0.7827.55",
+  "evidenceType": "synthetic actual independent popup settings and host behavior",
+  "popupSurface": "manifest default_popup rendered in extension tab at320px",
+  "runnerSha256": "53ee85adaa9a9f1d6f2bb3692140ebc9767499595b93502ef84ce2a3b66b961e",
+  "scenariosSha256": "3f792f250193820df34bbaf19a9e9f8d28b27d13abff5e963ee26e2664034e29",
+  "savedSettings": {
+    "schemaVersion": 1,
+    "theme": "system",
+    "trigger": "<>",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": true,
+    "telemetryEnabled": false
+  },
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/fuzzySearch-CcG2y_2a.js",
+      "sha256": "fe91bf63e73ade8b4ebb4c9a607559d71a0ea9edb42451b72aa1a8c3c1b6023d"
+    },
+    {
+      "path": "assets/options-DzZC-PAL.js",
+      "sha256": "0eabcd9e2698161079421cd565976919a43bed92d99dd04211b58e7293cbc369"
+    },
+    {
+      "path": "assets/popup-wF7CJ8e6.js",
+      "sha256": "968bd9935b82ff4c2c13dae5c558f52c7c5ef67d426dfba63067b59431eb72d2"
+    },
+    {
+      "path": "assets/promptRepository-g08NTRoE.js",
+      "sha256": "22c6dde93f40e0c33522487a042be8479f997e5433660fa3c21a7ab474b1b88e"
+    },
+    {
+      "path": "assets/settingsService-AsBFZRKD.js",
+      "sha256": "6b80d0f44a08c248bc4787e7ad818be409cecca6b02d01ecff46d19a004f93ca"
+    },
+    {
+      "path": "assets/styles-Cn7OBQaJ.css",
+      "sha256": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+    },
+    {
+      "path": "assets/styles-CuvOFuqF.js",
+      "sha256": "90c20a8c6c20a0284f60988b45b5105c71267069fa727dc2dfb3a3e02d8b6834"
+    },
+    {
+      "path": "assets/versionService-DTCKTey8.js",
+      "sha256": "b099c0ca41419a6ae242713d937a3a82bf72a39eb06dd5379587f57b4ce46a2d"
+    }
+  ],
+  "preflight": [
+    {
+      "callback": false,
+      "held": {
+        "reads": [
+          "promptdeck.settings"
+        ],
+        "writes": [],
+        "messages": [],
+        "forwarded": 1,
+        "delivered": 0,
+        "ready": true,
+        "held": true,
+        "reply": {
+          "promptdeck.settings": {
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "insertionMode": "prefer-direct",
+            "rememberVariableValues": true,
+            "schemaVersion": 1,
+            "telemetryEnabled": false,
+            "theme": "system",
+            "trigger": "<>"
+          }
+        }
+      },
+      "reply": {
+        "promptdeck.settings": {
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "insertionMode": "prefer-direct",
+          "rememberVariableValues": true,
+          "schemaVersion": 1,
+          "telemetryEnabled": false,
+          "theme": "system",
+          "trigger": "<>"
+        }
+      },
+      "passed": true
+    },
+    {
+      "callback": true,
+      "held": {
+        "reads": [
+          "promptdeck.settings",
+          "promptdeck.settings"
+        ],
+        "writes": [],
+        "messages": [],
+        "forwarded": 2,
+        "delivered": 1,
+        "ready": true,
+        "held": true,
+        "reply": {
+          "promptdeck.settings": {
+            "disabledHosts": [],
+            "favoritePromptIdsByHost": {},
+            "insertionMode": "prefer-direct",
+            "rememberVariableValues": true,
+            "schemaVersion": 1,
+            "telemetryEnabled": false,
+            "theme": "system",
+            "trigger": "<>"
+          }
+        }
+      },
+      "reply": {
+        "promptdeck.settings": {
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "insertionMode": "prefer-direct",
+          "rememberVariableValues": true,
+          "schemaVersion": 1,
+          "telemetryEnabled": false,
+          "theme": "system",
+          "trigger": "<>"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "total": 6,
+  "results": [
+    {
+      "id": "literal-angle-punctuation",
+      "checks": {
+        "exactLiteral": false,
+        "editorScope": false,
+        "noWrites": true,
+        "savedExact": true
+      },
+      "observed": {
+        "guidance": "Type ;; in any textbox.",
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "messages": [],
+          "forwarded": 0,
+          "delivered": 0,
+          "ready": false,
+          "held": false
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "normal-and-observable-protected-hosts",
+      "checks": {
+        "allHosts": true,
+        "savedExact": true
+      },
+      "observed": {
+        "hosts": [
+          {
+            "label": "Ordinary",
+            "value": "<>summarize-chapter",
+            "visible": true,
+            "expected": "<>summarize-chapter",
+            "passed": true
+          },
+          {
+            "label": "Password",
+            "value": "<>summarize-chapter",
+            "visible": false,
+            "expected": "<>summarize-chapter",
+            "passed": true
+          },
+          {
+            "label": "Revealed",
+            "value": "<>summarize-chapter",
+            "visible": false,
+            "expected": "<>summarize-chapter",
+            "passed": true
+          },
+          {
+            "label": "Code",
+            "value": "<>summarize-chapter",
+            "visible": false,
+            "expected": "<>summarize-chapter",
+            "passed": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-settings-default",
+      "checks": {
+        "actualKeyAbsent": true,
+        "defaultLiteral": true,
+        "noWrites": true,
+        "emptyLegacyStored": true,
+        "emptyLegacyEffectiveDefault": true,
+        "libraryExact": true
+      },
+      "observed": {
+        "guidance": "Type ;; in any textbox.",
+        "native": {},
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "messages": [],
+          "forwarded": 0,
+          "delivered": 0,
+          "ready": false,
+          "held": false
+        },
+        "legacyEmpty": {
+          "guidance": "Type ;; in any textbox.",
+          "native": {
+            "promptdeck.settings": {
+              "disabledHosts": [],
+              "favoritePromptIdsByHost": {},
+              "insertionMode": "prefer-direct",
+              "rememberVariableValues": true,
+              "schemaVersion": 1,
+              "telemetryEnabled": false,
+              "theme": "system",
+              "trigger": ""
+            }
+          },
+          "probe": {
+            "reads": [],
+            "writes": [],
+            "messages": [],
+            "forwarded": 0,
+            "delivered": 0,
+            "ready": false,
+            "held": false
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "held-real-settings-read",
+      "checks": {
+        "heldNativeRead": false,
+        "neutralPending": false,
+        "exactAfterRelease": false,
+        "oneForward": false,
+        "noWrites": true,
+        "savedExact": true
+      },
+      "observed": {
+        "pending": "Type ;; in any textbox.",
+        "released": "Type ;; in any textbox.",
+        "pendingProbe": {
+          "reads": [],
+          "writes": [],
+          "messages": [],
+          "forwarded": 0,
+          "delivered": 0,
+          "ready": false,
+          "held": false
+        },
+        "releasedProbe": {
+          "reads": [],
+          "writes": [],
+          "messages": [],
+          "forwarded": 0,
+          "delivered": 0,
+          "ready": false,
+          "held": false
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "failed-settings-read",
+      "checks": {
+        "settingsRead": false,
+        "managerRoute": false,
+        "noAssumedCue": false,
+        "noWrites": true,
+        "savedExact": true
+      },
+      "observed": {
+        "guidance": "Type ;; in any textbox.",
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "messages": [],
+          "forwarded": 0,
+          "delivered": 0,
+          "ready": false,
+          "held": false
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "actual-open-manager-action",
+      "checks": {
+        "actualOptions": true,
+        "exactTrigger": true,
+        "savedExact": true
+      },
+      "observed": {
+        "openedUrl": "chrome-extension://knakomffmfdkcchkkhkhcgdnieiffchd/src/options/index.html"
+      },
+      "passed": true
+    }
+  ]
+}
