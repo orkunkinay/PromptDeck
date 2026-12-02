@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "totalBudgetMs": 90000,
+  "childTimeoutMs": 10000,
+  "cases": [
+    { "id": "read-version-and-variant", "kind": "read" },
+    { "id": "known-version-no-owner", "kind": "reject", "token": "/incident:v1" },
+    { "id": "variant-alias-no-owner", "kind": "reject", "token": "/emergency:brief" },
+    { "id": "unknown-suffix-no-owner", "kind": "reject", "token": "/incident:unknown" },
+    { "id": "trailing-separator-no-owner", "kind": "reject", "token": "/incident:" },
+    { "id": "missing-first-use-no-owner", "kind": "reject", "token": "/incident:v1", "missing": true },
+    { "id": "exact-command", "kind": "remove", "token": "/InCiDeNt", "owner": "incident-owner" },
+    { "id": "exact-alias", "kind": "remove", "token": "/EMERGENCY", "owner": "incident-owner" },
+    { "id": "exact-id", "kind": "remove", "token": "INCIDENT-OWNER", "owner": "incident-owner" },
+    { "id": "literal-colon-command", "kind": "remove", "token": "/incident:v1", "owner": "literal-command", "literal": true },
+    { "id": "literal-colon-alias", "kind": "remove", "token": "/emergency:brief", "owner": "literal-alias", "literal": true },
+    { "id": "literal-colon-id", "kind": "remove", "token": "incident:archive", "owner": "incident:archive", "literal": true }
+  ],
+  "readControls": [
+    { "token": "/incident:v1", "body": "HISTORICAL v1 α\r\nExact ending" },
+    { "token": "/emergency:brief", "body": "VARIANT brief β\n" }
+  ],
+  "rules": [
+    "Rejected complete target names supplied token and whole-prompt addressing",
+    "Rejected removal preserves full bytes, nanosecond mtime, prompt history/settings and directory tree",
+    "Successful removal deletes only exact complete owner; survivors/settings exact",
+    "Literal whole-record owner wins over another record's child token",
+    "All subprocesses use argument arrays and ignored stdin, owned environment, no shell"
+  ]
+}

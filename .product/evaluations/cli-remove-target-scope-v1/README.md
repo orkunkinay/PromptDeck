@@ -1,0 +1,15 @@
+# CLI remove complete-target scope fixed v1
+
+Frozen before product execution for experiment080 (predeclared gates149537e). Twelve actual packaged CLI groups,59 predicates: one read-control group4, eleven removal groups5 each. No dependency, shell command interpolation, GUI/browser/native UI, terminal interaction or clipboard. All argv are arrays, stdin ignored, Node absolute and environment owned empty PATH/HOME/TMPDIR. Synthetic isolated libraries only.
+
+Fixture has distinguishable base ID/command/alias, v1/v2, brief variant, unrelated record and authored settings. Read controls invoke actual `print /incident:v1 --exact` and `/emergency:brief` to prove version/variant bytes while leaving file/mtime/tree exact. Four existing-library no-owner removals cover known version, variant through alias, unknown suffix and trailing separator. Missing first-use no-owner adds absence/parent/ownership artifact protection. Rejections must be nonzero, empty stdout, contain the exact supplied token and explain whole-prompt addressing by command/alias/ID. Generic message oracle accepts whole-prompt/whole prompts/entire prompts wording; no candidate-specific literal sentence is required.
+
+Command, alias and ID removals are case-insensitive exact controls. Three legacy literal-owner cases coexist with the base: literal command `/incident:v1` competes with its real v1 child, literal alias `/emergency:brief` competes with a real variant, literal ID`incident:archive` differs from the base. Require the acknowledged owner ID, exact complete surviving records including histories/variants/usage, settings and valid envelope. Only successful library write metadata may change. This tests literal compatibility, not permission to implement version deletion.
+
+Reject/read snapshots retain full UTF-8 bytes, bigint nanosecond mtime string and recursive tree hashes, proving no saved-file or first-use mutation. Before/after complete bytes retained in raw; compact summary can store hashes beside exact receipts without weakening raw. Static fixture hashes are pinned. No confirmation case is synthesized under ignored stdin; separate unchanged O48 holdout owns confirmation/cancellation and transactional races.
+
+```sh
+node .product/evaluations/cli-remove-target-scope-v1/run.mjs BUNDLE REVISION EXPECTED_SHA256 OUTPUT.json
+```
+
+Initial approved comparator: `/tmp/promptdeck-076-accepted-Yg3djL/bin/promptdeck.mjs`, accepted`8e145e9f0dad71d3bc6882f2d78aa9e435d81a50`, verified SHA256`29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502`. Hash verification was read-only; no CLI trial yet. Runner verifies supplied artifact digest before commands. Each child capped10s/SIGKILL and remaining overall90s budget; no later case launches after deadline. Synchronous child closure precedes guaranteed owned-root removal in finally. Partial first errors and exact receipts are written instead of discarded. Resource wall time and cleanup flags retained; token/monetary usage unavailable. Syntax check passes. Hold launch until explicit release after this freeze; no source or ledger edits and no push.
