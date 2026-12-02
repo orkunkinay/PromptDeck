@@ -1,0 +1,20 @@
+{
+  "evidenceType": "synthetic packaged CLI malformed stdin feedback",
+  "revision": "9f6857902816203568b093e9410bf0f48c5f42e4",
+  "bundleSha256": "6727b92175a4a933524194aa896bb5e880fbe71f52ee94d24da03401d784e0f6",
+  "node": "v24.18.0",
+  "syntheticInput": "PDPRIVATE synthetic text from a malformed document\n",
+  "receipt": {
+    "status": 1,
+    "stdout": "",
+    "stderr": "Could not import the backup from stdin. Pipe a complete PromptDeck backup. Unexpected token 'P', \"PDPRIVATE \"... is not valid JSON\n"
+  },
+  "checks": {
+    "nonzero": true,
+    "actionable": true,
+    "noInputSnippet": false,
+    "stdoutEmpty": true,
+    "noInitialization": true
+  },
+  "passed": false
+}
