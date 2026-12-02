@@ -1,0 +1,7 @@
+# Independent explicit backup stdin input
+
+Frozen before candidate inspection. Five groups use actual packaged CLI children and owned process streams. A receiver preflight proves an open pipe blocks a real fd-0 read until the parent sends EOF. Filename plus `--stdin` and invalid mode must reject with useful input/mode feedback while that pipe remains open; no backup body or EOF is supplied to those two commands. They must leave existing or missing destination state exact. The two-second process bound detects accidental blocking and does not measure responsiveness.
+
+A literal file named `-` holds a different valid backup from the stdin stream. Explicit `--stdin` must import the stream body, while bare `-` and `./-` retain the existing file route even when other bytes arrive on stdin. Exact subsequent alias reuse distinguishes the sources. Invalid backup shape must preserve an existing destination and its complete tree. A real stdin merge dry-run against an existing library must report unchanged records, write nothing and print no marked prompt body.
+
+All libraries and backup input are synthetic. Source package and original rows are recorded with exact receipts. No real terminal, app, window, input device or clipboard is used. Run `node .product/evaluations/cli-backup-stdin-v1/independent/run.mjs SOURCE REVISION OUTPUT_JSON` after coordinating the exact approved archive. The parent owns every stdin pipe and removes the temporary tree and all children after completion. Baseline has not run at freeze.
