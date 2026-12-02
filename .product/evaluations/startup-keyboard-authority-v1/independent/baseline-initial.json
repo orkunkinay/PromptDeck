@@ -1,0 +1,480 @@
+{
+  "evidenceType": "synthetic actual MV3 headless startup authority with real callback holds; controlled settings failure explicitly injected",
+  "source": "/tmp/promptdeck-061-accepted-9Au15d",
+  "revision": "0b1cd03fb6bacf7c6b50772107e3e1b598e3f90f",
+  "contentSha256": "727697638a7f676e30e9e7f7eb930b39d606557b9b6256ba994fcd3176ca808a",
+  "backgroundSha256": "1702957ef4429e288ccc23a377de03d32e3bf87eced2463ee3995bab1dc44575",
+  "observers": {
+    "run.mjs": "566f9459b68e9992e578ed7a930b73a7b91e89b78bfcc150d9ed56f3d6c4ea9c",
+    "scenarios.json": "7ed8493d63055a47a8ff495d35104dce1969bc7a6ba7cd494e67acdc29f60db3",
+    "boundary-prefix.js": "788492a4ad6aad94a04eaf5c8379338f6cd96a771820ba495e8df37a160ab9cc"
+  },
+  "instrumentedContentSha256": "9466b0f425395afb732bfbc3d69722c0496e6df9c505367099e3d16844f01733",
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "ownedFilesRemoved": true
+  },
+  "passed": 1,
+  "total": 5,
+  "assertionsPassed": 45,
+  "assertionsTotal": 61,
+  "observationLimit": "defaultPrevented queueMicrotask samples before isolated content-world dispatch completes; preserve text/focus/counters but do not accept keyboardAuthority score",
+  "rawEvidence": {
+    "path": "baseline-initial.raw.json.gz",
+    "decodedSha256": "352056793414cc5850fc143f7cb4c1587ec60bc351ed19e05cd9d3f44e2e5785",
+    "compressedSha256": "42e1089ef308a22fbc8137fe0166122be73e1f1e629c2d7531e077b11a21fb9a",
+    "decodedBytes": 74850,
+    "compressedBytes": 3262
+  },
+  "results": [
+    {
+      "id": "unknown-alternate-enter-preserves-native-newline",
+      "pass": false,
+      "checks": {
+        "initialKeyValue": false,
+        "initialKeyCaret": false,
+        "initialKeyFocus": true,
+        "keyboardAuthority": true,
+        "noEarlyUsage": true,
+        "noProvisionalPalette": false,
+        "lateNoReplayOrExactInsertion": false,
+        "initialFinalUsage": true,
+        "persistedUsage": true,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "noPageError": true
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "after-browser-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "both-initial-delivered",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        }
+      ],
+      "persistedCounters": [
+        {
+          "id": "independent-copper",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ]
+    },
+    {
+      "id": "unknown-disabled-tab-keeps-native-navigation",
+      "pass": false,
+      "checks": {
+        "initialKeyValue": true,
+        "initialKeyCaret": true,
+        "initialKeyFocus": false,
+        "keyboardAuthority": true,
+        "noEarlyUsage": true,
+        "noProvisionalPalette": false,
+        "lateNoReplayOrExactInsertion": false,
+        "initialFinalUsage": true,
+        "persistedUsage": true,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "noPageError": true
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "after-browser-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [
+            {
+              "key": "Tab",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "both-initial-delivered",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Tab",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        }
+      ],
+      "persistedCounters": [
+        {
+          "id": "independent-copper",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ]
+    },
+    {
+      "id": "confirmed-configured-trigger-tab-awaits-library",
+      "pass": false,
+      "checks": {
+        "initialKeyValue": true,
+        "initialKeyCaret": true,
+        "initialKeyFocus": false,
+        "keyboardAuthority": false,
+        "noEarlyUsage": true,
+        "noProvisionalPalette": true,
+        "lateNoReplayOrExactInsertion": false,
+        "initialFinalUsage": false,
+        "persistedUsage": false,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "noPageError": true
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": "%%independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "after-browser-key",
+          "value": "%%independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Tab",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "both-initial-delivered",
+          "value": "%%independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "next",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Tab",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        }
+      ],
+      "persistedCounters": [
+        {
+          "id": "independent-copper",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ]
+    },
+    {
+      "id": "confirmed-disabled-enter-with-library-held",
+      "pass": false,
+      "checks": {
+        "initialKeyValue": false,
+        "initialKeyCaret": false,
+        "initialKeyFocus": true,
+        "keyboardAuthority": true,
+        "noEarlyUsage": true,
+        "noProvisionalPalette": false,
+        "lateNoReplayOrExactInsertion": false,
+        "initialFinalUsage": true,
+        "persistedUsage": true,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "noPageError": true
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "after-browser-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "both-initial-delivered",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        }
+      ],
+      "persistedCounters": [
+        {
+          "id": "independent-copper",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ]
+    },
+    {
+      "id": "first-settings-failure-host-key-then-storage-recovery",
+      "pass": true,
+      "checks": {
+        "initialKeyValue": true,
+        "initialKeyCaret": true,
+        "initialKeyFocus": true,
+        "keyboardAuthority": true,
+        "noEarlyUsage": true,
+        "noProvisionalPalette": true,
+        "lateNoReplayOrExactInsertion": true,
+        "initialFinalUsage": true,
+        "recoveryExact": true,
+        "persistedUsage": true,
+        "authoredUnchanged": true,
+        "noClipboard": true,
+        "noPageError": true
+      },
+      "states": [
+        {
+          "label": "before-key",
+          "value": ";;independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "after-browser-key",
+          "value": ";;independent-copper\n",
+          "selection": [
+            21,
+            21
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "both-initial-delivered",
+          "value": ";;independent-copper\n",
+          "selection": [
+            21,
+            21
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "recovered-settings-fresh-intent",
+          "value": "%%independent-copper",
+          "selection": [
+            20,
+            20
+          ],
+          "focus": "draft",
+          "rootHidden": false,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        },
+        {
+          "label": "fresh-recovery-action",
+          "value": "COPPER EXACT BODY \u03a9",
+          "selection": [
+            19,
+            19
+          ],
+          "focus": "draft",
+          "rootHidden": true,
+          "keys": [
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            },
+            {
+              "key": "Enter",
+              "target": "draft",
+              "trusted": true,
+              "defaultPrevented": false
+            }
+          ],
+          "clipboardGuard": "installed",
+          "clipboardCalls": []
+        }
+      ],
+      "persistedCounters": [
+        {
+          "id": "independent-copper",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ]
+    }
+  ]
+}
