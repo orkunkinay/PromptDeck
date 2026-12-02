@@ -1,0 +1,1318 @@
+{
+  "source": "/tmp/promptdeck-076-candidate-3JpnVD",
+  "revision": "04cc0026b664120e02fcbb174334695539d42410",
+  "optionsSha256": "16c3aa166a7d48a010d8a5f93778a52ea6fd74bc1a6d0c84237f376a81ad5c55",
+  "runnerSha256": "e113a2e13aa51cd0c9c9e6337d8b6c3691eda952d5b28042a7566dd054963c0f",
+  "scenarioSha256": "6d58ee9b97b7272a33fd1d08d14227319e23549ba0ae22603d68b73329287675",
+  "evidenceType": "synthetic actual MV3 held/unavailable initial settings, real manager Retry and durable theme preservation",
+  "states": [
+    {
+      "label": "genuine-initial-read-held",
+      "ui": {
+        "trigger": ";;",
+        "theme": "system",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nLoading prompts…\n\nWorkspace\n\nSettings unavailable until loaded.\n\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "held",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "held-theme-attempt",
+      "ui": {
+        "trigger": ";;",
+        "theme": "system",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nLoading prompts…\n\nWorkspace\n\nSettings unavailable until loaded.\n\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "held",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "initial-read-unavailable",
+      "ui": {
+        "trigger": ";;",
+        "theme": "system",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Retry",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nCould not load prompts.\n\nRetry\nWorkspace\n\nSettings unavailable until loaded.\n\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "unavailable",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 474.60000002384186,
+              "type": "settings-read-unavailable"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 3
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "unavailable-theme-attempt",
+      "ui": {
+        "trigger": ";;",
+        "theme": "system",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Retry",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nCould not load prompts.\n\nRetry\nWorkspace\n\nSettings unavailable until loaded.\n\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "unavailable",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 474.60000002384186,
+              "type": "settings-read-unavailable"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 3
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "real-retry-confirmed",
+      "ui": {
+        "trigger": "!?",
+        "theme": "dark",
+        "insertion": "ask",
+        "command": "summarize-chapter",
+        "cues": [
+          "!?summarize-chapter",
+          "{{audience}}",
+          "{{chapter_text}}",
+          "{{output_format}}"
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Blog Evolution/blog-evolution",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Coding Agent Production Brief/coding-agent-prod",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Paper Reading Framework/paper-reading",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Research Critique/research-critique",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Summarize Chapter/summarize-chapter",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Save",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Add variant",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Remove",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Default",
+            "aria": "Set v1 as default version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Restore",
+            "aria": "Restore v1 as latest version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": "Delete v1",
+            "disabled": true,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType !?summarize-chapter in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "trace": {
+          "phase": "retry",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 474.60000002384186,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 4,
+              "at": 1007.8000000119209,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 1012.7000000476837,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 1012.7000000476837,
+              "type": "genuine-settings-delivered"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 3
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "deliveredActual": true,
+              "deliverySeq": 6
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "deliberate-theme-settled",
+      "ui": {
+        "trigger": "!?",
+        "theme": "light",
+        "insertion": "ask",
+        "command": "summarize-chapter",
+        "cues": [
+          "!?summarize-chapter",
+          "{{audience}}",
+          "{{chapter_text}}",
+          "{{output_format}}"
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Blog Evolution/blog-evolution",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Coding Agent Production Brief/coding-agent-prod",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Paper Reading Framework/paper-reading",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Research Critique/research-critique",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Summarize Chapter/summarize-chapter",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Save",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Add variant",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Remove",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Default",
+            "aria": "Set v1 as default version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Restore",
+            "aria": "Restore v1 as latest version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": "Delete v1",
+            "disabled": true,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType !?summarize-chapter in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "trace": {
+          "phase": "retry",
+          "events": [
+            {
+              "seq": 1,
+              "at": 18.400000035762787,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 23,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 474.60000002384186,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 4,
+              "at": 1007.8000000119209,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 1012.7000000476837,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 1012.7000000476837,
+              "type": "genuine-settings-delivered"
+            },
+            {
+              "seq": 7,
+              "at": 1553.4000000357628,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": "!?",
+                "insertionMode": "ask",
+                "disabledHosts": [
+                  "owned-startup.invalid"
+                ],
+                "favoritePromptIdsByHost": {
+                  "owned-startup.invalid": [
+                    "summarize-chapter"
+                  ]
+                },
+                "rememberVariableValues": false,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 8,
+              "at": 1662.9000000357628,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 9,
+              "at": 1704.1000000238419,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 10,
+              "at": 1704.1000000238419,
+              "type": "genuine-settings-delivered"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 3
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "deliveredActual": true,
+              "deliverySeq": 6
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 8,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 9,
+              "deliveredActual": true,
+              "deliverySeq": 10
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "retry",
+              "seq": 7,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    }
+  ],
+  "errors": [],
+  "checks": {
+    "actualInitialRead": true,
+    "heldNoWrite": true,
+    "failedNoWrite": true,
+    "retryDeliveredGenuine": true,
+    "retryExactPrefs": true,
+    "retryConfirmedCue": true,
+    "oneDeliberateWrite": true,
+    "exactFinalTheme": true,
+    "unrelatedPrefsExact": true,
+    "guards": true
+  },
+  "browser": "149.0.7827.55",
+  "externalGuard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "initial": {
+    "schemaVersion": 1,
+    "theme": "dark",
+    "trigger": "!?",
+    "insertionMode": "ask",
+    "disabledHosts": [
+      "owned-startup.invalid"
+    ],
+    "favoritePromptIdsByHost": {
+      "owned-startup.invalid": [
+        "summarize-chapter"
+      ]
+    },
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "guard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "held-theme-attempt": {
+    "disabled": true,
+    "value": "light"
+  },
+  "unavailable-theme-attempt": {
+    "disabled": true,
+    "value": "dark"
+  },
+  "retryLabel": "Retry",
+  "passed": true,
+  "cleanup": {
+    "browserClosed": true,
+    "ownedProfileRemoved": true
+  }
+}
