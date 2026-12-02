@@ -1,0 +1,338 @@
+{
+  "revision": "4ad875edf9d52a44751921d3720f4a78295685b9",
+  "source": "/tmp/promptdeck-048-baseline-0l6nsq",
+  "evidenceType": "synthetic actual packaged CLI with explicit non-GUI script editor and owned TMPDIR",
+  "node": "v24.18.0",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-048-baseline-0l6nsq/bin/promptdeck.mjs",
+      "sha256": "bd6a2beaf80cd63f8aa5c9f5d797d6f43a39741e2c839628e48585c957c7139c"
+    },
+    {
+      "path": "/tmp/promptdeck-048-baseline-0l6nsq/src/cli/run.ts",
+      "sha256": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-add-editor-recovery-discovery-v1/run.mjs",
+      "sha256": "bd7094b4d720ada442ecd295516c9ffacea63ff6a4bab08d4e8444d108b93315"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-add-editor-recovery-discovery-v1/editor.cjs",
+      "sha256": "bf995eca8caa1e4f9e6cec483623a11228d974004fc43064870381a42c6bccea"
+    }
+  ],
+  "results": [
+    {
+      "id": "normal-success",
+      "initialized": {
+        "args": [
+          "list"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+        "stderr": ""
+      },
+      "ready": {
+        "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-discovery-WtpRba/normal-success/owned-editor-tmp/promptdeck-edit-R8iPgJ/prompt.prompt.md",
+        "editorPid": 9471,
+        "initial": "---\ncommand: /add-shared\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+        "edited": "---\ncommand: /add-shared\ntitle: Local authored Add\naliases: [/draft-short]\ntags: [authored, recovery]\ndescription: Authored Add draft\n---\nLocal authored Add body α\r\nno final newline",
+        "existsBeforeExit": true,
+        "mode": 384
+      },
+      "receipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:9469) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nAdded /add-shared (add-shared).\n"
+      },
+      "beforeBytesSha256": "fa20d489d4d0eb8a4ade17e188fefc8fa458f15d5f02fc0682b727de36670366",
+      "beforeReleaseBytesSha256": "fa20d489d4d0eb8a4ade17e188fefc8fa458f15d5f02fc0682b727de36670366",
+      "afterBytesSha256": "41f6b49f685b76a34d5de23bc71f2a2b0ab10eca467a8a2dd2609e92a239a83f",
+      "afterOwner": {
+        "id": "add-shared",
+        "title": "Local authored Add",
+        "command": "/add-shared",
+        "aliases": [
+          "/draft-short"
+        ],
+        "tags": [
+          "authored",
+          "recovery"
+        ],
+        "description": "Authored Add draft",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "add-shared",
+            "label": "Original",
+            "content": "Local authored Add body α\r\nno final newline",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:36:24.053Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:36:24.053Z",
+        "updatedAt": "2026-12-02T12:36:24.053Z",
+        "usageCount": 0,
+        "body": "Local authored Add body α\r\nno final newline"
+      },
+      "libraryExactAfterFailure": null,
+      "currentReuse": {
+        "args": [
+          "print",
+          "/add-shared",
+          "--exact"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Local authored Add body α\r\nno final newline",
+        "stderr": ""
+      },
+      "draftExistsAfterExit": false,
+      "draftDirectoryExistsAfterExit": false,
+      "ownedTemporaryEntries": [],
+      "retainedDraftText": null,
+      "recoveryPathDisclosed": false,
+      "initialTemplateChanged": true,
+      "savedLocalDraftExactly": true
+    },
+    {
+      "id": "concurrent-command-owner",
+      "initialized": {
+        "args": [
+          "list"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+        "stderr": ""
+      },
+      "competing": {
+        "args": [
+          "add",
+          "/add-shared",
+          "--title",
+          "Remote owner",
+          "--content",
+          "Remote committed body\n"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /add-shared (add-shared).\n"
+      },
+      "ready": {
+        "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-discovery-WtpRba/concurrent-command-owner/owned-editor-tmp/promptdeck-edit-UIar3O/prompt.prompt.md",
+        "editorPid": 9487,
+        "initial": "---\ncommand: /add-shared\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+        "edited": "---\ncommand: /add-shared\ntitle: Local authored Add\naliases: [/draft-short]\ntags: [authored, recovery]\ndescription: Authored Add draft\n---\nLocal authored Add body α\r\nno final newline",
+        "existsBeforeExit": true,
+        "mode": 384
+      },
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:9486) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nA prompt with id \"add-shared\" already exists. Use \"edit\" to change it.\n"
+      },
+      "beforeBytesSha256": "0bf844f60616c46ba71c0ecc756fe9eb6ed9425716470994acfc69f921655f70",
+      "beforeReleaseBytesSha256": "82ab1f3d4432e26cfb38c2f17fc14fb19f4fe19c64e796d9d1cb9a6977645926",
+      "afterBytesSha256": "82ab1f3d4432e26cfb38c2f17fc14fb19f4fe19c64e796d9d1cb9a6977645926",
+      "beforeReleaseOwner": {
+        "id": "add-shared",
+        "title": "Remote owner",
+        "command": "/add-shared",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "add-shared",
+            "label": "Original",
+            "content": "Remote committed body\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:36:24.222Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:36:24.222Z",
+        "updatedAt": "2026-12-02T12:36:24.222Z",
+        "usageCount": 0,
+        "body": "Remote committed body\n"
+      },
+      "afterOwner": {
+        "id": "add-shared",
+        "title": "Remote owner",
+        "command": "/add-shared",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "add-shared",
+            "label": "Original",
+            "content": "Remote committed body\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:36:24.222Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:36:24.222Z",
+        "updatedAt": "2026-12-02T12:36:24.222Z",
+        "usageCount": 0,
+        "body": "Remote committed body\n"
+      },
+      "libraryExactAfterFailure": true,
+      "currentReuse": {
+        "args": [
+          "print",
+          "/add-shared",
+          "--exact"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Remote committed body\n",
+        "stderr": ""
+      },
+      "draftExistsAfterExit": false,
+      "draftDirectoryExistsAfterExit": false,
+      "ownedTemporaryEntries": [],
+      "retainedDraftText": null,
+      "recoveryPathDisclosed": false,
+      "initialTemplateChanged": true,
+      "savedLocalDraftExactly": null
+    },
+    {
+      "id": "existing-command-owner",
+      "initialized": {
+        "args": [
+          "list"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "/paper-reading (short)  —  Paper Reading Framework\n/blog-evolution (long)  —  Blog Evolution\n/coding-agent-prod (prod)  —  Coding Agent Production Brief\n/research-critique (academic)  —  Research Critique\n/summarize-chapter (notes)  —  Summarize Chapter\n",
+        "stderr": ""
+      },
+      "originalOwner": {
+        "args": [
+          "add",
+          "/add-shared",
+          "--title",
+          "Existing owner",
+          "--content",
+          "Existing committed body\n"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /add-shared (add-shared).\n"
+      },
+      "ready": {
+        "filename": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-add-editor-discovery-WtpRba/existing-command-owner/owned-editor-tmp/promptdeck-edit-5WR64V/prompt.prompt.md",
+        "editorPid": 9538,
+        "initial": "---\ncommand: /add-shared\ntitle: \naliases: []\ntags: []\ndescription: \n---\n",
+        "edited": "---\ncommand: /add-shared\ntitle: Local authored Add\naliases: [/draft-short]\ntags: [authored, recovery]\ndescription: Authored Add draft\n---\nLocal authored Add body α\r\nno final newline",
+        "existsBeforeExit": true,
+        "mode": 384
+      },
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "(node:9536) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nA prompt with id \"add-shared\" already exists. Use \"edit\" to change it.\n"
+      },
+      "beforeBytesSha256": "3828e2a370f289cb2d9c0f01a3f0b9e6f613a5e048c0f3b7000ffe1a2a3ac45a",
+      "beforeReleaseBytesSha256": "3828e2a370f289cb2d9c0f01a3f0b9e6f613a5e048c0f3b7000ffe1a2a3ac45a",
+      "afterBytesSha256": "3828e2a370f289cb2d9c0f01a3f0b9e6f613a5e048c0f3b7000ffe1a2a3ac45a",
+      "beforeReleaseOwner": {
+        "id": "add-shared",
+        "title": "Existing owner",
+        "command": "/add-shared",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "add-shared",
+            "label": "Original",
+            "content": "Existing committed body\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:36:24.380Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:36:24.380Z",
+        "updatedAt": "2026-12-02T12:36:24.380Z",
+        "usageCount": 0,
+        "body": "Existing committed body\n"
+      },
+      "afterOwner": {
+        "id": "add-shared",
+        "title": "Existing owner",
+        "command": "/add-shared",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "add-shared",
+            "label": "Original",
+            "content": "Existing committed body\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:36:24.380Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:36:24.380Z",
+        "updatedAt": "2026-12-02T12:36:24.380Z",
+        "usageCount": 0,
+        "body": "Existing committed body\n"
+      },
+      "libraryExactAfterFailure": true,
+      "currentReuse": {
+        "args": [
+          "print",
+          "/add-shared",
+          "--exact"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Existing committed body\n",
+        "stderr": ""
+      },
+      "draftExistsAfterExit": false,
+      "draftDirectoryExistsAfterExit": false,
+      "ownedTemporaryEntries": [],
+      "retainedDraftText": null,
+      "recoveryPathDisclosed": false,
+      "initialTemplateChanged": true,
+      "savedLocalDraftExactly": null
+    }
+  ]
+}
