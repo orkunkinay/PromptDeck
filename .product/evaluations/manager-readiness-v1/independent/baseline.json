@@ -1,0 +1,296 @@
+{
+  "evidenceType": "synthetic actual headless MV3 desktop manager read failures/retained intent; controlled runtime response boundary",
+  "source": "/tmp/promptdeck-074-accepted-1RJ8VY",
+  "revision": "bd5bdd1fc8c417160d14cc17d09dccb6a16560b5",
+  "optionsAsset": "assets/options-D_Z9ltMS.js",
+  "optionsSha256": "8ddbc7b94f435843a08b1bfc585eb5834104a798fbf0135cf7d11f5613c7a197",
+  "observers": {
+    "run.mjs": "eaa089b2240f1d31c28d77094154e550edcc77b9017072cf482d2bf7559de6b0",
+    "scenarios.json": "db8510120e61211da3bf518a319ab406605d601cce64e40d76aa62691f90849e"
+  },
+  "artifacts": {
+    "src/options/main.tsx": "7dd1813d159872471bd0b08a11affb24044a430d37c00405e6ff5c952c9921d7",
+    "dist/background/index.js": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+    "dist/src/options/index.html": "f4e57c440a1e35af945f05b6add6919275c639f99d41a1f7831a5b85bef103f4"
+  },
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "ownedProfileRemoved": true
+  },
+  "passed": 0,
+  "total": 3,
+  "assertionsPassed": 21,
+  "assertionsTotal": 35,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "9053a593ae8aa4ec607048553f2a3520e5ec4ebd5f478c0169ef65809ce2292e",
+    "compressedSha256": "74c199de54ce43085c093690340912273da8f1d993aaf3a8000b624239e0b2d6",
+    "decodedBytes": 120306,
+    "compressedBytes": 6793
+  },
+  "results": [
+    {
+      "id": "late-passive-read-failure-retains-draft-search-rows",
+      "pass": false,
+      "checks": {
+        "loadedContext": true,
+        "lateFailureObserved": true,
+        "retainedFailure": true,
+        "retainedLaterRead": true,
+        "noFalseInitialEmpty": true,
+        "noUnhandled": false,
+        "noWriteOrReplay": true,
+        "savedLibrarySettingsExact": true,
+        "clipboard": true,
+        "noPageError": false
+      },
+      "pageErrors": [
+        "Error: Owned independent read rejection 1"
+      ],
+      "retryCount": null,
+      "retryActivations": null,
+      "loaded": {
+        "search": "amber",
+        "title": "Amber UNSAVED title",
+        "body": "Amber UNSAVED body",
+        "rows": [
+          "Independent Amber/independent-amber"
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 0,
+        "unhandled": [],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "failed": {
+        "search": "amber",
+        "title": "Amber UNSAVED title",
+        "body": "Amber UNSAVED body",
+        "rows": [
+          "Independent Amber/independent-amber"
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 1,
+        "unhandled": [
+          "Error: Owned independent read rejection 1\n    at chrome-extension://aehjiahnofibpiblabhpjjidbjiedfjm/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:2:589"
+        ],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "recovered": {
+        "search": "amber",
+        "title": "Amber UNSAVED title",
+        "body": "Amber UNSAVED body",
+        "rows": [
+          "Independent Amber/independent-amber"
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 1,
+        "unhandled": [
+          "Error: Owned independent read rejection 1\n    at chrome-extension://aehjiahnofibpiblabhpjjidbjiedfjm/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:2:589"
+        ],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "final": {
+        "search": "amber",
+        "title": "Amber UNSAVED title",
+        "body": "Amber UNSAVED body",
+        "rows": [
+          "Independent Amber/independent-amber"
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 1,
+        "unhandled": [
+          "Error: Owned independent read rejection 1\n    at chrome-extension://aehjiahnofibpiblabhpjjidbjiedfjm/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:2:589"
+        ],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      }
+    },
+    {
+      "id": "two-initial-rejections-actual-keyboard-retry-recovery",
+      "pass": false,
+      "checks": {
+        "firstNoFalseEmpty": false,
+        "firstVisibleAXStatus": false,
+        "actualRetryPresent": false,
+        "keyboardRetryAccessible": false,
+        "secondFailure": false,
+        "secondNoFalseEmpty": false,
+        "secondVisibleAXStatus": false,
+        "actualReadRecovery": false,
+        "exactRecoveredRows": false,
+        "noUnhandled": false,
+        "noWriteOrReplay": true,
+        "savedLibrarySettingsExact": true,
+        "clipboard": true,
+        "noPageError": false
+      },
+      "pageErrors": [
+        "Error: Owned independent read rejection 1"
+      ],
+      "retryCount": 0,
+      "retryActivations": [],
+      "first": {
+        "search": "",
+        "rows": [],
+        "focus": {
+          "tag": "BODY",
+          "label": null,
+          "text": "\n    PromptDeckLocal prompt command centerPrompts0No prompts match your search. Workspace & backupsWorkspaceTriggerInsertionPrefer direct insertionAlways copyAsk every timeThemeSystemLightDarkBackup & migrationExport your local library as a JSON backup. Import it on another browser or device to continue where you left off. Export backup Import backup Export selected MarkdownBackup files contain saved prompt text and settings. Store them somewhere safe. Local-firstPrompt content stays in this browser. No account, sync, or telemetry. Delete all library promptsCreate your first promptSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser. New prompt\n  \n\n"
+        },
+        "feedback": [],
+        "failed": 1,
+        "unhandled": [
+          "Error: Owned independent read rejection 1\n    at chrome-extension://aehjiahnofibpiblabhpjjidbjiedfjm/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:2:589"
+        ],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "second": null,
+      "success": null,
+      "final": {
+        "search": "",
+        "rows": [],
+        "focus": {
+          "tag": "BODY",
+          "label": null,
+          "text": "\n    PromptDeckLocal prompt command centerPrompts0No prompts match your search. Workspace & backupsWorkspaceTriggerInsertionPrefer direct insertionAlways copyAsk every timeThemeSystemLightDarkBackup & migrationExport your local library as a JSON backup. Import it on another browser or device to continue where you left off. Export backup Import backup Export selected MarkdownBackup files contain saved prompt text and settings. Store them somewhere safe. Local-firstPrompt content stays in this browser. No account, sync, or telemetry. Delete all library promptsCreate your first promptSave reusable prompts, trigger them with ;; in any text field, and keep everything local to this browser. New prompt\n  \n\n"
+        },
+        "feedback": [],
+        "failed": 1,
+        "unhandled": [
+          "Error: Owned independent read rejection 1\n    at chrome-extension://aehjiahnofibpiblabhpjjidbjiedfjm/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:2:589"
+        ],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      }
+    },
+    {
+      "id": "held-first-read-retains-search-then-real-miss",
+      "pass": false,
+      "checks": {
+        "heldTrueSavedReply": true,
+        "pendingNoFalseEmpty": false,
+        "retainedSearch": true,
+        "exactFilteredRow": true,
+        "knownMiss": true,
+        "knownMissNotLibraryEmpty": true,
+        "noUnhandled": true,
+        "noWriteOrReplay": true,
+        "savedLibrarySettingsExact": true,
+        "clipboard": true,
+        "noPageError": true
+      },
+      "pageErrors": [],
+      "retryCount": null,
+      "retryActivations": null,
+      "held": {
+        "search": "cobalt",
+        "rows": [],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 0,
+        "unhandled": [],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "released": {
+        "search": "cobalt",
+        "title": "Independent Cobalt",
+        "body": "BODY_independent-cobalt",
+        "rows": [
+          "Independent Cobalt/independent-cobalt"
+        ],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 0,
+        "unhandled": [],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "realMiss": {
+        "search": "no-independent-match",
+        "title": "Independent Cobalt",
+        "body": "BODY_independent-cobalt",
+        "rows": [],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 0,
+        "unhandled": [],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      },
+      "final": {
+        "search": "no-independent-match",
+        "title": "Independent Cobalt",
+        "body": "BODY_independent-cobalt",
+        "rows": [],
+        "focus": {
+          "tag": "INPUT",
+          "label": "Search prompts",
+          "text": ""
+        },
+        "feedback": [],
+        "failed": 0,
+        "unhandled": [],
+        "clipboard": {
+          "guard": true,
+          "calls": []
+        }
+      }
+    }
+  ]
+}
