@@ -1,0 +1,292 @@
+{
+  "revision": "6fad09ad3f1d5f944d5ec93d77e77064313b5337",
+  "contentSha256": "2a67e751c0468b49dbaefd16a8f31086601152d54bb829d79a956bfcd980d903",
+  "evidence": "Synthetic production bundle with controlled settings callback in isolated headless Chromium",
+  "cases": [
+    {
+      "scenario": {
+        "id": "startup-empty-ready",
+        "initial": "",
+        "queued": false
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Loading prompts…",
+        "held": 1,
+        "delivered": [],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": "BODY_alpha",
+        "selection": [
+          10,
+          10
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": true,
+        "oneOwnedEffect": true,
+        "preservedUntilAction": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": {
+        "id": "startup-empty-queued",
+        "initial": "",
+        "queued": true
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Loading prompts…",
+        "held": 1,
+        "delivered": [],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": "BODY_alpha",
+        "selection": [
+          10,
+          10
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "clipboard": 0
+      },
+      "after": {
+        "text": "BODY_alpha",
+        "selection": [
+          10,
+          10
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": true,
+        "oneOwnedEffect": true,
+        "preservedUntilAction": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": {
+        "id": "refresh-empty-to-default",
+        "initial": "",
+        "next": ";;"
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 1,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          "",
+          ";;"
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": "BODY_alpha",
+        "selection": [
+          10,
+          10
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          "",
+          ";;"
+        ],
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": true,
+        "oneOwnedEffect": true,
+        "preservedUntilAction": true
+      },
+      "pass": true
+    },
+    {
+      "scenario": {
+        "id": "refresh-default-to-empty",
+        "initial": ";;",
+        "next": ""
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 1,
+        "delivered": [
+          ";;"
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ";;",
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": "BODY_alpha",
+        "selection": [
+          10,
+          10
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ";;",
+          ""
+        ],
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": true,
+        "oneOwnedEffect": true,
+        "preservedUntilAction": true
+      },
+      "pass": true
+    }
+  ],
+  "ownedResourcesClosed": true
+}

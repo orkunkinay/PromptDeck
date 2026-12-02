@@ -1,0 +1,272 @@
+{
+  "revision": "707d7f4d1788aa1bff992a62f8ad754a5b2e7d9c",
+  "contentSha256": "9e5461984efc91b748753f76d2762cc05bdbe4e13e9509a3a00d9d2024c0b454",
+  "evidence": "Synthetic production bundle with controlled settings callback in isolated headless Chromium",
+  "cases": [
+    {
+      "scenario": {
+        "id": "startup-empty-ready",
+        "initial": "",
+        "queued": false
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Loading prompts…",
+        "held": 1,
+        "delivered": [],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Loading prompts…",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": ";;alpha\n",
+        "selection": [
+          8,
+          8
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Loading prompts…",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": false,
+        "oneOwnedEffect": false,
+        "preservedUntilAction": false
+      },
+      "pass": false
+    },
+    {
+      "scenario": {
+        "id": "startup-empty-queued",
+        "initial": "",
+        "queued": true
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Loading prompts…",
+        "held": 1,
+        "delivered": [],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Loading prompts…",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Loading prompts…",
+        "held": 0,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": false,
+        "oneOwnedEffect": false,
+        "preservedUntilAction": true
+      },
+      "pass": false
+    },
+    {
+      "scenario": {
+        "id": "refresh-empty-to-default",
+        "initial": "",
+        "next": ";;"
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 1,
+        "delivered": [
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          "",
+          ";;"
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": ";;alpha\n",
+        "selection": [
+          8,
+          8
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          "",
+          ";;"
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": false,
+        "oneOwnedEffect": false,
+        "preservedUntilAction": false
+      },
+      "pass": false
+    },
+    {
+      "scenario": {
+        "id": "refresh-default-to-empty",
+        "initial": ";;",
+        "next": ""
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "title": "Alpha prompt",
+        "held": 1,
+        "delivered": [
+          ";;"
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "resumed": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ";;",
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "after": {
+        "text": ";;alpha\n",
+        "selection": [
+          8,
+          8
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "title": "Alpha prompt",
+        "held": 0,
+        "delivered": [
+          ";;",
+          ""
+        ],
+        "usage": [],
+        "insertions": [],
+        "clipboard": 0
+      },
+      "checks": {
+        "priorDraft": true,
+        "deliveredRawSettings": true,
+        "exactInsertion": false,
+        "oneOwnedEffect": false,
+        "preservedUntilAction": false
+      },
+      "pass": false
+    }
+  ],
+  "ownedResourcesClosed": true
+}
