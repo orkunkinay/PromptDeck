@@ -1,0 +1,9 @@
+# Fixed startup keyboard-authority trial
+
+The fixed role freezes twelve cases in scenarios.json before candidate source. It reuses the discovery’s Maple textarea and actual headless browser Enter/Tab defaults, with exact prefix/suffix/caret assertions. Separate alternate and disabled initial-settings cases establish omitted host behavior, while successful default/custom settings with a pending library preserve the legitimate delayed insertion.
+
+Three focused failure cases distinguish failed first settings followed by existing storage refresh, known settings with failed library and deliberate retry, and later settings failure retaining established authority. A confirmed disabled host remains interactive before the library arrives. Runtime settings replies and visible palette behavior are observed separately. No assertion equates transport delivery with controller assignment without checking its actual resulting behavior.
+
+No baseline or candidate has run at freeze. Browser execution waits for the explicit O62 quiet-window release and an exact approved comparator. The runner requires an expected content digest before launch and uses unmodified compiled production content with explicit callback runtime fixtures. It records in-page browser key trust/defaultPrevented, exact host value/selection/focus, safe visible statuses, response deliveries and outgoing usage. No durable settings, service-worker behavior, actual clipboard, human timing or user prevalence claim is made.
+
+Frozen O61 and earlier receipts stay unchanged. Their provisional-opening observations are intentional policy-change scope, not regressions silently redefined by this suite. The coordinator owns separate legacy-equivalence, known post-confirmation, readonly and clipboard regression checks. If an observer correction is needed, preserve its source and first raw results before changing it, retain the criteria, and disclose the effect on interpretation.

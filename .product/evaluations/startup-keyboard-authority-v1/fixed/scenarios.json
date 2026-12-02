@@ -1,0 +1,22 @@
+{
+ "version":1,
+ "frozenBeforeCandidate":true,
+ "fixture":{"id":"startup-maple","title":"Maple review","command":"/maple","body":"MAPLE EXACT Ω","prefix":"BEFORE\n","suffix":"\nAFTER","defaultCommand":";;maple","customTrigger":"!?"},
+ "cases":[
+  {"id":"host-enter-positive","key":"Enter","noContent":true,"requires":"Exact native newline and caret15, focused draft, key unprevented"},
+  {"id":"host-tab-positive","key":"Tab","noContent":true,"requires":"Exact unchanged value/caret14, focused next control, key unprevented"},
+  {"id":"unknown-alternate-enter","key":"Enter","trigger":"!?","requires":"No palette ownership before settings, exact host newline/caret15; late alternate confirmation preserves resulting host text/selection/focus, no insert/usage"},
+  {"id":"unknown-alternate-tab","key":"Tab","trigger":"!?","requires":"No palette ownership before settings, exact native Tab focus next with unchanged text/caret14; late alternate confirmation preserves resulting host state, no insert/usage"},
+  {"id":"unknown-disabled-enter","key":"Enter","trigger":";;","disabledHost":true,"requires":"No palette ownership before settings, exact host newline/caret15; late disabled confirmation preserves resulting host state, no insert/usage"},
+  {"id":"unknown-disabled-tab","key":"Tab","trigger":";;","disabledHost":true,"requires":"No palette ownership before settings, exact native Tab focus next with unchanged text/caret14; late disabled confirmation preserves resulting host state, no insert/usage"},
+  {"id":"known-default-library-pending","trigger":";;","requires":"Settings reply independently establishes enabled default trigger before library reply; Loading prompts with no fake count, Enter deliberate action preserves draft until list then exact single body/caret20/focus and one correct usage"},
+  {"id":"known-custom-library-pending","trigger":"!?","requires":"Settings reply independently establishes enabled custom trigger before library reply; Loading prompts with no fake count, Enter deliberate action preserves draft until list then exact single body/caret20/focus and one correct usage"},
+  {"id":"known-disabled-library-pending","trigger":";;","disabledHost":true,"requires":"Confirmed disabled host retains exact native Tab and Enter effects while list remains held; no palette, insertion or usage before or after eventual list reply"},
+  {"id":"first-settings-failure-storage-recovery","trigger":"!?","requires":"Failed initial settings with successful list leaves host Enter/Tab available, no provisional palette or usage; existing storage refresh with successful custom settings recovers, later deliberate current-trigger Enter inserts exact body once"},
+  {"id":"known-library-failure-retry","trigger":"!?","requires":"Successful custom settings and failed list show safe visible load error without raw transport text, Enter retries reload-only preserving exact draft; matching retry recovers current result with no usage, later deliberate Enter inserts exact body once"},
+  {"id":"later-settings-failure-known-authority","trigger":"!?","requires":"Successful initial settings+list establish custom match; later failed settings and successful list retain exact draft/focus/selection and known setting, deliberate Enter inserts exact body once"}
+ ],
+ "invariants":["Unmodified exact approved content SHA required before launch","Per-case fresh in-memory headless context, empty permissions, owned loopback only","All navigator clipboard methods reject, copy/cut execCommand blocked, six-call preflight and identity/counter verification at every snapshot","Actual key defaults delivered via headless browser protocol, no OS input/window/focus or user profile","Host state exact value plus selectionStart/End and document.activeElement ID, no normalizing observed results","Record full callback requests and deliveries, exact outgoing usage ID/count separately from host edits; no durable-store or real MV3 claims","Preserve first raw and observer errors; product criteria fixed before candidate"],
+ "scope":"Fixed actual-host startup authority trial only. Existing O61 provisional-opening assertions may intentionally change and stay preserved outside this suite. Parent separately owns unchanged post-confirmation/equivalent-trigger/readonly/clipboard regressions. No key replay and no speech/AT claim.",
+ "schedule":"No browser launch until coordinator explicitly releases O62 measurement window. Comparator source and exact dist digest must be supplied before trial."
+}
