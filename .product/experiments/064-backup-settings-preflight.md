@@ -1,6 +1,6 @@
 # 064. Validate backup settings before applying an import
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Accepted after retaining compatible imports and confirming visible keyboard recovery for repeated rejection.
 
 ## Evidence and hypothesis
 
@@ -18,3 +18,13 @@ This is an input validity problem that can be recognized before dispatch. It dif
 2. Merge safely imports the exact valid prompt content and versions, retains current preferences and keeps its existing safety-copy behavior. CLI dry runs describe a safe plan without writes. Invalid settings-applying dry runs report the same actionable validation outcome.
 3. Valid Replace and Merge/update, omitted preferences, partial valid preferences and legacy/default equivalents keep their established behavior. Verify selected malformed types with fixed and independent fixtures. Regress stale preview, backup ownership and explicit CLI stream or destination paths.
 4. Use temporary libraries and explicit headless automation. Read exact persisted records and local safety copies. Record what the mode chose separately from durable saved state. Real user data, device focus and clipboard are outside scope.
+
+## Results and decision
+
+The fixed actual browser suite improved from 6/10 groups and 82/106 predicates to 10/10 and 106/106. Independent browser data checks improved from 4/6 to 6/6. The independent packaged CLI improved from 9/15 scenarios and 88/116 checks to 15/15 and 116/116. In the final rejected cases, applying invalid settings left the prompts, preferences and prior safety-copy bytes exact. All six independent invalid CLI apply or dry-run scenarios failed before the observed storage boundary. Safe import, valid omitted or partial preferences, legacy normalization, saved history and the telemetry-off rule retained their expected behavior.
+
+The first browser candidate passed the original data gates while leaving recovery text behind an active dialog. Its separate active-feedback score was 0/2. A second placed the text inside the dialog but left it scrolled away after the actual Replace confirmation. It scored 1/2. The third put guidance near Apply and scored 2/2, but the supplemental narrow keyboard check exposed an identical rejection that left focus on Apply. The final version presents each rejected attempt as a new notice occurrence. Both visibility groups and the narrow repeated-Apply and Merge safely journey pass. Earlier artifacts, observer limits and failures remain available.
+
+The implementation in `98a644d` reuses the browser's existing preference validation and checks settings before any settings-applying import effect. A true postcommit failure still has its existing feedback path. The final typechecks, 258 unit tests, package validation, 10 applicable headless smoke tests and targeted dialog, stale preview and ownership regressions pass. Eight optional IndexedDB unit cases were skipped. The real Chromium IndexedDB contract passed 11/11. The base v1 body-memory search miss remains. VS Code validation was offline; human frequency, screen-reader speech and user satisfaction remain unmeasured.
+
+[Fixed before and after](../evaluations/backup-settings-browser-v1/) · [Independent browser decision](../evaluations/backup-settings-preflight-v1/independent/candidate-fourth-review.md) · [Independent CLI decision](../evaluations/backup-settings-preflight-v1/independent/cli/independent-review.md) · [Final regression receipt](../evaluations/backup-settings-preflight-v1/final-verification.json)
