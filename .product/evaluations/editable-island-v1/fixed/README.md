@@ -45,3 +45,7 @@ This is the comparator for the final candidate: fixture revision 3, unchanged ru
 ## First candidate
 
 The [first scoped candidate](candidate-first.json), source `b07c2422491d34c544cb07a368c449ad5fad0413` and content `f952fd3adea73b706a9e1f6a905cb9b9f56a9deba869a2715e36766ef88030ae`, passes **9/9 groups and 60/60 checks**. All three locked paths preserve their exact connected node and match paired host-only effects. Enter reaches the host with zero extension input, usage or clipboard. All six writable controls retain exact output, one usage and neighboring locked nodes. [Candidate provenance](candidate-first-provenance.json) verifies that runner and calibrated fixture hashes match the definitive baseline. The candidate ran once without observer repair or retry, and all owned browser resources closed. Independent review and remaining regression gates are recorded separately.
+
+## Final candidate replay
+
+The [final replay](final.json) at source `438b2b97d5351b05e9988326f9423b9e802618df`, production content `793deb7eaa9fb7574da99747fbe84215b7d44bbd572b0c129ac87088029daa36`, passes the same **9/9 groups and 60/60 checks**. [Final provenance](final-provenance.json) confirms matched baseline runner/fixture hashes, zero clipboard attempts and closed resources. This was one run of the unchanged calibrated suite after the product revision; earlier artifacts remain intact.
