@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "evidence": "synthetic actual headless MV3 with test-only real-reply hold",
+  "cases": [
+    {"id":"duplicate-pending-enter","actions":["type A alpha","Enter A","Enter A","release"],"expected":{"a":"BODY_independent-alpha","b":"","active":"a","insertions":1,"alphaUsage":1,"bravoUsage":0}},
+    {"id":"later-deliberate-target-tab","actions":["type A alpha","Enter A","type B bravo","Tab B","release"],"expected":{"a":";;independent-alpha","b":"BODY_independent-bravo","active":"b","insertions":1,"alphaUsage":0,"bravoUsage":1}},
+    {"id":"escape-dismissal","actions":["type A alpha","Enter A","Escape A","release"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":0,"alphaUsage":0,"bravoUsage":0}},
+    {"id":"ready-tab-positive","actions":["release","type A alpha","ready","Tab A"],"expected":{"a":"BODY_independent-alpha","b":"","active":"a","insertions":1,"alphaUsage":1,"bravoUsage":0}}
+  ],
+  "commonGates":["real list response held where pending","exact drafts and active element","exact insertion beforeinput count and field","usage request count matches persisted usageCount and useCount","authored fields unchanged","no clipboard call","no runtime errors","all context/profile/server cleanup"]
+}
