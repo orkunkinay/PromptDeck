@@ -23,3 +23,11 @@ Corrected explicit-copy fixture starts`Prefix ;;alpha`. Expect full exact CRLF c
 Exact accepted`ae37079a92d48fe03ad9227efa232f6390169ea6`, `/tmp/promptdeck-069-final-accepted-X5xLoK`, verified content SHA256`4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38`. First unchanged corrected runner completed four groups: text/search blocked cases each1/7 (only usage remains0), textarea/single-line positives each7/7. It then timed out30s finding visible Copy button. No fifth-group result or overall denominator is claimed. Full first raw/error and completed groups are preserved in baseline-observer-fault receipts.
 
 The runner had chosen the existing Copy-button route but still supplied prefer-direct settings and never opened the Ask choice. Source renders visible choice controls only for pending Ask. The missing button is an observer workflow fault, separate from reproduced negative field effects. Fix requires separately frozen pre-candidate procedure selecting existing Ask mode only for explicit-copy case and Enter to reveal its choice, retaining exact clipboard/trigger-clear criteria. No blind rerun or product change included here. Context/server closed and owned profile removed despite fault; clipboard guards remained installed.
+
+## Calibrated procedure v2 freeze
+
+`run-v2.mjs` is separately frozen before any candidate. Only explicit-copy mode changes settings to existing Ask and delivers trusted Enter before clicking its visible Copy choice. No effect criteria, cases, expected clipboard transport, trigger clearing, observations or35-predicate count change. Other settings/actions remain byte-equivalent. Original run.mjs, failed raw and prelaunch-original gzip stay intact. Hash label identifies actual run-v2.mjs. Authorized exact baseline replay follows this freeze; future paired candidate must use the same v2 runner/scenario hashes.
+
+```sh
+node .product/evaluations/single-line-prompt-v1/fixed/run-v2.mjs SOURCE REVISION OUTPUT.json
+```
