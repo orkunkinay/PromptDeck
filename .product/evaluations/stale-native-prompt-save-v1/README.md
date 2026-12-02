@@ -45,3 +45,9 @@ node .product/evaluations/stale-native-prompt-save-v1/run-reload-aware.mjs SOURC
 ```
 
 The serializer is bundled from the selected exact source solely to compare the observed native document text. The targeted replay neither modifies provider behavior nor manufactures native lifecycle events. It is a correction to document-object observation, with a stricter complete-text comparison in place of the original body substring.
+
+## Revised candidate
+
+Exact revised source `f6a6640507e70257f2bd026d1a870adaddafac3c` completed the unchanged [full suite](candidate-revised.json) at **8/9, 82/83 checks**. Its only failed original predicate remains `originalClosed`. All stale data, dirty draft, selection, feedback, deletion, path and positive compatibility checks pass. The separately frozen [explicit reload replay](candidate-revised-reload-aware.json) passes **1/1 and 12/12 checks**, compared with baseline **0/1**. It verifies the actual completed reload action, full latest native text and correct fresh Save. The [two](candidate-revised-recovery-audit.json) [metadata audits](candidate-revised-reload-metadata.json) each pass **4/4**.
+
+The [provenance](candidate-revised-provenance.json) retains both denominators and exact native/CLI artifacts. All ten hosts exited 0 and all profiles were removed. These runs were sequential within one exclusive native slot and completed without observer repair or retry. The earlier candidate and baseline remain immutable. The direct filesystem compatibility control still passes with no open native text document.
