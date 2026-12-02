@@ -1,0 +1,69 @@
+{
+  "kind": "Synthetic isolated headless cue-to-reuse and package verification",
+  "baseline": "bf17f74674ce45242ff69bef0297e6dadae5c7b0",
+  "firstCandidate": "e921dbb2478cd6fe16f9ce61f89779a47136ebc0",
+  "wordingCandidate": "2be577e14deb8f05585db08aec26839994f29d95",
+  "efficientCandidate": "43df01201ebc59de5f0ea326b7bc3b78e3162dca",
+  "integratedCommits": [
+    "97e574491187bdb140ef36bd85283b9e271dea60",
+    "ae37079a92d48fe03ad9227efa232f6390169ea6"
+  ],
+  "artifact": {
+    "optionsSha256": "e1e71ffc4eecd4934f427c6773ce317e9ee041a1368c969bcb225ffa6ac3a325",
+    "contentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+    "exactDistMatchesEfficientCandidate": true,
+    "contentCliAndVscodeEntriesMatchBaseline": true,
+    "optionsEntryBytes": {
+      "baseline": 72641,
+      "wordingCandidate": 73016,
+      "efficient": 73014
+    },
+    "extraParserAssetBytes": {
+      "baseline": 0,
+      "wordingCandidate": 3085,
+      "efficient": 0
+    }
+  },
+  "fixed": {
+    "baseline": "2/5,41/50",
+    "first": "5/5,50/50",
+    "wording": "5/5,50/50",
+    "efficient": "5/5,50/50",
+    "evidence": "fixed/efficient-final.json"
+  },
+  "independent": {
+    "baseline": "0/2",
+    "first": "2/2",
+    "wording": "2/2",
+    "efficient": "2/2",
+    "evidence": "independent/candidate-efficient-notes.md"
+  },
+  "regressions": {
+    "v1": {
+      "searchPassed": 9,
+      "searchTotal": 10,
+      "cliPassed": 4,
+      "cliTotal": 4,
+      "browserPassed": 6,
+      "browserTotal": 6
+    },
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "rootTypecheck": "pass",
+    "browserBuildAndPackage": "pass",
+    "cliBuild": "pass",
+    "vscodeBuildAndTypecheck": "pass offline",
+    "scopedHeadlessSmoke": "10/10",
+    "staleImport": "6/6",
+    "popupConfiguredTrigger": "6/6",
+    "priorCandidateImportScope": "2be577e passed dialog5/5 and incoming ownership9/9. Final revision changes only default resolution and the cue's parser import."
+  },
+  "scope": "Chromium and synthetic browser interactions only. The fixed 375px case measures narrow geometry. The independent 720px viewport yielded a 638px Command field. No runtime speed, human discovery or adoption conclusions.",
+  "archive": {
+    "path": "final-regressions.raw.json.gz",
+    "sha256": "b4a9e86e493530b17811d6549d3e7d85596423f1fae8d60e0cea0a8800fe0a5e",
+    "decodedSha256": "5e9ebbc4270c550e8d8860b5b1866bd9372b9eeb618e17dbfe08cdeec7f34939"
+  }
+}
