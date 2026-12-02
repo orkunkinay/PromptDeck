@@ -1,0 +1,443 @@
+{
+  "revision": "07a5d7599f6fe69957bd03258e38a022f7209528",
+  "source": "/tmp/promptdeck-053-final-xGJ8LM",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual packaged CLI direct streams with independent producer/consumer receipts; no terminal/UI/clipboard",
+  "hashes": {
+    "run.mjs": "a30653d0dd89fc541a3f17ad8643441abaf76e85eebc4fd84d1ed8f50d3681fb",
+    "scenarios.json": "6fc6e1a3fd2c783750db7f2b446603fe017cf8baee98a96bc3f542cad31b6aaa",
+    "source-library.json": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+  },
+  "bundleSha256": "1efaeb69f2de2105db715d03409e58a69b86cbfe5f9c501ced5bc4b2d4540bcf",
+  "passed": 7,
+  "total": 7,
+  "assertions": {
+    "passed": 29,
+    "total": 29
+  },
+  "results": [
+    {
+      "id": "stream-apply",
+      "checks": {
+        "producerValid": true,
+        "consumerSuccess": true,
+        "exactRecordsSettings": true,
+        "exactAliasReuse": true,
+        "sourceExact": true,
+        "noIntermediateFile": true
+      },
+      "before": [
+        {
+          "name": "empty",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "source.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ],
+      "produced": {
+        "args": [
+          "export",
+          "-"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T13:22:34.543Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"stream-reuse\",\n        \"title\": \"Stream portability Ω\",\n        \"command\": \"/stream-reuse\",\n        \"aliases\": [\n          \"/stream-alias\"\n        ],\n        \"tags\": [\n          \"research\",\n          \"papers\"\n        ],\n        \"description\": \"Analyze a research paper with claims, evidence, limitations, and follow-up questions.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"stream-reuse\",\n            \"label\": \"Original\",\n            \"content\": \"Portable reuse Ω\\r\\nsecond line, exact ending\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"stream-reuse\",\n            \"label\": \"Revised\",\n            \"content\": \"Earlier revision α\\r\\nHistory ending\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"paper-reading_short\",\n            \"promptId\": \"stream-reuse\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant β\\r\\nExact ending\",\n            \"description\": \"Short alternative\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"updatedAt\": \"2026-12-02T12:51:32.112Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n        \"updatedAt\": \"2026-12-02T12:51:32.112Z\",\n        \"usageCount\": 7,\n        \"body\": \"Portable reuse Ω\\r\\nsecond line, exact ending\",\n        \"useCount\": 7,\n        \"lastUsedAt\": \"2026-01-02T03:04:05.000Z\"\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \"::\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [\n        \"example.invalid\"\n      ],\n      \"favoritePromptIdsByHost\": {\n        \"example.invalid\": [\n          \"stream-reuse\"\n        ]\n      },\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stdoutHex": "7b0a2020226b696e64223a202270726f6d70746465636b2e6261636b7570222c0a202022736368656d6156657273696f6e223a20312c0a20202261707056657273696f6e223a2022302e312e30222c0a2020226578706f727465644174223a2022323032362d31322d30325431333a32323a33342e3534335a222c0a20202264617461223a207b0a202020202270726f6d707473223a205b0a2020202020207b0a2020202020202020226964223a202273747265616d2d7265757365222c0a2020202020202020227469746c65223a202253747265616d20706f72746162696c69747920cea9222c0a202020202020202022636f6d6d616e64223a20222f73747265616d2d7265757365222c0a202020202020202022616c6961736573223a205b0a20202020202020202020222f73747265616d2d616c696173220a20202020202020205d2c0a20202020202020202274616773223a205b0a20202020202020202020227265736561726368222c0a2020202020202020202022706170657273220a20202020202020205d2c0a2020202020202020226465736372697074696f6e223a2022416e616c797a652061207265736561726368207061706572207769746820636c61696d732c2065766964656e63652c206c696d69746174696f6e732c20616e6420666f6c6c6f772d7570207175657374696f6e732e222c0a20202020202020202264656661756c7456657273696f6e4964223a20227631222c0a20202020202020202276657273696f6e73223a205b0a202020202020202020207b0a202020202020202020202020226964223a20227631222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226c6162656c223a20224f726967696e616c222c0a20202020202020202020202022636f6e74656e74223a2022506f727461626c6520726575736520cea95c725c6e7365636f6e64206c696e652c20657861637420656e64696e67222c0a202020202020202020202020226368616e67656c6f67223a2022536565642070726f6d7074222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022637265617465644279223a20226c6f63616c2075736572222c0a20202020202020202020202022697344656661756c74223a20747275650a202020202020202020207d2c0a202020202020202020207b0a202020202020202020202020226964223a20227632222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226c6162656c223a202252657669736564222c0a20202020202020202020202022636f6e74656e74223a20224561726c696572207265766973696f6e20ceb15c725c6e486973746f727920656e64696e67222c0a202020202020202020202020226368616e67656c6f67223a2022536565642070726f6d7074222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022637265617465644279223a20226c6f63616c2075736572222c0a20202020202020202020202022697344656661756c74223a2066616c73650a202020202020202020207d0a20202020202020205d2c0a20202020202020202276617269616e7473223a205b0a202020202020202020207b0a202020202020202020202020226964223a202270617065722d72656164696e675f73686f7274222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226e616d65223a202253686f7274222c0a20202020202020202020202022737566666978223a202273686f7274222c0a20202020202020202020202022636f6e74656e74223a202256617269616e7420ceb25c725c6e457861637420656e64696e67222c0a202020202020202020202020226465736372697074696f6e223a202253686f727420616c7465726e6174697665222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022757064617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a220a202020202020202020207d0a20202020202020205d2c0a2020202020202020227661726961626c6573223a207b7d2c0a202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a202020202020202022757064617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a2020202020202020227573616765436f756e74223a20372c0a202020202020202022626f6479223a2022506f727461626c6520726575736520cea95c725c6e7365636f6e64206c696e652c20657861637420656e64696e67222c0a202020202020202022757365436f756e74223a20372c0a2020202020202020226c617374557365644174223a2022323032362d30312d30325430333a30343a30352e3030305a220a2020202020207d0a202020205d2c0a202020202273657474696e6773223a207b0a20202020202022736368656d6156657273696f6e223a20312c0a202020202020227468656d65223a20226461726b222c0a2020202020202274726967676572223a20223a3a222c0a20202020202022696e73657274696f6e4d6f6465223a20227072656665722d646972656374222c0a2020202020202264697361626c6564486f737473223a205b0a2020202020202020226578616d706c652e696e76616c6964220a2020202020205d2c0a202020202020226661766f7269746550726f6d70744964734279486f7374223a207b0a2020202020202020226578616d706c652e696e76616c6964223a205b0a202020202020202020202273747265616d2d7265757365220a20202020202020205d0a2020202020207d2c0a2020202020202272656d656d6265725661726961626c6556616c756573223a2066616c73652c0a2020202020202274656c656d65747279456e61626c6564223a2066616c73650a202020207d0a20207d0a7d0a",
+        "stderr": "",
+        "stdinErrors": []
+      },
+      "consumed": {
+        "args": [
+          "import",
+          "--stdin",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped.\n",
+        "stdinErrors": []
+      },
+      "saved": {
+        "bytes": 2179,
+        "sha256": "b33df99e8a0c781c472d98c2d0479188f61ac25b3ae9b5c179f5563a48b7b598"
+      },
+      "reuse": {
+        "args": [
+          "print",
+          "/stream-alias",
+          "--exact"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Portable reuse Ω\r\nsecond line, exact ending",
+        "stdoutHex": "506f727461626c6520726575736520cea90d0a7365636f6e64206c696e652c20657861637420656e64696e67",
+        "stderr": "",
+        "stdinErrors": []
+      },
+      "after": [
+        {
+          "name": "apply",
+          "directory": true,
+          "children": [
+            {
+              "name": ".library.json.promptdeck-writers",
+              "directory": true,
+              "children": []
+            },
+            {
+              "name": "library.json",
+              "directory": false,
+              "sha256": "b33df99e8a0c781c472d98c2d0479188f61ac25b3ae9b5c179f5563a48b7b598"
+            }
+          ]
+        },
+        {
+          "name": "empty",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "home",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "source.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        },
+        {
+          "name": "tmp",
+          "directory": true,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "stream-preview-missing",
+      "checks": {
+        "producerSuccess": true,
+        "previewSuccess": true,
+        "exactCounts": true,
+        "missingUnchanged": true,
+        "sourceExact": true
+      },
+      "produced": {
+        "args": [
+          "export",
+          "-"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"kind\": \"promptdeck.backup\",\n  \"schemaVersion\": 1,\n  \"appVersion\": \"0.1.0\",\n  \"exportedAt\": \"2026-12-02T13:22:34.613Z\",\n  \"data\": {\n    \"prompts\": [\n      {\n        \"id\": \"stream-reuse\",\n        \"title\": \"Stream portability Ω\",\n        \"command\": \"/stream-reuse\",\n        \"aliases\": [\n          \"/stream-alias\"\n        ],\n        \"tags\": [\n          \"research\",\n          \"papers\"\n        ],\n        \"description\": \"Analyze a research paper with claims, evidence, limitations, and follow-up questions.\",\n        \"defaultVersionId\": \"v1\",\n        \"versions\": [\n          {\n            \"id\": \"v1\",\n            \"promptId\": \"stream-reuse\",\n            \"label\": \"Original\",\n            \"content\": \"Portable reuse Ω\\r\\nsecond line, exact ending\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": true\n          },\n          {\n            \"id\": \"v2\",\n            \"promptId\": \"stream-reuse\",\n            \"label\": \"Revised\",\n            \"content\": \"Earlier revision α\\r\\nHistory ending\",\n            \"changelog\": \"Seed prompt\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"createdBy\": \"local user\",\n            \"isDefault\": false\n          }\n        ],\n        \"variants\": [\n          {\n            \"id\": \"paper-reading_short\",\n            \"promptId\": \"stream-reuse\",\n            \"name\": \"Short\",\n            \"suffix\": \"short\",\n            \"content\": \"Variant β\\r\\nExact ending\",\n            \"description\": \"Short alternative\",\n            \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n            \"updatedAt\": \"2026-12-02T12:51:32.112Z\"\n          }\n        ],\n        \"variables\": {},\n        \"createdAt\": \"2026-12-02T12:51:32.112Z\",\n        \"updatedAt\": \"2026-12-02T12:51:32.112Z\",\n        \"usageCount\": 7,\n        \"body\": \"Portable reuse Ω\\r\\nsecond line, exact ending\",\n        \"useCount\": 7,\n        \"lastUsedAt\": \"2026-01-02T03:04:05.000Z\"\n      }\n    ],\n    \"settings\": {\n      \"schemaVersion\": 1,\n      \"theme\": \"dark\",\n      \"trigger\": \"::\",\n      \"insertionMode\": \"prefer-direct\",\n      \"disabledHosts\": [\n        \"example.invalid\"\n      ],\n      \"favoritePromptIdsByHost\": {\n        \"example.invalid\": [\n          \"stream-reuse\"\n        ]\n      },\n      \"rememberVariableValues\": false,\n      \"telemetryEnabled\": false\n    }\n  }\n}\n",
+        "stdoutHex": "7b0a2020226b696e64223a202270726f6d70746465636b2e6261636b7570222c0a202022736368656d6156657273696f6e223a20312c0a20202261707056657273696f6e223a2022302e312e30222c0a2020226578706f727465644174223a2022323032362d31322d30325431333a32323a33342e3631335a222c0a20202264617461223a207b0a202020202270726f6d707473223a205b0a2020202020207b0a2020202020202020226964223a202273747265616d2d7265757365222c0a2020202020202020227469746c65223a202253747265616d20706f72746162696c69747920cea9222c0a202020202020202022636f6d6d616e64223a20222f73747265616d2d7265757365222c0a202020202020202022616c6961736573223a205b0a20202020202020202020222f73747265616d2d616c696173220a20202020202020205d2c0a20202020202020202274616773223a205b0a20202020202020202020227265736561726368222c0a2020202020202020202022706170657273220a20202020202020205d2c0a2020202020202020226465736372697074696f6e223a2022416e616c797a652061207265736561726368207061706572207769746820636c61696d732c2065766964656e63652c206c696d69746174696f6e732c20616e6420666f6c6c6f772d7570207175657374696f6e732e222c0a20202020202020202264656661756c7456657273696f6e4964223a20227631222c0a20202020202020202276657273696f6e73223a205b0a202020202020202020207b0a202020202020202020202020226964223a20227631222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226c6162656c223a20224f726967696e616c222c0a20202020202020202020202022636f6e74656e74223a2022506f727461626c6520726575736520cea95c725c6e7365636f6e64206c696e652c20657861637420656e64696e67222c0a202020202020202020202020226368616e67656c6f67223a2022536565642070726f6d7074222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022637265617465644279223a20226c6f63616c2075736572222c0a20202020202020202020202022697344656661756c74223a20747275650a202020202020202020207d2c0a202020202020202020207b0a202020202020202020202020226964223a20227632222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226c6162656c223a202252657669736564222c0a20202020202020202020202022636f6e74656e74223a20224561726c696572207265766973696f6e20ceb15c725c6e486973746f727920656e64696e67222c0a202020202020202020202020226368616e67656c6f67223a2022536565642070726f6d7074222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022637265617465644279223a20226c6f63616c2075736572222c0a20202020202020202020202022697344656661756c74223a2066616c73650a202020202020202020207d0a20202020202020205d2c0a20202020202020202276617269616e7473223a205b0a202020202020202020207b0a202020202020202020202020226964223a202270617065722d72656164696e675f73686f7274222c0a2020202020202020202020202270726f6d70744964223a202273747265616d2d7265757365222c0a202020202020202020202020226e616d65223a202253686f7274222c0a20202020202020202020202022737566666978223a202273686f7274222c0a20202020202020202020202022636f6e74656e74223a202256617269616e7420ceb25c725c6e457861637420656e64696e67222c0a202020202020202020202020226465736372697074696f6e223a202253686f727420616c7465726e6174697665222c0a20202020202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a20202020202020202020202022757064617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a220a202020202020202020207d0a20202020202020205d2c0a2020202020202020227661726961626c6573223a207b7d2c0a202020202020202022637265617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a202020202020202022757064617465644174223a2022323032362d31322d30325431323a35313a33322e3131325a222c0a2020202020202020227573616765436f756e74223a20372c0a202020202020202022626f6479223a2022506f727461626c6520726575736520cea95c725c6e7365636f6e64206c696e652c20657861637420656e64696e67222c0a202020202020202022757365436f756e74223a20372c0a2020202020202020226c617374557365644174223a2022323032362d30312d30325430333a30343a30352e3030305a220a2020202020207d0a202020205d2c0a202020202273657474696e6773223a207b0a20202020202022736368656d6156657273696f6e223a20312c0a202020202020227468656d65223a20226461726b222c0a2020202020202274726967676572223a20223a3a222c0a20202020202022696e73657274696f6e4d6f6465223a20227072656665722d646972656374222c0a2020202020202264697361626c6564486f737473223a205b0a2020202020202020226578616d706c652e696e76616c6964220a2020202020205d2c0a202020202020226661766f7269746550726f6d70744964734279486f7374223a207b0a2020202020202020226578616d706c652e696e76616c6964223a205b0a202020202020202020202273747265616d2d7265757365220a20202020202020205d0a2020202020207d2c0a2020202020202272656d656d6265725661726961626c6556616c756573223a2066616c73652c0a2020202020202274656c656d65747279456e61626c6564223a2066616c73650a202020207d0a20207d0a7d0a",
+        "stderr": "",
+        "stdinErrors": []
+      },
+      "consumed": {
+        "args": [
+          "import",
+          "--stdin",
+          "--dry-run",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 1,\n  \"versionCount\": 2,\n  \"settingsIncluded\": true,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 0,\n  \"mergedPromptCount\": 0,\n  \"conflictCount\": 0,\n  \"newerLocalCount\": 0,\n  \"settingsChangeCount\": 3\n}\n",
+        "stdoutHex": "7b0a2020226d6f6465223a20226d657267652d73616665222c0a20202270726f6d7074436f756e74223a20312c0a20202276657273696f6e436f756e74223a20322c0a20202273657474696e6773496e636c75646564223a20747275652c0a2020226e657750726f6d7074436f756e74223a20312c0a202022756e6368616e67656450726f6d7074436f756e74223a20302c0a2020226d657267656450726f6d7074436f756e74223a20302c0a202022636f6e666c696374436f756e74223a20302c0a2020226e657765724c6f63616c436f756e74223a20302c0a20202273657474696e67734368616e6765436f756e74223a20330a7d0a",
+        "stderr": "",
+        "stdinErrors": []
+      },
+      "counts": {
+        "mode": "merge-safe",
+        "promptCount": 1,
+        "versionCount": 2,
+        "settingsIncluded": true,
+        "newPromptCount": 1,
+        "unchangedPromptCount": 0,
+        "mergedPromptCount": 0,
+        "conflictCount": 0,
+        "newerLocalCount": 0,
+        "settingsChangeCount": 3
+      },
+      "after": null
+    },
+    {
+      "id": "malformed-input",
+      "checks": {
+        "rejected": true,
+        "savedExact": true,
+        "entriesExact": true
+      },
+      "input": "{ invalid JSON\n",
+      "receipt": {
+        "args": [
+          "import",
+          "--stdin"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Could not read a valid backup from stdin. Pipe a complete PromptDeck backup to import --stdin.\n",
+        "stdinErrors": []
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "after": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ]
+    },
+    {
+      "id": "empty-input",
+      "checks": {
+        "rejected": true,
+        "savedExact": true,
+        "entriesExact": true
+      },
+      "input": "",
+      "receipt": {
+        "args": [
+          "import",
+          "--stdin"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Stdin is empty. Pipe a complete PromptDeck backup to import --stdin.\n",
+        "stdinErrors": []
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "after": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ]
+    },
+    {
+      "id": "invalid-backup",
+      "checks": {
+        "rejected": true,
+        "savedExact": true,
+        "entriesExact": true
+      },
+      "input": "{\"kind\":\"promptdeck.backup\",\"schemaVersion\":1,\"data\":{\"prompts\":\"invalid\"}}",
+      "receipt": {
+        "args": [
+          "import",
+          "--stdin"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "This backup is missing a prompts array.\n",
+        "stdinErrors": []
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "after": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ]
+    },
+    {
+      "id": "conflicting-source-selection",
+      "checks": {
+        "rejected": true,
+        "explicitSourceError": true,
+        "savedExact": true,
+        "entriesExact": true
+      },
+      "receipt": {
+        "args": [
+          "import",
+          "does-not-exist.json",
+          "--stdin"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stdoutHex": "",
+        "stderr": "Choose one backup source, either a file or --stdin.\n",
+        "stdinErrors": []
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "after": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ]
+    },
+    {
+      "id": "file-and-literal-hyphen",
+      "checks": {
+        "allImports": true,
+        "exactStored": true,
+        "exactReuse": true,
+        "filesExact": true,
+        "sourceExact": true
+      },
+      "controls": [
+        {
+          "spelling": "ordinary-backup.json",
+          "receipt": {
+            "args": [
+              "import",
+              "ordinary-backup.json",
+              "--mode",
+              "replace"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "",
+            "stdoutHex": "",
+            "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped.\n",
+            "stdinErrors": []
+          },
+          "stored": {
+            "bytes": 2179,
+            "sha256": "fb9bc643b3371c89ab5be5e4a6679adcd982de76217fbc2ee6058d262acf2018"
+          },
+          "reused": {
+            "args": [
+              "print",
+              "/stream-alias",
+              "--exact"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "Portable reuse Ω\r\nsecond line, exact ending",
+            "stdoutHex": "506f727461626c6520726575736520cea90d0a7365636f6e64206c696e652c20657861637420656e64696e67",
+            "stderr": "",
+            "stdinErrors": []
+          }
+        },
+        {
+          "spelling": "-",
+          "receipt": {
+            "args": [
+              "import",
+              "-",
+              "--mode",
+              "replace"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "",
+            "stdoutHex": "",
+            "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped.\n",
+            "stdinErrors": []
+          },
+          "stored": {
+            "bytes": 2179,
+            "sha256": "b7c061a0c50be5eb23c3eb85d8dbe57f37315446f052261666bbb51a9e06d4a8"
+          },
+          "reused": {
+            "args": [
+              "print",
+              "/stream-alias",
+              "--exact"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "Portable reuse Ω\r\nsecond line, exact ending",
+            "stdoutHex": "506f727461626c6520726575736520cea90d0a7365636f6e64206c696e652c20657861637420656e64696e67",
+            "stderr": "",
+            "stdinErrors": []
+          }
+        },
+        {
+          "spelling": "./-",
+          "receipt": {
+            "args": [
+              "import",
+              "./-",
+              "--mode",
+              "replace"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "",
+            "stdoutHex": "",
+            "stderr": "Imported (replace): 1 added, 0 merged, 5 replaced, 0 skipped.\n",
+            "stdinErrors": []
+          },
+          "stored": {
+            "bytes": 2179,
+            "sha256": "2843f3ceee0f63fb3bb01a45b91b03559b999cba133f0fe26e193194c06dcd5c"
+          },
+          "reused": {
+            "args": [
+              "print",
+              "/stream-alias",
+              "--exact"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "Portable reuse Ω\r\nsecond line, exact ending",
+            "stdoutHex": "506f727461626c6520726575736520cea90d0a7365636f6e64206c696e652c20657861637420656e64696e67",
+            "stderr": "",
+            "stdinErrors": []
+          }
+        }
+      ]
+    }
+  ],
+  "raw": {
+    "path": "candidate-final.raw.json.gz",
+    "decodedSha256": "41276f55ce2524b451cf62e7aed24d534efab7dcedd24e021cfe31b2adfdefbe",
+    "compressedSha256": "7bebbce881ef7f60e87c17c6c8505e60f66025937723ed56d639f2497da69c57"
+  }
+}
