@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "evidence": "real packaged CLI plus separately identified controlled core and CLI IO cases",
+  "cases": [
+    { "id": "held-add-alpha-first", "clause": 1 },
+    { "id": "held-add-beta-first", "clause": 1 },
+    { "id": "settled-collision-distinct-from-busy", "clause": 2 },
+    { "id": "path-aliases-and-independent-library", "clause": 2 },
+    { "id": "existing-read-only-during-write", "clause": 2 },
+    { "id": "rename-exception-release", "clause": 3 },
+    { "id": "killed-before-commit-two-recovery-processes", "clause": 3 },
+    { "id": "killed-after-native-commit", "clause": 3 },
+    { "id": "paused-live-owner", "clause": 3 },
+    { "id": "malformed-owner-stays-busy", "clause": 3 },
+    { "id": "cleanup-failure-after-native-commit", "clause": 3 },
+    { "id": "simultaneous-published-claims", "clause": 3 },
+    { "id": "first-use-seed-and-writer", "clause": 4 },
+    { "id": "first-use-seedless-control", "clause": 4, "controlledCore": true },
+    { "id": "merge-safe-import-after-later-add", "clause": 4 },
+    { "id": "settings-and-add", "clause": 4, "controlledCore": true },
+    { "id": "successful-copy-usage-busy", "clause": 4, "controlledCliIo": true }
+  ],
+  "rules": [
+    "Busy is a completed nonzero receipt with clear busy wording, no successful acknowledgement and zero native rename for that child",
+    "Competitor rename readiness and competitor completion are alternative observations, so a correctly declined operation never needs to reach the barrier",
+    "Only an explicit fresh retry after a settled owner may run a declined mutation",
+    "Every acknowledged record and exact initial seed payload remains present unless the scenario explicitly tests same-command collision",
+    "All held/fault boundaries forward native filesystem operations except the explicitly recorded injected failure or abrupt child termination",
+    "Unrecognized production protocol or missing observer precondition is an incomplete or failed observation, never a pass",
+    "No baseline launch until the accepted 039 comparator is available"
+  ]
+}
