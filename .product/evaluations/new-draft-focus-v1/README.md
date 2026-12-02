@@ -1,6 +1,6 @@
 # New operation scope and focus v1
 
-Fixed contract for [039](../../experiments/039-guarded-new-draft-focus.md), registered before product implementation. Twelve scenario groups cover nineteen width/activation observations at 1280, 640 and 375 px. First baseline waits for accepted 038 source. No acceptance conclusion follows from syntax checks.
+Fixed contract for [039](../../experiments/039-guarded-new-draft-focus.md), registered before product implementation. Twelve scenario groups cover eighteen width/activation observations at 1280, 640 and 375 px. First baseline waits for accepted 038 source. No acceptance conclusion follows from syntax checks.
 
 ```sh
 node .product/evaluations/new-draft-focus-v1/run.mjs DIST FULL_REVISION OUTPUT_JSON [IMAGE_DIR]
