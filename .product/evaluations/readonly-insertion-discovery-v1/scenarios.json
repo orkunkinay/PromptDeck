@@ -1,0 +1,9 @@
+{
+ "version":1,
+ "evidence":"synthetic actual headless MV3 readonly discovery with real runtime replies and isolated-world clipboard barrier",
+ "cases":[
+  {"id":"ready-palette-becomes-readonly-before-enter","actions":["release","type A alpha","ready","readonly A","Enter A"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":0,"alphaUsage":0,"bravoUsage":0}},
+  {"id":"pending-enter-then-readonly-before-list","actions":["type A alpha","Enter A","readonly A","release"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":0,"alphaUsage":0,"bravoUsage":0}},
+  {"id":"writable-ready-enter-positive","actions":["release","type A alpha","ready","Enter A"],"expected":{"a":"BODY_independent-alpha","b":"","active":"a","insertions":1,"alphaUsage":1,"bravoUsage":0}}
+ ]
+}
