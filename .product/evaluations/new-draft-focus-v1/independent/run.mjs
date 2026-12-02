@@ -65,10 +65,10 @@ try {
   const fields = async () => ({ title: await title().inputValue(), body: await body().inputValue(), aliases: await aliases().inputValue(), note: await note().inputValue(), command: await page.getByLabel('Command', { exact: true }).inputValue() });
   const active = () => page.evaluate(() => {
     const e = document.activeElement, b = e.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
-    return { tag: e.tagName, label: e.getAttribute('aria-label'), value: 'value' in e ? e.value : null, selection: 'selectionStart' in e ? [e.selectionStart, e.selectionEnd, e.selectionDirection] : null, visible: b.width > 0 && b.height > 0 && b.x >= 0 && b.y >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && (hit === e || e.contains(hit)) };
+    return { tag: e.tagName, label: e.getAttribute('aria-label'), text: e.tagName === 'BODY' ? '' : e.textContent.trim(), value: 'value' in e ? e.value : null, selection: 'selectionStart' in e ? [e.selectionStart, e.selectionEnd, e.selectionDirection] : null, visible: b.width > 0 && b.height > 0 && b.x >= 0 && b.y >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && (hit === e || e.contains(hit)) };
   });
   const probe = () => page.evaluate(() => { const p = window.reviewNew; return { reads: p.reads, forwarded: p.forwarded, delivered: p.delivered, writes: p.writes, handoffs: p.handoffs, ready: p.ready, held: Boolean(p.release) }; });
-  const sameActive = (a, b) => a.label === b.label && a.value === b.value && equal(a.selection, b.selection);
+  const sameActive = (a, b) => a.tag === b.tag && a.text === b.text && a.label === b.label && a.value === b.value && equal(a.selection, b.selection);
   const selectRange = (locator, start, end, direction = 'backward') => locator.evaluate((e, r) => { e.focus(); e.setSelectionRange(...r); }, [start, end, direction]);
   async function reset(width = 1280) {
     await page.setViewportSize({ width, height: 900 });
