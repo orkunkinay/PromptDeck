@@ -1,0 +1,530 @@
+{
+  "evidenceType": "synthetic nested HTML fixtures through actual headless MV3; generic/class-selected routes, not real frameworks",
+  "source": "/tmp/promptdeck-065-final-nTLkXM",
+  "revision": "3762e7475502091c99996fb3b928acf6f46dbd75",
+  "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+  "backgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+  "observers": {
+    "run.mjs": "710edcc102d952d2bfff528c620b0567de5080f6aadc974ed7b3ef8971067bd0",
+    "scenarios.json": "d3f1453a90d8f4e42c5a500030826b860dff171bd9a02ad0c2b32c38293223f3",
+    "boundary-prefix.js": "8524f45065da4aea566b24f4caa346d2977343ef0ebe5e49e14f8f2216cd755e"
+  },
+  "instrumentedContentSha256": "ea772963d09985f1f22616c9d462253a583d3d185f0e69119bbcd22a87b2bee2",
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "ownedFilesRemoved": true
+  },
+  "passed": 5,
+  "total": 5,
+  "assertionsPassed": 80,
+  "assertionsTotal": 80,
+  "rawEvidence": {
+    "path": "final.raw.json.gz",
+    "decodedSha256": "177b52803625249145f901df08f0d9ba1e643e76d5ea72d810562573826331d5",
+    "compressedSha256": "c11a25047efb7fe95d865860507d177688175916a0fad7ef76b06a778e6ed1e3",
+    "decodedBytes": 97011,
+    "compressedBytes": 3549
+  },
+  "results": [
+    {
+      "id": "ready-generic-editability-reverts-to-inherit",
+      "pass": true,
+      "checks": {
+        "exactText": true,
+        "blockedHtmlExact": true,
+        "keptMarkup": true,
+        "focus": true,
+        "selectionAuthority": true,
+        "editability": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedCounters": true,
+        "authoredExact": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "noPageErrors": true,
+        "noRuntimeErrors": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-alpha",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "inherit",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "after": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "inherit",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "hostMutation": {}
+    },
+    {
+      "id": "generic-beforeinput-host-loses-editability",
+      "pass": true,
+      "checks": {
+        "exactText": true,
+        "blockedHtmlExact": true,
+        "keptMarkup": true,
+        "focus": true,
+        "selectionAuthority": true,
+        "editability": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedCounters": true,
+        "authoredExact": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "noPageErrors": true,
+        "noRuntimeErrors": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-alpha",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "true",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "after": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "false",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "hostMutation": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "false",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 1,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      }
+    },
+    {
+      "id": "rich-beforeinput-loss-preserves-new-host-selection",
+      "pass": true,
+      "checks": {
+        "exactText": true,
+        "blockedHtmlExact": true,
+        "keptMarkup": true,
+        "focus": true,
+        "selectionAuthority": true,
+        "editability": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedCounters": true,
+        "authoredExact": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "noPageErrors": true,
+        "noRuntimeErrors": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-alpha",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "true",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "after": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "false",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            1,
+            0
+          ],
+          "anchorOffset": 2,
+          "focus": [
+            1,
+            0
+          ],
+          "focusOffset": 2
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "hostMutation": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": false,
+        "attribute": "false",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            1,
+            0
+          ],
+          "anchorOffset": 2,
+          "focus": [
+            1,
+            0
+          ],
+          "focusOffset": 2
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      }
+    },
+    {
+      "id": "plaintext-only-nested-writable-positive",
+      "pass": true,
+      "checks": {
+        "exactText": true,
+        "blockedHtmlExact": true,
+        "keptMarkup": true,
+        "focus": true,
+        "selectionAuthority": true,
+        "editability": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedCounters": true,
+        "authoredExact": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "noPageErrors": true,
+        "noRuntimeErrors": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-alpha",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "before": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "plaintext-only",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "after": {
+        "text": "LEAD stable BODY_independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> BODY_independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "plaintext-only",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 23,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 23
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "hostMutation": {}
+    },
+    {
+      "id": "class-rich-ordinary-writable-positive",
+      "pass": true,
+      "checks": {
+        "exactText": true,
+        "blockedHtmlExact": true,
+        "keptMarkup": true,
+        "focus": true,
+        "selectionAuthority": true,
+        "editability": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedCounters": true,
+        "authoredExact": true,
+        "noClipboard": true,
+        "clipboardBarrier": true,
+        "noPageErrors": true,
+        "noRuntimeErrors": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-alpha",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "before": {
+        "text": "LEAD stable ;;independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> ;;independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "true",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 20,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 20
+        },
+        "beforeEvents": [],
+        "inputEvents": [],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "after": {
+        "text": "LEAD stable BODY_independent-alpha TAIL",
+        "html": "LEAD <em id=\"kept\">stable</em><span id=\"command\"> BODY_independent-alpha TAIL</span>",
+        "editable": true,
+        "attribute": "true",
+        "focus": "editor",
+        "selection": {
+          "anchor": [
+            2,
+            0
+          ],
+          "anchorOffset": 23,
+          "focus": [
+            2,
+            0
+          ],
+          "focusOffset": 23
+        },
+        "beforeEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText",
+            "trusted": true
+          },
+          {
+            "target": "editor",
+            "data": "BODY_independent-alpha",
+            "inputType": "insertText",
+            "trusted": false
+          }
+        ],
+        "kept": "stable",
+        "clipboardGuard": "installed",
+        "clipboardCalls": []
+      },
+      "hostMutation": {}
+    }
+  ]
+}
