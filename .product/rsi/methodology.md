@@ -290,3 +290,14 @@ action that helps someone recover. Capture first-open geometry before clicks.
 Keep visual observations that fail to reproduce and distinguish them from
 product defects. Pair superseded historical controls without replacing their
 raw observations. [Popup guidance experiment](../experiments/041-popup-configured-trigger.md)
+
+## 042. Test compatible counters alongside their effect on retrieval
+
+Exercise absent, zero and populated legacy fields through two real reuse
+updates. Compare the exact counters even when a ranking cap hides the error,
+and include a constructed ranking boundary where the difference matters.
+Preserve actual output, authored fields and timestamps. A concurrent test that
+captures both published owner markers must also verify both owners remain
+alive through the decision. When one exits first, preserve the valid
+serialized outcome and separately measure the intended both-live case on
+both builds. [File reuse counter experiment](../experiments/042-file-reuse-counter-parity.md)

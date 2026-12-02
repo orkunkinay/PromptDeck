@@ -1,6 +1,14 @@
 # 042. Count one file-backed reuse once
 
-Status: prepared. The fixed baseline and product trial are unstarted.
+Status: accepted. Main source `9bc0312` matches audited candidate `a056a25` across product code and tests.
+
+## Decision and measurement
+
+The fixed comparison improved from **3/9 to 9/9** combinations and **83/99 to 99/99** assertions. In all 18 file-recorder copies, exact copied text arrived once. A file-backed reuse now stores the same counters as the browser, including the next reuse, the constructed below-cap searches and the capped cases. Native VS Code independently improved from **1/3 to 3/3** journeys and **44/48 to 48/48** checks. The original native targeting and verified-readiness insertion controls passed **4/4** and **5/5**. [Fixed evidence](../evaluations/file-reuse-counter-v1/), [Independent review](../evaluations/file-reuse-counter-v1/independent/independent-review.md)
+
+The untouched 040 replay is preserved at **16/17**. Its simultaneous-publication observer let one busy process exit before the peer checked liveness. The peer then recovered that dead marker and committed safely. The registered both-live observation requires both processes to remain alive through their decision. A separately frozen observer held both at their first marker-removal decision and preserved the original case predicates. The accepted build and candidate each pass **8/8** with both live PIDs, both real markers, zero prior renames and exact records after explicit retries. The original asymmetric observation also shows no acknowledged loss. Copy during contention kept its established successful outcome. [040 paired calibration](../evaluations/file-reuse-counter-v1/README.md)
+
+The product change derives both increments from the saved pre-update counters. It leaves historical counts as saved because their origin cannot be inferred. Both build outputs matched the evaluated CLI and native bundles byte for byte. The integrated build passed 244 unit tests and 12 Chromium smoke tests, with eight optional storage skips. These synthetic cases do not establish frequency, human ranking quality, retention, or timing gains. Exact cost and tokens were unavailable. [Build verification](../evaluations/file-reuse-counter-v1/verification.json)
 
 ## Evidence and hypothesis
 
