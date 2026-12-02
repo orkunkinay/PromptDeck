@@ -1,6 +1,6 @@
 # 066. Verify large committed evidence without expanding batch capture
 
-Active process experiment. Both correctness observers recorded the accepted checker before candidate testing. The separate locked-editor opportunity is ready for its browser comparator after this bounded trial.
+Accepted as a bounded improvement to committed receipt verification. Product application behavior stays outside this tooling change.
 
 ## Evidence and hypothesis
 
@@ -20,3 +20,15 @@ A bounded digest path for large single blobs could retain a direct record of exa
 The preserved first fixed run scored 5/12. Its size-message predicate matched a filename substring in the generic recovery error. The paired correction excludes that filename and applies the same predeclared diagnostic criterion. The corrected result is 4/12 and 105/120. Small, missing-object and existing-lock controls pass. Valid receipts above 1 MiB fail before verification and over-limit recovery gives no actionable cause.
 
 The independent first raw score was 3/9. A separate stronger audit excludes the filename from the resource diagnosis and requires actual checksum comparison of the second repeated reference. It records 1/9 supported outcomes. The original checker could reject before that checksum or the injected nonzero-after-output boundary. An intentional child stall hit the observer cutoff, and the private fixture recorded and cleaned its leftover lock. [Fixed before-state](../evaluations/ledger-large-evidence-v1/fixed/) · [Independent before-state](../evaluations/ledger-large-evidence-v1/independent/)
+
+## Results and decision
+
+Fixed correctness improved from 4/12 cases and 105/120 checks to 12/12 and 120/120. The actual retained receipt and binary checkpoints through 4 MiB now verify directly. The historical checker still uses the original committed bytes when the working copy changes. The previous verifier's 18 fixed, 11 independent and two split-group regression cases pass on the candidate.
+
+The independent raw candidate scored 8/9. Its timeout stopped the subprocess after 5.139 seconds of observed end-to-end time, closed the child and preserved the exact ledger and lock lifecycle. The first predicate recognized the words timeout and deadline but missed the duration announcement. The paired static audit accepts that explicit duration while retaining the process and state requirements. It scores 1/9 on the baseline and 9/9 with 50/50 checks on the candidate. A separate child returned the complete 2,097,169-byte output and exited 7. The checker rejected it. The over-limit child also rejected with an actionable diagnostic and closed. No child, temporary repository or native application remained open after the trials.
+
+Six dedicated matched pairs on the unchanged healthy ledger measured median wall time from 254.4 to 261.1 ms and median peak RSS from 73.49 to 73.09 MB. Both meet the fixed cost gates. The first 683.2 ms baseline sample remains in the evidence, and the measurements support ordinary cost compatibility on this host. The exact tested script is integrated as `48f24ce` and verifies the live committed ledger.
+
+Retain the compact receipt option for larger raw artifacts. Its direct digest covers the receipt's own bytes, and the referenced raw file remains separately verifiable. The new path caps single-file evidence at 4 MiB, keeps the existing 1 MiB batch capture, uses 64 KiB working-file hashing chunks and bounds scalar fallback time. Platform fault and resource measurements reflect the tested host.
+
+[Integrated results](../evaluations/ledger-large-evidence-v1/candidate-verification.json) · [Independent review](../evaluations/ledger-large-evidence-v1/independent/independent-review.md) · [Paired cost receipts](../evaluations/ledger-large-evidence-v1/performance/paired.json)

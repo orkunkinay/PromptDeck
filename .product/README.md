@@ -34,4 +34,6 @@ node scripts/product-rsi.mjs status --json
 
 Advance in the displayed order after completing each phase. Commit evidence before recording its checkpoint so the recorded revision can recover that version of the file. The decision phase also takes an outcome such as `accept` or `revise`. The repeat phase closes the iteration. Use `close "reason"` to end a session and retain any active phase. Resume it in a new explicitly opened session. See `--help` for usage accounting.
 
+Direct ledger evidence supports up to 4 MiB per file. For a larger raw record, keep its committed revision, path and SHA-256 in a smaller receipt. The ledger verifies the smaller receipt's bytes. Verify its referenced raw record separately.
+
 Run `check` after recovery to retrieve and verify historical evidence. For a lock left by an interrupted process, inspect the lock path and recorded process ID before clearing it. Confirm the process has stopped and verify the ledger before advancing.
