@@ -1,0 +1,11 @@
+{
+ "version":1,
+ "frozenBeforeRevisionTrial":true,
+ "scope":"Separate active-surface guidance challenge. Does not modify the primary six-case oracle, fixtures or criteria.",
+ "cases":["favorite-array-replace","favorite-array-merge-update"],
+ "viewport":{"width":960,"height":800},
+ "message":"Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.",
+ "predicates":["A real message leaf is on the active surface: inside the open modal when present, or on the unobstructed page if it was closed","The message leaf has positive dimensions, lies entirely within the viewport, and owns its center hit","Nonignored Chromium AX names expose the settings-invalid diagnosis, Merge safely option and keeping-current-settings consequence","Durable prompt/settings/safety records remain exact and no mutation request is dispatched, as checked separately by the unchanged primary oracle"],
+ "interpretation":"All three active-guidance predicates must pass for each invalid settings-applying mode. Native modal inertness is established by actual top-layer hit and AX behavior, not presence of an inert HTML attribute. No actual screen-reader speech claim.",
+ "observerRevision":"guidance-challenge-v2.mjs changes only screenshot filenames to include revision, preventing overwrite of the first evidence. Workload, DOM/hit/AX measurements and fixture remain the same as c3fdc6e. check-guidance.mjs applies the same frozen predicates to old and new raw reports."
+}
