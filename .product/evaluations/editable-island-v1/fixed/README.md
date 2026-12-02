@@ -29,3 +29,9 @@ Fixture revision 2 changes only the after-neighbor target's initial text from on
 The full corrected nine-group baseline is pending a dedicated correctness slot after the separate O66 timing run. It must run once against the same accepted comparator before a candidate is evaluated. No launch occurred while freezing this calibration.
 
 The [full visible-suffix baseline](baseline-visible-suffix-observer.json) also records 5/9 and 41/60. The browser removes the trailing ASCII space on first semicolon insertion even after the visible word, leaving `lead LOCKED_NEIGHBOR suffix;;alpha`. This remains a setup limitation, not evidence of legitimate after-neighbor behavior. [Measured limitation](visible-suffix-observer-limit.json) retains the actual prepared and typed text, native input, exact hashes and cleanup. All nine groups ran once with this calibration; further setup changes require a native host-only delimiter preflight before another comparison.
+
+## Frozen punctuation delimiter calibration
+
+Fixture revision 3 replaces the after-neighbor target's trailing ASCII whitespace with a persistent colon, ` suffix:`. The parser explicitly supports this punctuation boundary. Its declared exact output is `lead LOCKED_NEIGHBOR suffix:BODY_ALPHA`. No other case, runner predicate or success criterion changes. [Fixture revision 2](scenarios-visible-suffix.json) remains available.
+
+A [host-only typing preflight](delimiter-preflight.json) loaded the same calibrated markup without product content. Seven trusted native input events produced exact `lead LOCKED_NEIGHBOR suffix:;;alpha`, with zero clipboard attempts. This verifies the actual command boundary before the full matched baseline. The [portable preflight](delimiter-preflight.mjs) uses explicit headless Chromium and closes its browser. Fixture revision 3 must be used for both final baseline and candidate.

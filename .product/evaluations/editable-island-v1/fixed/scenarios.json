@@ -62,12 +62,12 @@
     },
     {
       "id": "command-after-locked-neighbor",
-      "html": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> suffix </span>",
+      "html": "lead <span id=\"locked\" tabindex=\"0\" contenteditable=\"false\">LOCKED_NEIGHBOR</span><span id=\"target\" tabindex=\"0\"> suffix:</span>",
       "target": "target",
       "locked": "locked",
       "action": "trusted-type",
       "expected": "insert",
-      "expectedText": "lead LOCKED_NEIGHBOR suffix BODY_ALPHA"
+      "expectedText": "lead LOCKED_NEIGHBOR suffix:BODY_ALPHA"
     },
     {
       "id": "command-adjacent-before-locked-neighbor",
@@ -79,6 +79,6 @@
       "expectedText": "BODY_ALPHALOCKED_NEIGHBOR"
     }
   ],
-  "fixtureRevision": 2,
-  "calibration": "The after-neighbor target uses visible suffix text to preserve the native whitespace delimiter during typing. Criteria and all other cases are unchanged."
+  "fixtureRevision": 3,
+  "calibration": "A visible colon delimiter persists through native typing and is explicitly supported by the parser start grammar. Criteria and all other cases are unchanged."
 }
