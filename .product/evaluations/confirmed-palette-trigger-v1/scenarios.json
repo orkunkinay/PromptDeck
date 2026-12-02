@@ -1,0 +1,14 @@
+[
+  {"id":"initial-changed-later-enter","phase":"initial","storedTrigger":"@@","timing":"after-confirmation","expectedInsert":false},
+  {"id":"initial-changed-pending-enter","phase":"initial","storedTrigger":"@@","timing":"pending","expectedInsert":false},
+  {"id":"initial-same-later-enter","phase":"initial","storedTrigger":";;","timing":"after-confirmation","expectedInsert":true},
+  {"id":"initial-same-pending-enter","phase":"initial","storedTrigger":";;","timing":"pending","expectedInsert":true},
+  {"id":"fresh-configured-command","phase":"initial","storedTrigger":"@@","timing":"after-confirmation","freshCommand":"@@birch","expectedInsert":true},
+  {"id":"fresh-stale-command","phase":"initial","storedTrigger":"@@","timing":"after-confirmation","freshCommand":";;birch","expectedInsert":false},
+  {"id":"disabled-host-pending-enter","phase":"initial","storedTrigger":"@@","disabledHost":true,"timing":"pending","expectedInsert":false},
+  {"id":"later-confirmed-trigger-change","phase":"refresh","storedTrigger":"@@","refreshTrigger":"##","timing":"after-confirmation","expectedInsert":false},
+  {"id":"later-same-trigger-ready-action","phase":"refresh","storedTrigger":"@@","refreshTrigger":"@@","timing":"after-confirmation","expectedInsert":true},
+  {"id":"ready-action-before-new-settings-confirmed","phase":"refresh","storedTrigger":"@@","refreshTrigger":"##","timing":"before-refresh-confirmation","expectedInsert":true},
+  {"id":"failed-refresh-retains-known-trigger","phase":"refresh","storedTrigger":"@@","refreshTrigger":"##","settingsFailure":true,"timing":"after-confirmation","expectedInsert":true},
+  {"id":"overlap-invalidates-then-fresh-command","phase":"initial","storedTrigger":";","timing":"after-confirmation","freshCommand":";birch","expectedInsert":true}
+]
