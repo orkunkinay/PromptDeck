@@ -1,6 +1,6 @@
 # 068. Check native email field capability before handling a prompt command
 
-Discovery and both unchanged before-state comparisons are complete. The first product trial is in progress.
+Accepted after confirming host key delivery and exact compatible insertion.
 
 ## Evidence and hypothesis
 
@@ -19,3 +19,11 @@ Freeze actual trusted typing and host keys in an ordinary email field, exact dra
 Against exact product `3958d19`, the fixed suite passed 4/8 groups and 51/72 checks. Four email or type-transition cases each wrote the address before the same selection error and blocked copy. The readonly, protected and supported text/search controls pass. Actual form navigation was prevented by the owned fixture.
 
 The independent actual MV3 suite passed 1/4 cases and 67/92 checks. Its three email cases retain no extension input or saved usage despite changing the exact address. The first Enter and subsequent Tab each attempt the guarded copy paths, and Tab fails to move to the next control. Search inserts the exact address once with a supported caret and one saved use, then native Tab navigates normally. Both observers completed without calibration. [Fixed baseline](../evaluations/email-insertion-capability-v1/fixed/) · [Independent baseline](../evaluations/email-insertion-capability-v1/independent/baseline.md)
+
+## Results and decision
+
+The unchanged fixed comparison improved from 4/8 groups and 51/72 checks to 8/8 and 72/72. The independent actual MV3 suite improved from 1/4 and 67/92 to 4/4 and 92/92. Native email key delivery, the permitted validity event and next-control Tab are retained. Both readiness- and beforeinput-time type changes preserve the exact field with zero extension writes or fallback. The beforeinput proposal is observed where it was already sent. Search and text controls retain one exact insertion and established usage behavior.
+
+Commit `bf17f74` excludes native email fields from command tracking and catches a supported input that changes type before writing. The integrated package matches the measured candidate. Guarded clipboard, protected fields, readonly fields, locked HTML regions and early typing retain their previous results. The root suite passes 258 cases with eight optional IndexedDB skips. The known body-memory search miss remains. VS Code validation stays offline. Natural email reuse frequency and unrelated native sanitation remain unmeasured.
+
+[Integrated regression receipt](../evaluations/email-insertion-capability-v1/integrated-verification.json) · [Independent review](../evaluations/email-insertion-capability-v1/independent/candidate1-review.md)
