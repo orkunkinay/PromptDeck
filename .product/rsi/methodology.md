@@ -509,3 +509,14 @@ Install the observer before the application capture listener and record
 cancellation after dispatch, since a later observer can miss a canceled
 event entirely. Keep the original mutation results and the failed observer.
 [Editor authority experiment](../experiments/065-contenteditable-authority.md)
+
+## 066. Verify the cause and the boundary of a failure
+
+An oversized evidence fixture's filename satisfied the initial resource
+diagnostic predicate even though the checker gave a generic error. A
+nonzero exit also appeared to verify a wrong digest when object recovery
+had failed first. Keep the original outputs and exclude fixture names
+from diagnosis checks. Verify the specific phase and checksum boundary.
+For a timeout, inspect observed child closure and elapsed time together
+with the stated duration. Keep regular cost measurements in a dedicated
+matched window. [Ledger evidence experiment](../experiments/066-ledger-evidence-size.md)
