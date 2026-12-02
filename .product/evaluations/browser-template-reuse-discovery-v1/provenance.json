@@ -1,0 +1,135 @@
+{
+  "source": "/tmp/promptdeck-070-accepted-HELAnh",
+  "revision": "7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229",
+  "evidenceType": "synthetic actual headless browser template insertion contrasted with explicit packaged CLI modes",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "files": {
+    "run.mjs": "63a986c29f322e15a7c7db733ecf9ce671c9b32ba0ccf8096c5d9756a09f79ca",
+    "clipboard-prefix.js": "99d6cfd6d749f628937dd015f4e39561f9c29239fd01a1d4d72ba6d425424da0",
+    "discovery.json": "733af9d8125cf5f578bb2d524516e80846e8e30f8a1886e506f31f7bde97ce50",
+    "browser-placeholder-contract.png": "aef3dd40a3d552349b822e7e2da2cece10a640703ff3a476607094889901bcca"
+  },
+  "production": {
+    "optionsPath": "assets/options-2XcJMuv6.js",
+    "optionsSha256": "e1e71ffc4eecd4934f427c6773ce317e9ee041a1368c969bcb225ffa6ac3a325",
+    "contentSha256": "237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05",
+    "cliSha256": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+    "readmeSha256": "9f328efe6b6b5868ee463f4a42457be13151466562aa3110506917b99d314b5d"
+  },
+  "reusedFixture": {
+    "path": ".product/evaluations/capture-portability-discovery-v1/downloaded-backup.json",
+    "sha256": "9119a97da0c834290fe472fdf044a34f5fec931b362f84165dababe8ce9ef530"
+  },
+  "reusedStrictEvidence": {
+    "evidence": ".product/evaluations/capture-portability-discovery-v1/discovery.json",
+    "backupSha256": "9119a97da0c834290fe472fdf044a34f5fec931b362f84165dababe8ce9ef530",
+    "cliSha256": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+    "result": {
+      "args": [
+        "print",
+        "/handoff-check",
+        "--strict",
+        "--exact"
+      ],
+      "explicitLibrary": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-capture-portability-jw6awx/destination-library.json",
+      "status": 0,
+      "signal": null,
+      "stdout": "Review the portable research plan for missing assumptions.\nReturn two actions.\n",
+      "stderr": "",
+      "stdoutBytes": 79,
+      "stdoutSha256": "8bf0e9861a442924a090bfcc185f3289af29b4be99e344d2e37210b147d5b556",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actualOutputs": {
+    "browserTemplate": {
+      "cue": ";;handoff-check",
+      "body": "Review {{subject}} for missing assumptions.\nReturn two actions.\n",
+      "bytes": 64,
+      "usageBefore": 0,
+      "usageAfter": 1
+    },
+    "cliPlainTemplate": {
+      "args": [
+        "print",
+        "/handoff-check",
+        "--exact"
+      ],
+      "body": "Review {{subject}} for missing assumptions.\nReturn two actions.\n",
+      "bytes": 64,
+      "sha256": "e40dfa4b801bb6f5eec03f0235cd29de4fcb6e9e46fd8d92adce2c81229179fb"
+    },
+    "cliStrictTemplateEarlier": {
+      "body": "Review the portable research plan for missing assumptions.\nReturn two actions.\n",
+      "bytes": 79,
+      "sha256": "8bf0e9861a442924a090bfcc185f3289af29b4be99e344d2e37210b147d5b556"
+    },
+    "variableFree": {
+      "browserBody": "State the next local step.\n",
+      "cliBody": "State the next local step.\n",
+      "bytes": 27
+    }
+  },
+  "checks": {
+    "actualBackupImported": true,
+    "browserMatchesDocumentedRawContract": true,
+    "plainCliMatchesBrowser": true,
+    "earlierStrictUsesDefault": true,
+    "variableFreeBothExact": true,
+    "browserTemplateInsertionChecks": true,
+    "browserPlainInsertionChecks": true,
+    "managerZeroClipboard": true
+  },
+  "browserPersistedUsage": [
+    {
+      "cue": ";;handoff-check",
+      "checks": {
+        "expectedLiteralBody": true,
+        "exactCaret": true,
+        "focusedEditor": true,
+        "onePersistedUse": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "changedCounters": [
+        {
+          "id": "prompt_c55fc9f4-9cd5-4b92-b75f-6c0c0c07e320",
+          "from": 0,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "cue": ";;literal-local-step",
+      "checks": {
+        "expectedLiteralBody": true,
+        "exactCaret": true,
+        "focusedEditor": true,
+        "onePersistedUse": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "changedCounters": [
+        {
+          "id": "prompt_881b20df-ed57-4bc0-87b3-fd15549152c5",
+          "from": 0,
+          "to": 1
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "profileAndLibraryRemoved": true,
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "limitations": [
+    "Browser typing uses browser-protocol events only in explicit headless owned pages; no device/window tools.",
+    "Actual browser import, palette resolution, direct insertion and persisted usage; no mocked runtime replies.",
+    "Earlier strict CLI output is reused only after matching the exact backup and packaged binary hashes.",
+    "Variable-free control was independently authored through the manager and CLI add with the same literal body.",
+    "No user expectation, frequency, implementation recommendation or human usability claim."
+  ]
+}
