@@ -1,0 +1,80 @@
+{
+  "baseline": "b5429fc2d64b3f5d121eac7e1270f9495e3ac1c9",
+  "firstCandidate": "fa8cd68a0da39930f0de6ac1c58444e6d018d9bb",
+  "secondCandidate": "cda51d3ba5bb0d068fa65e12b60d8bf15bf3874e",
+  "finalCandidate": "fbdfb8f4942557458840a10dfac6fc53e4a9d63c",
+  "integrated": "145c576e96afd2864768281784c1062757ad0410",
+  "capturedAt": "2026-12-02T14:28:01Z",
+  "contentSha256": "2a67e751c0468b49dbaefd16a8f31086601152d54bb829d79a956bfcd980d903",
+  "cliPreservedSha256": "404adc3608c1700217235142e9ded0ce49b5b76948388cda844f6d9052b99d57",
+  "results": {
+    "originalFixedBaseline": "2/6,29/42: overly strict writable veto oracle preserved",
+    "calibratedFixedCases": [
+      "3/6",
+      "6/6",
+      "6/6",
+      "6/6"
+    ],
+    "calibratedFixedAssertions": [
+      "31/42",
+      "42/42",
+      "42/42",
+      "42/42"
+    ],
+    "independentActualMv3Cases": [
+      "0/4",
+      "4/4",
+      "4/4",
+      "4/4"
+    ],
+    "independentActualMv3Assertions": [
+      "42/68",
+      "68/68",
+      "68/68",
+      "68/68"
+    ],
+    "foreignEvents": [
+      "1/3",
+      "1/3",
+      "3/3",
+      "3/3"
+    ]
+  },
+  "rejectedCandidateEvidence": {
+    "first": "foreign-candidate-first.json",
+    "second": "legacy-clipboard-regression.json"
+  },
+  "regressions": {
+    "typecheck": "passed",
+    "unit": {
+      "passed": 257,
+      "skippedOptionalIndexedDB": 8
+    },
+    "cliBuild": "passed",
+    "browserBuildAndPackage": "passed",
+    "chromeSmokeWithoutUnmockedClipboard": "10/10",
+    "v1": {
+      "search": "9/10 with existing body-memory miss",
+      "cli": "4/4",
+      "browser": "6/6"
+    },
+    "pendingFixed": "5/5",
+    "pendingEventless": "4/4",
+    "statusAndAsk": "6/6",
+    "textVeto": "3/3",
+    "richVeto": "8/8",
+    "controlledClipboard": "6/6",
+    "visibleCredentials": "12/12"
+  },
+  "files": [
+    {
+      "path": "final-regressions.raw.json.gz",
+      "sha256": "3b5bdbfbcbeb71257957a1fde9ea9dffa6d0568ef9a040c93b9f136299dc6e53"
+    },
+    {
+      "path": "foreign-candidate-final.json",
+      "sha256": "df943cd4a8ed5d16eadcf8e99bc24336099890ff40c162544765a84acbb4956c"
+    }
+  ],
+  "scope": "Synthetic headless native text controls and guarded clipboard routes. Independent actual MV3 read persisted usage; fixed cases observe outgoing messages only. Human frequency unmeasured."
+}
