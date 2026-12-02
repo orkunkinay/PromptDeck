@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
+import { heroCueAudit } from './hero-cue-audit.mjs';
 
 const [sourceArg, revision, output, expectedOptionsSha256] = process.argv.slice(2);
 if (!expectedOptionsSha256) throw Error('Usage: run.mjs SOURCE FULL_REVISION OUTPUT EXPECTED_OPTIONS_SHA256');
@@ -328,7 +329,7 @@ try {
       appropriateConfirmedEmpty: emptyState.firstPromptLabel && !emptyState.searchMissLabel && emptyState.searchValue === '',
       confirmedTriggerGuidance: emptyState.mainCodes.includes('::') && !emptyState.mainCodes.includes(';;') &&
         emptyState.triggerField === '::',
-      accessibleConfirmedTrigger: emptyState.accessibility.includes('::'),
+      accessibleConfirmedTrigger: heroCueAudit(emptyState.accessibility, '::').matches,
       existingNewAction: Boolean(emptyNew.available && emptyNew.stage),
       newDraftNotSaved: afterNewPrompts.length === 0 && emptyNew.stage?.body === '',
       preferencesRetained: isDeepStrictEqual(trueEmptySettings, afterNewSettings),
