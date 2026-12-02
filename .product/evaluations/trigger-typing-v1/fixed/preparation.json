@@ -1,0 +1,20 @@
+{
+  "status": "frozen before any fixed browser baseline or candidate",
+  "runnerSha256": "ab262eb63802b473754b157a4a1412f7b22a3bcae1bd472c259d3d1bd7a32106",
+  "scenariosSha256": "22f22fd7562ce1d0b449388fa38b767d3d7f0ae1f5cacb9134f12803a2598e16",
+  "clipboardPrefixSha256": "7b24f46b902b5a3d89c6cd7d0fcee76c1466f9e5207a086f7a9d6d75d56f7cf5",
+  "groups": 5,
+  "runtimeMode": "unmodified actual MV3 background replies",
+  "baseline": "awaiting explicitly released accepted post-O70 artifact",
+  "validation": [
+    "node --check run.mjs",
+    "node --check clipboard-prefix.js",
+    "JSON.parse scenarios.json"
+  ],
+  "interpretation": "Natural typing outcome retained once, regardless of whether original race reproduces. Independent delayed replies provide a separate causal comparator.",
+  "boundaries": [
+    "Explicit headless only.",
+    "All main and isolated clipboard pathways guarded.",
+    "No native device focus or user data."
+  ]
+}
