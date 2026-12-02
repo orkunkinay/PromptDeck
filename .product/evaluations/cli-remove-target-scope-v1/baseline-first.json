@@ -1,0 +1,1016 @@
+{
+  "revision": "8e145e9f0dad71d3bc6882f2d78aa9e435d81a50",
+  "bundle": "/tmp/promptdeck-076-accepted-Yg3djL/bin/promptdeck.mjs",
+  "expectedSha": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+  "bundleSha256": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual packaged CLI; owned file libraries; ignored stdin",
+  "hashes": {
+    "run.mjs": "d4f256fffbe0e14fe1012ede8d54e170405efe758cf3af98a53346f11b0892d8",
+    "scenarios.json": "4471144e81426dc39c6c270c25d56c9a5a2f49f84745afb653ef7bdd38cc1941",
+    "fixture.json": "91f303d1b3c47a72710b60a6c0a88c6ae53d924efeeb73aba4211f8e533593b1"
+  },
+  "results": [
+    {
+      "id": "read-version-and-variant",
+      "checks": {
+        "exactVersionAndVariant": true,
+        "wholeBytesExact": true,
+        "mtimeExact": true,
+        "treeExact": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375685349598",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "token": "/incident:v1",
+          "body": "HISTORICAL v1 α\r\nExact ending",
+          "receipt": {
+            "args": [
+              "print",
+              "/incident:v1",
+              "--exact"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "HISTORICAL v1 α\r\nExact ending",
+            "stderr": "",
+            "elapsedMs": 30
+          }
+        },
+        {
+          "token": "/emergency:brief",
+          "body": "VARIANT brief β\n",
+          "receipt": {
+            "args": [
+              "print",
+              "/emergency:brief",
+              "--exact"
+            ],
+            "status": 0,
+            "signal": null,
+            "stdout": "VARIANT brief β\n",
+            "stderr": "",
+            "elapsedMs": 28
+          }
+        }
+      ],
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375685349598",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "known-version-no-owner",
+      "token": "/incident:v1",
+      "checks": {
+        "rejected": false,
+        "targetAndScopeMessage": false,
+        "wholeBytesExact": false,
+        "mtimeExact": false,
+        "treeExact": false
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375743827525",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/incident:v1",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 30
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "c8cd033a5187e7d6188c5131fc1f2ae8b987f3c7f2854ff60ddfb4b7a909c51c"
+        },
+        "mtimeNs": "1796252375771348809",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "c8cd033a5187e7d6188c5131fc1f2ae8b987f3c7f2854ff60ddfb4b7a909c51c"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "variant-alias-no-owner",
+      "token": "/emergency:brief",
+      "checks": {
+        "rejected": false,
+        "targetAndScopeMessage": false,
+        "wholeBytesExact": false,
+        "mtimeExact": false,
+        "treeExact": false
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375774193795",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/emergency:brief",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 29
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "d60947f7b4cc068957dede830f406ebbfa6fc95c95da210a825c6b83d591670d"
+        },
+        "mtimeNs": "1796252375801682413",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "d60947f7b4cc068957dede830f406ebbfa6fc95c95da210a825c6b83d591670d"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "unknown-suffix-no-owner",
+      "token": "/incident:unknown",
+      "checks": {
+        "rejected": false,
+        "targetAndScopeMessage": false,
+        "wholeBytesExact": false,
+        "mtimeExact": false,
+        "treeExact": false
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375804340733",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/incident:unknown",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 35
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "f34e67f244179df4ef86d7fe06c8a9c6fd10611a985be17033239ae3245b1bbc"
+        },
+        "mtimeNs": "1796252375837085325",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "f34e67f244179df4ef86d7fe06c8a9c6fd10611a985be17033239ae3245b1bbc"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "trailing-separator-no-owner",
+      "token": "/incident:",
+      "checks": {
+        "rejected": false,
+        "targetAndScopeMessage": false,
+        "wholeBytesExact": false,
+        "mtimeExact": false,
+        "treeExact": false
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375840197311",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/incident:",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 37
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "4dc00c19e75572dd8efabdf724b379bec2f9f0813ce42b63c03119c76b743867"
+        },
+        "mtimeNs": "1796252375874580353",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "4dc00c19e75572dd8efabdf724b379bec2f9f0813ce42b63c03119c76b743867"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "missing-first-use-no-owner",
+      "token": "/incident:v1",
+      "checks": {
+        "rejected": true,
+        "targetAndScopeMessage": false,
+        "wholeBytesExact": false,
+        "mtimeExact": false,
+        "treeExact": false
+      },
+      "before": {
+        "exists": false,
+        "bytes": null,
+        "mtimeNs": null,
+        "tree": []
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/incident:v1",
+          "--yes"
+        ],
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "No prompt found for \"/incident:v1\".\n",
+        "elapsedMs": 36
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 11674,
+          "sha256": "e57a5a6239ea7b0d45b9ff0562a99c92b9bc627ddf0be8e5310b3a09747b16ba"
+        },
+        "mtimeNs": "1796252375909548977",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "e57a5a6239ea7b0d45b9ff0562a99c92b9bc627ddf0be8e5310b3a09747b16ba"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 2,
+        "ack": "No prompt found for \"/incident:v1\".\n",
+        "beforePromptIds": [],
+        "afterPromptIds": [
+          "paper-reading",
+          "blog-evolution",
+          "coding-agent-prod",
+          "research-critique",
+          "summarize-chapter"
+        ]
+      }
+    },
+    {
+      "id": "exact-command",
+      "token": "/InCiDeNt",
+      "expectedOwner": "incident-owner",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": true,
+        "exactSurvivingPrompts": true,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375913787832",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/InCiDeNt",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 31
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "0cbd3c59d03bd5ad123ab3700afc30cd0fd3bb626e31d5c591ae0b04a77fe759"
+        },
+        "mtimeNs": "1796252375941681614",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "0cbd3c59d03bd5ad123ab3700afc30cd0fd3bb626e31d5c591ae0b04a77fe759"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "exact-alias",
+      "token": "/EMERGENCY",
+      "expectedOwner": "incident-owner",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": true,
+        "exactSurvivingPrompts": true,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375944822516",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/EMERGENCY",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 30
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "673c1dcfa64f7f38e451ae226139429a0d54d5445cb412e5e8d657fa061ef0ac"
+        },
+        "mtimeNs": "1796252375972278092",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "673c1dcfa64f7f38e451ae226139429a0d54d5445cb412e5e8d657fa061ef0ac"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "exact-id",
+      "token": "INCIDENT-OWNER",
+      "expectedOwner": "incident-owner",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": true,
+        "exactSurvivingPrompts": true,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 2826,
+          "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+        },
+        "mtimeNs": "1796252375974845121",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "17ffaa7d11081b86b8d2a8e337db858bba781a3e093d0d1dcf6e20f5663db45c"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "INCIDENT-OWNER",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 29
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 1310,
+          "sha256": "b5f695015bb1cf51b31b53b3982a321a643691efc46f3c8f34c668d0dea74fd3"
+        },
+        "mtimeNs": "1796252376001709367",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "b5f695015bb1cf51b31b53b3982a321a643691efc46f3c8f34c668d0dea74fd3"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner"
+        ]
+      }
+    },
+    {
+      "id": "literal-colon-command",
+      "token": "/incident:v1",
+      "expectedOwner": "literal-command",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": false,
+        "exactSurvivingPrompts": false,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 5370,
+          "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+        },
+        "mtimeNs": "1796252376004360729",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/incident:v1",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 29
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 3854,
+          "sha256": "5abfd2751451eea9f4917bc4ddfcdca020e799f5b82d7dfa1884c149302f7892"
+        },
+        "mtimeNs": "1796252376031638098",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "5abfd2751451eea9f4917bc4ddfcdca020e799f5b82d7dfa1884c149302f7892"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ]
+      }
+    },
+    {
+      "id": "literal-colon-alias",
+      "token": "/emergency:brief",
+      "expectedOwner": "literal-alias",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": false,
+        "exactSurvivingPrompts": false,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 5370,
+          "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+        },
+        "mtimeNs": "1796252376034284085",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/emergency:brief",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 29
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 3854,
+          "sha256": "938efaf6930ce84cea41e4d65f18ecf19346c477e4a927f8df21168ba04b7fed"
+        },
+        "mtimeNs": "1796252376061636995",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "938efaf6930ce84cea41e4d65f18ecf19346c477e4a927f8df21168ba04b7fed"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ]
+      }
+    },
+    {
+      "id": "literal-colon-id",
+      "token": "incident:archive",
+      "expectedOwner": "incident:archive",
+      "checks": {
+        "success": true,
+        "exactAcknowledgedOwner": false,
+        "exactSurvivingPrompts": false,
+        "exactSettings": true,
+        "validLibraryEnvelope": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "bytes": 5370,
+          "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+        },
+        "mtimeNs": "1796252376064249441",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "eba78e1e769ce717058a4b9fe64d8de089195f1d7236cdb8db154ad8655970aa"
+              }
+            ]
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "incident:archive",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /incident (incident-owner).\n",
+        "elapsedMs": 28
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "bytes": 3854,
+          "sha256": "9bbeee3ad5da20f1a6f165289d940bee4e5d338baffc43d19f4644b08b128112"
+        },
+        "mtimeNs": "1796252376089956067",
+        "tree": [
+          {
+            "name": "nested",
+            "directory": true,
+            "children": [
+              {
+                "name": ".library.json.promptdeck-writers",
+                "directory": true,
+                "children": []
+              },
+              {
+                "name": "library.json",
+                "directory": false,
+                "sha256": "9bbeee3ad5da20f1a6f165289d940bee4e5d338baffc43d19f4644b08b128112"
+              }
+            ]
+          }
+        ]
+      },
+      "harmObservation": {
+        "status": 0,
+        "ack": "Removed /incident (incident-owner).\n",
+        "beforePromptIds": [
+          "incident-owner",
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ],
+        "afterPromptIds": [
+          "unrelated-owner",
+          "literal-command",
+          "literal-alias",
+          "incident:archive"
+        ]
+      }
+    }
+  ],
+  "passed": 4,
+  "total": 12,
+  "assertions": {
+    "passed": 29,
+    "total": 59
+  },
+  "ownedRootRemoved": true,
+  "childrenSettled": true,
+  "elapsedMs": 412,
+  "raw": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "1aef7023b391f2a6d175f0699843dbac1ffd5d1c1d045996afe7eed39d3ee763",
+    "compressedSha256": "cf605b9c635cc15139bcd67d3c65d9100b8164df0eefe7f4b80ea80aff345502",
+    "decodedBytes": 104222
+  }
+}
