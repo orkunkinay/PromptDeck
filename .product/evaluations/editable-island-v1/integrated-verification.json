@@ -1,0 +1,73 @@
+{
+  "kind": "Synthetic isolated browser and technical verification of HTML locked region authority",
+  "baseline": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "firstCandidate": "b07c2422491d34c544cb07a368c449ad5fad0413",
+  "finalCandidate": "438b2b97d5351b05e9988326f9423b9e802618df",
+  "integrated": "3958d1984227fda6c25b009c134cd71135eca5a9",
+  "contentSha256": "793deb7eaa9fb7574da99747fbe84215b7d44bbd572b0c129ac87088029daa36",
+  "distByteIdenticalToFinal": true,
+  "cliAndVscodeEntryBytesIdenticalToBaseline": true,
+  "comparisons": {
+    "fixed": {
+      "baseline": "6/9,45/60",
+      "first": "9/9,60/60",
+      "final": "9/9,60/60",
+      "source": "fixed/README.md"
+    },
+    "independent": {
+      "baseline": "4/6",
+      "first": "6/6",
+      "final": "6/6",
+      "source": "independent/final-review.md"
+    },
+    "structural": {
+      "baseline": "1/2",
+      "first": "1/2",
+      "final": "2/2",
+      "source": "structural/results-revised.md"
+    }
+  },
+  "regressions": {
+    "readonly": "6/6",
+    "rootGuard": "8/8",
+    "rootKeys": "3/3",
+    "clipboard": "6/6",
+    "richVeto": "8/8",
+    "credentialMatchedBaseline": "12/12",
+    "credentialMatchedCandidate": "12/12",
+    "v1": {
+      "searchPassed": 9,
+      "searchTotal": 10,
+      "cliPassed": 4,
+      "cliTotal": 4,
+      "browserPassed": 6,
+      "browserTotal": 6
+    },
+    "textVeto": "3/3",
+    "startup": "5/5",
+    "eventless": "4/4",
+    "unit": {
+      "passed": 258,
+      "skippedOptionalIndexedDb": 8
+    },
+    "packagePolicy": "pass",
+    "headlessSmoke": {
+      "passed": 10,
+      "total": 10,
+      "seconds": 5.5
+    },
+    "nativeTypecheckAndBuild": "pass offline",
+    "cliBuild": "pass",
+    "concurrentCredential": {
+      "passed": 10,
+      "total": 12,
+      "qualification": "Two positive fields lacked a visible palette at the fixed attempt time. The original receipt remains. Unchanged paired isolated runs pass 12/12 on both exact packages. Setup timing is plausible but was not measured in the first run."
+    }
+  },
+  "archive": {
+    "file": "final-regressions.raw.json.gz",
+    "sha256": "58c53f9ce802e7155a1d8182bced4bf07a9d13ab495535d3feacf3a8aba50bad",
+    "decodedSha256": "c7772ed3c0b193240b5bb2f6234c1eedb044c0ceea9a54618dbe388f6b33a524"
+  },
+  "scope": "Synthetic HTML and headless Chromium. No host framework, device focus or OS clipboard touched. Access to user's natural workflows, new browser engines and desktop interfaces not measured."
+}
