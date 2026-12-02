@@ -1,0 +1,20 @@
+{
+  "status": "frozen before any baseline or candidate browser run",
+  "runnerSha256": "aeb35ce69b679c82c02e44510e55b777e3704d5ff274a1e92bc5b69b400dbad9",
+  "scenariosSha256": "1de856371463c4accc6a82c811627e0f339bc1aa9afedc86206facb7cecc5113",
+  "clipboardPrefixSha256": "5c647e298a08faa0dfb63ff755a2e40e667ce6f0bd02d6ebdae65d8e7469e35b",
+  "groups": 5,
+  "actualReuseGroups": 3,
+  "comparator": "accepted O68 bf17f746 /tmp/promptdeck-068-accepted-rADRvB; launch pending release",
+  "validation": [
+    "node --check run.mjs",
+    "node --check clipboard-prefix.js",
+    "JSON fixture fields and lengths"
+  ],
+  "criteria": "All five groups and declared checks pass; inferred fallback success cannot satisfy explicit cue availability.",
+  "boundaries": [
+    "Explicit isolated headless MV3 only.",
+    "All clipboard routes blocked before product content.",
+    "No native device focus, authenticated profile or real user library."
+  ]
+}

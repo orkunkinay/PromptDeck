@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Saved browser command cue",
+  "evidenceType": "informed synthetic actual headless MV3 capture and insertion",
+  "capture": {
+    "title": "Review a saved research plan",
+    "body": "Review this plan for missing assumptions.\nKeep {{subject}} unchanged.\n",
+    "draftCommand": "unsaved-research-plan",
+    "retainedDraftTitle": "Retained missing plan"
+  },
+  "cases": [
+    { "id": "fresh-default-wide", "width": 1280, "triggerAction": "initial-default", "expectTrigger": ";;", "capture": true, "reuse": true },
+    { "id": "existing-custom-narrow", "width": 375, "triggerAction": "::", "expectTrigger": "::", "reuse": true },
+    { "id": "empty-field-default-wide", "width": 1280, "triggerAction": "", "expectTrigger": ";;", "reuse": true },
+    { "id": "unsaved-command-edit", "width": 1280, "draft": true },
+    { "id": "deleted-retained-draft", "width": 375, "deleted": true }
+  ]
+}
