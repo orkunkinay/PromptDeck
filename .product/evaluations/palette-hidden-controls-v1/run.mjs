@@ -10,6 +10,7 @@ const [distArg,revision,output] = process.argv.slice(2);
 if(!output)throw Error('Usage: run.mjs DIST REVISION OUTPUT_JSON');
 const dist=resolve(distArg),here=dirname(fileURLToPath(import.meta.url));
 const scenarioBytes=await readFile(resolve(here,'scenarios.json')),scenarios=JSON.parse(scenarioBytes),results=[];
+const guardedContexts=new WeakMap();
 const directory=await mkdtemp(resolve(tmpdir(),'pd-hidden-controls-'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const pause=ms=>new Promise(done=>setTimeout(done,ms));
@@ -28,7 +29,7 @@ try {
   const fixtures=labels.map(suffix=>({...seed,id:'fixed-hidden-'+suffix,command:'/common-'+suffix,title:'Common '+suffix+' note',aliases:[],tags:[],description:'Shared retrieval cue',variables:{},variants:[],body:suffix.toUpperCase()+'-EXACT',defaultVersionId:'v1',versions:[{...seed.versions[0],id:'v1',promptId:'fixed-hidden-'+suffix,content:suffix.toUpperCase()+'-EXACT',isDefault:true,createdAt:date}],usageCount:0,useCount:0,createdAt:date,updatedAt:date,hostUseStats:{}}));
   async function start(count,mode){
     await send({type:'PROMPTS_REPLACE_ALL',prompts:fixtures.slice(0,count)});
-    await send({type:'SETTINGS_SAVE',settings:{...settings,trigger:';;',insertionMode:mode}});
+    await send({type:'SETTINGS_SAVE',settings:{...settings,trigger:';;',insertionMode:mode==='direct'?'prefer-direct':mode}});
     const page=await context.newPage();page.setDefaultTimeout(5000);
     await page.addInitScript(()=>{
       window.clipboardCalls=[];
@@ -38,6 +39,34 @@ try {
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#promptdeck-root').waitFor({state:'attached'});await pause(150);
+    const guardSession=await context.newCDPSession(page),executionContexts=[];
+    guardSession.on('Runtime.executionContextCreated',event=>executionContexts.push(event.context));
+    await guardSession.send('Runtime.enable');
+    let extensionContext;
+    const extensionId=new URL(worker.url()).host;
+    for(const candidate of executionContexts){
+      if(candidate.auxData?.isDefault)continue;
+      const identity=await guardSession.send('Runtime.evaluate',{contextId:candidate.id,expression:`typeof chrome !== 'undefined' && chrome.runtime?.id === ${JSON.stringify(extensionId)}`,returnByValue:true});
+      if(identity.result.value===true){extensionContext=candidate;break;}
+    }
+    if(!extensionContext)throw Error('No actual isolated extension context found for clipboard guard: '+JSON.stringify(executionContexts));
+    const installed=await guardSession.send('Runtime.evaluate',{contextId:extensionContext.id,returnByValue:true,expression:`(()=>{
+      window.pdClipboardCalls=[];
+      window.pdOwnedClipboard={writeText:async text=>{window.pdClipboardCalls.push({method:'writeText',text});throw Error('Headless fixture denies clipboard');}};
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:window.pdOwnedClipboard});
+      const native=document.execCommand.bind(document);
+      window.pdOwnedExec=(command,...args)=>{if(['copy','cut'].includes(command.toLowerCase())){window.pdClipboardCalls.push({method:'execCommand',command});return false;}return native(command,...args);};
+      document.execCommand=window.pdOwnedExec;
+      return navigator.clipboard===window.pdOwnedClipboard&&document.execCommand===window.pdOwnedExec;
+    })()`});
+    if(installed.result.value!==true)throw Error('Actual isolated clipboard guard not installed');
+    const guardedPreflight=await guardSession.send('Runtime.evaluate',{contextId:extensionContext.id,returnByValue:true,awaitPromise:true,expression:`(async()=>{
+      let rejected=false;try{await navigator.clipboard.writeText('PREFLIGHT-ONLY');}catch{rejected=true;}
+      const copied=document.execCommand('copy');const calls=window.pdClipboardCalls;window.pdClipboardCalls=[];
+      return{rejected,copied,calls};
+    })()`});
+    if(!guardedPreflight.result.value?.rejected||guardedPreflight.result.value.copied!==false||guardedPreflight.result.value.calls.length!==2)throw Error('Actual isolated clipboard guard preflight failed');
+    guardedContexts.set(page,{session:guardSession,contextId:extensionContext.id,identity:{origin:extensionContext.origin,name:extensionContext.name,auxData:extensionContext.auxData},preflight:guardedPreflight.result.value});
     const field=page.getByLabel('Host draft',{exact:true});await field.fill('BEFORE\n\nAFTER');await field.evaluate(e=>e.setSelectionRange(7,7));
     return {page,field,before:await send({type:'PROMPTS_LIST'})};
   }
@@ -49,7 +78,9 @@ try {
     });
     const cdp=await context.newCDPSession(page);const ax=await cdp.send('Accessibility.getFullAXTree');await cdp.detach();
     const exposed=ax.nodes.filter(n=>!n.ignored).map(n=>({role:n.role?.value,name:n.name?.value,properties:n.properties}));
-    return{label,dom,ax,accessibleOptions:exposed.filter(n=>n.role==='option'),accessibleActions:exposed.filter(n=>n.role==='button'&&['Insert selected prompt','Copy selected prompt'].includes(n.name))};
+    const guard=guardedContexts.get(page);
+    const guardCalls=await guard.session.send('Runtime.evaluate',{contextId:guard.contextId,expression:'window.pdClipboardCalls',returnByValue:true});
+    return{label,dom,ax,isolatedClipboardGuard:{identity:guard.identity,preflight:guard.preflight,calls:guardCalls.result.value},accessibleOptions:exposed.filter(n=>n.role==='option'),accessibleActions:exposed.filter(n=>n.role==='button'&&['Insert selected prompt','Copy selected prompt'].includes(n.name))};
   }
   const noBox=item=>item.rect.width===0&&item.rect.height===0&&item.clientRects===0&&!item.centerHit;
   const hiddenOptions=s=>s.dom.options.filter(o=>o.hidden).every(noBox);
@@ -78,7 +109,7 @@ try {
         await page.keyboard.press('Control+ArrowDown');await page.keyboard.press('ArrowDown');await page.locator('.pd-title').filter({hasText:'Common beta note'}).waitFor();
         const selected=await snapshot(page,'second-selected');observations.push(selected);
         checks.selectedStateExact=selected.dom.options.filter(o=>o.selected==='true').length===1&&selected.dom.options.find(o=>o.selected==='true').name.startsWith('Common beta note,')&&selected.dom.host.focused;
-        await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('textarea').value==='BEFORE\nBETA-EXACT\nAFTER');
+        await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('textarea').value==='BEFORE\nBETA-EXACT\nAFTER');await page.locator('.pd-root').waitFor({state:'hidden'});
         const inserted=await snapshot(page,'after-insert');observations.push(inserted);
         checks.exactInsert=inserted.dom.host.focused&&inserted.dom.host.value==='BEFORE\nBETA-EXACT\nAFTER'&&inserted.dom.host.selection[0]===17&&inserted.dom.host.selection[1]===17;
         checks.insertClosesControls=inserted.dom.root.hidden&&noBox(inserted.dom.root)&&inserted.accessibleOptions.length===0&&inserted.accessibleActions.length===0;
@@ -93,7 +124,7 @@ try {
       checks.pendingActionsExposed=!pending.dom.ask.hidden&&pending.dom.ask.rect.width>0&&pending.dom.ask.rect.height>0&&pending.dom.actions.length===2&&pending.dom.actions.every(a=>a.rect.width>0&&a.rect.height>0&&a.centerHit)&&pending.accessibleActions.length===2;
       checks.pendingNoInsert=pending.dom.host.value===beforeValue&&pending.dom.host.focused;
       await page.getByRole('button',{name:'Insert selected prompt',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('textarea').value==='BEFORE\nALPHA-EXACT\nAFTER');
+      await page.waitForFunction(()=>document.querySelector('textarea').value==='BEFORE\nALPHA-EXACT\nAFTER');await page.locator('.pd-root').waitFor({state:'hidden'});
       const inserted=await snapshot(page,'ask-inserted');observations.push(inserted);
       checks.exactAskInsert=inserted.dom.host.focused&&inserted.dom.host.value==='BEFORE\nALPHA-EXACT\nAFTER'&&inserted.dom.host.selection[0]===18&&inserted.dom.host.selection[1]===18;
       checks.askCleanup=inserted.dom.root.hidden&&noBox(inserted.dom.root)&&inserted.accessibleActions.length===0&&inserted.accessibleOptions.length===0;
@@ -111,8 +142,9 @@ try {
     if(scenario.id==='two-results-collapse-select-insert')checks.usageOnce=after.find(p=>p.id==='fixed-hidden-beta').usageCount===1&&after.find(p=>p.id==='fixed-hidden-alpha').usageCount===0;
     else if(scenario.mode==='ask')checks.usageOnce=after.find(p=>p.id==='fixed-hidden-alpha').usageCount===1&&after.find(p=>p.id==='fixed-hidden-beta').usageCount===0;
     else checks.savedRecordsExact=isDeepStrictEqual(before,after);
-    checks.clipboardNeverCalled=(await page.evaluate(()=>window.clipboardCalls)).length===0;
-    const record={id:scenario.id,observations,before,after,checks,pass:Object.values(checks).every(Boolean)};results.push(record);await page.close();
+    const guard=guardedContexts.get(page);const finalGuard=await guard.session.send('Runtime.evaluate',{contextId:guard.contextId,expression:'window.pdClipboardCalls',returnByValue:true});
+    checks.clipboardNeverCalled=(await page.evaluate(()=>window.clipboardCalls)).length===0&&Array.isArray(finalGuard.result.value)&&finalGuard.result.value.length===0;
+    const record={id:scenario.id,observations,before,after,checks,pass:Object.values(checks).every(Boolean)};results.push(record);await guard.session.detach();await page.close();
     await writeFile(output,JSON.stringify({revision,incomplete:true,results},null,2)+'\n');
   }
   const paths=['manifest.json','background/index.js','content/index.js'];const artifacts=await Promise.all(paths.map(async path=>({path,sha256:hash(await readFile(resolve(dist,path)))})));
