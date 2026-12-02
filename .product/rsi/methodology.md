@@ -456,3 +456,12 @@ private input and editor observers with successful cases that use those
 same boundaries. Verify malformed cases fail before those calls and
 keep the parser's supported literal and repeated argument forms.
 [CLI body source experiment](../experiments/060-cli-content-source-validation.md)
+
+## 061. Compare confirmed settings at their effective meaning
+
+After a controlled settings reply, compare action ownership and actual
+host effects. Record whether a key was already consumed before the
+reply. Add an existing equivalent stored representation before
+acceptance. A raw string comparison can retire a legitimate command even
+when the parser retains the same trigger.
+[Confirmed trigger experiment](../experiments/061-confirmed-palette-trigger.md)

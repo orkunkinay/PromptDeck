@@ -1,6 +1,6 @@
 # 061. Invalidate a palette command when the confirmed trigger changes
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Accepted after checking equivalent stored settings.
 
 ## Evidence and hypothesis
 
@@ -23,3 +23,13 @@ The controller updates settings and recomputes results from the existing command
 The parser treats an empty stored trigger as the default `;;`. The backup settings model can retain an empty string. Compare empty and explicit default responses in a separate holdout before accepting the change. Same effective triggers should preserve an already legitimate command and insert its body once during initial and ready refresh paths.
 
 [Equivalent trigger holdout](../evaluations/confirmed-palette-trigger-v1/equivalent-trigger.mjs)
+
+## Results and decision
+
+The final fixed suite improved from 6/12 groups and 139/156 checks to 12/12 and 156/156. Independent receipts improved from 3/6 to 6/6. A confirmed trigger change retires a command already open under the old trigger. It preserves exact host text, selection and focus with zero insertion and usage. Fresh commands, overlapping trigger strings in the fixed suite, same-trigger actions and last-known settings after a failed refresh retained their expected behavior.
+
+The first candidate passed both original suites but cancelled all four equivalent-trigger controls. Stored empty strings and the explicit default both parse as `;;`. The final revision compares both settings through the existing parser normalizer. It recovers all four startup and later-refresh controls while retaining the changed-trigger results. Raw saved settings remain as supplied.
+
+Commit `0b1cd03` matches the independently tested content artifact. Prior guarded insertion, loading, protected host, clipboard and unrelated-field cases pass. These are synthetic headless settings-callback and outgoing-usage observations. The action guard takes effect upon successful confirmation. A key already consumed while earlier settings were active stays consumed.
+
+[Fixed comparison](../evaluations/confirmed-palette-trigger-v1/) · [Independent final review](../evaluations/confirmed-palette-trigger-v1/independent/final-review.md) · [Integration receipt](../evaluations/confirmed-palette-trigger-v1/integrated-verification.json)
