@@ -55,7 +55,7 @@ try{
   const countAbsent=state=>!state.dom.count.visible||state.dom.count.text.trim()==='';
   const statusExposed=state=>state.paletteAX.some(node=>node.name?.includes(state.dom.title.text));
   const waiting=state=>/load|wait|fetch|reading/i.test(state.dom.title.text)&&!/no matching|no results/i.test(state.dom.title.text)&&!(/insert|copy|choose/i.test(state.dom.hint.visible?state.dom.hint.text:''))&&countAbsent(state)&&!state.dom.actions.some(a=>a.visible)&&statusSafe(state)&&statusExposed(state);
-  const ready=state=>state.dom.title.text==='Birch fixed review'&&state.dom.count.text==='1/1'&&state.dom.host.focus==='draft';
+  const ready=state=>!state.dom.rootHidden&&state.dom.title.visible&&state.dom.title.text==='Birch fixed review'&&state.dom.count.text==='1/1'&&state.dom.host.focus==='draft';
   const before=await snapshot('initial-waiting');checks.waitingTruthful=waiting(before);checks.initialDraftSafe=noSideEffects(before)&&before.dom.host.focus==='draft';
   const initialHost=before.dom.host;
   if(scenario.id==='initial-wait-owned-enter'){
