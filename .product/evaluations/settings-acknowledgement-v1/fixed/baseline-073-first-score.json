@@ -1,0 +1,77 @@
+{
+  "kind": "frozen-synthetic-real-settings-acknowledgement-score",
+  "mainRevision": "03ca924a97a0ea241b849c0868029685fc21cf33",
+  "followupRevision": "03ca924a97a0ea241b849c0868029685fc21cf33",
+  "optionsSha256": "14eb1adce8dea195170c7abbbfc94cd67eeb498eb64b77adda3d407d4370f14b",
+  "rawHashes": {
+    "main": "2c2187b17e0a3871696e923315640420298368fe07235e3fbe6e8da162c3a0c3",
+    "followup": "2edb446ed1569ece81ff7239df3d2e3d2a084490cb292a4056856c53e0e34b9a"
+  },
+  "cases": [
+    {
+      "id": "lost",
+      "checks": {
+        "initialConfirmed": true,
+        "actualDurable": true,
+        "visibleDraft": true,
+        "confirmedCue": false,
+        "alertReconciled": false,
+        "noAutomaticWrite": true,
+        "realReceipt": true,
+        "responseBoundary": true,
+        "guardsAndErrors": true
+      },
+      "pass": false
+    },
+    {
+      "id": "no-write",
+      "checks": {
+        "initialConfirmed": true,
+        "actualDurable": true,
+        "visibleDraft": true,
+        "confirmedCue": true,
+        "alertReconciled": true,
+        "noAutomaticWrite": true,
+        "realReceipt": true,
+        "responseBoundary": true,
+        "guardsAndErrors": true
+      },
+      "pass": true
+    },
+    {
+      "id": "ordinary",
+      "checks": {
+        "initialConfirmed": true,
+        "actualDurable": true,
+        "visibleDraft": true,
+        "confirmedCue": true,
+        "alertReconciled": true,
+        "noAutomaticWrite": true,
+        "realReceipt": true,
+        "responseBoundary": true,
+        "guardsAndErrors": true
+      },
+      "pass": true
+    },
+    {
+      "id": "external-trigger-theme-only",
+      "checks": {
+        "confirmedLostWrite": false,
+        "externalDurable": true,
+        "externalDraftRetired": false,
+        "externalCue": true,
+        "unrelatedSaveDurable": false,
+        "unrelatedSaveVisible": false,
+        "noStaleAlert": false,
+        "noAutomaticWrite": true,
+        "finalRequestKeepsExternal": false,
+        "guardsAndErrors": true
+      },
+      "pass": false
+    }
+  ],
+  "passed": 2,
+  "total": 4,
+  "checksPassed": 29,
+  "checksTotal": 37
+}
