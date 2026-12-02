@@ -244,3 +244,15 @@ offscreen title with intact value and caret. Preserve the first observation and
 apply the same scroll settling step to baseline and candidate before the
 unchanged reveal and thresholds. Review full feedback visually and retain
 focused recovery controls. [Editor header experiment](../experiments/037-adaptive-editor-header.md)
+
+## 038. Verify the native selection before accepting a retrieval result
+
+An absent cue establishes that the real picker received the input. Then measure
+the visible row and actual output separately. Alias detail exposed the intended
+owner while native Enter still chose a prefix decoy. Freeze an independent
+competitive fixture, ordinary partial matches and rapid transitions into and
+out of exact selection. When an older native accept action intermittently
+produces no edit on both builds, capture both results. Require a visible
+selected row before the same action and rerun the same checks in both builds.
+Keep negative cues and separately frozen positive controls distinct.
+[Native alias experiment](../experiments/038-native-reuse-aliases.md)

@@ -1,6 +1,16 @@
 # 038 — Reuse a known saved alias in the native editor picker
 
-Status: preregistered preparation, no product change. Baseline waits for accepted O37 source and isolated native slot. Product management owns decisions and ledger.
+Status: accepted. Product source `b65802c` matches the audited detached candidate `8b99e12` across production code and tests.
+
+## Decision and measurement
+
+The fixed native results moved from **6/12** to **12/12**. Metadata alone passed 11/12 and still inserted the canonical-prefix decoy for the exact alias. The accepted picker displays the unique canonical owner for a complete saved slash alias. One Enter inserts the expected default body in fixed and independent competitive cases. The native matcher still handles partial and bare cues. Search, Insert and Copy use the same picker, and the file-only Copy recorder received the exact expected body. [Fixed evidence](../evaluations/vscode-alias-retrieval-v1/)
+
+Independent review passed **39/39** audited checks, **4/4** separately frozen native partial cues, **7/7** interaction controls including direct rapid Enter, and the older **4/4** insertion target controls. Two proposed concatenated cues returned no rows in the independent baseline. The initial and final raw results preserve those outcomes as 7/15 and 13/15 under the original expectations. The audited check treats them as matched negative controls and preserves the separate positive cue baseline. [Independent evidence](../evaluations/vscode-alias-retrieval-v1/independent/)
+
+The older insertion outcome runner intermittently reported zero edits on both builds in different cases. A paired observer verified the visible selected row before the same accept action. Both builds then passed **5/5** under the original outcome checks. Original failures remain available. The final revision limits full picker item updates to exact-owner transitions. This avoids repeating the native API's item transfer during ordinary typing. No latency reduction was measured. [Integrated verification](../evaluations/vscode-alias-retrieval-v1/verification.json)
+
+The audited build passed 240 unit tests and 12 Chromium smoke tests, with eight optional IndexedDB skips. Browser, native and standalone CLI build/type checks and package policy passed. The native test covers VS Code 1.147.0 in isolated synthetic profiles. The file-only recorder verifies Copy content without assessing the OS clipboard. Real user frequency, satisfaction and timing remain unmeasured. Token usage and cost were unavailable. Next, evaluate the guarded New browser interaction after its measured focus and draft ownership failures.
 
 ## Evidence and bounded hypothesis
 
