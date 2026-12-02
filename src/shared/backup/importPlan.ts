@@ -1,3 +1,4 @@
+import { isSettings } from "../settings/validateSettings";
 import type { Prompt, PromptDeckSettings, PromptVariableDefinition, PromptVersion } from "../models/prompt";
 import { ensureVariableDefinitions } from "../promptCompiler/compiler";
 import { defaultSettings } from "../settings/defaultSettings";
@@ -205,7 +206,16 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
   };
 }
 
+export const IMPORT_SETTINGS_ERROR = "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.";
+
+export function validateImportSettings(backup: PromptDeckBackup, mode: ImportMode): void {
+  if (mode !== "merge-safe" && backup.data.settings !== undefined && !isSettings(backup.data.settings)) {
+    throw new Error(IMPORT_SETTINGS_ERROR);
+  }
+}
+
 export function applyImportPlanToState(plan: ImportPlan, mode: ImportMode): ImportResult {
+  validateImportSettings(plan.backup, mode);
   if (mode === "replace") {
     return {
       prompts: plan.backup.data.prompts,

@@ -1,5 +1,6 @@
+import { isInsertionMode, isSettings } from "../shared/settings/validateSettings";
 import type { RuntimeMessage, RuntimeResponse } from "../shared/models/messages";
-import type { InsertionMode, Prompt, PromptDeckSettings } from "../shared/models/prompt";
+import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import { promptRepository } from "../shared/storage/promptRepository";
 import { settingsService } from "../shared/settings/settingsService";
 
@@ -31,14 +32,6 @@ function isFiniteNumber(value: unknown): value is number {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
-}
-
-function isStringArrayRecord(value: unknown): value is Record<string, string[]> {
-  return isRecord(value) && Object.values(value).every(isStringArray);
-}
-
-function isInsertionMode(value: unknown): value is InsertionMode {
-  return value === "prefer-direct" || value === "clipboard" || value === "ask";
 }
 
 function isVariableInputKind(value: unknown): boolean {
@@ -137,20 +130,6 @@ function isPrompt(value: unknown): value is Prompt {
     isString(value.updatedAt) &&
     isOptionalString(value.lastUsedAt) &&
     isFiniteNumber(value.usageCount)
-  );
-}
-
-function isSettings(value: unknown): value is PromptDeckSettings {
-  return (
-    isRecord(value) &&
-    isFiniteNumber(value.schemaVersion) &&
-    (value.theme === "system" || value.theme === "light" || value.theme === "dark") &&
-    isString(value.trigger) &&
-    isInsertionMode(value.insertionMode) &&
-    isStringArray(value.disabledHosts) &&
-    isStringArrayRecord(value.favoritePromptIdsByHost) &&
-    isBoolean(value.rememberVariableValues) &&
-    value.telemetryEnabled === false
   );
 }
 

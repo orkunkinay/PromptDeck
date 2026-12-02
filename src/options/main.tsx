@@ -6,6 +6,7 @@ import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import type { FirstSaveResult } from "../shared/models/messages";
 import {
   applyImportPlanToState,
+  IMPORT_SETTINGS_ERROR,
   backupFilename,
   createBackup,
   createImportPlan,
@@ -64,7 +65,7 @@ export function App() {
   const [status, setStatus] = useState("");
   const [feedback, setFeedback] = useState<{ message: string; error: boolean }>();
   const [hasPreImportBackup, setHasPreImportBackup] = useState(false);
-  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: string } | null>(null);
+  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: { text: string } } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
   const [creatingPrompt, setCreatingPrompt] = useState(false);
@@ -441,12 +442,12 @@ export function App() {
     let promptsReplaced = false;
     let replacementRequested = false;
     try {
+      const result = applyImportPlanToState(pendingImport.plan, importMode);
       const [currentPrompts, currentSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
       await savePreImportSnapshot(currentPrompts, currentSettings);
-      const result = applyImportPlanToState(pendingImport.plan, importMode);
       replacementRequested = true;
       await sendRuntimeMessage<void>({
         type: "PROMPTS_REPLACE_ALL",
@@ -466,7 +467,10 @@ export function App() {
             (result.skippedConflictCount ? ", " + result.skippedConflictCount + " skipped" : "")
       );
     } catch (error) {
-      if (error instanceof Error && error.message === IMPORT_STALE_ERROR) {
+      if (error instanceof Error && error.message === IMPORT_SETTINGS_ERROR) {
+        setPendingImport({ ...pendingImport, notice: { text: IMPORT_SETTINGS_ERROR } });
+        setStatus(IMPORT_SETTINGS_ERROR);
+      } else if (error instanceof Error && error.message === IMPORT_STALE_ERROR) {
         setReplaceConfirmation("");
         try {
           const [currentPrompts, currentSettings] = await Promise.all([
@@ -476,11 +480,11 @@ export function App() {
           setPendingImport({
             fileName: pendingImport.fileName,
             plan: createImportPlan(currentPrompts, currentSettings, pendingImport.plan.backup),
-            notice: IMPORT_STALE_ERROR
+            notice: { text: IMPORT_STALE_ERROR }
           });
           setStatus(IMPORT_STALE_ERROR);
         } catch {
-          setPendingImport({ ...pendingImport, notice: "The library changed and the preview could not be refreshed. Cancel and reopen the backup to review it." });
+          setPendingImport({ ...pendingImport, notice: { text: "The library changed and the preview could not be refreshed. Cancel and reopen the backup to review it." } });
           setStatus("Import failed while refreshing the changed library.");
         }
       } else if (promptsReplaced || (error instanceof Error && error.message === IMPORT_COMMITTED_ERROR)) {

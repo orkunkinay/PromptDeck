@@ -644,7 +644,7 @@ function cmdImport(io: CliIO, positionals: string[], flags: Record<string, strin
 
   if (flagBool(flags, "dry-run")) {
     try {
-      const { plan, warnings } = library.planImport(raw);
+      const { plan, warnings } = library.planImport(raw, mode);
       const summary = plan.summary;
       if (flagBool(flags, "json")) {
         io.stdout(JSON.stringify({ mode, ...summary }, null, 2));

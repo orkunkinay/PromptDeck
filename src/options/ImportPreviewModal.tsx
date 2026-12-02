@@ -19,7 +19,7 @@ export function ImportPreviewModal({
   plan: ImportPlan;
   mode: ImportMode;
   confirmation: string;
-  notice?: string;
+  notice?: { text: string };
   busy?: boolean;
   onMode(mode: ImportMode): void;
   onConfirmation(value: string): void;
@@ -28,6 +28,7 @@ export function ImportPreviewModal({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
   const headingId = useId();
   const destructive = mode === "replace";
   const canApply = !destructive || confirmation === "REPLACE";
@@ -45,8 +46,13 @@ export function ImportPreviewModal({
   }, []);
 
   useLayoutEffect(() => {
-    if (busy && dialogRef.current?.open) headingRef.current?.focus();
-  }, [busy]);
+    if (!dialogRef.current?.open) return;
+    if (busy) headingRef.current?.focus();
+    else if (notice) {
+      noticeRef.current?.focus({ preventScroll: true });
+      noticeRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [busy, notice]);
 
   const strategies: Array<{ mode: ImportMode; title: string; description: string; recommended?: boolean; danger?: boolean }> = [
     {
@@ -104,7 +110,6 @@ export function ImportPreviewModal({
               <Badge tone="blue">Import preview</Badge>
               <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)] outline-none">Backup & migration</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Importing changes only this browser’s local PromptDeck data. Nothing is uploaded.</p>
-              {busy || notice ? <p role="status" className="mt-3 text-sm font-medium text-[var(--pd-text)]">{busy ? "Importing..." : notice}</p> : null}
             </div>
             <Button variant="ghost" onClick={onCancel} disabled={busy}>
               Cancel
@@ -216,6 +221,8 @@ export function ImportPreviewModal({
               <TextInput value={confirmation} onChange={(event) => onConfirmation(event.target.value)} placeholder="REPLACE" disabled={busy} />
             </Field>
           ) : null}
+
+          {busy || notice ? <p ref={noticeRef} tabIndex={-1} role="status" className="mt-4 text-sm font-medium text-[var(--pd-text)] outline-none">{busy ? "Importing..." : notice?.text}</p> : null}
 
           <div className="mt-5 flex justify-end gap-2">
             <Button variant="ghost" onClick={onCancel} disabled={busy}>

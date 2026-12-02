@@ -7,6 +7,7 @@ import {
   createImportPlan,
   stringifyBackup,
   validateBackup,
+  validateImportSettings,
   type ImportMode,
   type ImportPlan,
   type ImportResult,
@@ -305,11 +306,12 @@ export class PromptLibrary {
    * Validate a backup and compute the import plan against the current library
    * without writing anything. Used for `--dry-run` previews.
    */
-  planImport(raw: unknown): ImportPlanResult {
+  planImport(raw: unknown, mode: ImportMode = "merge-safe"): ImportPlanResult {
     const validation = validateBackup(raw);
     if (!validation.ok) {
       throw new Error(validation.errors.join("\n"));
     }
+    validateImportSettings(validation.backup, mode);
     const library = this.store.readSnapshot();
     const plan = createImportPlan(library.prompts, library.settings, validation.backup);
     return { plan, warnings: validation.warnings };
@@ -323,6 +325,7 @@ export class PromptLibrary {
   importBackup(raw: unknown, mode: ImportMode = "merge-safe"): ImportSummary {
     const validation = validateBackup(raw);
     if (!validation.ok) throw new Error(validation.errors.join("\n"));
+    validateImportSettings(validation.backup, mode);
     return this.store.transaction((transaction) => {
       const library = transaction.load();
       const plan = createImportPlan(library.prompts, library.settings, validation.backup);
