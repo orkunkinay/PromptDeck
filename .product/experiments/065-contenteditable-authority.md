@@ -1,6 +1,6 @@
 # 065. Stop insertion when an HTML editor loses editability
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Discovery and unchanged before-state comparison are complete. The first product trial is in progress.
 
 ## Evidence and hypothesis
 
@@ -19,3 +19,11 @@ Input Events distinguishes an editing proposal from the resulting edit. Record t
 1. Open a palette in a known writable HTML editor. Change it to noneditable before the action and, separately, inside beforeinput without applying the requested text. Keep exact host text, selection and focus. Require no extension edit event, usage or implicit clipboard attempt. A beforeinput notification may still reach the host in the second case.
 2. Verify both generic and class-selected routes with exact candidate artifacts. Include ordinary editable and plaintext-only positives where supported. Keep valid host-owned veto and applied insertion controls, existing clipboard outcomes and opaque fallback checks.
 3. Preserve newer host changes when checking stale action effects. Confirm normal re-enable and deliberate insertion where useful. Regress readonly native text controls, retained startup intent and protected credentials. Use explicit isolated headless profiles, guarded clipboard and synthetic data.
+
+## Frozen before-state
+
+At accepted source `98a644d`, the fixed production-content comparison passed 4/8 groups and 55/64 predicates. Both ready-off targets attempted the established clipboard fallback. Generic beforeinput loss changed the draft and attempted direct insertion and usage. The rich loss case changed selection and attempted direct insertion and fallback. All four existing writable and veto controls passed.
+
+The independent actual MV3 run passed 2/5 groups and 71/80 predicates. Generic beforeinput loss changed nested content and persisted usage. In the rich case the host's newer caret survived, but three guarded clipboard routes were attempted. Both ordinary editable controls inserted exact nested content with one persisted use. The raw baseline observers ran without faults or calibration.
+
+[Fixed baseline](../evaluations/noneditable-content-v1/fixed/) · [Independent baseline](../evaluations/noneditable-content-v1/independent/baseline.md)
