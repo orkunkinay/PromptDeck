@@ -1,6 +1,14 @@
 # 039. Keep New scoped to the interaction that started it
 
-Status: prepared. Baseline and product trial are unstarted. Product management owns the decision.
+Status: accepted. `ede7a6d` matches the audited candidate `b861424` across product code and tests.
+
+## Decision and measurement
+
+The fixed Chromium evaluation improved from **3/12 to 12/12** groups and **67/112 to 112/112** assertions. At 375 px the title accepted the next actual keystroke and stayed visible without a separate reveal. Held New replies preserved later Search input, selected prompt, exact old editor values and Changelog selection. The next key edited the same note on the same prompt. An explicit retry could still open a fresh stage. Existing latest-runtime command, cancel, first Save, second version and passive-refresh controls passed. [Fixed observations and screenshots](../evaluations/new-draft-focus-v1/)
+
+The independent replay improved from **1/9 to 9/9** and **33/56 to 56/56**. Its first candidate observation was 8/9 because the observer sampled a title from one editor and fields from another during normal selection adoption. The paired replay waited for the explicitly selected form before releasing New. Earlier raw results remain available. The previous first-Save, guarded deletion and settled header checks passed **24/24**, **7/7** and **6/6**. The integrated build passed 240 unit tests and 12 Chromium smoke tests, with eight optional storage skips. [Independent review](../evaluations/new-draft-focus-v1/independent-review.md), [Build verification](../evaluations/new-draft-focus-v1/verification.json)
+
+The operation tracks later focus, input and selection during the read. It checks the current exact editor draft before installing a stage and clears only its own stale progress indicator. A successful stage commit mounts the exact new form and selects its title once. The existing Save and refresh routes retain their editor instance. The trial keeps the existing fresh-library suggestion and confirmed discard semantics. These are synthetic interaction outcomes. Human frequency, touch keyboard behavior, satisfaction and screen-reader behavior remain unmeasured. Exact token use and cost were unavailable.
 
 ## Evidence and hypothesis
 

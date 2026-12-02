@@ -256,3 +256,14 @@ produces no edit on both builds, capture both results. Require a visible
 selected row before the same action and rerun the same checks in both builds.
 Keep negative cues and separately frozen positive controls distinct.
 [Native alias experiment](../experiments/038-native-reuse-aliases.md)
+
+## 039. Test who owns the next keystroke
+
+After explicit New, verify title selection, full visibility, and the next
+actual key. In a held reply, record the prompt identity, authored fields and
+selection along with the active node. The same Changelog input can remain
+focused while silently switching to a different prompt. Check that later
+actions win even when the user returns to the original selection or text.
+Wait for the selected editor's actual form to settle before capturing the
+reference. Preserve the early mixed observation and apply the same readiness
+step to both builds. [Guarded New experiment](../experiments/039-guarded-new-draft-focus.md)
