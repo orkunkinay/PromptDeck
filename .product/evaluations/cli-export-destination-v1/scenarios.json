@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "evidenceType": "actual packaged CLI with synthetic local paths",
+  "cases": [
+    { "id": "existing-exact-destination", "kind": "reject" },
+    { "id": "ordinary-relative-destination", "kind": "reject" },
+    { "id": "environment-library-path", "kind": "reject" },
+    { "id": "environment-home-path", "kind": "reject" },
+    { "id": "existing-symlink-to-active", "kind": "reject", "link": "symlink" },
+    { "id": "existing-hardlink-to-active", "kind": "reject", "link": "hardlink" },
+    { "id": "first-use-identical-destination", "kind": "rejectMissing" },
+    { "id": "different-directory-same-filename", "kind": "safe" },
+    { "id": "ordinary-backup-overwrite", "kind": "overwrite" },
+    { "id": "dash-stdout", "kind": "stdout", "output": "-" },
+    { "id": "default-stdout", "kind": "stdout" }
+  ],
+  "rejectedDestination": [
+    "Completed nonzero exit with an actionable library/destination explanation",
+    "No successful export acknowledgement",
+    "Whole active-library bytes and relevant link identity/metadata remain exact",
+    "Subsequent exact print and list remain usable with the same saved prompt"
+  ],
+  "firstUse": "The rejected identical destination remains absent and no seed file or claim namespace is created",
+  "safeDestination": "Successful valid backup retains exact rows/settings, leaves source bytes exact, imports to a fresh library and reuses the exact saved text",
+  "stdout": "Dash and default stdout stay JSON plus one LF, with no destination file or source mutation",
+  "linkSupport": "Unsupported link creation is recorded separately and excluded from the supported denominator, never counted as a pass"
+}
