@@ -1,0 +1,258 @@
+{
+  "revision": "641037ce14dac80709eac760b25c92ba755ff70f",
+  "contentSha256": "1a179477c4bbccf76218630b50708684237c48c86b521521acd1eac6acbe1d4a",
+  "evidence": "Synthetic production bundle with held callback replies in isolated headless Chromium",
+  "cases": [
+    {
+      "mode": "failed-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 0,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 2,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "hint": "Enter insert",
+        "loads": 2,
+        "held": 0,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "expected": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "held": 0,
+        "loads": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": false
+    },
+    {
+      "mode": "retry-held-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 2,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 2,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "hint": "Enter insert",
+        "loads": 2,
+        "held": 0,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "expected": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "next",
+        "hidden": true,
+        "held": 0,
+        "loads": 2,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "pass": false
+    },
+    {
+      "mode": "initial-held-tab",
+      "initial": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "before": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "tab": {
+        "text": ";;alpha",
+        "selection": [
+          7,
+          7
+        ],
+        "focus": "draft",
+        "hidden": false,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 1,
+        "usage": [],
+        "insertions": [],
+        "copies": 0
+      },
+      "after": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "hint": "Enter insert",
+        "loads": 1,
+        "held": 0,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "expected": {
+        "text": "BODY_STATUS",
+        "selection": [
+          11,
+          11
+        ],
+        "focus": "draft",
+        "hidden": true,
+        "held": 0,
+        "loads": 1,
+        "usage": [
+          "alpha"
+        ],
+        "insertions": [
+          "draft"
+        ],
+        "copies": 0
+      },
+      "pass": true
+    }
+  ],
+  "ownedResourcesClosed": true
+}
