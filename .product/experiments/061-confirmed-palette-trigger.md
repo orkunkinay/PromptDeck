@@ -17,3 +17,9 @@ The controller updates settings and recomputes results from the existing command
 1. Under a held initial settings reply, issue the old provisional trigger and request insertion before release or after it. After a confirmed different trigger, preserve exact host text, selection and focus with zero insertions, usage or clipboard effects from the stale command.
 2. Same-trigger pending and ready actions retain exact single insertion. Typing a fresh configured trigger after readiness inserts as expected. A newly typed stale trigger remains a host edit. Keep disabled-host and failed-refresh last-known settings controls.
 3. Include a ready palette whose stored trigger changes during a later refresh, and an overlapping pair of configured trigger strings if the fixture can reliably exercise their parsing. Keep exact packaged fixed and independent evidence, no native UI or real clipboard, and regress existing pending and loading cases.
+
+## Effective trigger equivalence
+
+The parser treats an empty stored trigger as the default `;;`. The backup settings model can retain an empty string. Compare empty and explicit default responses in a separate holdout before accepting the change. Same effective triggers should preserve an already legitimate command and insert its body once during initial and ready refresh paths.
+
+[Equivalent trigger holdout](../evaluations/confirmed-palette-trigger-v1/equivalent-trigger.mjs)
