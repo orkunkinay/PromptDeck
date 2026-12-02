@@ -1,0 +1,84 @@
+{
+  "evidenceType": "synthetic actual mixed CLI and native provider Save",
+  "revision": "f6a6640507e70257f2bd026d1a870adaddafac3c",
+  "source": "/tmp/promptdeck-043-candidate-EmHoC5",
+  "passed": 2,
+  "total": 2,
+  "assertionsPassed": 16,
+  "assertionsTotal": 16,
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "c0e733b1faa003f1d92447b00af7d2a289167bf6083392baeda8743ceb5ff62f",
+    "probe.cjs": "3283e081c1005d11c3cbe8920cd39b55bd1d56c328a3e37992501f6012a04d73",
+    "hold-rename.cjs": "69d6b3aad4a1e155921adcca91c2267e029abc75143ed75367a4714549a028da",
+    "scenarios.json": "1d5fac22672bddc5795e8b7eb3024c74026891f875794d35602e04f293ec6b35"
+  },
+  "artifacts": {
+    "cli": "de8ca47423b315adaca6a95c7172680ba7b80211ad7c59cc6b8180d081956edd",
+    "coreLibrary": "14f440c1b4a8ffac25228f679b42d819da1004049cc06c99957b95788799a232",
+    "fileStore": "1fad6c43fe782e85797bc54ac6aec5b161b2aa46a0ef9432755df2ee19ca1e04"
+  },
+  "rawEvidence": {
+    "path": "mixed-second.raw.json.gz",
+    "decodedSha256": "19188f1069ce9201f4f0d4096349d2d5720308d5ec82c2352696259d2210f9f4",
+    "compressedSha256": "88ebafb515940dd5f9a16c0e970ce14c2d3dfb7a914a2c4d814eb13226b168de",
+    "decodedBytes": 536717,
+    "compressedBytes": 31701
+  },
+  "results": [
+    {
+      "id": "paused-live-cli-add-native-edit",
+      "checks": {
+        "nativeInitialDirty": true,
+        "busyBeforeMutation": true,
+        "noFalseSaveSuccess": true,
+        "preservesEditedDraft": true,
+        "explicitRetrySaves": true,
+        "exactB": true,
+        "truthfulOwner": true,
+        "nativeCompleted": true
+      },
+      "pass": true,
+      "hashes": {
+        "initial": "de5cc82415c23f8ef8ab97b8c61ba3fc75ffffebef89cc7d3a472a0b664d22fc",
+        "afterFirst": "de5cc82415c23f8ef8ab97b8c61ba3fc75ffffebef89cc7d3a472a0b664d22fc",
+        "final": "e1e1e8eb9061e36fb6cdbf92d451bbe02d971b66a399f56e41dad9340d1bba39",
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71"
+      },
+      "dirtyAfter": false,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: The library at /tmp/pd040-8SV7qL/0/library.json is busy or needs ownership recovery. Try again after the other writer finishes."
+        }
+      ]
+    },
+    {
+      "id": "killed-cli-owner-native-recovery",
+      "checks": {
+        "nativeInitialDirty": true,
+        "busyBeforeMutation": true,
+        "noFalseSaveSuccess": true,
+        "preservesEditedDraft": true,
+        "explicitRetrySaves": true,
+        "exactB": true,
+        "truthfulOwner": true,
+        "nativeCompleted": true
+      },
+      "pass": true,
+      "hashes": {
+        "initial": "9d41020dac3ac0a94c69c6620021e2b3198d3a17a4a3ee2aa0190b7aaae08eba",
+        "afterFirst": "9d41020dac3ac0a94c69c6620021e2b3198d3a17a4a3ee2aa0190b7aaae08eba",
+        "final": "de2a19504bf79e12f9c630946efeb3e270839f6b631da0309ac661b9885dfbd6",
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71"
+      },
+      "dirtyAfter": false,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: The library at /tmp/pd040-8SV7qL/1/library.json is busy or needs ownership recovery. Try again after the other writer finishes."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "evidenceType": "synthetic independent native authoring ownership",
+  "revision": "f6a6640507e70257f2bd026d1a870adaddafac3c",
+  "source": "/tmp/promptdeck-043-candidate-EmHoC5",
+  "passed": 5,
+  "total": 5,
+  "assertionsPassed": 33,
+  "assertionsTotal": 33,
+  "profileRemoved": true,
+  "scripts": {
+    "run.mjs": "e72e1ff0ca662a29f0d122e288fecaed2637ce153d27821323f9257c7ad60e93",
+    "probe.cjs": "89cc5e00a9922f2b960cbc1fd9ffc82af4ae2078568fc0b2a1a33553d4f77e35",
+    "scenarios.json": "c5e4fa31d38f3b934ae0d5ae071e7c3f6f90a19da718f1693e34f5ad93bac9dd"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "de8ca47423b315adaca6a95c7172680ba7b80211ad7c59cc6b8180d081956edd",
+    "extensions/vscode/dist/extension.js": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+    "extensions/vscode/src/promptDocumentProvider.ts": "083dad5aa0333e864a480370435d91d5de069fc10889b4079cdbe331f09d73a1",
+    "src/core/library.ts": "14f440c1b4a8ffac25228f679b42d819da1004049cc06c99957b95788799a232"
+  },
+  "rawEvidence": {
+    "path": "candidate-second.raw.json.gz",
+    "decodedSha256": "6c738c8f03ea6d1f746f50c285313e94f32d2aba56cfa496e79d2c9620465de5",
+    "compressedSha256": "6cf9f00fe60bcc2b61c12d516877486a036ea785067615e46f4c2fd0c0916722",
+    "decodedBytes": 1006482,
+    "compressedBytes": 51751
+  },
+  "results": [
+    {
+      "id": "equal-length-equal-time-incidental-read",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true,
+        "incidentalReadHonest": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /independent-save (independent-save).\n",
+        "controlledTimestamp": {
+          "promptUpdatedAt": "2026-12-02T12:00:41.071Z",
+          "libraryUpdatedAt": "2026-12-02T12:00:41.071Z",
+          "statMtimeMs": 1796212841072,
+          "bodyEqualLength": true
+        }
+      },
+      "hashes": {
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+        "before": "63f9fe220f9f49be13c14e8b3b0c6e0cdb4068656a5ac2f3daad3427b75104f5",
+        "final": "63f9fe220f9f49be13c14e8b3b0c6e0cdb4068656a5ac2f3daad3427b75104f5"
+      },
+      "nativeAttempts": 1,
+      "providerWriteCalls": 1,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ]
+    },
+    {
+      "id": "deleted-origin",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /independent-save (independent-save).\n"
+      },
+      "hashes": {
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+        "before": "204c7d619a6056b7f8aeb582487bf48d19b72e470f57fe2c1425643ffa2ca59f",
+        "final": "204c7d619a6056b7f8aeb582487bf48d19b72e470f57fe2c1425643ffa2ca59f"
+      },
+      "nativeAttempts": 1,
+      "providerWriteCalls": 1,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ]
+    },
+    {
+      "id": "replaced-origin-identity",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true
+      },
+      "pass": true,
+      "external": {
+        "controlledReplacement": true,
+        "oldId": "independent-save",
+        "newId": "replacement-origin"
+      },
+      "hashes": {
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+        "before": "bf6e9fa96f1497225638f606512ab56612ba8220507043df1b55b760ad1da21f",
+        "final": "bf6e9fa96f1497225638f606512ab56612ba8220507043df1b55b760ad1da21f"
+      },
+      "nativeAttempts": 1,
+      "providerWriteCalls": 1,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: This prompt changed since editing began. Your draft is kept in this editor. Reopen or reload the latest saved prompt before saving again."
+        }
+      ]
+    },
+    {
+      "id": "configured-library-swap",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "savedFileExact": true,
+        "draftAndSelectionExact": true,
+        "visibleConflict": true,
+        "secondFileExact": true
+      },
+      "pass": true,
+      "external": {
+        "configurationSwap": true,
+        "secondLibrary": "/tmp/pd043-i-GNBXMM/3/second.json"
+      },
+      "hashes": {
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+        "before": "ed92b204a1a1e4c97d748fe5cce65a6dc0403348e28aacc27c3c8f7aa468e512",
+        "final": "ed92b204a1a1e4c97d748fe5cce65a6dc0403348e28aacc27c3c8f7aa468e512",
+        "beforeSecond": "9f62c17e3c0ee5ad1a599f676e7fc9babdbc0e1624e1babed57833fe51010d61",
+        "finalSecond": "9f62c17e3c0ee5ad1a599f676e7fc9babdbc0e1624e1babed57833fe51010d61"
+      },
+      "nativeAttempts": 1,
+      "providerWriteCalls": 1,
+      "dirtyAfter": true,
+      "feedback": [
+        {
+          "kind": "showErrorMessage",
+          "message": "PromptDeck save failed: The active library changed. Your draft is kept in this editor. Reopen the prompt from the intended library before saving."
+        }
+      ]
+    },
+    {
+      "id": "usage-and-repeated-save",
+      "checks": {
+        "nativeComplete": true,
+        "exactAttempts": true,
+        "noClipboard": true,
+        "bothSavesClean": true,
+        "exactFinalBody": true,
+        "usagePreserved": true,
+        "minorVersionRetained": true
+      },
+      "pass": true,
+      "external": {
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": ""
+      },
+      "hashes": {
+        "originalBundle": "ec216f480fee3e464113dc54548a4f9fd97b5686cc643cc034400ce0118dee71",
+        "before": "3f07af9ee100b79dc1a39fbeca350c6cdea789fe96c02a74dba48ca190a94fea",
+        "final": "ee280a3f48354c84266974797b4f0253a18b1c86d50f0978253c8f02f6466aa3"
+      },
+      "nativeAttempts": 2,
+      "providerWriteCalls": 2,
+      "dirtyAfter": false,
+      "feedback": []
+    }
+  ]
+}
