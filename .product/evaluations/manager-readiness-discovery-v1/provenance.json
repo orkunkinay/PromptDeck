@@ -1,0 +1,77 @@
+{
+  "source": "/tmp/promptdeck-073-accepted-8ldZ6Y",
+  "revision": "03ca924a97a0ea241b849c0868029685fc21cf33",
+  "evidenceType": "synthetic actual isolated headless MV3 manager readiness with one held and one rejected read",
+  "node": "v24.18.0",
+  "browser": "149.0.7827.55",
+  "optionsPath": "assets/options-DdBrZINN.js",
+  "expectedOptionsSha256": "14eb1adce8dea195170c7abbbfc94cd67eeb498eb64b77adda3d407d4370f14b",
+  "optionsSha256": "14eb1adce8dea195170c7abbbfc94cd67eeb498eb64b77adda3d407d4370f14b",
+  "files": {
+    "run.mjs": "33f555a2b77a1a5690aedfb9c659d74e5368bfeb0fb5423a5121f55ebe896096",
+    "discovery.json": "fed60269f502a3419a0402de7a39afc31c4f54a60ac4def8398146a98d65c003",
+    "held-populated-read.png": "dd6c346bb3d2227e3d354c620552e7b07c669aee507ca05e87c972a05958f3c7",
+    "rejected-initial-read.png": "8174e82573f9599c41b7d0274d14b27bf1fa23f3fc19e7af45560d89f6f70978",
+    "confirmed-empty-custom-trigger.png": "97ae22bba350670dc7f3d0babbf1bddc7043359d70ef2f8c215ecad02ef3dd38"
+  },
+  "sourceFiles": {
+    "src/options/main.tsx": "cebcd337f06701244f00797e4aa0fe9aa93e35bbb30be4727eca17d366610b64",
+    "src/options/Sidebar.tsx": "3c7c5113f2480f06a5c862cf8bbb6cc31f54be8a7f7c07f6cf6a9e8879e973c7",
+    "src/options/EmptyState.tsx": "e84a936200a884d7802d06a52da2672206c7da584433803896e53b1ff216b2e3"
+  },
+  "cases": 3,
+  "observations": {
+    "heldRealReplyHasTwoRecords": true,
+    "heldSpeculativeEmptyLabels": true,
+    "releasedActualRows": true,
+    "trueSearchMissAfterRead": true,
+    "rejectionRetainsAuthoritativeData": true,
+    "rejectionShowsEmptyLabels": true,
+    "rejectionVisibleAlerts": [],
+    "rejectionUnhandled": [
+      "Error: Owned readiness initial library read rejected.\n    at chrome-extension://apallepcejgpnhaggpcjfkmbhbhhfefg/assets/fuzzySearch-CcG2y_2a.js:1:710\n    at <anonymous>:14:48"
+    ],
+    "reloadRecoversTwoRows": true,
+    "trulyEmptyConfirmed": true,
+    "confirmedEmptyHeroCodes": [
+      ";;"
+    ],
+    "confirmedEmptyField": "::",
+    "zeroClipboard": true
+  },
+  "observedTruePredicates": [
+    "heldRealReplyHasTwoRecords",
+    "heldSpeculativeEmptyLabels",
+    "releasedActualRows",
+    "trueSearchMissAfterRead",
+    "rejectionRetainsAuthoritativeData",
+    "rejectionShowsEmptyLabels",
+    "reloadRecoversTwoRows",
+    "trulyEmptyConfirmed",
+    "zeroClipboard"
+  ],
+  "injectedFailures": [
+    {
+      "message": "Owned readiness initial library read rejected.",
+      "phase": "first options PROMPTS_LIST response before native dispatch",
+      "errors": [
+        "Error: Owned readiness initial library read rejected."
+      ],
+      "recovery": "One browser page reload after consuming the one-shot injected read rejection; no product retry control clicked",
+      "persistedRecordCount": 2
+    }
+  ],
+  "bounds": [
+    "Hold uses one actual native successful populated LIST response and releases the same response exactly once.",
+    "Read rejection is an explicit one-shot UI transport fixture, not a measured native storage incident.",
+    "True empty case persists [] and custom:: through actual runtime before a normal read.",
+    "Visible and ARIA snapshots are actual headless browser states; no latency, incidence or user inference claims.",
+    "Read-only validation bypasses the scoped UI wrapper and uses the original bound native sender.",
+    "All manager clipboard APIs/events and legacy paths were guarded before product code; zero attempts."
+  ],
+  "cleanup": {
+    "profileRemoved": true,
+    "browserClosed": true
+  },
+  "execution": "One bounded three-case run without observer fault, retry or source changes."
+}
