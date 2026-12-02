@@ -1,0 +1,15 @@
+{
+ "version":1,
+ "frozenBeforeCandidateTrial":true,
+ "initial":{"trigger":";;","theme":"light"},
+ "submitted":"!?",
+ "newer":"<>",
+ "cases":[
+  {"id":"no-write-reject-explicit-recovery","boundary":"First local SETTINGS_SAVE gets owned ok:false without dispatch","requires":["Actual store stays initial; submitted draft survives; no automatic write retry","Visible actionable feedback without a false success claim, no speculative submitted cue","Only deliberate select-all/retype starts recovery, ending with exact submitted store/field/confirmed cue and resolved alert"]},
+  {"id":"newer-edit-during-postfault-confirmation","boundary":"First real successful save commits but local success reply becomes failure; hold first actual GET started after fault delivery; hold later deliberate save acknowledgement if it reaches runtime","requires":["Prove durable first save, fault-before-GET-before-new-input ordering and real held GET value; otherwise mark inconclusive, not a pass","Newer trusted input arrives before held old confirmation release and stays exact after release","Exactly two deliberate saves, no automatic write retry; final store/field/confirmed cue match newest, alert resolved","Do not require a GET count, a particular write-queue timing, or a particular intermediate confirmed cue"]},
+  {"id":"actual-write-unconfirmed-read-unavailable","boundary":"First actual successful save commits but local success reply becomes failure; subsequent local GET attempts get owned read failure","requires":["Prove actual committed submitted trigger using separate real read; prove at least one blocked postfault local GET or mark inconclusive","Keep submitted local draft and do not promote it as confirmed while local reads are unavailable","Retain actionable honest uncertainty alert, avoiding a guaranteed not-saved claim for an actually saved value","No automatic write retry or further mutation"]}
+ ],
+ "feedback":"Visible active-page alert, actionable edit/retry/check/reload guidance. Uncertainty must not guarantee not saved. No particular wording or new UI mechanism required.",
+ "environment":"Actual unpacked MV3 in fresh owned headless profile per case; real background/local storage except explicit local safe callback boundaries; clipboard rejection/preflight; no native/OS/window/focus or real user profile/data",
+ "scope":"Three compact independent controls, main fixed core acknowledgement/external-overwrite case remains separate. Provisional O72 allowed, label its comparator precisely; do not claim accepted O73 provenance until audited. No timing incidence, human completion or AT speech claim."
+}
