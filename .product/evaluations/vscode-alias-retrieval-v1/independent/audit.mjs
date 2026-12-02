@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { prompts } from './fixture.mjs';
 
 const [primaryPath, partialPath, output] = process.argv.slice(2);
 const primary = JSON.parse(readFileSync(primaryPath));

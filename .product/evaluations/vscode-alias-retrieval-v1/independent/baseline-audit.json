@@ -1,0 +1,352 @@
+{
+  "evidenceType": "independent synthetic raw-output audit",
+  "revision": "ff74760bb288afbbf06396244220e628e0a34e14",
+  "passed": 23,
+  "total": 39,
+  "results": [
+    {
+      "name": "absent-first-control",
+      "passed": true,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "absent-first-control usage ownership",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "unique-exact-alias",
+      "passed": false,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "unique-exact-alias usage ownership",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "unique-bare-alias",
+      "passed": false,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "unique-bare-alias usage ownership",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "exact-alias-competitive-one-enter",
+      "passed": false,
+      "observed": {
+        "rows": [
+          "/shipgate-kitDeployment toolsOperational reference",
+          "/shipgate-kit:v1Deployment tools · EarlierOperational reference",
+          "/reference-noteReference noteUse /shipgate for a separate checklist",
+          "/reference-note:v1Reference note · EarlierUse /shipgate for a separate checklist"
+        ],
+        "text": "BEFORE\nPREFIX-DECOY\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "exact-alias-competitive-one-enter usage ownership",
+      "passed": false,
+      "observed": [
+        {
+          "id": "shipgate-kit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "ambiguous-bare-explicit-owner",
+      "passed": false,
+      "observed": {
+        "rows": [
+          "/shipgate-kitDeployment toolsOperational reference",
+          "/shipgate-kit:v1Deployment tools · EarlierOperational reference",
+          "/reference-noteReference noteUse /shipgate for a separate checklist",
+          "/reference-note:v1Reference note · EarlierUse /shipgate for a separate checklist"
+        ],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "ambiguous-bare-explicit-owner usage ownership",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "canonical-default",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-auditRelease auditAssess rollout hazards",
+          "/release-audit:v1Release audit · EarlierAssess rollout hazards",
+          "/release-audit:compactRelease audit · CompactAssess rollout hazards"
+        ],
+        "text": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "canonical-default usage ownership",
+      "passed": true,
+      "observed": [
+        {
+          "id": "release-audit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "title-control",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-auditRelease auditAssess rollout hazards",
+          "/release-audit:compactRelease audit · CompactAssess rollout hazards",
+          "/release-audit:v1Release audit · EarlierAssess rollout hazards"
+        ],
+        "text": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "title-control usage ownership",
+      "passed": true,
+      "observed": [
+        {
+          "id": "release-audit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "description-control",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-auditRelease auditAssess rollout hazards",
+          "/release-audit:compactRelease audit · CompactAssess rollout hazards",
+          "/release-audit:v1Release audit · EarlierAssess rollout hazards"
+        ],
+        "text": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "description-control usage ownership",
+      "passed": true,
+      "observed": [
+        {
+          "id": "release-audit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "fuzzy-canonical-control",
+      "passed": true,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "fuzzy-canonical-control usage ownership",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "fuzzy-description-control",
+      "passed": true,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "fuzzy-description-control usage ownership",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "variant-control",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-audit:compactRelease audit · CompactAssess rollout hazards"
+        ],
+        "text": "BEFORE\nCOMPACT-AUDIT\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "variant-control usage ownership",
+      "passed": true,
+      "observed": [
+        {
+          "id": "release-audit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "historical-version-control",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-audit:v1Release audit · EarlierAssess rollout hazards"
+        ],
+        "text": "BEFORE\nOLD-AUDIT\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "historical-version-control usage ownership",
+      "passed": true,
+      "observed": [
+        {
+          "id": "release-audit",
+          "usageCount": 1
+        }
+      ]
+    },
+    {
+      "name": "shared-search-insert",
+      "passed": false,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "shared-search-insert usage ownership",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "copy-recorder-only",
+      "passed": false,
+      "observed": {
+        "rows": [],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "copy-recorder-only usage ownership",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "explicit-cancel-matching",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "/release-auditRelease auditAssess rollout hazards",
+          "/release-audit:v1Release audit · EarlierAssess rollout hazards",
+          "/release-audit:compactRelease audit · CompactAssess rollout hazards"
+        ],
+        "text": "BEFORE\n\nAFTER",
+        "copies": []
+      }
+    },
+    {
+      "name": "explicit-cancel-matching usage ownership",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "partial-canonical-prefix retains baseline identity",
+      "passed": true,
+      "observed": {
+        "baselineRow": "/release-auditRelease auditAssess rollout hazards",
+        "candidateRow": "/release-auditRelease auditAssess rollout hazards",
+        "baselineText": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "candidateText": "BEFORE\nCURRENT-AUDIT\nAFTER"
+      }
+    },
+    {
+      "name": "partial-canonical-words retains baseline identity",
+      "passed": true,
+      "observed": {
+        "baselineRow": "/release-auditRelease auditAssess rollout hazards",
+        "candidateRow": "/release-auditRelease auditAssess rollout hazards",
+        "baselineText": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "candidateText": "BEFORE\nCURRENT-AUDIT\nAFTER"
+      }
+    },
+    {
+      "name": "partial-description-prefix retains baseline identity",
+      "passed": true,
+      "observed": {
+        "baselineRow": "/release-auditRelease auditAssess rollout hazards",
+        "candidateRow": "/release-auditRelease auditAssess rollout hazards",
+        "baselineText": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "candidateText": "BEFORE\nCURRENT-AUDIT\nAFTER"
+      }
+    },
+    {
+      "name": "partial-description-substring retains baseline identity",
+      "passed": true,
+      "observed": {
+        "baselineRow": "/release-auditRelease auditAssess rollout hazards",
+        "candidateRow": "/release-auditRelease auditAssess rollout hazards",
+        "baselineText": "BEFORE\nCURRENT-AUDIT\nAFTER",
+        "candidateText": "BEFORE\nCURRENT-AUDIT\nAFTER"
+      }
+    },
+    {
+      "name": "unique-exact-alias has only canonical parent alias row",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "unique-bare-alias has only canonical parent alias row",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "shared-search-insert has only canonical parent alias row",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "copy-recorder-only has only canonical parent alias row",
+      "passed": false,
+      "observed": []
+    },
+    {
+      "name": "native hosts completed and profiles removed",
+      "passed": true,
+      "observed": {
+        "primary": [
+          true,
+          true
+        ],
+        "partial": [
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}
