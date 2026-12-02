@@ -520,3 +520,14 @@ from diagnosis checks. Verify the specific phase and checksum boundary.
 For a timeout, inspect observed child closure and elapsed time together
 with the stated duration. Keep regular cost measurements in a dedicated
 matched window. [Ledger evidence experiment](../experiments/066-ledger-evidence-size.md)
+
+## 067. Check node structure as well as editable text
+
+A command can cover a locked wrapper whose child text is writable.
+Compare node identity, connectivity and exact HTML alongside text and
+saved usage. Pair a crossing range with a direct edit inside the
+re-enabled child. Separate native and extension input events because two
+notifications can describe one write. Read case-level scores before
+integrating. Observer process completion alone does not prove a gate
+passed. Preserve a failed concurrent sample and run an unchanged paired
+check before attributing the difference. [Locked regions](../experiments/067-locked-editor-islands.md)
