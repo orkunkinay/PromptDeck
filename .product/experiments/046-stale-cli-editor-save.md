@@ -12,6 +12,8 @@ Compare the editor's original saved authoring state with the latest record insid
 
 Serializing each write alone does not protect an editor that opens its input before another write. A check outside the commit lock leaves a new race. Compare the expected record identity and authoring data, while allowing unrelated edits and usage-only changes. Retain the actual local document on stale rejection and avoid emitting its content into logs. Avoid holding a file lock for the duration of editing. Reuse the behavior established by the preserved native Save trial where it helps, and keep the production scope to the CLI and file core. [Native trial](043-stale-native-prompt-save.md)
 
+Git's explicit expected-value update provides a relevant precedent for binding a later write to the state the caller actually saw. PromptDeck can carry the saved prompt already loaded by the editor and keep the original temporary document until the save outcome is known. Reusing that document avoids depending on a second filesystem write during recovery. [Git push documentation](https://git-scm.com/docs/git-push)
+
 ## Criteria to freeze before implementation
 
 1. The packaged CLI opens an exact saved document in an explicitly assigned non-graphical editor, a second real CLI edit completes, and the editor saves once. A stale attempt must exit nonzero with a conflict explanation and one usable recovery path. The current library, version IDs, full histories, settings and other records remain exact. The retained private draft contains the exact external editor output, and the CLI makes no automatic retry. Hold out both a later version and a minor edit. Cover removal and same-command replacement independently.
