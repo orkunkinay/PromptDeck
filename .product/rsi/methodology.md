@@ -350,3 +350,10 @@ that resolves to a different prompt after confirmation opens. Verify zero
 saved writes and exact current state when the old answer is declined.
 Keep a fresh explicit confirmation and ordinary bypass controls. Write
 synthetic answers only to the owned pseudoterminal descriptor. [Terminal confirmation experiment](../experiments/048-cli-delete-confirmation-ownership.md)
+
+## 049. Separate saving from temporary-document cleanup
+
+Compare failure after external authoring and known commit followed by cleanup
+failure. Preserve complete original draft bytes for the first and a truthful
+success receipt for the second. Verify that an explicit recovery actually saves
+the intended document while the protected owner stays intact. [Add draft experiment](../experiments/049-rejected-cli-add-draft-recovery.md)
