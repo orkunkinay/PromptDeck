@@ -1,0 +1,100 @@
+{
+  "source": "/tmp/promptdeck-068-accepted-rADRvB",
+  "revision": "bf17f74674ce45242ff69bef0297e6dadae5c7b0",
+  "evidenceType": "informed synthetic actual headless MV3 capture and insertion",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "runnerSha256": "aeb35ce69b679c82c02e44510e55b777e3704d5ff274a1e92bc5b69b400dbad9",
+  "scenariosSha256": "1de856371463c4accc6a82c811627e0f339bc1aa9afedc86206facb7cecc5113",
+  "clipboardPrefixSha256": "5c647e298a08faa0dfb63ff755a2e40e667ce6f0bd02d6ebdae65d8e7469e35b",
+  "rawSha256": "c984336a56c5adbaa3b3506f809330e137ab8114fce921269557c4733fa8d759",
+  "sourceContentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+  "instrumentedContentSha256": "8d2c0032a2e73ec678011f13d307c1171aab94a914ed0638264ff7ab8dcefaf3",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38"
+    },
+    {
+      "path": "assets/options-Dl-KsWF-.js",
+      "sha256": "01e1fd741b952674403f6dc0f3dee259540bdc12322e934fe0daa1231ae2a13e"
+    }
+  ],
+  "outcome": {
+    "passed": 2,
+    "total": 5,
+    "assertionsPassed": 41,
+    "assertionsTotal": 50
+  },
+  "actualReuse": [
+    {
+      "id": "fresh-default-wide",
+      "expectedCue": ";;new-prompt",
+      "visibleSources": [],
+      "accessible": false,
+      "usedString": ";;new-prompt",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "method": "informed fallback assembled from confirmed settings and saved canonical record"
+    },
+    {
+      "id": "existing-custom-narrow",
+      "expectedCue": "::new-prompt",
+      "visibleSources": [],
+      "accessible": false,
+      "usedString": "::new-prompt",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "method": "informed fallback assembled from confirmed settings and saved canonical record"
+    },
+    {
+      "id": "empty-field-default-wide",
+      "expectedCue": ";;new-prompt",
+      "visibleSources": [],
+      "accessible": false,
+      "usedString": ";;new-prompt",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "method": "informed fallback assembled from confirmed settings and saved canonical record"
+    }
+  ],
+  "cleanup": {
+    "profileRemoved": true,
+    "serverClosed": true,
+    "browserClosed": true
+  },
+  "observerNotes": [
+    "All five groups completed in one attempt; no infrastructure error or retry.",
+    "The actual three composer journeys work while visible/accessibility/direct-cue criteria fail.",
+    "The initial helper uses confirmed runtime settings and saved record to construct its informed fallback. UI controls were exercised, but it does not separately snapshot both displayed field values in each reuse group; a visible-only inference claim needs that receipt."
+  ]
+}

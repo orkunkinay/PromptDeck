@@ -19,3 +19,9 @@ node .product/evaluations/first-capture-reuse-v1/fixed/run.mjs SOURCE FULL_REVIS
 ```
 
 The selected source must contain its production `dist`. Script, scenario, source/instrumented content and relevant production artifact hashes are recorded. Exact tokens, costs, human task time, comprehension and adoption remain unmeasured. Independent settings-confirmation, unusual-trigger and broader state challenges are separate holdouts. The fixed baseline awaits explicit release of the accepted O68 comparator.
+
+## Initial baseline observation
+
+The [first actual baseline](baseline-first.json) on accepted O68 source `bf17f74674ce45242ff69bef0297e6dadae5c7b0` completes all five groups in one attempt, with **2/5 and 41/50 checks**. All three saved reuse groups lack the exact contiguous visible and accessible cue. Their informed fallback inserts the exact body with composer focus/caret intact and increments actual saved usage once. Unsaved-stage, speculative-command and deleted-retained-draft controls pass. Clipboard attempts remain zero and all cleanup receipts are true. [Provenance](baseline-first-provenance.json)
+
+The fallback observer has a provenance limitation. It assembles its string from confirmed runtime settings and the actual saved canonical record after UI configuration and authoring. It does not separately snapshot both displayed trigger and command values in every reuse group. These results support an informed storage-assisted fallback, while a visible-only inference claim needs a direct UI receipt. Cue presence/absence uses the actual visible field text and accessibility snapshot independently.
