@@ -25,3 +25,7 @@ The [first candidate](candidate-metadata-only.json) at `0e3c46e58aa47f5c2e5e1090
 ## Exact owner candidate
 
 The [revised candidate](candidate-exact-owner.json) at `28ce4f82529be13fd9a7d26863cb74ae85b5a6aa` passes all **12/12** frozen fixed cases. The live slash-prefixed `/gatecheck` query displays only its canonical owner; one Enter inserts exact `KNOWN-V2`. The bare ambiguous cue still displays competing rows and passes explicit owner selection. Current canonical, title, description, variant and historical-version cases pass. [Candidate provenance](candidate-exact-owner-provenance.json) records exact query, one-row hard challenge, source/bundle/script hashes and cleanup. This completed in one run without infrastructure correction or retry. Independent and regression acceptance remain separate.
+
+## Final candidate
+
+The [final fixed result](candidate-final.json) at `8b99e12b4a21193b213e66225acf4b1634be5ae0` passes **12/12** after the refinement that reuses native picker items during ordinary query edits. Every actual native query equals its registered cue. The exact competitive alias still selects its unique owner with one Enter; all canonical, description, child-token, absent, Search and file-only Copy outcomes pass. [Final provenance](candidate-final-provenance.json) records hashes and query audit. The run needed no retry, and its host and profile were closed.
