@@ -419,3 +419,13 @@ and release the response in the same browser task. Count insertion
 events and persisted usage separately. Preserve an unchanged pending
 control and the initial passing suites when a new holdout forces revision.
 [Pending insertion experiment](../experiments/056-pending-palette-insertion-ownership.md)
+
+## 058. Verify which library a terminal command reaches
+
+Use distinct, owned default and explicit targets with different records.
+Inspect exact on-disk state and receipts for both. Watch the real read
+boundary so an unchanged file cannot conceal a fallback read. Keep a
+private stdin pipe open to verify early validation, and pair it with a
+legitimate import that reads the same pipe. Test repeated option priority
+and the path syntax that stays supported.
+[CLI library targeting experiment](../experiments/058-cli-library-target-validation.md)
