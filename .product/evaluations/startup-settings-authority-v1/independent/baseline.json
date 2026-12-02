@@ -1,0 +1,2185 @@
+{
+  "source": "/tmp/promptdeck-075-accepted-7PSQeu",
+  "revision": "acc9f5bf0970a8d6d901ea0aa2f5ebee27c8b355",
+  "optionsSha256": "fba1265cc1a371723680a0be8d298cd0f84073cb1bda45950a142ce020665e27",
+  "runnerSha256": "e113a2e13aa51cd0c9c9e6337d8b6c3691eda952d5b28042a7566dd054963c0f",
+  "scenarioSha256": "6d58ee9b97b7272a33fd1d08d14227319e23549ba0ae22603d68b73329287675",
+  "evidenceType": "synthetic actual MV3 held/unavailable initial settings, real manager Retry and durable theme preservation",
+  "states": [
+    {
+      "label": "genuine-initial-read-held",
+      "ui": {
+        "trigger": ";;",
+        "theme": "system",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nLoading prompts…\n\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "held",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true
+            }
+          ],
+          "writes": []
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "held-theme-attempt",
+      "ui": {
+        "trigger": ";;",
+        "theme": "light",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nLoading prompts…\n\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "held",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 132.39999997615814,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 4,
+              "at": 238.5999999642372,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 240.0999999642372,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true
+            },
+            {
+              "phase": "held",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "held": true
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "held",
+              "seq": 3,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "initial-read-unavailable",
+      "ui": {
+        "trigger": ";;",
+        "theme": "light",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Retry",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nCould not load prompts.\n\nRetry\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "unavailable",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 132.39999997615814,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 4,
+              "at": 238.5999999642372,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 240.0999999642372,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 7,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 6
+            },
+            {
+              "phase": "held",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 7
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "held",
+              "seq": 3,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "unavailable-theme-attempt",
+      "ui": {
+        "trigger": ";;",
+        "theme": "dark",
+        "insertion": "prefer-direct",
+        "cues": [],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Retry",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": true,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n\nCould not load prompts.\n\nRetry\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts",
+        "trace": {
+          "phase": "unavailable",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 132.39999997615814,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 4,
+              "at": 238.5999999642372,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 240.0999999642372,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 7,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 8,
+              "at": 583.5,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "dark",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 9,
+              "at": 714.5,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 10,
+              "at": 729.8000000119209,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 11,
+              "at": 729.8000000119209,
+              "type": "settings-read-unavailable"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 6
+            },
+            {
+              "phase": "held",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 7
+            },
+            {
+              "phase": "unavailable",
+              "requestSeq": 9,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 10,
+              "deliveredFailure": true,
+              "deliverySeq": 11
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "held",
+              "seq": 3,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "unavailable",
+              "seq": 8,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "real-retry-confirmed",
+      "ui": {
+        "trigger": "!?",
+        "theme": "dark",
+        "insertion": "ask",
+        "command": "summarize-chapter",
+        "cues": [
+          "!?summarize-chapter",
+          "{{audience}}",
+          "{{chapter_text}}",
+          "{{output_format}}"
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Blog Evolution/blog-evolution",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Coding Agent Production Brief/coding-agent-prod",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Paper Reading Framework/paper-reading",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Research Critique/research-critique",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Summarize Chapter/summarize-chapter",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Save",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Add variant",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Remove",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Default",
+            "aria": "Set v1 as default version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Restore",
+            "aria": "Restore v1 as latest version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": "Delete v1",
+            "disabled": true,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType !?summarize-chapter in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "trace": {
+          "phase": "retry",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 132.39999997615814,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 4,
+              "at": 238.5999999642372,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 240.0999999642372,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 7,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 8,
+              "at": 583.5,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "dark",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 9,
+              "at": 714.5,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 10,
+              "at": 729.8000000119209,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 11,
+              "at": 729.8000000119209,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 12,
+              "at": 879.6999999880791,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 13,
+              "at": 881.8000000119209,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 14,
+              "at": 881.8000000119209,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 15,
+              "at": 1375.300000011921,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 16,
+              "at": 1399.3999999761581,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 17,
+              "at": 1399.3999999761581,
+              "type": "genuine-settings-delivered"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 6
+            },
+            {
+              "phase": "held",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 7
+            },
+            {
+              "phase": "unavailable",
+              "requestSeq": 9,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 10,
+              "deliveredFailure": true,
+              "deliverySeq": 11
+            },
+            {
+              "phase": "unavailable",
+              "requestSeq": 12,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 13,
+              "deliveredFailure": true,
+              "deliverySeq": 14
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 15,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 16,
+              "deliveredActual": true,
+              "deliverySeq": 17
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "held",
+              "seq": 3,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "unavailable",
+              "seq": 8,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "dark",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    },
+    {
+      "label": "deliberate-theme-settled",
+      "ui": {
+        "trigger": "!?",
+        "theme": "light",
+        "insertion": "ask",
+        "command": "summarize-chapter",
+        "cues": [
+          "!?summarize-chapter",
+          "{{audience}}",
+          "{{chapter_text}}",
+          "{{output_format}}"
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "aria": "New prompt",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Blog Evolution/blog-evolution",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Coding Agent Production Brief/coding-agent-prod",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Paper Reading Framework/paper-reading",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Research Critique/research-critique",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Summarize Chapter/summarize-chapter",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Workspace & backups",
+            "aria": null,
+            "disabled": false,
+            "visible": false
+          },
+          {
+            "text": "Export backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Import backup",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Export selected Markdown",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete all library prompts",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Save",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Add variant",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Remove",
+            "aria": null,
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Default",
+            "aria": "Set v1 as default version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Restore",
+            "aria": "Restore v1 as latest version",
+            "disabled": false,
+            "visible": true
+          },
+          {
+            "text": "Delete",
+            "aria": "Delete v1",
+            "disabled": true,
+            "visible": true
+          }
+        ],
+        "text": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n5\nBlog Evolution\n/blog-evolution\nCoding Agent Production Brief\n/coding-agent-prod\nPaper Reading Framework\n/paper-reading\nResearch Critique\n/research-critique\nSummarize Chapter\n/summarize-chapter\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType !?summarize-chapter in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n3 detected\n{{audience}}\nText\nTextarea\nSelect\n{{chapter_text}}\nText\nTextarea\nSelect\n{{output_format}}\nText\nTextarea\nSelect\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nRemove\nVersions\n1\nv1\ndefault\n02/12/2026\n\nSeed prompt\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  Summarize this chapter for {{audience}}.\n  \n  Chapter text:\n  {{chapter_text}}\n  \n  Output format: {{output_format}}\n  \n  Include a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "trace": {
+          "phase": "retry",
+          "events": [
+            {
+              "seq": 1,
+              "at": 28.899999976158142,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 2,
+              "at": 40.69999998807907,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 3,
+              "at": 132.39999997615814,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 4,
+              "at": 238.5999999642372,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 5,
+              "at": 240.0999999642372,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 6,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 7,
+              "at": 319.80000001192093,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 8,
+              "at": 583.5,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "dark",
+                "trigger": ";;",
+                "insertionMode": "prefer-direct",
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "rememberVariableValues": true,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 9,
+              "at": 714.5,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 10,
+              "at": 729.8000000119209,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 11,
+              "at": 729.8000000119209,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 12,
+              "at": 879.6999999880791,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 13,
+              "at": 881.8000000119209,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 14,
+              "at": 881.8000000119209,
+              "type": "settings-read-unavailable"
+            },
+            {
+              "seq": 15,
+              "at": 1375.300000011921,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 16,
+              "at": 1399.3999999761581,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 17,
+              "at": 1399.3999999761581,
+              "type": "genuine-settings-delivered"
+            },
+            {
+              "seq": 18,
+              "at": 2007.300000011921,
+              "type": "write-request",
+              "settings": {
+                "schemaVersion": 1,
+                "theme": "light",
+                "trigger": "!?",
+                "insertionMode": "ask",
+                "disabledHosts": [
+                  "owned-startup.invalid"
+                ],
+                "favoritePromptIdsByHost": {
+                  "owned-startup.invalid": [
+                    "summarize-chapter"
+                  ]
+                },
+                "rememberVariableValues": false,
+                "telemetryEnabled": false
+              }
+            },
+            {
+              "seq": 19,
+              "at": 2110.5,
+              "type": "settings-read-request"
+            },
+            {
+              "seq": 20,
+              "at": 2112.099999964237,
+              "type": "actual-settings-response",
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "seq": 21,
+              "at": 2112.099999964237,
+              "type": "genuine-settings-delivered"
+            }
+          ],
+          "reads": [
+            {
+              "phase": "held",
+              "requestSeq": 1,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 2,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 6
+            },
+            {
+              "phase": "held",
+              "requestSeq": 4,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 5,
+              "held": true,
+              "deliveredFailure": true,
+              "deliverySeq": 7
+            },
+            {
+              "phase": "unavailable",
+              "requestSeq": 9,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 10,
+              "deliveredFailure": true,
+              "deliverySeq": 11
+            },
+            {
+              "phase": "unavailable",
+              "requestSeq": 12,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 13,
+              "deliveredFailure": true,
+              "deliverySeq": 14
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 15,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 16,
+              "deliveredActual": true,
+              "deliverySeq": 17
+            },
+            {
+              "phase": "retry",
+              "requestSeq": 19,
+              "realResponse": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "responseSeq": 20,
+              "deliveredActual": true,
+              "deliverySeq": 21
+            }
+          ],
+          "writes": [
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "held",
+              "seq": 3,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "unavailable",
+              "seq": 8,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "dark",
+                  "trigger": ";;",
+                  "insertionMode": "prefer-direct",
+                  "disabledHosts": [],
+                  "favoritePromptIdsByHost": {},
+                  "rememberVariableValues": true,
+                  "telemetryEnabled": false
+                }
+              }
+            },
+            {
+              "request": {
+                "type": "SETTINGS_SAVE",
+                "settings": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              },
+              "phase": "retry",
+              "seq": 18,
+              "response": {
+                "ok": true,
+                "data": {
+                  "schemaVersion": 1,
+                  "theme": "light",
+                  "trigger": "!?",
+                  "insertionMode": "ask",
+                  "disabledHosts": [
+                    "owned-startup.invalid"
+                  ],
+                  "favoritePromptIdsByHost": {
+                    "owned-startup.invalid": [
+                      "summarize-chapter"
+                    ]
+                  },
+                  "rememberVariableValues": false,
+                  "telemetryEnabled": false
+                }
+              }
+            }
+          ]
+        },
+        "guard": {
+          "intact": true,
+          "calls": []
+        }
+      },
+      "saved": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "!?",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "owned-startup.invalid"
+        ],
+        "favoritePromptIdsByHost": {
+          "owned-startup.invalid": [
+            "summarize-chapter"
+          ]
+        },
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    }
+  ],
+  "errors": [],
+  "checks": {
+    "actualInitialRead": true,
+    "heldNoWrite": false,
+    "failedNoWrite": false,
+    "retryDeliveredGenuine": true,
+    "retryExactPrefs": true,
+    "retryConfirmedCue": true,
+    "oneDeliberateWrite": true,
+    "exactFinalTheme": true,
+    "unrelatedPrefsExact": true,
+    "guards": true
+  },
+  "browser": "149.0.7827.55",
+  "externalGuard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "initial": {
+    "schemaVersion": 1,
+    "theme": "dark",
+    "trigger": "!?",
+    "insertionMode": "ask",
+    "disabledHosts": [
+      "owned-startup.invalid"
+    ],
+    "favoritePromptIdsByHost": {
+      "owned-startup.invalid": [
+        "summarize-chapter"
+      ]
+    },
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "guard": {
+    "rejected": [
+      "read",
+      "readText",
+      "write",
+      "writeText"
+    ],
+    "execResults": [
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut"
+    ],
+    "intact": true,
+    "passed": true
+  },
+  "held-theme-attempt": {
+    "disabled": false,
+    "value": "light"
+  },
+  "unavailable-theme-attempt": {
+    "disabled": false,
+    "value": "dark"
+  },
+  "controlledBackendReset": {
+    "reason": "Unsafe baseline unknown write retained above; restore only owned fixture before explicit Retry",
+    "saved": {
+      "schemaVersion": 1,
+      "theme": "dark",
+      "trigger": "!?",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "owned-startup.invalid"
+      ],
+      "favoritePromptIdsByHost": {
+        "owned-startup.invalid": [
+          "summarize-chapter"
+        ]
+      },
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    }
+  },
+  "retryLabel": "Retry",
+  "passed": false,
+  "cleanup": {
+    "browserClosed": true,
+    "ownedProfileRemoved": true
+  }
+}
