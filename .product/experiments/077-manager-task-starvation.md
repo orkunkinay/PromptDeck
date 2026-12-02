@@ -14,3 +14,9 @@ Test whether the same known slow broad reveal delays runnable tasks in the actua
 - Call the larger-list task delay reproducible only if both 5,000-row maximum operation gaps exceed 100 ms and twice the largest valid 100-row operation gap. Otherwise defer scheduling experiments and retain the result as an observation or inconclusive calibration. Do not relax old score gates or select a favorable retry. Browser heap gauges exclude OS process and full application memory.
 
 No product change is planned in this measurement cycle. Existing correctness, accessibility, search and rendering benchmarks remain versioned. A result can inform a later small hypothesis without establishing a performance improvement.
+
+## First attempt
+
+The frozen observer opened one owned headless profile and stopped before fixture seeding, idle sampling or trusted input. The optional command-line metadata request is restricted by the measured Chromium configuration. The raw receipt records the exact source, browser version, configured launch and cleanup. The first attempt supplies no timing evidence and no scheduling decision. [First fault and complete receipt](../evaluations/manager-task-starvation-v1/first-receipt.md)
+
+The original one-run budget remains closed. A separate evaluation-method trial checks whether the observer can retain confirmed provenance when that optional metadata is unavailable. The product, browser configuration, identity checks, timing rules and decision thresholds are kept in the new trial. [Observer correction](../evaluations/manager-task-starvation-v1/observer-v2-correction.md) · [Next bounded trial](078-task-gap-observer-calibration.md)
