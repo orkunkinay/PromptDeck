@@ -53,6 +53,79 @@ function evidenceAt(revision, path) {
   }
 }
 
+function verifyEvidence(checkpoints) {
+  const groupSize = 32;
+  const maxBuffer = 1024 * 1024;
+
+  function verifyDigest(entry, bytes) {
+    if (digest(bytes) !== entry.checkpoint.sha256) {
+      fail(`Evidence checksum mismatch in ${entry.iteration}/${entry.checkpoint.phase}.`);
+    }
+  }
+
+  function verifyGroup(group) {
+    let output;
+    try {
+      output = execFileSync("git", ["cat-file", "--batch"], {
+        cwd: root,
+        input: group.map(({ reference }) => reference).join("\n") + "\n",
+        stdio: ["pipe", "pipe", "pipe"],
+        maxBuffer
+      });
+    } catch (error) {
+      if (error.code === "ENOBUFS") {
+        if (group.length === 1) {
+          const entry = group[0];
+          verifyDigest(entry, evidenceAt(entry.checkpoint.revision, entry.checkpoint.evidence));
+        } else {
+          const middle = Math.floor(group.length / 2);
+          verifyGroup(group.slice(0, middle));
+          verifyGroup(group.slice(middle));
+        }
+        return;
+      }
+      fail(`Cannot recover evidence at ${group[0].reference}.`);
+    }
+
+    let offset = 0;
+    for (const entry of group) {
+      const newline = output.indexOf(10, offset);
+      if (newline === -1) fail(`Invalid Git evidence response at ${entry.reference}.`);
+      const header = output.subarray(offset, newline).toString("utf8");
+      const fields = /^(?:[0-9a-f]{40}|[0-9a-f]{64}) blob ([0-9]+)$/.exec(header);
+      if (!fields) fail(`Cannot recover evidence at ${entry.reference}.`);
+      const size = Number(fields[1]);
+      const start = newline + 1;
+      const end = start + size;
+      if (!Number.isSafeInteger(size) || !Number.isSafeInteger(end) || end >= output.length || output[end] !== 10) {
+        fail(`Invalid Git evidence response at ${entry.reference}.`);
+      }
+      verifyDigest(entry, output.subarray(start, end));
+      offset = end + 1;
+    }
+    if (offset !== output.length) fail("Unexpected trailing Git evidence output.");
+  }
+
+  let group = [];
+  for (const entry of checkpoints) {
+    const { revision, evidence } = entry.checkpoint;
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) fail(`Invalid evidence revision: ${revision}`);
+    entry.reference = `${revision}:${evidence}`;
+    if (/[\r\n\0]/.test(entry.reference)) {
+      if (group.length) verifyGroup(group);
+      group = [];
+      verifyDigest(entry, evidenceAt(revision, evidence));
+    } else {
+      group.push(entry);
+      if (group.length === groupSize) {
+        verifyGroup(group);
+        group = [];
+      }
+    }
+  }
+  if (group.length) verifyGroup(group);
+}
+
 function digest(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -104,6 +177,7 @@ function activeSession(state) {
 function verify(state, checkEvidence = false) {
   const iterations = [...state.completed, ...(state.active ? [state.active] : [])];
   const ids = new Set();
+  const evidenceChecks = [];
   for (const iteration of iterations) {
     if (ids.has(iteration.id)) fail(`Duplicate iteration: ${iteration.id}`);
     ids.add(iteration.id);
@@ -111,11 +185,10 @@ function verify(state, checkEvidence = false) {
     iteration.checkpoints.forEach((checkpoint, index) => {
       if (checkpoint.phase !== phases[index]) fail(`Out-of-order checkpoint in ${iteration.id}.`);
       if (checkpoint.phase === "decide" && !outcomes.includes(checkpoint.result)) fail(`Missing decision in ${iteration.id}.`);
-      if (checkEvidence && digest(evidenceAt(checkpoint.revision, checkpoint.evidence)) !== checkpoint.sha256) {
-        fail(`Evidence checksum mismatch in ${iteration.id}/${checkpoint.phase}.`);
-      }
+      if (checkEvidence) evidenceChecks.push({ iteration: iteration.id, checkpoint });
     });
   }
+  if (checkEvidence) verifyEvidence(evidenceChecks);
 }
 
 function show(state, json) {
