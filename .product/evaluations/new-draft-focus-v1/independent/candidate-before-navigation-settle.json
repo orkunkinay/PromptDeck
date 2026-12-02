@@ -1,0 +1,1683 @@
+{
+  "revision": "b861424c78e0149b0533fbb3fefc30297c0a49b7",
+  "dist": "/tmp/promptdeck-039-candidate-3drIws/dist",
+  "evidenceType": "synthetic actual independent Chromium New challenges",
+  "browser": "149.0.7827.55",
+  "runnerSha256": "79126c679e1038b12bfc4d086f5dd41c6ea97fa49de042e40ea534cee8a639ac",
+  "scenariosSha256": "b84251405ab7bb6b15c507e1259626bb8fe8f14035cee7cdce437f3f72954ee6",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "assets/fuzzySearch-CcG2y_2a.js",
+      "sha256": "fe91bf63e73ade8b4ebb4c9a607559d71a0ea9edb42451b72aa1a8c3c1b6023d"
+    },
+    {
+      "path": "assets/options-DzZC-PAL.js",
+      "sha256": "0eabcd9e2698161079421cd565976919a43bed92d99dd04211b58e7293cbc369"
+    },
+    {
+      "path": "assets/popup-wF7CJ8e6.js",
+      "sha256": "968bd9935b82ff4c2c13dae5c558f52c7c5ef67d426dfba63067b59431eb72d2"
+    },
+    {
+      "path": "assets/promptRepository-g08NTRoE.js",
+      "sha256": "22c6dde93f40e0c33522487a042be8479f997e5433660fa3c21a7ab474b1b88e"
+    },
+    {
+      "path": "assets/settingsService-AsBFZRKD.js",
+      "sha256": "6b80d0f44a08c248bc4787e7ad818be409cecca6b02d01ecff46d19a004f93ca"
+    },
+    {
+      "path": "assets/styles-Cn7OBQaJ.css",
+      "sha256": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+    },
+    {
+      "path": "assets/styles-CuvOFuqF.js",
+      "sha256": "90c20a8c6c20a0284f60988b45b5105c71267069fa727dc2dfb3a3e02d8b6834"
+    },
+    {
+      "path": "assets/versionService-DTCKTey8.js",
+      "sha256": "b099c0ca41419a6ae242713d937a3a82bf72a39eb06dd5379587f57b4ce46a2d"
+    }
+  ],
+  "preflight": [
+    {
+      "callback": true,
+      "before": {
+        "reads": 1,
+        "forwarded": 1,
+        "delivered": 0,
+        "writes": [],
+        "handoffs": 0,
+        "ready": true,
+        "held": true
+      },
+      "after": {
+        "reads": 1,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 0,
+        "ready": true,
+        "held": false
+      },
+      "passed": true
+    },
+    {
+      "callback": false,
+      "before": {
+        "reads": 2,
+        "forwarded": 2,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 0,
+        "ready": true,
+        "held": true
+      },
+      "after": {
+        "reads": 2,
+        "forwarded": 2,
+        "delivered": 2,
+        "writes": [],
+        "handoffs": 0,
+        "ready": true,
+        "held": false
+      },
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "total": 9,
+  "results": [
+    {
+      "id": "normal-keyboard-one-handoff-1280",
+      "checks": {
+        "titleSelected": true,
+        "visible": true,
+        "nextTyping": true,
+        "oneHandoff": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "focus": {
+        "tag": "INPUT",
+        "label": "Prompt title",
+        "text": "",
+        "value": "New Prompt",
+        "selection": [
+          0,
+          10,
+          "none"
+        ],
+        "visible": true
+      },
+      "typed": {
+        "title": "Independent draft",
+        "body": "",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "new-prompt"
+      },
+      "probe": {
+        "reads": 1,
+        "forwarded": 0,
+        "delivered": 0,
+        "writes": [],
+        "handoffs": 1,
+        "ready": false,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "normal-keyboard-one-handoff-375",
+      "checks": {
+        "titleSelected": true,
+        "visible": true,
+        "nextTyping": true,
+        "oneHandoff": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "focus": {
+        "tag": "INPUT",
+        "label": "Prompt title",
+        "text": "",
+        "value": "New Prompt",
+        "selection": [
+          0,
+          10,
+          "none"
+        ],
+        "visible": true
+      },
+      "typed": {
+        "title": "Independent draft",
+        "body": "",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "new-prompt"
+      },
+      "probe": {
+        "reads": 1,
+        "forwarded": 0,
+        "delivered": 0,
+        "writes": [],
+        "handoffs": 1,
+        "ready": false,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "held-idle-one-handoff",
+      "checks": {
+        "titleSelected": true,
+        "oneHandoff": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "focus": {
+        "tag": "INPUT",
+        "label": "Prompt title",
+        "text": "",
+        "value": "New Prompt",
+        "selection": [
+          0,
+          10,
+          "none"
+        ],
+        "visible": true
+      },
+      "probe": {
+        "reads": 1,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "raw-alias-edit-backward-selection",
+      "checks": {
+        "exactFields": true,
+        "noStage": true,
+        "focusCaret": true,
+        "exactSearch": true,
+        "freshNew": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "beforeReleaseFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "/later-invalid, ",
+        "note": "Unsaved independent note",
+        "command": "independent-focus-alpha"
+      },
+      "beforeFocus": {
+        "tag": "INPUT",
+        "label": "Aliases",
+        "text": "",
+        "value": "/later-invalid, ",
+        "selection": [
+          2,
+          9,
+          "backward"
+        ],
+        "visible": true
+      },
+      "afterFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "/later-invalid, ",
+        "note": "Unsaved independent note",
+        "command": "independent-focus-alpha"
+      },
+      "afterFocus": {
+        "tag": "INPUT",
+        "label": "Aliases",
+        "text": "",
+        "value": "/later-invalid, ",
+        "selection": [
+          2,
+          9,
+          "backward"
+        ],
+        "visible": true
+      },
+      "probe": {
+        "reads": 2,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "search-edited-then-reverted",
+      "checks": {
+        "exactFields": true,
+        "noStage": true,
+        "focusCaret": true,
+        "exactSearch": true,
+        "freshNew": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "beforeReleaseFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "beforeFocus": {
+        "tag": "INPUT",
+        "label": "Search prompts",
+        "text": "",
+        "value": "",
+        "selection": [
+          0,
+          0,
+          "none"
+        ],
+        "visible": true
+      },
+      "afterFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "afterFocus": {
+        "tag": "INPUT",
+        "label": "Search prompts",
+        "text": "",
+        "value": "",
+        "selection": [
+          0,
+          0,
+          "none"
+        ],
+        "visible": true
+      },
+      "probe": {
+        "reads": 2,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "later-focus-only",
+      "checks": {
+        "exactFields": true,
+        "noStage": true,
+        "focusCaret": true,
+        "exactSearch": true,
+        "freshNew": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "beforeReleaseFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "beforeFocus": {
+        "tag": "INPUT",
+        "label": "Search prompts",
+        "text": "",
+        "value": "",
+        "selection": [
+          0,
+          0,
+          "none"
+        ],
+        "visible": true
+      },
+      "afterFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "afterFocus": {
+        "tag": "INPUT",
+        "label": "Search prompts",
+        "text": "",
+        "value": "",
+        "selection": [
+          0,
+          0,
+          "none"
+        ],
+        "visible": true
+      },
+      "probe": {
+        "reads": 2,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "navigation-roundtrip",
+      "checks": {
+        "exactFields": false,
+        "noStage": true,
+        "focusCaret": true,
+        "exactSearch": true,
+        "freshNew": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "beforeReleaseFields": {
+        "title": "Independent beta",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "beforeFocus": {
+        "tag": "BUTTON",
+        "label": null,
+        "text": "Independent alpha/independent-focus-alpha",
+        "value": "",
+        "selection": null,
+        "visible": true
+      },
+      "afterFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "label": null,
+        "text": "Independent alpha/independent-focus-alpha",
+        "value": "",
+        "selection": null,
+        "visible": true
+      },
+      "probe": {
+        "reads": 2,
+        "forwarded": 1,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": false
+    },
+    {
+      "id": "superseded-read-failure",
+      "checks": {
+        "exactFields": true,
+        "noStage": true,
+        "focusCaret": true,
+        "exactSearch": true,
+        "noStaleFailure": true,
+        "freshNew": true,
+        "savedUnchanged": true,
+        "zeroWrites": true
+      },
+      "beforeReleaseFields": {
+        "title": "Independent alpha",
+        "body": "Text after the failing New request",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "beforeFocus": {
+        "tag": "TEXTAREA",
+        "label": "Prompt content",
+        "text": "Text after the failing New request",
+        "value": "Text after the failing New request",
+        "selection": [
+          5,
+          11,
+          "backward"
+        ],
+        "visible": false
+      },
+      "afterFields": {
+        "title": "Independent alpha",
+        "body": "Text after the failing New request",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "afterFocus": {
+        "tag": "TEXTAREA",
+        "label": "Prompt content",
+        "text": "Text after the failing New request",
+        "value": "Text after the failing New request",
+        "selection": [
+          5,
+          11,
+          "backward"
+        ],
+        "visible": false
+      },
+      "probe": {
+        "reads": 2,
+        "forwarded": 0,
+        "delivered": 1,
+        "writes": [],
+        "handoffs": 1,
+        "ready": true,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    },
+    {
+      "id": "saved-body-caret-through-refresh",
+      "checks": {
+        "focusCaret": true,
+        "noRepeatHandoff": true,
+        "saved": true,
+        "nextTyping": true
+      },
+      "beforeFocus": {
+        "tag": "TEXTAREA",
+        "label": "Prompt content",
+        "text": "First authored body",
+        "value": "First authored body",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "visible": false
+      },
+      "afterFocus": {
+        "tag": "TEXTAREA",
+        "label": "Prompt content",
+        "text": "First authored body",
+        "value": "First authored body",
+        "selection": [
+          2,
+          7,
+          "backward"
+        ],
+        "visible": false
+      },
+      "probe": {
+        "reads": 4,
+        "forwarded": 0,
+        "delivered": 0,
+        "writes": [
+          {
+            "type": "PROMPTS_SAVE",
+            "prompt": {
+              "id": "prompt_2d60e071-aae3-49fe-b3b9-deef9b818c0e",
+              "title": "Independent created",
+              "command": "/new-prompt",
+              "aliases": [],
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "prompt_2d60e071-aae3-49fe-b3b9-deef9b818c0e",
+                  "label": "Original",
+                  "content": "",
+                  "changelog": "Created prompt",
+                  "createdAt": "2026-12-02T11:15:19.369Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variants": [],
+              "variables": {},
+              "createdAt": "2026-12-02T11:15:19.369Z",
+              "updatedAt": "2026-12-02T11:15:19.496Z",
+              "usageCount": 0,
+              "body": "First authored body"
+            },
+            "content": "First authored body",
+            "minorEdit": false,
+            "changelog": "Saved edit",
+            "expectedPrompt": null
+          }
+        ],
+        "handoffs": 1,
+        "ready": false,
+        "held": false
+      },
+      "savedBefore": [
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "savedAfter": [
+        {
+          "id": "prompt_2d60e071-aae3-49fe-b3b9-deef9b818c0e",
+          "title": "Independent created",
+          "command": "/new-prompt",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "prompt_2d60e071-aae3-49fe-b3b9-deef9b818c0e",
+              "label": "Original",
+              "content": "First authored body",
+              "changelog": "Saved edit",
+              "createdAt": "2026-12-02T11:15:19.369Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:19.369Z",
+          "updatedAt": "2026-12-02T11:15:19.498Z",
+          "usageCount": 1,
+          "body": "First authored body",
+          "useCount": 1,
+          "lastUsedAt": "2026-12-02T11:15:19.677Z",
+          "hostUseStats": {}
+        },
+        {
+          "id": "independent-focus-beta",
+          "title": "Independent beta",
+          "command": "/independent-focus-beta",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-beta",
+              "label": "Original",
+              "content": "Stored independent-focus-beta",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-beta"
+        },
+        {
+          "id": "independent-focus-alpha",
+          "title": "Independent alpha",
+          "command": "/independent-focus-alpha",
+          "aliases": [],
+          "tags": [],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "independent-focus-alpha",
+              "label": "Original",
+              "content": "Stored independent-focus-alpha",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:15:10.869Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [],
+          "variables": {},
+          "createdAt": "2026-12-02T11:15:10.869Z",
+          "updatedAt": "2026-12-02T11:15:10.869Z",
+          "usageCount": 0,
+          "body": "Stored independent-focus-alpha"
+        }
+      ],
+      "beforeFields": {
+        "title": "Independent alpha",
+        "body": "Stored independent-focus-alpha",
+        "aliases": "",
+        "note": "Saved edit",
+        "command": "independent-focus-alpha"
+      },
+      "passed": true
+    }
+  ]
+}

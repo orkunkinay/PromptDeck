@@ -146,6 +146,11 @@ try {
       } else if (id === 'navigation-roundtrip') {
         await page.getByRole('button', { name: second.title + ' ' + second.command, exact: true }).click();
         await page.getByRole('button', { name: first.title + ' ' + first.command, exact: true }).click();
+        await page.waitForFunction(() => {
+          const title = document.querySelector('[aria-label="Prompt title"]');
+          const body = document.querySelector('[aria-label="Prompt content"]');
+          return title?.value === 'Independent alpha' && body?.value === 'Stored independent-focus-alpha';
+        });
       } else if (id === 'superseded-read-failure') {
         await body().fill('Text after the failing New request'); await selectRange(body(), 5, 11);
       }
