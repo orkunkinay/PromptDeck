@@ -511,11 +511,28 @@ describe("PaletteController", () => {
     }
   });
 
-  it("keeps Tab owned while the first prompt library load is pending", async () => {
+  it("leaves Tab to the host before initial settings are known", () => {
     const chromeMock = installChromeMock([]);
     chromeMock.sendMessage.mockImplementation(() => undefined);
     controller = new PaletteController();
     controller.start();
+    const textarea = openPalette(";;zzzzzz");
+    const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    textarea.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(false);
+    const root = document.getElementById("promptdeck-root")?.shadowRoot?.querySelector(".pd-root") as HTMLDivElement;
+    expect(root.hidden).toBe(true);
+    expect(textarea.value).toBe(";;zzzzzz");
+  });
+
+  it("keeps Tab owned while the first prompt library load is pending", async () => {
+    const chromeMock = installChromeMock([]);
+    chromeMock.sendMessage.mockImplementation((message, callback) => {
+      if (message.type === "SETTINGS_GET") callback({ ok: true, data: defaultSettings });
+    });
+    controller = new PaletteController();
+    controller.start();
+    await flushPromises();
     const textarea = openPalette(";;zzzzzz");
     const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
     textarea.dispatchEvent(tab);

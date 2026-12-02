@@ -65,6 +65,9 @@ export class PaletteController {
   private dom: PaletteDom;
   private prompts: Prompt[] = [];
   private promptsLoaded = false;
+  private settingsKnown = false;
+  private startupInputTarget: EditableElement | null = null;
+  private refreshGeneration = 0;
   private initialLoadFailed = false;
   private refreshPromise: Promise<void> | null = null;
   private settings: PromptDeckSettings = defaultSettings;
@@ -136,27 +139,48 @@ export class PaletteController {
     await this.refreshPromise;
   }
 
+  private adoptSettings(settings: PromptDeckSettings): void {
+    const triggerChanged = normalizeTrigger(settings.trigger) !== normalizeTrigger(this.settings.trigger);
+    this.settings = settings;
+    this.settingsKnown = true;
+    if (triggerChanged || isHostDisabled(getCurrentHost(), settings.disabledHosts)) {
+      this.resetOpaqueInput();
+      if (this.state.open) this.dismiss();
+    }
+  }
+
   private async loadData(): Promise<void> {
+    const generation = ++this.refreshGeneration;
+    const firstSettings = !this.settingsKnown;
     try {
+      const promptsRequest = sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
+      const settingsRequest = sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" }).then((settings) => {
+        if (firstSettings && generation === this.refreshGeneration) {
+          this.adoptSettings(settings);
+          const target = this.startupInputTarget;
+          this.startupInputTarget = null;
+          if (target && target.isConnected && getActiveEditable() === target &&
+            !isProtectedInput(target) && !isReadonlyTextInput(target)) this.updateFromCaret();
+        }
+        return settings;
+      });
       const [prompts, settings] = await Promise.all([
-        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
-        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+        promptsRequest,
+        settingsRequest
       ]);
+      if (generation !== this.refreshGeneration) return;
       this.prompts = prompts;
       this.promptsLoaded = true;
       this.initialLoadFailed = false;
-      const triggerChanged = normalizeTrigger(settings.trigger) !== normalizeTrigger(this.settings.trigger);
-      this.settings = settings;
-      if (triggerChanged) {
-        this.resetOpaqueInput();
-        if (this.state.open) this.dismiss();
-      }
+      this.adoptSettings(settings);
       this.refreshOpenState();
     } catch {
-      if (!this.promptsLoaded) this.initialLoadFailed = true;
+      if (generation === this.refreshGeneration && !this.promptsLoaded) this.initialLoadFailed = true;
     } finally {
-      this.refreshPromise = null;
-      if (!this.promptsLoaded && this.initialLoadFailed) this.render();
+      if (generation === this.refreshGeneration) {
+        this.refreshPromise = null;
+        if (!this.promptsLoaded && this.initialLoadFailed) this.render();
+      }
     }
   }
 
@@ -191,17 +215,26 @@ export class PaletteController {
 
   private onInput = (event: Event): void => {
     if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
+    if (!this.settingsKnown) {
+      const target = getActiveEditable();
+      this.startupInputTarget = event.isTrusted && event instanceof InputEvent &&
+        !["insertLineBreak", "insertParagraph"].includes(event.inputType) &&
+        target && event.composedPath().includes(target) ? target : null;
+      return;
+    }
     if (isInsertionInputEvent(event)) return;
     if (this.updateFromCaret()) return;
     if (event instanceof InputEvent) this.updateFromOpaqueInput(event);
   };
 
   private onFocusIn = (event: FocusEvent): void => {
+    if (getDeepActiveElement() !== this.startupInputTarget) this.startupInputTarget = null;
     this.ignoreProtectedInput(event);
   };
 
   private ignoreProtectedInput(event?: Event): boolean {
     if (!event?.composedPath().some(isProtectedInput) && !isProtectedInput(getDeepActiveElement())) return false;
+    this.startupInputTarget = null;
     this.resetOpaqueInput();
     if (this.state.open) this.dismiss();
     return true;
@@ -209,12 +242,14 @@ export class PaletteController {
 
   private ignoreReadonlyInput(event?: Event): boolean {
     if (!isReadonlyTextInput(getDeepActiveElement())) return Boolean(event?.composedPath().some(isReadonlyTextInput));
+    this.startupInputTarget = null;
     this.resetOpaqueInput();
     if (this.state.open) this.dismiss();
     return true;
   }
 
   private onFocusOut = (): void => {
+    this.startupInputTarget = null;
     window.setTimeout(() => {
       if (!this.state.open) return;
       const active = document.activeElement;
@@ -252,11 +287,16 @@ export class PaletteController {
   };
 
   private onKeyup = (event: KeyboardEvent): void => {
+    if (!this.settingsKnown) return;
     if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Control", "Meta", "Alt", "Shift"].includes(event.key)) this.updateFromCaret();
   };
 
   private onKeydown = (event: KeyboardEvent): void => {
+    if (!this.settingsKnown) {
+      if (["Enter", "Tab", "Escape"].includes(event.key)) this.startupInputTarget = null;
+      return;
+    }
     if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (this.state.open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
@@ -299,6 +339,7 @@ export class PaletteController {
   };
 
   private updateFromCaret(): boolean {
+    if (!this.settingsKnown) return false;
     if (isHostDisabled(getCurrentHost(), this.settings.disabledHosts)) return false;
     const editable = getActiveEditable();
     if (!editable) return false;
@@ -317,6 +358,7 @@ export class PaletteController {
   }
 
   private updateFromOpaqueInput(event: InputEvent): void {
+    if (!this.settingsKnown) return;
     if (isHostDisabled(getCurrentHost(), this.settings.disabledHosts)) return;
     const text = this.opaqueInputText.update(event);
     const command = parseCommandAt(text, text.length, this.settings.trigger);
