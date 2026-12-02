@@ -401,3 +401,12 @@ no authored fields. Keep explicit empty strings, modifier-only requests,
 exact aliases and absent-library behavior distinct in the fixtures. Preserve
 the existing error receipt for unknown exact targets and the version result
 for actual edits. [Empty edit experiment](../experiments/054-cli-edit-without-changes.md)
+
+## 055. Observe visibility and readiness at the interaction boundary
+
+Check the DOM attribute, rendered geometry, hit target and browser
+accessibility tree together. Verify that the same control becomes
+available in its real workflow. State the exact application readiness
+condition before keyboard checks. Preserve early observations separately
+when a wait based on wall-clock time confounds the comparison.
+[Palette visibility experiment](../experiments/055-palette-hidden-controls.md)
