@@ -1,0 +1,498 @@
+{
+  "revision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+  "source": "/tmp/promptdeck-065-accepted-6P5dt2",
+  "node": "v24.18.0",
+  "contentSha256": "bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509",
+  "runnerSha256": "b7c4043c4e099925fd5f12ea7cc2980c7c271cf52495a62fb3ff8bd89c2d5d41",
+  "evidenceType": "synthetic production content in explicit isolated headless Chromium; browser-local trusted fill/key, mocked outgoing usage; guarded clipboard",
+  "results": [
+    {
+      "id": "email-valid-address",
+      "type": "email",
+      "body": "recipient@example.invalid",
+      "nativeLegality": {
+        "type": "email",
+        "start": null,
+        "end": null,
+        "error": {
+          "name": "InvalidStateError",
+          "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+        },
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": true,
+          "valid": false
+        },
+        "start": null,
+        "end": null,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": "",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "after": {
+        "value": "recipient@example.invalid",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": null,
+        "end": null,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "recipient@example.invalid",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "recipient@example.invalid",
+            "before": ";;alpha",
+            "after": "recipient@example.invalid"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": "",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          },
+          {
+            "args": [
+              25,
+              25
+            ],
+            "value": "recipient@example.invalid",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "recipient@example.invalid"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": true,
+        "newHostInputEvents": 0,
+        "usageRequests": 0,
+        "deniedClipboardAttempts": 3
+      }
+    },
+    {
+      "id": "text-valid-address",
+      "type": "text",
+      "body": "recipient@example.invalid",
+      "nativeLegality": {
+        "type": "text",
+        "start": 0,
+        "end": 0,
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 7,
+        "end": 7,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "after": {
+        "value": "recipient@example.invalid",
+        "validity": {
+          "typeMismatch": false,
+          "valid": true
+        },
+        "start": 25,
+        "end": 25,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "recipient@example.invalid",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          },
+          {
+            "data": "recipient@example.invalid",
+            "inputType": "insertText",
+            "isTrusted": false,
+            "value": "recipient@example.invalid"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "recipient@example.invalid",
+            "before": ";;alpha",
+            "after": "recipient@example.invalid"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "args": [
+              25,
+              25
+            ],
+            "value": "recipient@example.invalid"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": true,
+        "newHostInputEvents": 1,
+        "usageRequests": 1,
+        "deniedClipboardAttempts": 0
+      }
+    },
+    {
+      "id": "email-multiline",
+      "type": "email",
+      "body": "First α\r\nSecond line\n",
+      "nativeLegality": {
+        "type": "email",
+        "start": null,
+        "end": null,
+        "error": {
+          "name": "InvalidStateError",
+          "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+        },
+        "valueUnchanged": true
+      },
+      "before": {
+        "value": ";;alpha",
+        "validity": {
+          "typeMismatch": true,
+          "valid": false
+        },
+        "start": null,
+        "end": null,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [],
+        "setterEvents": [],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": "",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "after": {
+        "value": "First αSecond line",
+        "validity": {
+          "typeMismatch": true,
+          "valid": false
+        },
+        "start": null,
+        "end": null,
+        "active": "host",
+        "beforeEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true
+          },
+          {
+            "data": "First α\r\nSecond line\n",
+            "inputType": "insertText",
+            "isTrusted": false
+          }
+        ],
+        "inputEvents": [
+          {
+            "data": ";;alpha",
+            "inputType": "insertText",
+            "isTrusted": true,
+            "value": ";;alpha"
+          }
+        ],
+        "keyEvents": [
+          {
+            "key": "Enter",
+            "isTrusted": true
+          }
+        ],
+        "setterEvents": [
+          {
+            "requested": "First α\r\nSecond line\n",
+            "before": ";;alpha",
+            "after": "First αSecond line"
+          }
+        ],
+        "selectionAttempts": [
+          {
+            "args": [
+              0,
+              0
+            ],
+            "value": "",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          },
+          {
+            "args": [
+              21,
+              21
+            ],
+            "value": "First αSecond line",
+            "error": {
+              "name": "InvalidStateError",
+              "message": "Failed to execute 'setSelectionRange' on 'HTMLInputElement': The input element's type ('email') does not support selection."
+            }
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "cmd": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "First α\r\nSecond line\r\n"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+        "errors": []
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        }
+      ],
+      "observations": {
+        "trustedEnter": true,
+        "valueChanged": true,
+        "exactProposedValue": false,
+        "newHostInputEvents": 0,
+        "usageRequests": 0,
+        "deniedClipboardAttempts": 3
+      }
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "raw": {
+    "path": "discovery.raw.json.gz",
+    "decodedSha256": "c2535ac22de24dfc4fbd423317b00a584a75600758f6e3cf579b7812a5ad510c",
+    "compressedSha256": "753672175a8f72b6a52fa7d50591f1208d6c506d1a356a60b252f6c3431a2ead"
+  }
+}
