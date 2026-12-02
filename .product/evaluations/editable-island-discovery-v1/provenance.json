@@ -1,0 +1,40 @@
+{
+  "evidenceType": "synthetic headless production content with owned editable islands and mocked runtime",
+  "source": "/tmp/promptdeck-064-accepted-ipVulT",
+  "revision": "98a644d7389a7d8805a1f0345d5b265fe37521d4",
+  "contentSha256": "bec50d56771f8be7d5aae62ec46385840144ef7346cef41ce3ad43bef5113bab",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "files": {
+    "run.mjs": "113d25e95c72446acffccc258d1fe84c30624db36a9601a9e87f24d5e55711ae",
+    "run-first-observer.mjs": "71cbad8bcd4d23d1d2e73ddf1c1a15a0d0e63357827ba280162b571813ac8bb8",
+    "run-corrected-nine.mjs": "e32a36083461323d7d77e0ff07a49d2c12d4af469e7064e4e3571cb358e750ef",
+    "first-observer.json": "09d381ee8606d0fc98040b8ae292373c4f5fd3dba0ad5b203418e00f6ecde5e2",
+    "corrected-nine.json": "cf603e51aed7deb01e4ccc9a46cccae1f19096d2643822d588f6e89f929f3526",
+    "discovery.json": "8d77584ec6bfd2430971fa448bb591092d850e3f3f37ba5bddc3c7812239acef"
+  },
+  "finalScenarioCount": 10,
+  "clipboardAttempts": 0,
+  "finalLockedTargetMutationCases": [
+    "locked-existing-synthetic-input",
+    "locked-existing-trusted-keyup",
+    "locked-existing-trusted-click-arrow"
+  ],
+  "sourceFiles": {
+    "src/content/insertion/editable.ts": "30ff94978e43addb3e22b049cb7e4eb65157adf4e47ca412ecab521c89c37aab",
+    "src/content/insertion/insertionService.ts": "bec87c6b54c749ef3a60d7b7ca17b77a072dfc1a8f2278d7ff878125cd885ff1",
+    "src/content/index.ts": "63542825ff5bba4e0ef54411c0eb71252d68e33c26fc77be7d4c2f7a36abef9b"
+  },
+  "cleanup": {
+    "profileRemoved": true,
+    "serverClosed": true,
+    "browserClosed": true
+  },
+  "bounds": [
+    "Explicit headless browser with synthetic loopback HTML; no native desktop or real user site.",
+    "Runtime data and usage replies mocked; outgoing usage is not persistent usage evidence.",
+    "First-observer final defaultPrevented field invalid due to capture-listener microtask timing; corrected observer and host-only control preserved.",
+    "Trusted input events refer to browser-generated Playwright interactions in the owned headless fixture, not device/OS events.",
+    "All clipboard APIs, legacy commands and clipboard events were guarded before loading product content."
+  ]
+}
