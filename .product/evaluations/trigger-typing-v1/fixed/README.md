@@ -17,3 +17,9 @@ node .product/evaluations/trigger-typing-v1/fixed/run.mjs SOURCE FULL_REVISION O
 The selected exact archive must contain production `dist`. Runner, scenario, source options/content and clipboard observer hashes are recorded. A natural race may fail or pass depending on scheduling; one run must be retained either way. The fixed result cannot establish frequency, human typing cadence, time, satisfaction or adoption. The separately frozen independent delayed-reply comparator makes the confirmation boundary reproducible. It is not silently substituted for these unmodified natural replies.
 
 Preparation includes syntax checks and JSON parsing only. Baseline awaits explicit release of the accepted post-O70 archive.
+
+## Natural baseline
+
+The [first fixed baseline](baseline.json) at accepted post-O70 `7b163cdc9a0c1051faf1f2dd5bae13e2d1bab229` records **3/5 groups and 75/85 checks**. Both sequential two-character actions reproduce the loss with actual unmodified runtime replies. `::` produces native values `:` then `;;:`, and `@!` produces `@` then `;;!`. Each settles that wrong field and durable value with the caret at 3. The input gaps are one millisecond. Matching fill `::`, single `!` and empty-default controls pass.
+
+All five advertised final cues remain coherent with their actual saved preference, and the unchanged strings insert the exact saved body with one actual use. Canonical commands, authored data and other preferences remain exact. All clipboard checks and cleanup pass, with no page errors. [Exact provenance](baseline-provenance.json) records production options/content hashes, full native field/caret values, real storage chronology and script/fixture hashes. This was one natural run without held replies, observer amendment or retry. Its reproduced losses are synthetic correctness results, without a natural incidence estimate.
