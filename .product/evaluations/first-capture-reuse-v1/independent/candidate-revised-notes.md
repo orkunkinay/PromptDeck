@@ -1,0 +1,11 @@
+# Independent revised candidate
+
+The unchanged two cases frozen in `ac171de` ran once against exact source `2be577e14deb8f05585db08aec26839994f29d95`, options SHA-256 `e49d503903f1eaa37b033a15580c6889f410d4a8bc02b302c771c3e3958afb3e`, manifest `48cf6f1389db82c4fa1c78d414240de6efc060125c49beb459045f055f9f6cb4`. [Complete revised receipt](candidate-revised.json). Original baseline and first candidate remain unchanged.
+
+Both groups pass (2/2; baseline 0/2, first candidate 2/2). Visible field guidance now says `Type @@reuse-orchid in an editor to reuse the saved prompt.` and the empty-trigger case says `Type ;;reuse-orchid in an editor to reuse the saved prompt.` The exact contiguous sequences also occur in actual nonignored AX StaticText and InlineTextBox names. Each observed sequence drives the actual separate composer to exact `REUSE EXACT BODY Ω`, retained focus, one stored use and one host use, with canonical slash identity and all authored data unchanged.
+
+The actual successful custom settings reply remains held before UI adoption, with no command field/cue until release. Changed-command, empty-command and new-unsaved drafts suppress executable guidance and make no prompt writes. These findings do not cover live settings refresh, transport failure or whitespace triggers, which are outside the frozen two cases.
+
+Frozen geometry containment passes, with the same limitation retained: at 720×640 the field is 638px wide (x=41..679), so this is not a genuinely narrow-field proof. Cue rectangles are 101.15625px wide at x=71.921875..173.078125, y=373..387, within the field and viewport. Do not reinterpret the existing `narrowGeometry` check name as narrower coverage. No extra geometry launch was performed.
+
+Independent decision remains support for this scoped guidance improvement: the revised sentence makes the intended action explicit while preserving exact direct execution and draft-authority checks. This is synthetic availability/correctness evidence, not a human comprehension, faster discovery or adoption measurement. No observer faults, page errors or clipboard calls; preflights and guard identity checks pass. Chromium149.0.7827.55; owned browser/server/profile cleanup completed.
