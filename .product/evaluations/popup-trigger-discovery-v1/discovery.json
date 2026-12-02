@@ -1,0 +1,205 @@
+{
+  "evidenceType": "synthetic actual Chromium popup and host discovery",
+  "revision": "b861424c78e0149b0533fbb3fefc30297c0a49b7",
+  "dist": "/tmp/promptdeck-039-integrated-SYXftE/dist",
+  "browser": "149.0.7827.55",
+  "popupSurface": "actual manifest default_popup page rendered in an isolated extension tab at320px; toolbar opening itself unmeasured",
+  "knownPrompt": {
+    "id": "summarize-chapter",
+    "title": "Summarize Chapter",
+    "command": "/summarize-chapter",
+    "aliases": [
+      "/chapter-summary"
+    ],
+    "tags": [
+      "reading",
+      "summary"
+    ],
+    "description": "Summarize a book chapter into notes and reusable takeaways.",
+    "defaultVersionId": "v1",
+    "versions": [
+      {
+        "id": "v1",
+        "promptId": "summarize-chapter",
+        "label": "Original",
+        "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+        "changelog": "Seed prompt",
+        "createdAt": "2026-12-02T11:21:38.790Z",
+        "createdBy": "local user",
+        "isDefault": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "summarize-chapter_notes",
+        "promptId": "summarize-chapter",
+        "name": "Notes",
+        "suffix": "notes",
+        "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+        "description": "Notes alternative",
+        "createdAt": "2026-12-02T11:21:38.790Z",
+        "updatedAt": "2026-12-02T11:21:38.790Z"
+      }
+    ],
+    "variables": {
+      "audience": {
+        "name": "audience",
+        "required": true,
+        "inputKind": "text"
+      },
+      "chapter_text": {
+        "name": "chapter_text",
+        "required": true,
+        "inputKind": "textarea"
+      },
+      "output_format": {
+        "name": "output_format",
+        "required": true,
+        "inputKind": "text"
+      }
+    },
+    "createdAt": "2026-12-02T11:21:38.790Z",
+    "updatedAt": "2026-12-02T11:21:38.790Z",
+    "usageCount": 0,
+    "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+  },
+  "initialSettings": {
+    "schemaVersion": 1,
+    "theme": "system",
+    "trigger": ";;",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": true,
+    "telemetryEnabled": false
+  },
+  "runnerSha256": "19a8243a6735d292984e4aa1df9fdb142d3fe209bc0045a4a2093bdb9052b45b",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/popup-wF7CJ8e6.js",
+      "sha256": "968bd9935b82ff4c2c13dae5c558f52c7c5ef67d426dfba63067b59431eb72d2"
+    }
+  ],
+  "results": [
+    {
+      "configuredTrigger": ";;",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "popup": {
+        "manifestEntry": "src/popup/index.html",
+        "freshNavigation": true,
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "screenshot": "/tmp/pd-o41-popup-trigger-images/default-popup.png"
+      },
+      "hosts": [
+        {
+          "typedTrigger": ";;",
+          "input": "BEFORE\n;;summarize-chapter",
+          "expectedInput": "BEFORE\n;;summarize-chapter",
+          "paletteVisible": true,
+          "palette": "✦\nSummarize Chapter\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+          "selection": [
+            26,
+            26,
+            "none"
+          ],
+          "screenshot": "/tmp/pd-o41-popup-trigger-images/default-host.png"
+        },
+        {
+          "typedTrigger": "@@",
+          "input": "BEFORE\n@@summarize-chapter",
+          "expectedInput": "BEFORE\n@@summarize-chapter",
+          "paletteVisible": false,
+          "palette": null,
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        }
+      ],
+      "observations": {
+        "guidanceMatchesConfiguration": true,
+        "configuredTriggerOpens": true,
+        "otherTriggerInactive": true,
+        "noHostInsertion": true,
+        "savedRecordsExact": true
+      }
+    },
+    {
+      "configuredTrigger": "@@",
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "popup": {
+        "manifestEntry": "src/popup/index.html",
+        "freshNavigation": true,
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "screenshot": "/tmp/pd-o41-popup-trigger-images/custom-popup.png"
+      },
+      "hosts": [
+        {
+          "typedTrigger": ";;",
+          "input": "BEFORE\n;;summarize-chapter",
+          "expectedInput": "BEFORE\n;;summarize-chapter",
+          "paletteVisible": false,
+          "palette": null,
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        },
+        {
+          "typedTrigger": "@@",
+          "input": "BEFORE\n@@summarize-chapter",
+          "expectedInput": "BEFORE\n@@summarize-chapter",
+          "paletteVisible": true,
+          "palette": "✦\nSummarize Chapter\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+          "selection": [
+            26,
+            26,
+            "none"
+          ],
+          "screenshot": "/tmp/pd-o41-popup-trigger-images/custom-host.png"
+        }
+      ],
+      "observations": {
+        "guidanceMatchesConfiguration": false,
+        "configuredTriggerOpens": true,
+        "otherTriggerInactive": true,
+        "noHostInsertion": true,
+        "savedRecordsExact": true
+      }
+    }
+  ]
+}
