@@ -416,14 +416,16 @@ async function cmdRemove(io: CliIO, positionals: string[], flags: Record<string,
     const library = libraryFrom(io, flags);
     const existing = library.resolve(token)?.prompt;
     if (!existing) throw new Error(`No prompt found for "${token}".`);
+    let expectedPrompt: Prompt | undefined;
     if (io.stdinIsTTY() && !flagBool(flags, "yes")) {
       const confirmed = await io.confirm(`Delete ${existing.command}? [y/N] `);
       if (!confirmed) {
         io.stderr("Aborted.");
         return EXIT_OK;
       }
+      expectedPrompt = existing;
     }
-    const removed = library.removePrompt(token);
+    const removed = library.removePrompt(token, { expectedPrompt });
     io.stderr(`Removed ${removed.command} (${removed.id}).`);
     return EXIT_OK;
   } catch (err) {

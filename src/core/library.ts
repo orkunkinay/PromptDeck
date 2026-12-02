@@ -60,9 +60,18 @@ export interface UpdatePromptOptions {
   expectedPrompt?: Prompt;
 }
 
+export interface RemovePromptOptions {
+  expectedPrompt?: Prompt;
+}
+
 function promptAuthoringState(prompt: Prompt): unknown {
   const { usageCount, useCount, lastUsedAt, hostUseStats, createdAt, updatedAt, ...authored } = prompt;
   return authored;
+}
+
+function matchesExpectedPrompt(existing: Prompt | undefined, expected: Prompt): boolean {
+  return Boolean(existing && existing.id === expected.id &&
+    isDeepStrictEqual(promptAuthoringState(existing), promptAuthoringState(expected)));
 }
 
 function withSlash(value: string): string {
@@ -212,8 +221,7 @@ export class PromptLibrary {
     return this.store.transaction((transaction) => {
       const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
       const existing = library && findPromptExact(library.prompts, parseToken(token).name);
-      if (options.expectedPrompt && (!existing || existing.id !== options.expectedPrompt.id ||
-        !isDeepStrictEqual(promptAuthoringState(existing), promptAuthoringState(options.expectedPrompt)))) {
+      if (options.expectedPrompt && !matchesExpectedPrompt(existing, options.expectedPrompt)) {
         throw new Error("This prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.");
       }
       if (!library || !existing) throw new Error(`No prompt found for "${token}".`);
@@ -249,11 +257,14 @@ export class PromptLibrary {
   }
 
   /** Remove a prompt addressed by command/id/alias. Returns the removed prompt. */
-  removePrompt(token: string): Prompt {
+  removePrompt(token: string, options: RemovePromptOptions = {}): Prompt {
     return this.store.transaction((transaction) => {
-      const library = transaction.load();
-      const existing = findPromptExact(library.prompts, parseToken(token).name);
-      if (!existing) throw new Error(`No prompt found for "${token}".`);
+      const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
+      const existing = library && findPromptExact(library.prompts, parseToken(token).name);
+      if (options.expectedPrompt && !matchesExpectedPrompt(existing, options.expectedPrompt)) {
+        throw new Error("This prompt changed since confirmation began. Review the current prompt and confirm deletion again.");
+      }
+      if (!library || !existing) throw new Error(`No prompt found for "${token}".`);
       library.prompts = library.prompts.filter((prompt) => prompt.id !== existing.id);
       transaction.write(library);
       return existing;

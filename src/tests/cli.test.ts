@@ -251,6 +251,23 @@ describe("cli run", () => {
     expect(fs.readdirSync(tmpDir)).toEqual([]);
   });
 
+  it("preserves an edit completed while deletion confirmation waits", async () => {
+    await addNote();
+    let saved = "";
+    const h = makeHarness({
+      stdinIsTTY: () => true,
+      confirm: async () => {
+        new PromptLibrary({ path: libPath }).updatePrompt("/note", { content: "Newer confirmed body" });
+        saved = fs.readFileSync(libPath, "utf8");
+        return true;
+      }
+    });
+    expect(await run(["rm", "/note"], h.io)).toBe(EXIT_ERROR);
+    expect(fs.readFileSync(libPath, "utf8")).toBe(saved);
+    expect(h.err.join("\n")).toContain("confirm deletion again");
+    expect(h.err.join("\n")).not.toContain("Removed");
+  });
+
   it("exports a backup to stdout", async () => {
     const h = makeHarness();
     await run(["export", "-"], h.io);

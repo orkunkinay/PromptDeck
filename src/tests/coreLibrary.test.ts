@@ -103,6 +103,14 @@ describe("PromptLibrary", () => {
     expect(fs.existsSync(libPath)).toBe(false);
   });
 
+  it("rejects confirmed removal from a missing library without initializing it", () => {
+    const library = new PromptLibrary({ path: libPath });
+    const expected = library.addPrompt({ command: "/confirmed-remove", content: "Saved body" });
+    fs.unlinkSync(libPath);
+    expect(() => library.removePrompt(expected.command, { expectedPrompt: expected })).toThrow(/confirm deletion again/);
+    expect(fs.existsSync(libPath)).toBe(false);
+  });
+
   it("reports doctor info", () => {
     const library = new PromptLibrary({ path: libPath });
     const report = library.doctor();
