@@ -1,0 +1,13 @@
+{
+ "version":1,
+ "platform":"darwin",
+ "body":"SYNTHETIC clipboard payload α\nExact final line",
+ "cases":[
+  {"id":"absent","available":false,"copyStatus":3,"copyStderr":"Clipboard is not available. Use `promptdeck print` to write to stdout instead.\n","calls":0},
+  {"id":"nonexecutable","available":false,"copyStatus":3,"copyStderr":"Clipboard is not available. Use `promptdeck print` to write to stdout instead.\n","calls":0},
+  {"id":"recorder-success","available":true,"copyStatus":0,"copyStderr":"Copied /capability-fixed to the clipboard.\n","calls":1},
+  {"id":"recorder-failure","available":true,"copyStatus":3,"copyStderr":"pbcopy exited with code 7.\n","calls":1}
+ ],
+ "jsonKeys":["clipboardAvailable","libraryExists","libraryPath","promptCount","schemaVersion","settingsTrigger","variantCount","versionCount"],
+ "rules":["Doctor text and JSON call tool zero times and preserve complete saved bytes", "Absolute Node with PATH exclusively owned fixture directory", "Failure makes no saved usage write", "Success invokes recorder once with exact bytes and saves one use", "No system clipboard, GUI or global input"]
+}
