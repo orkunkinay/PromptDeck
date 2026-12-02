@@ -11,3 +11,7 @@ node .product/evaluations/cli-observational-edit-v1/run.mjs SOURCE REVISION OUTP
 ```
 
 `scenarios.json` fixes matrix. Full receipts, before/after bytes and trees, exact bundle/runner/scenario/fixture hashes are recorded. All subprocesses bounded15s and synchronous, settled before owned root removal in finally. Syntax-only preparation check passes. Comparator named but no trial before freeze. These checks make no claims about real-user frequency, timestamp conflict frequency or external-editor UX.
+
+## First accepted baseline
+
+Exact`80a55dfeeb10419593a7c02d243ef112c73339a6`, `/tmp/promptdeck-054-baseline-csF775`, matched bundle SHA256`1efaeb69f2de2105db715d03409e58a69b86cbfe5f9c501ced5bc4b2d4540bcf`: **5/11 cases,29/44 predicates**. First unchanged run, no retries/observer repairs. All explicit title/argument/pipe/empty/minor authoring controls pass. Empty command, alias, modifier-only and planned first-use seed report Updated and mutate/create storage instead of actionable no-change advice. Unknown absent returns2 but initializes seeds. Unknown existing preserves exact library bytes and correct not-found status/error yet creates the ownership namespace, failing tree preservation. This additional side effect is directly measured, not inferred. Raw and compact receipts retained. All synchronous children settled and owned root removed, no editor/UI/input device/clipboard activity.

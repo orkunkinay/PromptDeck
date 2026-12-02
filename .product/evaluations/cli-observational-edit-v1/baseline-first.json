@@ -1,0 +1,548 @@
+{
+  "revision": "80a55dfeeb10419593a7c02d243ef112c73339a6",
+  "source": "/tmp/promptdeck-054-baseline-csF775",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual packaged CLI direct edits; owned empty PATH; no GUI/editor/clipboard",
+  "hashes": {
+    "run.mjs": "0128da98316ae9b769d2b4f67b2dd49e2333054bcbeeb3165f45b2b57acad87e",
+    "scenarios.json": "26643b86f5055b3cdb535fc07d6b1a637eb5022b1def1acd39ba6db4e37d8b38",
+    "source-library.json": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+  },
+  "bundleSha256": "1efaeb69f2de2105db715d03409e58a69b86cbfe5f9c501ced5bc4b2d4540bcf",
+  "passed": 5,
+  "total": 11,
+  "assertions": {
+    "passed": 29,
+    "total": 44
+  },
+  "results": [
+    {
+      "id": "empty-command",
+      "checks": {
+        "outcome": true,
+        "actionable": false,
+        "wholeBytesExact": false,
+        "treeExact": false
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/empty-command/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "c56820512f99e74288781218264c552842931a83709842b51066a411f53fe6b7"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2179,
+        "sha256": "c56820512f99e74288781218264c552842931a83709842b51066a411f53fe6b7"
+      }
+    },
+    {
+      "id": "empty-alias",
+      "checks": {
+        "outcome": true,
+        "actionable": false,
+        "wholeBytesExact": false,
+        "treeExact": false
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-alias",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/empty-alias/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "02d371155f8e3b947c32c008321e07de276b6a3c4ad43a0a1fc686b9c3a89de6"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2179,
+        "sha256": "02d371155f8e3b947c32c008321e07de276b6a3c4ad43a0a1fc686b9c3a89de6"
+      }
+    },
+    {
+      "id": "modifier-only",
+      "checks": {
+        "outcome": true,
+        "actionable": false,
+        "wholeBytesExact": false,
+        "treeExact": false
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--minor",
+          "--new-version",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/modifier-only/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "26a35b78ab9ce28306743203fb3183859739e1df5e68e76021e55bfe504b73a5"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2179,
+        "sha256": "26a35b78ab9ce28306743203fb3183859739e1df5e68e76021e55bfe504b73a5"
+      }
+    },
+    {
+      "id": "unknown-existing",
+      "checks": {
+        "outcome": true,
+        "actionable": true,
+        "wholeBytesExact": true,
+        "treeExact": false
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/does-not-exist",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/unknown-existing/library.json"
+        ],
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "No prompt found for \"/does-not-exist\".\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      }
+    },
+    {
+      "id": "unknown-absent",
+      "checks": {
+        "outcome": true,
+        "actionable": true,
+        "wholeBytesExact": false,
+        "treeExact": false
+      },
+      "before": null,
+      "receipt": {
+        "args": [
+          "edit",
+          "/does-not-exist",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/unknown-absent/library.json"
+        ],
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "No prompt found for \"/does-not-exist\".\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "be2ba82af191f82014d72f082e75991566e63c1ebc5366d6f692befa6bc730a7"
+        }
+      ],
+      "beforeBytes": null,
+      "afterBytes": {
+        "bytes": 11674,
+        "sha256": "be2ba82af191f82014d72f082e75991566e63c1ebc5366d6f692befa6bc730a7"
+      }
+    },
+    {
+      "id": "planned-seed-absent",
+      "checks": {
+        "outcome": true,
+        "actionable": false,
+        "wholeBytesExact": false,
+        "treeExact": false
+      },
+      "before": null,
+      "receipt": {
+        "args": [
+          "edit",
+          "/paper-reading",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/planned-seed-absent/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /paper-reading (paper-reading).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "1d2dfffdc17a4cabd7aef91e871bd2362934f9de4c02326c1cb5801b8157bb0c"
+        }
+      ],
+      "beforeBytes": null,
+      "afterBytes": {
+        "bytes": 11674,
+        "sha256": "1d2dfffdc17a4cabd7aef91e871bd2362934f9de4c02326c1cb5801b8157bb0c"
+      }
+    },
+    {
+      "id": "title-only",
+      "checks": {
+        "outcome": true,
+        "authored": true,
+        "historySemantics": true,
+        "settingsAliasesExact": true
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--title",
+          "Updated authored title",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/title-only/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "cd8f5c385d83cd7030bcaa5ed5bc65d30422a3946030d033345111efe473532c"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2180,
+        "sha256": "cd8f5c385d83cd7030bcaa5ed5bc65d30422a3946030d033345111efe473532c"
+      }
+    },
+    {
+      "id": "body-argument",
+      "checks": {
+        "outcome": true,
+        "authored": true,
+        "historySemantics": true,
+        "settingsAliasesExact": true
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--content",
+          "ARGUMENT Ω\r\nExact ending",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/body-argument/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "e96349c36782e7c4ab5285099c268fbc24f7343400d0958aa9360e9ac35b4a60"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2485,
+        "sha256": "e96349c36782e7c4ab5285099c268fbc24f7343400d0958aa9360e9ac35b4a60"
+      }
+    },
+    {
+      "id": "body-pipe",
+      "checks": {
+        "outcome": true,
+        "authored": true,
+        "historySemantics": true,
+        "settingsAliasesExact": true
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--file",
+          "-",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/body-pipe/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "32bbace78ce7746ef27334af94ab2fa126a82698afad54fec5f7e687654935cf"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2477,
+        "sha256": "32bbace78ce7746ef27334af94ab2fa126a82698afad54fec5f7e687654935cf"
+      }
+    },
+    {
+      "id": "empty-content",
+      "checks": {
+        "outcome": true,
+        "authored": true,
+        "historySemantics": true,
+        "settingsAliasesExact": true
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--content",
+          "",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/empty-content/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "2e8d944056f3c84116fc6116be8ad35ebb87c42f869e4bedfbb7d3a7ffcb0fcd"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2431,
+        "sha256": "2e8d944056f3c84116fc6116be8ad35ebb87c42f869e4bedfbb7d3a7ffcb0fcd"
+      }
+    },
+    {
+      "id": "minor-body",
+      "checks": {
+        "outcome": true,
+        "authored": true,
+        "historySemantics": true,
+        "settingsAliasesExact": true
+      },
+      "before": [
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+        }
+      ],
+      "receipt": {
+        "args": [
+          "edit",
+          "/stream-reuse",
+          "--content",
+          "MINOR β\n",
+          "--minor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-empty-edit-fixed-Z7oCYR/minor-body/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Updated /stream-reuse (stream-reuse).\n"
+      },
+      "after": [
+        {
+          "name": ".library.json.promptdeck-writers",
+          "directory": true,
+          "children": []
+        },
+        {
+          "name": "library.json",
+          "directory": false,
+          "sha256": "df5f38e05773a68ec09600f47d50a6af7cba3409c58bb16c0ec37856449ba74b"
+        }
+      ],
+      "beforeBytes": {
+        "bytes": 2179,
+        "sha256": "b04e2c203f4096e3b0fee7738eb8359dd536807deb35b8ffd753b0381f78e02b"
+      },
+      "afterBytes": {
+        "bytes": 2107,
+        "sha256": "df5f38e05773a68ec09600f47d50a6af7cba3409c58bb16c0ec37856449ba74b"
+      }
+    }
+  ],
+  "raw": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "ea632135db81d3437fb822bdc9f0e4e3d055e162f04d9986836ee5618d9c2fac",
+    "compressedSha256": "f322792ea23a9992b6aaa33aa5e167986b3f8c8e867c45c12f04f147eeb670dd"
+  }
+}
