@@ -27,3 +27,9 @@ At accepted source `98a644d`, the fixed production-content comparison passed 4/8
 The independent actual MV3 run passed 2/5 groups and 71/80 predicates. Generic beforeinput loss changed nested content and persisted usage. In the rich case the host's newer caret survived, but three guarded clipboard routes were attempted. Both ordinary editable controls inserted exact nested content with one persisted use. The raw baseline observers ran without faults or calibration.
 
 [Fixed baseline](../evaluations/noneditable-content-v1/fixed/) · [Independent baseline](../evaluations/noneditable-content-v1/independent/baseline.md)
+
+## First trial and independent keyboard challenge
+
+The first candidate scored 8/8 fixed and 5/5 independently. A separate source review showed the existing controller could keep an open palette after a stale editability outcome. The frozen trusted-key comparison confirmed the consequence. The baseline consumed Enter and attempted clipboard fallback, then dismissed the palette. The first candidate prevented fallback, but kept the stale palette open and consumed both Enter and the following Tab. Both writable controls passed on both builds.
+
+Require the first key after a ready target loses editability to reach the host, dismiss the command tied to that target and preserve native Tab navigation. Preserve the original edit, selection, usage and clipboard predicates and the writable controls. The initial supplemental observer installed its listener after production's stopImmediatePropagation and could not record the canceled key. The paired correction installs it before product startup and keeps the original predicates. The incomplete receipt remains available. [Paired keyboard challenge](../evaluations/noneditable-content-v1/independent/keyboard-authority/paired-review.md)
