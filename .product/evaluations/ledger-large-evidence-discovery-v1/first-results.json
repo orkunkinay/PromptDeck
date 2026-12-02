@@ -1,0 +1,103 @@
+{
+  "kind": "synthetic-disposable-ledger-discovery",
+  "scriptRevision": "dded7530ae9073daa590b3e37a0bee1ced882473",
+  "scriptSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc",
+  "originalEvidence": {
+    "bytes": 1440698,
+    "sha256": "7c16f26683934466b4a53c43dd1ebbb25853d0a0fdfe8ddd595cf91694667b56"
+  },
+  "node": "v24.18.0",
+  "cases": [
+    {
+      "name": "small",
+      "bytes": 1024,
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "advance": {
+        "exitCode": 0,
+        "stdout": "Iteration synthetic · next: observe\nSession 1 · open · 0s elapsed · 1/1 iterations\nDeadline: 2026-12-02T15:36:38.993Z\n",
+        "stderr": ""
+      },
+      "failedAdvanceStateUnchanged": null,
+      "check": {
+        "exitCode": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "checkStateUnchanged": true,
+      "defaultScalar": {
+        "ok": true,
+        "bytes": 1024,
+        "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed"
+      },
+      "lockRemaining": false
+    },
+    {
+      "name": "boundary",
+      "bytes": 1048576,
+      "sha256": "5ae9782017a68037004b2bf806c77d324db4d915ed3725d84eb3121b2ad16061",
+      "advance": {
+        "exitCode": 0,
+        "stdout": "Iteration synthetic · next: observe\nSession 1 · open · 0s elapsed · 1/1 iterations\nDeadline: 2026-12-02T15:36:39.526Z\n",
+        "stderr": ""
+      },
+      "failedAdvanceStateUnchanged": null,
+      "check": {
+        "exitCode": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "checkStateUnchanged": true,
+      "defaultScalar": {
+        "ok": true,
+        "bytes": 1048576,
+        "sha256": "5ae9782017a68037004b2bf806c77d324db4d915ed3725d84eb3121b2ad16061"
+      },
+      "lockRemaining": false
+    },
+    {
+      "name": "over-boundary",
+      "bytes": 1048577,
+      "sha256": "6031a5febb6bf556d4ecbd75b2e1219c41ecb03d48011d89a21366c7aff3f201",
+      "advance": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 63f28b4da430dd4231e4a70d032098f352aff17a:.product/over-boundary.bin.\n"
+      },
+      "failedAdvanceStateUnchanged": true,
+      "check": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 63f28b4da430dd4231e4a70d032098f352aff17a:.product/over-boundary.bin.\n"
+      },
+      "checkStateUnchanged": true,
+      "defaultScalar": {
+        "ok": false,
+        "code": "ENOBUFS"
+      },
+      "lockRemaining": false
+    },
+    {
+      "name": "actual-raw",
+      "bytes": 1440698,
+      "sha256": "7c16f26683934466b4a53c43dd1ebbb25853d0a0fdfe8ddd595cf91694667b56",
+      "advance": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 63f28b4da430dd4231e4a70d032098f352aff17a:.product/actual-raw.bin.\n"
+      },
+      "failedAdvanceStateUnchanged": true,
+      "check": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 63f28b4da430dd4231e4a70d032098f352aff17a:.product/actual-raw.bin.\n"
+      },
+      "checkStateUnchanged": true,
+      "defaultScalar": {
+        "ok": false,
+        "code": "ENOBUFS"
+      },
+      "lockRemaining": false
+    }
+  ],
+  "disposableRepositoryRemoved": true
+}
