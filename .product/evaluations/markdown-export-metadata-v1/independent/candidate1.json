@@ -1,0 +1,252 @@
+{
+  "evidenceType": "synthetic actual headless MV3 selected Markdown downloads and independent Ruby Psych.safe_load",
+  "source": "/tmp/promptdeck-073-candidate-hVR9Zc",
+  "revision": "c4e54a30e80950116961ca3a0146bd61dca27d29",
+  "optionsAsset": "/assets/options-WwyQacBq.js",
+  "optionsSha256": "f36934450d7d58af70873d9743b166389ad27239782a198e6a2307e3059e2374",
+  "optionsHtmlSha256": "fd3b43de8295f9ddd61f4a1036eede5bf4dd25605d15a7ac54079329e481a0e7",
+  "artifacts": {
+    "src/shared/importExport/markdown.ts": "55ee51d1fd122f2bf99776f967575d0f9d9e2c9a746d12e44005d6d83133d307",
+    "dist/background/index.js": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+    "dist/assets/options-WwyQacBq.js": "f36934450d7d58af70873d9743b166389ad27239782a198e6a2307e3059e2374",
+    "dist/assets/styles-CuvOFuqF.js": "90c20a8c6c20a0284f60988b45b5105c71267069fa727dc2dfb3a3e02d8b6834",
+    "dist/assets/settingsService-B3vcICDU.js": "b75271eac7d4428ea86d85528aba7bd9fe0b89f9e5ff3121dbd1dd04e8de748e",
+    "dist/assets/promptRepository-DuhLHg8d.js": "62458952bbe412633d54ec09c4488a84148c2e290d4f90f434fc521cd90d27be",
+    "dist/assets/validateSettings-BoWkiejF.js": "71c04de0b09513fab8a089c4a89c608333a0e00521d07beb19ccceb38f456a17",
+    "dist/assets/fuzzySearch-CcG2y_2a.js": "fe91bf63e73ade8b4ebb4c9a607559d71a0ea9edb42451b72aa1a8c3c1b6023d",
+    "dist/assets/styles-Cn7OBQaJ.css": "13810569680543899049815665795c0fdd3154c1a4077f26b3ed485fba3b4f0c"
+  },
+  "observers": {
+    "run.mjs": "2d341d0be4b06369045c5deec37eb5f85d615228db0af127621b92e9b3dd0afa",
+    "scenarios.json": "c8156bf9000e6cab0c493696ae7b5df1653cf8afaf03d5ad89c7dae7b5b425c1",
+    "parse.rb": "bcf01da6941cd242138025183112a0f98ac8cf052d060751073a8763a15936d0",
+    "ordinary.md": "1caf95af3025a7b4ec6a7a8a66a23bb06423fd73f87ef11d10dba8fa7f575caf"
+  },
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "ownedProfileAndDownloadsRemoved": true
+  },
+  "passed": 3,
+  "total": 3,
+  "assertionsPassed": 51,
+  "assertionsTotal": 51,
+  "rawEvidence": {
+    "path": "candidate1.raw.json.gz",
+    "decodedSha256": "41634ca56bd49951021b3dcf25a87e59b0c8938c6b4f1f70b2e19049ebfd95be",
+    "compressedSha256": "79a9cd0c88d3177da756c91fd9c1995abc8bc600ec269ef2c8314663f4ee3fb8",
+    "decodedBytes": 30823,
+    "compressedBytes": 3323
+  },
+  "results": [
+    {
+      "id": "empty-alias-and-tag-sequences",
+      "pass": true,
+      "checks": {
+        "realDownload": true,
+        "filename": true,
+        "frontmatterDelimited": true,
+        "safeParser": true,
+        "metadataFields": true,
+        "idString": true,
+        "commandString": true,
+        "defaultVersionString": true,
+        "aliases": true,
+        "tags": true,
+        "exactSavedTitleDefaultBody": true,
+        "noUnrelatedScope": true,
+        "ordinaryByteStable": true,
+        "libraryUnchanged": true,
+        "editorDraftRetained": true,
+        "savedNotDraft": true,
+        "clipboardGuard": true
+      },
+      "download": {
+        "filename": "psych-empty.md",
+        "text": "---\nid: psych-empty\ncommand: /psych-empty\naliases: []\ntags: []\ndefaultVersionId: v2\n---\n\n# Empty selected prompt\n\nEMPTY DEFAULT BODY \u03a9\n",
+        "sha256": "df2889e8515f2d8a34e871ede5e89f1208f8fb6238f6d96c72992b8f696ac4b0",
+        "bytes": 136,
+        "failure": null
+      },
+      "parsed": {
+        "ok": true,
+        "ruby": "2.6.10",
+        "psych": "3.1.0",
+        "data": {
+          "id": "psych-empty",
+          "command": "/psych-empty",
+          "aliases": [],
+          "tags": [],
+          "defaultVersionId": "v2"
+        },
+        "types": {
+          "id": "String",
+          "command": "String",
+          "aliases": [],
+          "tags": [],
+          "defaultVersionId": "String"
+        }
+      },
+      "parserReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\"ok\":true,\"ruby\":\"2.6.10\",\"psych\":\"3.1.0\",\"data\":{\"id\":\"psych-empty\",\"command\":\"/psych-empty\",\"aliases\":[],\"tags\":[],\"defaultVersionId\":\"v2\"},\"types\":{\"id\":\"String\",\"command\":\"String\",\"aliases\":[],\"tags\":[],\"defaultVersionId\":\"String\"}}\n",
+        "stderr": ""
+      },
+      "editorBefore": {
+        "title": "Empty selected prompt",
+        "body": "EMPTY DEFAULT BODY \u03a9\n"
+      },
+      "editorAfter": {
+        "title": "Empty selected prompt",
+        "body": "EMPTY DEFAULT BODY \u03a9\n"
+      }
+    },
+    {
+      "id": "scalar-like-ids-and-tags-remain-strings",
+      "pass": true,
+      "checks": {
+        "realDownload": true,
+        "filename": true,
+        "frontmatterDelimited": true,
+        "safeParser": true,
+        "metadataFields": true,
+        "idString": true,
+        "commandString": true,
+        "defaultVersionString": true,
+        "aliases": true,
+        "tags": true,
+        "exactSavedTitleDefaultBody": true,
+        "noUnrelatedScope": true,
+        "ordinaryByteStable": true,
+        "libraryUnchanged": true,
+        "editorDraftRetained": true,
+        "savedNotDraft": true,
+        "clipboardGuard": true
+      },
+      "download": {
+        "filename": "null.md",
+        "text": "---\nid: \"null\"\ncommand: /psych-typed\naliases:\n  - /typed-alias\ntags:\n  - \"null\"\n  - \"true\"\n  - \"0\"\ndefaultVersionId: \"012\"\n---\n\n# Typed selected prompt\n\nTYPED DEFAULT BODY \u03a9\n",
+        "sha256": "97cb5018fc2f6fc23a6932d3d02ef81a72c1049c406f37261edd6e2719c2efe1",
+        "bytes": 175,
+        "failure": null
+      },
+      "parsed": {
+        "ok": true,
+        "ruby": "2.6.10",
+        "psych": "3.1.0",
+        "data": {
+          "id": "null",
+          "command": "/psych-typed",
+          "aliases": [
+            "/typed-alias"
+          ],
+          "tags": [
+            "null",
+            "true",
+            "0"
+          ],
+          "defaultVersionId": "012"
+        },
+        "types": {
+          "id": "String",
+          "command": "String",
+          "aliases": [
+            "String"
+          ],
+          "tags": [
+            "String",
+            "String",
+            "String"
+          ],
+          "defaultVersionId": "String"
+        }
+      },
+      "parserReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\"ok\":true,\"ruby\":\"2.6.10\",\"psych\":\"3.1.0\",\"data\":{\"id\":\"null\",\"command\":\"/psych-typed\",\"aliases\":[\"/typed-alias\"],\"tags\":[\"null\",\"true\",\"0\"],\"defaultVersionId\":\"012\"},\"types\":{\"id\":\"String\",\"command\":\"String\",\"aliases\":[\"String\"],\"tags\":[\"String\",\"String\",\"String\"],\"defaultVersionId\":\"String\"}}\n",
+        "stderr": ""
+      },
+      "editorBefore": {
+        "title": "Typed selected prompt",
+        "body": "TYPED DEFAULT BODY \u03a9\n"
+      },
+      "editorAfter": {
+        "title": "Typed selected prompt",
+        "body": "TYPED DEFAULT BODY \u03a9\n"
+      }
+    },
+    {
+      "id": "ordinary-stable-bytes-export-saved-not-draft",
+      "pass": true,
+      "checks": {
+        "realDownload": true,
+        "filename": true,
+        "frontmatterDelimited": true,
+        "safeParser": true,
+        "metadataFields": true,
+        "idString": true,
+        "commandString": true,
+        "defaultVersionString": true,
+        "aliases": true,
+        "tags": true,
+        "exactSavedTitleDefaultBody": true,
+        "noUnrelatedScope": true,
+        "ordinaryByteStable": true,
+        "libraryUnchanged": true,
+        "editorDraftRetained": true,
+        "savedNotDraft": true,
+        "clipboardGuard": true
+      },
+      "download": {
+        "filename": "psych-stable.md",
+        "text": "---\nid: psych-stable\ncommand: /psych-stable\naliases:\n  - /stable-alias\ntags:\n  - work\ndefaultVersionId: v2\n---\n\n# Stable selected prompt\n\nSTABLE DEFAULT BODY \u03a9\nsecond line\n",
+        "sha256": "1caf95af3025a7b4ec6a7a8a66a23bb06423fd73f87ef11d10dba8fa7f575caf",
+        "bytes": 173,
+        "failure": null
+      },
+      "parsed": {
+        "ok": true,
+        "ruby": "2.6.10",
+        "psych": "3.1.0",
+        "data": {
+          "id": "psych-stable",
+          "command": "/psych-stable",
+          "aliases": [
+            "/stable-alias"
+          ],
+          "tags": [
+            "work"
+          ],
+          "defaultVersionId": "v2"
+        },
+        "types": {
+          "id": "String",
+          "command": "String",
+          "aliases": [
+            "String"
+          ],
+          "tags": [
+            "String"
+          ],
+          "defaultVersionId": "String"
+        }
+      },
+      "parserReceipt": {
+        "status": 0,
+        "signal": null,
+        "stdout": "{\"ok\":true,\"ruby\":\"2.6.10\",\"psych\":\"3.1.0\",\"data\":{\"id\":\"psych-stable\",\"command\":\"/psych-stable\",\"aliases\":[\"/stable-alias\"],\"tags\":[\"work\"],\"defaultVersionId\":\"v2\"},\"types\":{\"id\":\"String\",\"command\":\"String\",\"aliases\":[\"String\"],\"tags\":[\"String\"],\"defaultVersionId\":\"String\"}}\n",
+        "stderr": ""
+      },
+      "editorBefore": {
+        "title": "UNSAVED DRAFT TITLE ONLY",
+        "body": "UNSAVED DRAFT BODY ONLY"
+      },
+      "editorAfter": {
+        "title": "UNSAVED DRAFT TITLE ONLY",
+        "body": "UNSAVED DRAFT BODY ONLY"
+      }
+    }
+  ]
+}
