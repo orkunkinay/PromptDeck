@@ -347,8 +347,32 @@ export class PaletteController {
   }
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
-    if (!this.promptsLoaded) await this.refreshData();
-    if (this.ignoreProtectedInput() || isProtectedInput(this.activeEditable)) return;
+    const command = this.state.command;
+    if (!command) return;
+    const editable = this.activeEditable;
+    const opaqueTarget = this.opaqueInputTarget;
+    const attempt = ++this.insertionAttempt;
+    const ownsIntent = () =>
+      attempt === this.insertionAttempt && this.state.open && this.state.command === command &&
+      this.activeEditable === editable && this.opaqueInputTarget === opaqueTarget;
+    if (!this.promptsLoaded) {
+      if (this.ignoreProtectedInput() || isProtectedInput(editable) || isProtectedInput(opaqueTarget)) return;
+      const focus = getDeepActiveElement();
+      const snapshot = editable ? getEditableSnapshot(editable) : null;
+      await this.refreshData();
+      if (!ownsIntent() || getDeepActiveElement() !== focus ||
+        isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement())) return;
+      if (editable) {
+        if (!editable.isConnected || getActiveEditable() !== editable) return;
+        const current = getEditableSnapshot(editable);
+        if (!snapshot || !current || current.text !== snapshot.text ||
+          current.selectionStart !== snapshot.selectionStart || current.selectionEnd !== snapshot.selectionEnd) return;
+      } else if (opaqueTarget && !opaqueTarget.isConnected) {
+        return;
+      }
+    }
+    if (!ownsIntent()) return;
+    if (this.ignoreProtectedInput() || isProtectedInput(editable)) return;
     const selected = this.state.results[this.state.selectedIndex]?.prompt;
     if (!selected || !this.state.command) return;
     const askChoice = this.settings.insertionMode === "ask" && this.state.askPending && !options.copy && !options.askChoice ? "direct" : options.askChoice;
@@ -356,22 +380,16 @@ export class PaletteController {
       this.setState({ askPending: true, expanded: false, message: undefined, error: undefined });
       return;
     }
-    const resolved = resolvePromptContent(selected, this.state.command.suffix);
+    const resolved = resolvePromptContent(selected, command.suffix);
     const explicitClipboard = options.copy || askChoice === "clipboard" || this.settings.insertionMode === "clipboard";
-    const command = this.state.command;
-    const editable = this.activeEditable;
-    const opaqueTarget = this.opaqueInputTarget;
-    const attempt = ++this.insertionAttempt;
     const isCurrent = () =>
-      attempt === this.insertionAttempt && this.state.open && this.state.command === command &&
-      this.activeEditable === editable && this.opaqueInputTarget === opaqueTarget &&
-      this.state.results[this.state.selectedIndex]?.prompt.id === selected.id;
+      ownsIntent() && this.state.results[this.state.selectedIndex]?.prompt.id === selected.id;
     const result = await insertOrCopy(
       {
         text: resolved.content,
-        replaceRange: { start: this.state.command.start, end: this.state.command.end },
+        replaceRange: { start: command.start, end: command.end },
         preserveCommand: options.preserveCommand,
-        target: this.activeEditable ?? undefined
+        target: editable ?? undefined
       },
       explicitClipboard,
       isCurrent
