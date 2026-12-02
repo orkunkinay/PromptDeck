@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "settleMs": 200,
+  "cases": [
+    {
+      "id": "ready-input-readonly",
+      "target": "i",
+      "mode": "ready-readonly",
+      "insertions": 0,
+      "beforeinput": 0
+    },
+    {
+      "id": "pending-textarea-readonly",
+      "target": "a",
+      "mode": "pending-readonly",
+      "insertions": 0,
+      "beforeinput": 0
+    },
+    {
+      "id": "beforeinput-makes-readonly",
+      "target": "a",
+      "mode": "beforeinput-readonly",
+      "insertions": 0,
+      "beforeinput": 1
+    },
+    {
+      "id": "writable-textarea",
+      "target": "a",
+      "mode": "writable",
+      "insertions": 1,
+      "beforeinput": 1
+    },
+    {
+      "id": "reenabled-input",
+      "target": "i",
+      "mode": "reenabled",
+      "insertions": 1,
+      "beforeinput": 1
+    },
+    {
+      "id": "host-veto",
+      "target": "a",
+      "mode": "veto",
+      "insertions": 0,
+      "beforeinput": 1
+    }
+  ],
+  "rules": [
+    "Readonly drafts/focus/selection remain exact, no setter/input/usage or implicit clipboard",
+    "Beforeinput host toggle may observe one event but permits no mutation or fallback",
+    "Writable/re-enabled insert exact body once",
+    "Production content bundle and mocked runtime usage boundary in explicit isolated headless Chromium",
+    "All clipboard APIs and legacy copy commands intercepted before content load",
+    "Veto alone permits exact three blocked clipboard routes from preserved v1 baseline; native setter predicate counts actual target only, raw includes all setters"
+  ],
+  "vetoClipboardCalls": [
+    {
+      "api": "navigator",
+      "args": [
+        "nontext"
+      ]
+    },
+    {
+      "api": "execCommand",
+      "command": "copy"
+    },
+    {
+      "api": "navigator",
+      "args": [
+        "BODY_alpha"
+      ]
+    }
+  ]
+}
