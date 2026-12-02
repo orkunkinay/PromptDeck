@@ -1,0 +1,23 @@
+{
+  "healthyRevision": "cc6e22e788dba1e861966a5179aee0a105c4b2ca",
+  "healthyCheckpoints": 552,
+  "correctness": [
+    { "id": "exact-historical-ledger", "success": true },
+    { "id": "empty-ledger", "success": true },
+    { "id": "resumable-ledger", "success": true },
+    { "id": "binary-spaced-path-and-repeated-reference", "success": true },
+    { "id": "working-copy-drift", "success": true },
+    { "id": "phase-order", "success": false, "message": "Out-of-order checkpoint" },
+    { "id": "invalid-decision", "success": false, "message": "Missing decision" },
+    { "id": "invalid-revision", "success": false, "message": "Invalid evidence revision" },
+    { "id": "missing-revision", "success": false, "message": "Cannot recover evidence" },
+    { "id": "missing-blob-path", "success": false, "message": "Cannot recover evidence" },
+    { "id": "wrong-digest", "success": false, "message": "Evidence checksum mismatch" },
+    { "id": "later-repeated-reference-wrong-digest", "success": false, "message": "Evidence checksum mismatch" },
+    { "id": "duplicate-iteration", "success": false, "message": "Duplicate iteration" },
+    { "id": "incomplete-completed-iteration", "success": false, "message": "Incomplete iteration" },
+    { "id": "unsupported-ledger-version", "success": false, "message": "Unsupported ledger version" }
+  ],
+  "mutationControls": ["open-start-advance-close", "wrong-phase-preserves-ledger", "occupied-lock-preserves-ledger"],
+  "performance": { "pairs": 4, "orders": [["baseline", "candidate"], ["candidate", "baseline"], ["baseline", "candidate"], ["candidate", "baseline"]], "minimumMedianReduction": 0.5, "dedicatedWindowRequired": true }
+}
