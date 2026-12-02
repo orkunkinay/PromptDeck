@@ -61,3 +61,9 @@ The unchanged fixed suite replayed exact revision `7f8d4a7765ac8904b27fb668d6cd9
 All four rejected groups now record an additional in-viewport recovery notice with role status. Exact no-effect checks and all compatibility/recovery outcomes remain passing. The frozen text oracle still has the stated modal-accessibility limit, so independent AX/hit-testing evidence supplies that separate assessment. This replay launched no supplemental inspection. The original first-candidate receipt remains byte-identical and available.
 
 The new fixed receipt has SHA-256 `81417ab03b9e39d1aa5cc09fa0bf1312a7cee4ae9a097262255537f73e593e3b`, with no private absolute paths or publication redaction.
+
+## Fixed replay of the third revision
+
+The original frozen suite replayed `e3b8f1d4d0789233d21093fd91104276161afdb6` with options SHA-256 `968fd84255ce3863aba14e6e57a482899ef10a20925ea2962c1b182e7fb237dc`, checked before launch and recorded in the result. All **10/10 groups and 106/106 predicates passed**. Runner, fixture and guard hashes match baseline. There were no observer/page errors, clipboard attempts, guard faults or cleanup anomalies. Owned browser/profile assets closed and were removed. [Distinct third receipt](candidate-third.json)
+
+Both prior candidate receipts remain byte-identical. This run preserves the original text-oracle scope and adds no supplemental inspection. Active-dialog hit testing, AX and modal keyboard behavior remain the separate independent review's responsibility. The third receipt has SHA-256 `a48d9438ea32560ec181ddfda7d87a60fd27c08f9dc9226cc46c12dc5bda984a`, with no private absolute paths or publication redaction.
