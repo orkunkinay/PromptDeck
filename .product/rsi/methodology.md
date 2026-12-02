@@ -393,3 +393,11 @@ input pipe open to prove conflicting source and mode checks run before EOF.
 Keep a literal-filename control when adding stream syntax. In a malformed
 input probe, inspect diagnostic output for synthetic input snippets before
 accepting the new route. [Stdin transfer experiment](../experiments/053-cli-backup-stdin-transfer.md)
+
+## 054. Distinguish omitted input from an explicit empty value
+
+Compare the full persisted record and filesystem entries after an edit with
+no authored fields. Keep explicit empty strings, modifier-only requests,
+exact aliases and absent-library behavior distinct in the fixtures. Preserve
+the existing error receipt for unknown exact targets and the version result
+for actual edits. [Empty edit experiment](../experiments/054-cli-edit-without-changes.md)
