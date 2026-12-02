@@ -37,9 +37,9 @@ try {
     await cdp.send('Runtime.enable'); await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#promptdeck-root').waitFor({ state: 'attached' });
     if (isolated === undefined) throw Error('Missing isolated content-script context');
-    const instrument = await cdp.send('Runtime.evaluate', { contextId: isolated, expression: '(()=>{document.documentElement.dataset.independentCopies="0";const rejectCopy=()=>{document.documentElement.dataset.independentCopies=String(+document.documentElement.dataset.independentCopies+1);throw Error("Clipboard disabled by independent fixture")};Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>rejectCopy()}});document.execCommand=command=>{if(command==="copy")return rejectCopy();return false;};})()' });
-    if (instrument.exceptionDetails) throw Error('Clipboard guard preflight failed');
-    await pause(150); return { page, cdp, field: page.getByRole('textbox', { name: 'Independent editor', exact: true }), palette: page.locator('#promptdeck-root') };
+    const instrument = await cdp.send('Runtime.evaluate', { contextId: isolated, awaitPromise: true, returnByValue: true, expression: '(async()=>{document.documentElement.dataset.independentCopies="0";const rejectCopy=()=>{document.documentElement.dataset.independentCopies=String(+document.documentElement.dataset.independentCopies+1);throw Error("Clipboard disabled by independent fixture")};Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>rejectCopy()}});document.execCommand=command=>{if(command==="copy")return rejectCopy();return false;};let rejected=0;try{await navigator.clipboard.writeText("SYNTHETIC GUARD PREFLIGHT")}catch{rejected++}try{document.execCommand("copy")}catch{rejected++}const calls=+document.documentElement.dataset.independentCopies;document.documentElement.dataset.independentCopies="0";return{rejected,calls}})()' });
+    if (instrument.exceptionDetails || instrument.result?.value?.rejected !== 2 || instrument.result?.value?.calls !== 2) throw Error('Clipboard guard preflight failed');
+    await pause(150); return { guardPreflight: instrument.result.value, page, cdp, field: page.getByRole('textbox', { name: 'Independent editor', exact: true }), palette: page.locator('#promptdeck-root') };
   }
   async function query(h, text) {
     await h.field.fill(text); await h.field.focus();
@@ -58,7 +58,7 @@ try {
     });
     const ax = await h.cdp.send('Accessibility.getFullAXTree');
     const exposed = ax.nodes.filter(n => !n.ignored).map(n => ({ role: n.role?.value, name: n.name?.value, properties: n.properties }));
-    const result = { label, dom, exposed, axOptions: exposed.filter(n => n.role === 'option'), axActions: exposed.filter(n => n.role === 'button' && ['Insert selected prompt', 'Copy selected prompt'].includes(n.name)) };
+    const result = { label, guardPreflight: h.guardPreflight, dom, exposed, axOptions: exposed.filter(n => n.role === 'option'), axActions: exposed.filter(n => n.role === 'button' && ['Insert selected prompt', 'Copy selected prompt'].includes(n.name)) };
     if (images) { result.screenshot = resolve(images, label + '.png'); await h.page.screenshot({ path: result.screenshot }); }
     return result;
   }
