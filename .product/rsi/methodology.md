@@ -475,3 +475,13 @@ name-level unknown trace events. Offline arithmetic can verify that
 durations add up while the actual browser still leaves important work
 unclassified. A stopped calibration protects later conclusions.
 [Manager trace calibration](../experiments/062-manager-reveal-trace-calibration.md)
+
+## 063. Keep native defaults and first-use discovery separate
+
+Test real headless Enter and Tab effects before settings confirmation.
+Verify confirmed settings with a held list separately. Hold a late
+response across a superseding request. Run cold typing through actual
+browser key events to catch a lost first offer. Preserve original
+observers and freeze the expected differences where deliberately changing
+an earlier provisional behavior.
+[Startup keyboard experiment](../experiments/063-startup-keyboard-authority.md)
