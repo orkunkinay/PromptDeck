@@ -1,0 +1,16 @@
+# Fixed startup settings authority v1
+
+Prepared before baseline/candidate execution under preregistration f79cea6. Extends the two-case actual-MV3 discovery with one separately held-settings case. No product code or main ledger is changed.
+
+```sh
+node .product/evaluations/startup-settings-authority-v1/fixed/run.mjs EXACT_SOURCE_ROOT EXACT_REVISION NEW_RAW_JSON
+node .product/evaluations/startup-settings-authority-v1/fixed/score.mjs NEW_RAW_JSON NEW_SCORE_JSON
+```
+
+Fixed three-case shape: held populated PROMPTS_LIST with genuine settings delivered first; ordinary loaded control; held genuine SETTINGS_GET while populated prompts are delivered normally. The same synthetic seeded preferences and actual Theme Select are used. Only the first matching genuine successful response is delayed at delivery; original settings/prompt bytes and background persistence are untouched. Separate actual reads and direct storage snapshots establish durable values. Owned guarded headless profile only, no real sites/credentials/clipboard/user profile or OS input/window-focus devices.
+
+In the held-list case, settings must already be visibly authoritative and editing must remain possible; a deliberate dark Theme change must preserve every other field. Ordinary loaded behavior has the same outcome. In the held-settings case, attempt an actual Theme change to system only if the real control is enabled; disabled/nonactionable state is accepted without forcing an event. Before genuine settings delivery, there must be zero real SETTINGS_SAVE requests. Release the original reply, then perform an actual later dark Theme edit. Its request, actual durable snapshot and final visible settings must retain all seeded preferences. The test does not mandate a particular control design, count, unknown default display or read mechanism. Safe queued intent is not prohibited: after confirmation at most one previously attempted system edit may occur, followed by exactly one later dark edit. No default-derived request is allowed. No input event is fabricated onto a disabled control.
+
+Each deliberate edit is observed through actual save receipts; all unrelated keys are compared deeply, including dummy disabled host/favorite, Ask insertion, custom trigger, variable memory and telemetry. The unknown-settings pre-release observation is separate from final correctness. First replies must be released intact. Score has three conjunctive cases and28 predicates; no timing or prevalence claim. Original O74 discovery stays separate. The exact post-O75 comparator must be supplied before running this frozen pair.
+
+Syntax checks only have run during preparation. Preserve first raw if an observer fault occurs; no candidate repair or threshold relaxation is allowed. The script waits for visible manager/real delivery and browser-local frame settling within existing five-second observation bounds, not product latency acceptance. Independent unavailable-settings/Retry and O71/O74/O75 regressions remain separate validation requirements. All owned resources close/remove in finally; native clipboard denial preflight calls only local replacements.
