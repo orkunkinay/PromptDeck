@@ -467,6 +467,24 @@ Uncommitted local text`;
     }
   });
 
+  it("keeps omitted edits observational while preserving explicit empty input", async () => {
+    await addNote();
+    const before = fs.readFileSync(libPath, "utf8");
+    const h = makeHarness();
+    expect(await run(["edit", "/note", "--minor"], h.io)).toBe(EXIT_OK);
+    expect(h.err.join("\n")).toContain("No changes");
+    expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+    expect(await run(["edit", "/note", "--content", "", "--minor"], makeHarness().io)).toBe(EXIT_OK);
+    expect(new PromptLibrary({ path: libPath }).resolve("/note")?.resolved.content).toBe("");
+  });
+
+  it("leaves a missing first-use path absent during an empty edit", async () => {
+    const target = path.join(tmpDir, "not-created", "library.json");
+    const h = makeHarness();
+    expect(await run(["edit", "/missing", "--library", target], h.io)).toBe(EXIT_NOT_FOUND);
+    expect(fs.existsSync(path.dirname(target))).toBe(false);
+  });
+
   it("creates a new version for edit --edit --new-version", async () => {
     await addNote();
     const h = makeHarness({

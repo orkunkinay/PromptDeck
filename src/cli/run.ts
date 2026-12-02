@@ -10,7 +10,7 @@ import { clipboardAvailable as defaultClipboardAvailable, copyToClipboard, type 
 import { parsePromptDocument, promptTemplate, serializePromptDocument } from "../core/promptDocument";
 import { compilePrompt } from "../shared/promptCompiler/compiler";
 import { commandToId } from "../shared/utils/id";
-import type { TokenResolution } from "../core/resolve";
+import { findPromptExact, parseToken, type TokenResolution } from "../core/resolve";
 import { flagBool, flagString, parseArgs } from "./args";
 
 export const VERSION = "0.1.0";
@@ -390,14 +390,21 @@ async function cmdEdit(
     return EXIT_ERROR;
   }
   try {
-    const prompt = libraryFrom(io, flags).updatePrompt(token, {
+    const library = libraryFrom(io, flags);
+    const changes = {
       title: flagString(flags, "title"),
       description: flagString(flags, "desc"),
       tags: splitList(flagString(flags, "tags")),
       aliases: lists.alias,
-      content,
-      minor: flagBool(flags, "minor")
-    });
+      content
+    };
+    if (Object.values(changes).every((value) => value === undefined)) {
+      const prompt = findPromptExact(library.store.readSnapshot().prompts, parseToken(token).name);
+      if (!prompt) throw new Error(`No prompt found for "${token}".`);
+      io.stderr(`No changes submitted for ${prompt.command}. Use --content, --file, --title, --tags, --alias, --desc, or --edit to edit the prompt.`);
+      return EXIT_OK;
+    }
+    const prompt = library.updatePrompt(token, { ...changes, minor: flagBool(flags, "minor") });
     io.stderr(`Updated ${prompt.command} (${prompt.id}).`);
     return EXIT_OK;
   } catch (err) {
