@@ -31,3 +31,9 @@ The runner had chosen the existing Copy-button route but still supplied prefer-d
 ```sh
 node .product/evaluations/single-line-prompt-v1/fixed/run-v2.mjs SOURCE REVISION OUTPUT.json
 ```
+
+## Calibrated first accepted baseline
+
+Same exact accepted`ae37079a92d48fe03ad9227efa232f6390169ea6`, archive`/tmp/promptdeck-069-final-accepted-X5xLoK`, content SHA256`4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38`: v2 **3/5 groups,23/35 predicates**. First authorized calibrated replay after freeze5de18de, no further repair/retry. Text/search block cases each1/7 (only zero-usage true); textarea LF-normalized insertion, single-line insertion and actual Ask→Copy all7/7. Copy records full exact CRLF plain payload plus both HTML lines, one use and one trigger-clear input/setter, leaving exact`Prefix ` caret7/focus host.
+
+Original failed four-group/raw timeout stays intact, not counted as this complete result. Legacy raw `observations.deniedClipboardAttempts` counts all owned boundary calls; in the explicit-copy case its1 is **successful owned-write**, not a denied attempt. Actual `after.clipboardCalls[].api`, payload and clipboard predicate disambiguate this; no OS clipboard route was invoked. Negative calls are rejected. This label limitation is retained transparently rather than rewriting raw. All effects/criteria use exact API receipts. Full calibrated first raw/readable provenance preserved; context/server closed and owned profile removed, no desktop/global input/clipboard access.
