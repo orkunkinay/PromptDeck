@@ -6,7 +6,7 @@ import { defaultSettings } from "../shared/settings/defaultSettings";
 import { PROMPTDECK_STATE_KEY } from "../shared/state/stateInvalidation";
 import { resolvePromptContent } from "../shared/versioning/versionService";
 import { getCurrentHost, isHostDisabled } from "./adapters/siteAdapter";
-import { parseCommandAt, type ParsedCommand } from "./commandDetection/commandParser";
+import { normalizeTrigger, parseCommandAt, type ParsedCommand } from "./commandDetection/commandParser";
 import { InputTextTracker } from "./commandDetection/inputTextTracker";
 import {
   caretRect,
@@ -145,7 +145,12 @@ export class PaletteController {
       this.prompts = prompts;
       this.promptsLoaded = true;
       this.initialLoadFailed = false;
+      const triggerChanged = normalizeTrigger(settings.trigger) !== normalizeTrigger(this.settings.trigger);
       this.settings = settings;
+      if (triggerChanged) {
+        this.resetOpaqueInput();
+        if (this.state.open) this.dismiss();
+      }
       this.refreshOpenState();
     } catch {
       if (!this.promptsLoaded) this.initialLoadFailed = true;

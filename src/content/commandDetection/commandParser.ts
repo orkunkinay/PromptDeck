@@ -15,7 +15,7 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function normalizeTrigger(trigger: string): string {
+export function normalizeTrigger(trigger: string): string {
   return trigger || ";;";
 }
 
