@@ -1,0 +1,98 @@
+{
+  "baseline": "720a9ae20572238ec193dbf5f26900321f11241f",
+  "candidate": "7bd6bccd4d08adebd3380cb1ab0e2dabe50e6335",
+  "integrated": "5fd4390cd56f5e4190f8f1eadf917967d8ee843c",
+  "checkedAt": "2026-12-02T13:50:53.351Z",
+  "identicalPackagedArtifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "1702957ef4429e288ccc23a377de03d32e3bf87eced2463ee3995bab1dc44575"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f4b5d9d6f136d46891b0154cf2f2eb219e68d49d90c6105252a3e71a53ee8ffc"
+    }
+  ],
+  "fixed": {
+    "groups": [
+      "0/4",
+      "4/4"
+    ],
+    "assertions": [
+      "31/40",
+      "40/40"
+    ]
+  },
+  "independent": {
+    "groups": [
+      "0/3",
+      "3/3"
+    ],
+    "evidence": "independent/independent-review.md"
+  },
+  "keyboard": {
+    "originalAccepted": "5/5; ready hint before first Tab",
+    "originalCandidate": "4/5; first Tab observed provisional Enter insert hint and remained in the editor with the palette open",
+    "readinessPaired": [
+      "5/5",
+      "5/5"
+    ],
+    "readiness": "Wait for the actual Esc dismiss · Tab next hint before no-match action. Raw ready replays are byte-identical."
+  },
+  "regressions": {
+    "typecheck": "passed",
+    "unit": {
+      "passed": 257,
+      "skippedOptionalIndexedDb": 8
+    },
+    "cliBuild": "passed",
+    "extensionBuildAndPackage": "passed",
+    "headlessSmoke": "12/12",
+    "v1": {
+      "search": "9/10 with existing body-memory miss",
+      "cli": "4/4",
+      "browser": "6/6"
+    },
+    "rendererHost": "12/12",
+    "rendererCredential": "12/12"
+  },
+  "limitation": "Synthetic headless browser evidence; actual assistive speech and human task outcomes were not measured.",
+  "files": [
+    {
+      "path": "keyboard-original-accepted.json",
+      "sha256": "aadcc7c093c89232e827d88416e22aad0f51f399d66c98f8b6006db97634008d"
+    },
+    {
+      "path": "keyboard-original-candidate.json",
+      "sha256": "184741ab49fa247c54daff2570d27ed43ad01118dba1dd0d6b826ed2ef2d91e8"
+    },
+    {
+      "path": "keyboard-ready-accepted.json",
+      "sha256": "aadcc7c093c89232e827d88416e22aad0f51f399d66c98f8b6006db97634008d"
+    },
+    {
+      "path": "keyboard-ready-candidate.json",
+      "sha256": "aadcc7c093c89232e827d88416e22aad0f51f399d66c98f8b6006db97634008d"
+    },
+    {
+      "path": "keyboard-ready.mjs",
+      "sha256": "b9af488edd8629afcdc9f7fe3b9e66d0be3dcb6a51b449bdc71a1fa54ff3e261"
+    },
+    {
+      "path": "regression-shortcut-credential.json",
+      "sha256": "0937303441a06b53ca304389043ec83f6fef50324477f8f3b7a0821b21333d78"
+    },
+    {
+      "path": "regression-shortcut-host.json",
+      "sha256": "6df098a2870dcda0d0e8a9253681110e3845f6e6ab6ced0f7dd4bfce2a96410c"
+    },
+    {
+      "path": "regression-v1.json",
+      "sha256": "f5012217954a10afb4f88e2b419c17f1bc94910bcc9b2968e284f450ad2eb098"
+    }
+  ]
+}
