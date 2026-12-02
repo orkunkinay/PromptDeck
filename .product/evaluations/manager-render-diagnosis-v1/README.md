@@ -30,7 +30,7 @@ Each size gets two fresh pairs. The complete sequential order is `100-U1, 100-T1
 
 The three separate observations are input-to-rows, rows-to-two-animation-frames and outer Node automation elapsed time. The marked renderer interval excludes initial protocol transfer and query preparation. Outer elapsed includes those costs and the frame wait. Report their difference descriptively. Two frames provide paint opportunities, with display presentation and human time unmeasured. Report the observer's callback count and own O(1) check duration. Keep that cost inside the observed workload and identify it as instrumentation.
 
-Outside timing, compare every rendered command with the fixture sorted by title using the renderer's locale, plus exact count, actual broad input, selected editor identity, viewport, guard identities and zero clipboard calls. Record complete expected and observed command arrays and their hashes. A mismatch ends the diagnostic without interpreting timing. The observer is a helper, with the setup/trace driver still to be prepared and reviewed before launch.
+Outside timing, compare every rendered command with the fixture sorted by title using the renderer's locale, plus exact count, actual broad input, selected editor identity, viewport, guard identities and zero clipboard calls. Record complete expected and observed command arrays and their hashes. A mismatch ends the diagnostic without interpreting timing. At the protocol freeze, the observer was a helper awaiting a separately prepared and reviewed setup/trace driver.
 
 ## Trace collection and exclusive time
 
@@ -51,3 +51,23 @@ Evaluate the 100-row calibration before any large-cell interpretation. If that c
 Even with stable references, Other self-time above 20% of covered main-thread time or uncovered wall time above 30% of the relevant interval leaves that window's attribution inconclusive. Report these checks for both primary and combined windows. A whole-reveal hypothesis requires the same plurality with at least 30% of covered busy time in both large combined traces, complete marks/data and every correctness/overhead gate. A different plurality across those traces leaves the product diagnosis inconclusive. Primary findings remain phase-specific, with secondary and combined findings visible alongside them. These are diagnostic interpretation rules, with no product acceptance or automatic implementation.
 
 Preparation validation consists of syntax checks, exact file digests and offline synthetic trace arithmetic. The deterministic checks cover nested exclusive time, GC/layout/paint separation, begin/end clipping, other-thread exclusion, unknown work, crossing intervals and missing/mismatched marks. No browser or product timing has run. [Offline checks](check-observer.mjs)
+
+## Orchestration driver preparation
+
+The added driver reuses the frozen protocol, observer and 014 generator without changing their hashes. It is ready for independent review, with no timed launch performed. Invoke only after the explicit measurement handoff.
+
+```sh
+node .product/evaluations/manager-render-diagnosis-v1/run.mjs /tmp/promptdeck-061-accepted-9Au15d/dist 0b1cd03fb6bacf7c6b50772107e3e1b598e3f90f NEW_OUTPUT_DIRECTORY
+```
+
+The output directory must be new. The driver refuses to overwrite it. It verifies the frozen source revision, observer/protocol/generator digests, realized fixture/order digests, browser executable and Playwright version before launch. It loads the static package into memory, verifies the pinned manager digests and records a complete package manifest. The owned server serves these captured bytes. Binding errors reject into the diagnostic fault receipt. Runtime reads are cloned synthetic values, with writes and unexpected messages recorded as faults. [Driver](run.mjs) · [Package/runtime setup](setup.mjs)
+
+Each fresh process has the same read-only seed, initial row/selected-body check, settled fonts, owned guard preflight and observed zero-result state. The bootstrap bound covers launch and all preparation. The browser launch itself has a positive timeout bounded by remaining bootstrap and total time, including a pending launch awaited during cleanup. The driver records initial and final identities, runtime messages, errors, exact expected/rendered order and every frozen measurement field. It checks actual viewport and runtime browser version. It uses no keyboard/mouse/focus actions or persistent profile.
+
+Traces are standard JSON with provenance headers. Accepted data chunks are written immediately, with file and total byte reservations including the closing JSON footer. Empty chunks are ignored. Oversized chunks are excluded and recorded, stop the sequence and leave a valid partial trace. A trace stop is issued once, with repeated cleanup waiting on the same promise. Completion/data-loss receipts and buffer-use reports are retained. Any capture, marker or arithmetic fault makes the outcome inconclusive. [Bounded trace writer](trace.mjs)
+
+The driver applies the frozen timing gates after the four 100-row observations before any 5,000-row run. It records all absolute/relative differences, the declared floored tolerance and individual 20% flags. After a completed large cell, primary, secondary and combined category gates remain separate. Only the combined gate can suggest a whole-reveal category. These results can be inconclusive and never accept a product change. [Pure interpretation gates](gates.mjs)
+
+Complete per-run receipts use exclusive creation. An atomically updated results file keeps completed cases and active partial observations. A total watchdog closes only the current owned browser. Finally blocks close trace files, the returned browser and owned server, preserving cleanup faults and an incomplete sequence. No timing retry occurs. Driver imports have no launch side effect.
+
+Syntax checks and deterministic offline checks passed. They verify raw trace JSON after empty chunks, exact byte accounting, cap exclusion with partial preservation, one-time stop, immutable read-only seeds, unexpected-write reporting, exact package digest rejection, floored timing labels, missing-pair rejection and separation of primary/combined attribution. They launch no browser, HTTP server or timed product operation. Actual package bootstrap and trace collection remain untested until the approved first run. [Offline driver checks](check-driver.mjs)
