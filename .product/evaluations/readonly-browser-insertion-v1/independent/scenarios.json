@@ -1,0 +1,10 @@
+{
+ "version":1,
+ "evidence":"synthetic actual headless MV3 independent readonly holdouts with actual persisted counters",
+ "cases":[
+  {"id":"queued-textarea-action-becomes-readonly","actions":["type A alpha","Enter A","readonly A","release"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":0,"inputs":0,"caret":19,"readonly":true,"alphaUsage":0,"bravoUsage":0}},
+  {"id":"ready-native-text-input-becomes-readonly","actions":["input A","release","type A alpha","ready","readonly A","Enter A"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":0,"inputs":0,"caret":19,"readonly":true,"alphaUsage":0,"bravoUsage":0}},
+  {"id":"host-beforeinput-turns-textarea-readonly","actions":["release","type A alpha","ready","flip during beforeinput","Enter A"],"expected":{"a":";;independent-alpha","b":"","active":"a","insertions":1,"inputs":0,"caret":19,"readonly":true,"alphaUsage":0,"bravoUsage":0}},
+  {"id":"blocked-then-deliberately-reopened-writable","checkpoint":true,"actions":["release","type A alpha","ready","readonly A","Enter A","settle","writable A","type A alpha","ready","Enter A"],"expected":{"a":"BODY_independent-alpha","b":"","active":"a","insertions":1,"inputs":1,"caret":22,"readonly":false,"alphaUsage":1,"bravoUsage":0}}
+ ]
+}
