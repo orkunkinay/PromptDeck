@@ -11,3 +11,11 @@ The profile contains only synthetic local prompt fixtures installed through the 
 The static command is deliberately seeded across owned DOM nodes and recognized through a prepared selection/input. This probes mutation authority, not natural entry into locked text. The beforeinput host lock is an adversarial but valid synthetic host change. Browser observations do not establish natural frequency, user satisfaction, real rich-framework compatibility or assistive-technology speech.
 
 The exact accepted post-O65 artifact and slot release are pending. No browser, baseline, candidate or product experiment has launched at freeze. The eventual runner must require exact bundle hashes, retain first errors/raw snapshots and close profile/server resources in finally. This independent scope does not replace fixed locked-focus/trusted-click discovery cases or unchanged root-lock O65 regressions.
+
+Runner and complete runtime-valid fixture frozen in d053374. Main-world clipboard barriers reuse the existing manager observer helper. The actual content isolated realm has its own runtime-ID-verified barrier and seven-call preflight, with identity/counters sampled after every observation. An actual owned readiness query establishes prompt/settings availability and is dismissed before scored markup; it does not mock transport or usage.
+
+After explicit slot release, run:
+
+```
+node .product/evaluations/editable-island-v1/independent/run.mjs /tmp/promptdeck-065-accepted-6P5dt2 72dcbbd199e7764117d7c6a1a3f8b6d6654d7339 bddd0e78e3a8bf5865853cb180a6b39850e2959ec17504f3e987d3b0e6eb4509 OUTPUT.json
+```
