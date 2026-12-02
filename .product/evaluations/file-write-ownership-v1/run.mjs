@@ -120,7 +120,7 @@ try {
   const imported = structuredClone(row(initialLibrary, "/fixed-base"));
   Object.assign(imported, { id: "fixed-imported", command: "/fixed-imported", title: "Imported fixture", aliases: [], body: "IMPORTED exact\n" });
   imported.versions = imported.versions.map(version => ({ ...version, promptId: imported.id, content: imported.body }));
-  backup.prompts.push(imported);
+  backup.data.prompts.push(imported);
   const backupPath = path.join(temporary, "incoming.json");
   await fs.writeFile(backupPath, JSON.stringify(backup));
 
