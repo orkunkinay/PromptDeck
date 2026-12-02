@@ -65,6 +65,10 @@ try {
   const probe = () => page.evaluate(() => { const p = window.newFocusProbe; return { held: p.held, ready: p.ready, reply: p.reply, requests: p.requests, writes: p.writes, forwarded: p.forwarded, delivered: p.delivered, focusEvents: p.focusEvents }; });
   const isStage = () => page.locator('[data-pd-editor-new]').count();
   const row = name => page.locator('.pd-sidebar-prompts button').filter({ hasText: name });
+  async function chooseSaved(name) {
+    await row(name).click();
+    await page.waitForFunction(expected => document.querySelector('[aria-label="Prompt title"]').value === expected, name);
+  }
   async function reset(width, empty = false) {
     await page.setViewportSize({ width, height: 900 });
     await send({ type: 'PROMPTS_REPLACE_ALL', prompts: empty ? [] : [main, other] });
@@ -109,7 +113,7 @@ try {
         await arm(); observation.activation=await sidebarKeyboard(); await ready(); observation.held=await probe();
         if(scenario.id==='held-search-input') { await search().fill('Later search');await search().evaluate(e=>e.setSelectionRange(2,8,'backward')); }
         if(scenario.id==='held-old-editor-input') { await title().fill('Later authored title');await body().fill('Later authored body');await page.getByLabel('Aliases',{exact:true}).fill('/later-alias');await page.getByLabel('Changelog',{exact:true}).fill('Later version note');await page.getByLabel('Changelog',{exact:true}).evaluate(e=>e.setSelectionRange(2,8,'backward')); }
-        if(scenario.id==='held-other-prompt') await row(other.title).click();
+        if(scenario.id==='held-other-prompt') await chooseSaved(other.title);
         observation.beforeRelease={active:await active(),fields:await fields(),search:await search().inputValue()};
         await release(); observation.afterRelease={active:await active(),fields:await fields(),search:await search().inputValue(),stage:await isStage()};
         if(scenario.id==='held-no-action') { observation.handoff=await handoff();Object.assign(observation.checks,observation.handoff.checks); }
@@ -121,7 +125,11 @@ try {
           if(scenario.id==='held-old-editor-input') observation.checks.nextKeySameTarget=observation.afterNextKey.active.label==='Changelog'&&observation.afterNextKey.fields.note==='LaXrsion note';
           if(scenario.id==='held-other-prompt') observation.checks.nextKeySameTarget=observation.afterNextKey.fields.title===other.title;
           observation.afterSupersession=await probe();
-          if(await isStage()) { page.once('dialog',d=>d.accept());await row(other.title).click(); }
+          if(await isStage()) {
+            await search().fill('');
+            const acceptDiscard = dialog => dialog.accept(); page.on('dialog',acceptDiscard);
+            try { await chooseSaved(other.title); } finally { page.off('dialog',acceptDiscard); }
+          }
           observation.freshActivation=await sidebarKeyboard();observation.freshHandoff=await handoff('Fresh title');
           observation.checks.explicitFreshWorks=Object.values(observation.freshHandoff.checks).every(Boolean);
         }
@@ -159,7 +167,7 @@ try {
         observation.checks.noRefreshHandoff=isDeepStrictEqual(observation.beforeRefresh,observation.afterRefresh);
         await title().fill('Research notes revised');await body().fill('Second real body');await save().click();await pause(200);observation.afterSecondSave={active:await active(),saved:await saved()};
         observation.checks.noSecondHandoff=observation.afterSecondSave.active.label!=='Prompt title';observation.checks.secondVersion=observation.afterSecondSave.saved.find(p=>p.id===observation.createdId)?.versions.length===2;
-        await row(other.title).click();observation.afterSelection={active:await active(),fields:await fields()};observation.checks.noSelectionHandoff=observation.afterSelection.active.label!=='Prompt title'&&observation.afterSelection.fields.title===other.title;
+        await chooseSaved(other.title);observation.afterSelection={active:await active(),fields:await fields()};observation.checks.noSelectionHandoff=observation.afterSelection.active.label!=='Prompt title'&&observation.afterSelection.fields.title===other.title;
       }
       observation.savedAfter=await saved();observation.probe=await probe();
       if(scenario.id!=='save-refresh-selection-no-repeat') { observation.checks.savedExact=isDeepStrictEqual(observation.expectedSaved??beforeSaved,observation.savedAfter);observation.checks.noWrites=observation.probe.writes.length===0; }
