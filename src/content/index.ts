@@ -15,6 +15,7 @@ import {
   getEditableSnapshot,
   hasLostContentEditable,
   isProtectedInput,
+  isEditableReplacement,
   isReadonlyTextInput,
   type EditableElement
 } from "./insertion/editable";
@@ -293,12 +294,20 @@ export class PaletteController {
     if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Control", "Meta", "Alt", "Shift"].includes(event.key)) this.updateFromCaret();
   };
 
+  private commandLostEditability(): boolean {
+    const command = this.state.command;
+    const focused = getDeepActiveElement();
+    return Boolean(command && this.activeEditable &&
+      ((focused && this.activeEditable.contains(focused) && hasLostContentEditable(focused)) ||
+        !isEditableReplacement(this.activeEditable, command.start, command.end)));
+  }
+
   private onKeydown = (event: KeyboardEvent): void => {
     if (!this.settingsKnown) {
       if (["Enter", "Tab", "Escape"].includes(event.key)) this.startupInputTarget = null;
       return;
     }
-    if (this.state.open && hasLostContentEditable(this.activeEditable)) {
+    if (this.state.open && this.commandLostEditability()) {
       this.resetOpaqueInput();
       this.dismiss();
       return;
@@ -353,7 +362,8 @@ export class PaletteController {
     if (!snapshot) return false;
     this.resetOpaqueInput();
     const command = parseCommandAt(snapshot.text, snapshot.selectionStart, this.settings.trigger);
-    if (!command) {
+    if (!command || hasLostContentEditable(getDeepActiveElement()) ||
+      !isEditableReplacement(editable, command.start, command.end)) {
       if (this.state.open) this.dismiss();
       return true;
     }
@@ -409,7 +419,7 @@ export class PaletteController {
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
     if (this.ignoreReadonlyInput()) return;
-    if (hasLostContentEditable(this.activeEditable) || isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
+    if (this.commandLostEditability() || isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
       this.resetOpaqueInput();
       this.dismiss();
       return;
@@ -433,7 +443,7 @@ export class PaletteController {
       await this.refreshData();
       if (!ownsIntent() || getDeepActiveElement() !== focus ||
         isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement())) return;
-      if (hasLostContentEditable(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
+      if (!isEditableReplacement(editable, command.start, command.end) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
         this.resetOpaqueInput();
         this.dismiss();
         return;
@@ -471,7 +481,7 @@ export class PaletteController {
       isCurrent
     );
     if (result.stale) {
-      if (isCurrent() && (hasLostContentEditable(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
+      if (isCurrent() && (!isEditableReplacement(editable, command.start, command.end) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
         this.resetOpaqueInput();
         this.dismiss();
       }

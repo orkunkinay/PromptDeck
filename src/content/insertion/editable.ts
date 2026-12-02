@@ -1,4 +1,4 @@
-import { serializeEditable } from "./serialize";
+import { isEditableTextRange, serializeEditable } from "./serialize";
 
 export type EditableElement = HTMLTextAreaElement | HTMLInputElement | HTMLElement;
 
@@ -31,6 +31,11 @@ export function isReadonlyTextInput(target: EventTarget | null): boolean {
 
 export function hasLostContentEditable(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && !isTextInput(target) && target.isContentEditable === false;
+}
+
+export function isEditableReplacement(target: EditableElement | null, start: number, end: number): boolean {
+  if (!target || isTextInput(target)) return true;
+  return !hasLostContentEditable(target) && isEditableTextRange(target, start, end);
 }
 
 export function isContentEditableElement(element: Element | null): element is HTMLElement {

@@ -118,14 +118,56 @@ export function serializeEditable(root: HTMLElement, point?: EditablePoint): Edi
  * Map a text-space offset back to a DOM (node, offset) position, using the same
  * serialization rules as {@link serializeEditable}.
  */
-export function domPointForOffset(root: HTMLElement, target: number): EditablePoint {
+export function domPointForOffset(root: HTMLElement, target: number, affinity: "backward" | "forward" = "backward"): EditablePoint {
   const { segments } = serializeEditable(root);
   for (const segment of segments) {
-    if (target <= segment.start + segment.length) {
+    if (target < segment.start + segment.length || (affinity === "backward" && target === segment.start + segment.length)) {
       return { node: segment.node, offset: Math.max(0, target - segment.start) };
     }
   }
   const last = segments[segments.length - 1];
   if (last) return { node: last.node, offset: last.length };
   return { node: root, offset: root.childNodes.length };
+}
+
+/** Check every DOM region the proposed text-space replacement would touch. */
+export function isEditableTextRange(root: HTMLElement, start: number, end: number): boolean {
+  if (!root.querySelector('[contenteditable="false" i]')) return true;
+  const first = domPointForOffset(root, start, "forward");
+  const last = start === end ? first : domPointForOffset(root, end);
+  const range = document.createRange();
+  range.setStart(first.node, first.offset);
+  range.setEnd(last.node, last.offset);
+  return isEditableDomRange(root, range);
+}
+
+/** Keep native selection boundaries when no text-space replacement was supplied. */
+export function isEditableDomRange(root: HTMLElement, range: Range): boolean {
+  if (!root.querySelector('[contenteditable="false" i]')) return true;
+  const beginning = range.cloneRange();
+  beginning.collapse(true);
+  const ending = range.cloneRange();
+  ending.collapse(false);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const element = node instanceof HTMLElement ? node : node.parentElement;
+    if (!(element instanceof HTMLElement) || element.isContentEditable !== false) continue;
+    const container = node instanceof HTMLElement && node.childNodes.length > 0;
+    const locked = document.createRange();
+    if (node.nodeType === Node.TEXT_NODE) locked.selectNodeContents(node);
+    else locked.selectNode(node);
+    const lockedStart = locked.cloneRange();
+    lockedStart.collapse(true);
+    const lockedEnd = locked.cloneRange();
+    lockedEnd.collapse(false);
+    if (container) {
+      // A re-enabled child may be edited, but removing its locked parent is not allowed.
+      if (beginning.compareBoundaryPoints(Range.START_TO_START, lockedStart) <= 0 &&
+        ending.compareBoundaryPoints(Range.START_TO_START, lockedEnd) >= 0) return false;
+    } else if (beginning.compareBoundaryPoints(Range.START_TO_START, lockedEnd) < 0 &&
+      ending.compareBoundaryPoints(Range.START_TO_START, lockedStart) > 0) return false;
+    if (range.collapsed && node === range.startContainer && element.isContentEditable === false) return false;
+  }
+  return true;
 }

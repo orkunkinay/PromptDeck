@@ -1,5 +1,5 @@
-import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isReadonlyTextInput, isTextInput, type EditableElement } from "./editable";
-import { domPointForOffset, serializeEditable } from "./serialize";
+import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isEditableReplacement, isReadonlyTextInput, isTextInput, type EditableElement } from "./editable";
+import { domPointForOffset, isEditableDomRange, serializeEditable } from "./serialize";
 import { createEditorAdapters, resolveEditorAdapter } from "../adapters/siteAdapter";
 
 export interface InsertionRequest {
@@ -78,8 +78,8 @@ function moveSelectionAfter(node: Node, selection: Selection | null): void {
 function selectTextOffsets(element: HTMLElement, start: number, end: number): boolean {
   const selection = document.getSelection();
   if (!selection) return false;
-  const startBoundary = domPointForOffset(element, start);
-  const endBoundary = domPointForOffset(element, end);
+  const startBoundary = domPointForOffset(element, start, "forward");
+  const endBoundary = start === end ? startBoundary : domPointForOffset(element, end);
 
   const range = document.createRange();
   range.setStart(startBoundary.node, startBoundary.offset);
@@ -230,6 +230,18 @@ function sameEditorSelection(left: ReturnType<typeof captureEditorSelection>, ri
     left.focusNode === right.focusNode && left.focusOffset === right.focusOffset);
 }
 
+function lostRequestAuthority(element: HTMLElement, request: InsertionRequest): boolean {
+  if (hasLostContentEditable(element)) return true;
+  if (!request.preserveCommand && request.replaceRange) {
+    return !isEditableReplacement(element, request.replaceRange.start, request.replaceRange.end);
+  }
+  const selection = document.getSelection();
+  if (!selection?.rangeCount) return false;
+  const range = selection.getRangeAt(0);
+  if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) return false;
+  return !isEditableDomRange(element, range);
+}
+
 function noneditableResult(adapterId: string): InsertionResult {
   return { ...directResult(false, adapterId, "Target is no longer editable"), stale: true };
 }
@@ -260,14 +272,14 @@ function insertIntoRichContentEditable(request: InsertionRequest, adapterId: str
   if (!(request.target instanceof HTMLElement)) return directResult(false, adapterId, "No contenteditable target");
   const element = request.target;
   focusEditable(element);
-  if (hasLostContentEditable(element)) return noneditableResult(adapterId);
+  if (lostRequestAuthority(element, request)) return noneditableResult(adapterId);
   const beforeText = readEditableText(element);
   const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
   const preparedSelection = captureEditorSelection(element);
   const expected = expectedContentEditableText(element, beforeText, request);
   const accepted = dispatchBeforeInputEvent(element, request.text);
-  if (hasLostContentEditable(element)) {
+  if (lostRequestAuthority(element, request)) {
     if (sameEditorSelection(captureEditorSelection(element), preparedSelection)) restoreEditorSelection(element, previousSelection);
     return noneditableResult(adapterId);
   }
@@ -291,14 +303,14 @@ function insertIntoGenericContentEditable(request: InsertionRequest): InsertionR
   if (!(request.target instanceof HTMLElement)) return directResult(false, "generic-contenteditable", "No contenteditable target");
   const element = request.target;
   focusEditable(element);
-  if (hasLostContentEditable(element)) return noneditableResult("generic-contenteditable");
+  if (lostRequestAuthority(element, request)) return noneditableResult("generic-contenteditable");
   const beforeText = readEditableText(element);
   const previousSelection = captureEditorSelection(element);
   const selectedRequestedRange = selectRangeForRequest(element, request);
   const preparedSelection = captureEditorSelection(element);
   const expected = expectedContentEditableText(element, beforeText, request);
   const accepted = dispatchBeforeInputEvent(element, request.text);
-  if (hasLostContentEditable(element)) {
+  if (lostRequestAuthority(element, request)) {
     if (sameEditorSelection(captureEditorSelection(element), preparedSelection)) restoreEditorSelection(element, previousSelection);
     return noneditableResult("generic-contenteditable");
   }
@@ -342,7 +354,7 @@ async function tryDirectInsertion(request: InsertionRequest): Promise<InsertionR
   const element: EditableElement | null = request.target ?? getActiveEditable();
   try {
     if (!element) return directResult(false, "none", "No active editable");
-    if (hasLostContentEditable(element)) return noneditableResult("contenteditable");
+    if (!isTextInput(element) && lostRequestAuthority(element, request)) return noneditableResult("contenteditable");
     const adapter = resolveEditorAdapter(editorAdapters, element);
     if (!adapter) return directResult(false, "none", "No matching editor adapter");
     const result = await adapter.insert({ ...request, target: element });
