@@ -1,0 +1,644 @@
+{
+  "evidenceType": "isolated Git histories and exact ledger script with injected child failures",
+  "source": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck",
+  "revision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "scriptSha256": "8c5d030c35209ac1040cdccd21af46bf232b4e694139955f3b02a11710346be7",
+  "gitVersion": "git version 2.45.0",
+  "results": [
+    {
+      "id": "binary-delimiters-and-unusual-path",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "284c53aa80e9214ad5aa5a860cb56c138a28e478c93c86d4f20cc8e59f294af7"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "5e60e660f2e3e8320dacdc304d05ca82dadfb0f4ef72739bcb1ea8a4066b7581",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "5e60e660f2e3e8320dacdc304d05ca82dadfb0f4ef72739bcb1ea8a4066b7581",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "repeated-reference-both-digests-valid",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "284c53aa80e9214ad5aa5a860cb56c138a28e478c93c86d4f20cc8e59f294af7"
+            },
+            {
+              "phase": "observe",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "284c53aa80e9214ad5aa5a860cb56c138a28e478c93c86d4f20cc8e59f294af7"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "a95b5ef590ae710ceeb1af684a878fc2ee054cd7da78b1e5913bc490cd731afd",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "a95b5ef590ae710ceeb1af684a878fc2ee054cd7da78b1e5913bc490cd731afd",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "repeated-reference-second-digest-wrong",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "284c53aa80e9214ad5aa5a860cb56c138a28e478c93c86d4f20cc8e59f294af7"
+            },
+            {
+              "phase": "observe",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "8c68b1c9f669198ab9eac99e58914cb0b665e309ea19e48156f5bdbf81bd8577"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "aa48e098a614179d186bad2fe5bc46f8509a2d4b51570dee4225471061d25ca2",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in isolated-evidence/observe.\n",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "aa48e098a614179d186bad2fe5bc46f8509a2d4b51570dee4225471061d25ca2",
+        "head": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "historical-revision-not-head-or-worktree",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "284c53aa80e9214ad5aa5a860cb56c138a28e478c93c86d4f20cc8e59f294af7"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "5e60e660f2e3e8320dacdc304d05ca82dadfb0f4ef72739bcb1ea8a4066b7581",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "5e60e660f2e3e8320dacdc304d05ca82dadfb0f4ef72739bcb1ea8a4066b7581",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "worktree-digest-cannot-substitute",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/name with space: tab\tΩ\nnext.bin",
+              "sha256": "dde2bfd9dbd4e3660cdb8dc7ee504f532c3d52a05ef183e52a7a8ae3b1ce7852"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "2cda1d9e45ec007d973692dd8f96ec754b6d40e2ece9f032a586c991ff38cbae",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in isolated-evidence/remember.\n",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "2cda1d9e45ec007d973692dd8f96ec754b6d40e2ece9f032a586c991ff38cbae",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "git-child-nonzero-after-valid-bytes",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true,
+        "childBoundaryReached": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/fault.bin",
+              "sha256": "f7303d373d8724cf228a4f189a27e02d17a4e2220c14e127b6b163a4b67fd25c"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at c8cae813cfe68968e9361a9c8e208243504dacd2:.product/evidence/fault.bin.\n",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "childTrace": [
+        {
+          "args": [
+            "cat-file",
+            "blob",
+            "c8cae813cfe68968e9361a9c8e208243504dacd2:.product/evidence/fault.bin"
+          ],
+          "batch": false,
+          "metadataOnly": false,
+          "mode": "nonzero",
+          "firstRequestByteHex": "",
+          "bytes": 39,
+          "replySha256": "f7303d373d8724cf228a4f189a27e02d17a4e2220c14e127b6b163a4b67fd25c"
+        }
+      ]
+    },
+    {
+      "id": "git-child-truncated-output",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true,
+        "childBoundaryReached": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/fault.bin",
+              "sha256": "f7303d373d8724cf228a4f189a27e02d17a4e2220c14e127b6b163a4b67fd25c"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in isolated-evidence/remember.\n",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "childTrace": [
+        {
+          "args": [
+            "cat-file",
+            "blob",
+            "c8cae813cfe68968e9361a9c8e208243504dacd2:.product/evidence/fault.bin"
+          ],
+          "batch": false,
+          "metadataOnly": false,
+          "mode": "truncate",
+          "firstRequestByteHex": "",
+          "bytes": 38,
+          "replySha256": "82eb0bf9dd0504e9aff274e56a5a0fb16fd00e7c411c8e227914c2daa71d2a05"
+        }
+      ]
+    },
+    {
+      "id": "git-child-unrequested-trailing-output",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true,
+        "childBoundaryReached": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "c8cae813cfe68968e9361a9c8e208243504dacd2",
+              "evidence": ".product/evidence/fault.bin",
+              "sha256": "f7303d373d8724cf228a4f189a27e02d17a4e2220c14e127b6b163a4b67fd25c"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in isolated-evidence/remember.\n",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "d9decd347b8fdcd7356a811a63390861b835bee7d9cff56c100718c90dfe85e6",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "40be7609abb1b1f1e16e7ba69c6643cdefe03ad00029933cd6bcd6cbece27f32",
+        "ledgerLockPresent": false
+      },
+      "childTrace": [
+        {
+          "args": [
+            "cat-file",
+            "blob",
+            "c8cae813cfe68968e9361a9c8e208243504dacd2:.product/evidence/fault.bin"
+          ],
+          "batch": false,
+          "metadataOnly": false,
+          "mode": "trailing",
+          "firstRequestByteHex": "",
+          "bytes": 52,
+          "replySha256": "fd8601b7dbd516e24d55867b6c262e653d109099a72a95a4a2d2fa17dbb27a6a"
+        }
+      ]
+    },
+    {
+      "id": "mutation-time-committed-evidence-still-advances",
+      "checks": {
+        "ordinaryMutationPasses": true,
+        "expectedPhaseRecorded": true,
+        "commitAndChecksumRecorded": true,
+        "lockReleased": true
+      },
+      "pass": true,
+      "receipts": [
+        {
+          "arguments": [
+            "open",
+            "5",
+            "1"
+          ],
+          "status": 0,
+          "stdout": "No active iteration.\nSession 1 · open · 0s elapsed · 0/1 iterations\nDeadline: 2026-12-02T12:55:11.071Z\n",
+          "stderr": "",
+          "observerTimeout": false
+        },
+        {
+          "arguments": [
+            "start",
+            "isolated-mutation"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-mutation · next: remember\nSession 1 · open · 0s elapsed · 1/1 iterations\nDeadline: 2026-12-02T12:55:11.071Z\n",
+          "stderr": "",
+          "observerTimeout": false
+        },
+        {
+          "arguments": [
+            "advance",
+            "remember",
+            ".product/evidence/mutation.bin"
+          ],
+          "status": 0,
+          "stdout": "Iteration isolated-mutation · next: observe\nSession 1 · open · 0s elapsed · 1/1 iterations\nDeadline: 2026-12-02T12:55:11.071Z\n",
+          "stderr": "",
+          "observerTimeout": false
+        }
+      ],
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [
+          {
+            "openedAt": "2026-12-02T12:50:11.071Z",
+            "deadline": "2026-12-02T12:55:11.071Z",
+            "maxIterations": 1,
+            "iterations": [
+              "isolated-mutation"
+            ]
+          }
+        ],
+        "completed": [],
+        "active": {
+          "id": "isolated-mutation",
+          "startedAt": "2026-12-02T12:50:11.105Z",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "time": "2026-12-02T12:50:11.193Z",
+              "evidence": ".product/evidence/mutation.bin",
+              "revision": "26946cb547f53461551b069b183975e3cdeec736",
+              "sha256": "735efafaf488184cd22170ce6c034f0f03a4c347b66502d8836da41bf1f2028a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mutation-time-dirty-evidence-rejects-without-state-change",
+      "checks": {
+        "setupPasses": true,
+        "uncommittedEvidenceRejected": true,
+        "unchangedLedgerAndGit": true,
+        "lockReleased": true
+      },
+      "pass": true,
+      "receipt": {
+        "arguments": [
+          "advance",
+          "remember",
+          ".product/evidence/mutation.bin"
+        ],
+        "status": 1,
+        "stdout": "",
+        "stderr": "Commit the current evidence before recording it: .product/evidence/mutation.bin.\n",
+        "observerTimeout": false
+      },
+      "before": {
+        "stateSha256": "20f8f25a67016865af635ac587d36fd5d07486e6329f8f7feca28cb3f208701d",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "3a21545ad9aed68cbd86c897958cd0156b6346fff5ba492e6e88cef27d54a82a",
+        "ledgerLockPresent": false
+      },
+      "after": {
+        "stateSha256": "20f8f25a67016865af635ac587d36fd5d07486e6329f8f7feca28cb3f208701d",
+        "head": "26946cb547f53461551b069b183975e3cdeec736",
+        "indexAndWorktreeSha256": "3a21545ad9aed68cbd86c897958cd0156b6346fff5ba492e6e88cef27d54a82a",
+        "ledgerLockPresent": false
+      }
+    },
+    {
+      "id": "sha256-git-history-if-supported",
+      "checks": {
+        "expectedOutcome": true,
+        "noObserverTimeout": true,
+        "unchangedLedgerAndGit": true,
+        "explicitReceipt": true
+      },
+      "pass": true,
+      "state": {
+        "version": 1,
+        "defaults": {
+          "minutes": 45,
+          "iterations": 2
+        },
+        "sessions": [],
+        "completed": [],
+        "active": {
+          "id": "isolated-evidence",
+          "checkpoints": [
+            {
+              "phase": "remember",
+              "revision": "0b7664a24945858fb41fa6ea2a3b391f01ab73c4c2c6450ed9447a15bd5e9c47",
+              "evidence": ".product/evidence/sha256.bin",
+              "sha256": "13ab69d8f4f6b8588dfe847e169a302b6d5e586c8eba37957c69b23f323c13bf"
+            }
+          ]
+        }
+      },
+      "before": {
+        "stateSha256": "cd0d18d4dfa04c8ecfa1e37c2a0fce1941a889bf910494702761de79cab1338d",
+        "head": "0b7664a24945858fb41fa6ea2a3b391f01ab73c4c2c6450ed9447a15bd5e9c47",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      },
+      "receipt": {
+        "arguments": [
+          "check"
+        ],
+        "status": 0,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "",
+        "observerTimeout": false
+      },
+      "after": {
+        "stateSha256": "cd0d18d4dfa04c8ecfa1e37c2a0fce1941a889bf910494702761de79cab1338d",
+        "head": "0b7664a24945858fb41fa6ea2a3b391f01ab73c4c2c6450ed9447a15bd5e9c47",
+        "indexAndWorktreeSha256": "ff565a187aea0f36e613b0175f147090b39979a63c6581681203cbcf426275ad",
+        "ledgerLockPresent": false
+      }
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "temporaryFilesRemoved": true,
+  "scripts": {
+    "run.py": "c7249548f7f92336aebbd0a58729703cad8a8efbabc4ea8795e6dd0772fcea1d",
+    "git-child.py": "e5756e70223bd99edee65896bddf0b14de79d4baba772c40c3025fb68db7da91",
+    "scenarios.json": "2317f0256ab718c1d6e40f484bb44b420f79c9bae7a2da6efb154483ee08418e"
+  }
+}
