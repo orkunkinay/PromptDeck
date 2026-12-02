@@ -357,3 +357,13 @@ Compare failure after external authoring and known commit followed by cleanup
 failure. Preserve complete original draft bytes for the first and a truthful
 success receipt for the second. Verify that an explicit recovery actually saves
 the intended document while the protected owner stays intact. [Add draft experiment](../experiments/049-rejected-cli-add-draft-recovery.md)
+
+## 050. Treat evaluation efficiency as a compatibility experiment
+
+Measure healthy history separately from injected invalid evidence. Freeze
+the exact old ledger and checker, isolate Git refs and index state, then
+alternate baseline and candidate in a quiet timing window. Verify binary
+content, every repeated checksum, child failure and batch splitting.
+Record memory as well as wall time so fewer subprocesses do not obscure the
+capture cost. Keep all mutable ledger paths under their existing validation.
+[Ledger verification experiment](../experiments/050-batched-ledger-verification.md)
