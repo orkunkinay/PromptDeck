@@ -1,0 +1,102 @@
+{
+  "kind": "Synthetic integrated candidate verification using headless Chromium and owned CLI libraries",
+  "candidate": "074d329619ebfd9b53eeb9efecb40e27d2eda990",
+  "frozenBrowser": {
+    "baseline": {
+      "passed": 6,
+      "total": 10,
+      "assertions": {
+        "passed": 82,
+        "total": 106
+      }
+    },
+    "candidate": {
+      "passed": 10,
+      "total": 10,
+      "assertions": {
+        "passed": 106,
+        "total": 106
+      }
+    },
+    "evidence": "../backup-settings-browser-v1/candidate-fourth.json",
+    "sha256": "6e21f59dd718786c618a19eac5dc8af149555a115036177b0caedc45b555dcf2"
+  },
+  "bundles": {
+    "optionsSha256": "01e1fd741b952674403f6dc0f3dee259540bdc12322e934fe0daa1231ae2a13e",
+    "backgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+    "contentSha256": "bec50d56771f8be7d5aae62ec46385840144ef7346cef41ce3ad43bef5113bab",
+    "cliSha256": "29fc048cd96d39029f4b0ed82df580e8677644e63a8f70c7801e40acacd51502",
+    "vscodeExtensionSha256": "74793b2bb2be6d194a2ab78ba84f47f5fed01af05f651dc29ce722d43496907d",
+    "vscodeWebviewSha256": "2a488bb36264f47beef9175a2fe3401a7e8a4e7d63543931fec83429c315a50b"
+  },
+  "rootTypecheck": "pass",
+  "rootUnit": {
+    "passed": 258,
+    "skippedOptionalIndexedDb": 8,
+    "total": 266
+  },
+  "browserPackagePolicy": "pass",
+  "vscodeTypecheck": "pass",
+  "vscodeBuild": "pass",
+  "smoke": {
+    "passed": 10,
+    "total": 10,
+    "grepInvert": "opaque editors|clipboard fallback path",
+    "elapsedSeconds": 10.6
+  },
+  "v1": {
+    "searchPassed": 9,
+    "searchTotal": 10,
+    "cliPassed": 4,
+    "cliTotal": 4,
+    "browserPassed": 6,
+    "browserTotal": 6
+  },
+  "stableSearchMiss": "remembered body text",
+  "regressions": {
+    "dialogFocus": {
+      "passed": 5,
+      "total": 5
+    },
+    "stalePreview": {
+      "passed": 6,
+      "total": 6
+    },
+    "browserBackupOwnership": {
+      "passed": 9,
+      "total": 9
+    },
+    "cliBackupOwnership": {
+      "passed": 27,
+      "total": 27
+    },
+    "cliStdin": {
+      "passed": 7,
+      "total": 7,
+      "assertions": {
+        "passed": 29,
+        "total": 29
+      }
+    },
+    "cliExportDestination": {
+      "passed": 11,
+      "total": 11,
+      "assertions": {
+        "passed": 90,
+        "total": 90
+      }
+    },
+    "indexedDbContract": {
+      "passed": 11,
+      "total": 11,
+      "sourceRevision": "7f8d4a7765ac8904b27fb668d6cd96e30118a423",
+      "applicability": "Exact source of repository and guard unchanged; compiled background bytes match."
+    }
+  },
+  "applicability": "Fourth candidate reran browser v1, all safe smoke paths, stale preview, dialog focus and browser ownership. Prior regressions used identical CLI bytes and IndexedDB code. Compare those receipts in integrated-verification.json. Native validation was offline only. The two smoke paths that can reach a clipboard backend stayed outside scope.",
+  "archive": {
+    "path": "final-regressions.raw.json.gz",
+    "sha256": "0ab2709c0e980cc1a3b0a4ab5b8304f9d24e44a2427cbf6615f7ad8a241b0726",
+    "decodedSha256": "75fde5140377eb2469f9511d19f2696e4ece5bb96eefdfe812ae1a4137114b86"
+  }
+}
