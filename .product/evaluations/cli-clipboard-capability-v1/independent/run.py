@@ -24,8 +24,11 @@ body = 'INDEPENDENT-COPY\r\nCafé 😀\r\n\r\n'
 
 def recorder(path, label, code=0):
     path.parent.mkdir(parents=True, exist_ok=True)
-    script = '#!' + node + '\n' + "const fs=require('node:fs');const bytes=fs.readFileSync(0);fs.appendFileSync(process.env.PD_OWNED_COPY_LOG,JSON.stringify({label:" + json.dumps(label) + ",bytes:bytes.toString('base64'),arguments:process.argv.slice(2)})+'\\n');process.exitCode=" + str(code) + ';\n'
-    path.write_text(script)
+    entrypoint = path.with_name(path.name + '.owned-entry.cjs')
+    script = "const fs=require('node:fs');const bytes=fs.readFileSync(0);fs.appendFileSync(process.env.PD_OWNED_COPY_LOG,JSON.stringify({label:" + json.dumps(label) + ",bytes:bytes.toString('base64'),arguments:process.argv.slice(3),interpreterArguments:process.argv.slice(2)})+'\\n');process.exitCode=" + str(code) + ';\n'
+    entrypoint.write_text(script)
+    entrypoint.chmod(0o600)
+    path.write_text('#!' + node + ' ' + str(entrypoint) + '\n')
     path.chmod(0o700)
 
 
@@ -84,6 +87,13 @@ try:
                 recorder(physical / 'bin' / 'pbcopy', 'physical-recorder')
             search_path = str(route / 'link') + '/../bin'
         env = {**os.environ, 'PATH': search_path, 'TMPDIR': str(scratch), 'PROMPTDECK_LIBRARY': str(library), 'PD_OWNED_COPY_LOG': str(log), 'EDITOR': '', 'VISUAL': ''}
+        preflight = None
+        if scenario['id'] == 'symlink-dotdot-physical-path':
+            direct = subprocess.run([search_path + '/pbcopy'], env=env, input=body.encode(), capture_output=True, timeout=10)
+            preflight = {'status': direct.returncode, 'stdout': direct.stdout.decode(), 'stderr': direct.stderr.decode(), 'events': events(log)}
+            if direct.returncode != 0 or len(preflight['events']) != 1 or preflight['events'][0]['label'] != 'physical-recorder':
+                raise RuntimeError('Physical-path owned recorder preflight failed')
+            log.unlink()
         setup = cli(env, 'add', '/independent-copy', '--title', 'Private copy holdout', '--content', body)
         if setup['status'] != 0:
             raise RuntimeError('CLI fixture setup failed')
@@ -113,7 +123,7 @@ try:
         else:
             checks['copyFailure'] = copy['status'] != 0 and ('print' in copy['stderr'] if scenario.get('noTool') else '7' in copy['stderr'])
             checks['usageAndLibraryExact'] = before['bytes'] == after_copy['bytes'] and before['mtimeNs'] == after_copy['mtimeNs']
-        record = {'id': scenario['id'], 'ownedPATH': search_path, 'setup': setup, 'before': before, 'doctor': doctor, 'afterDoctor': after_doctor, 'doctorEvents': doctor_events, 'copy': copy, 'afterCopy': after_copy, 'recorderEvents': copied_events, 'checks': checks, 'pass': all(checks.values())}
+        record = {'id': scenario['id'], 'ownedPATH': search_path, 'recorderPreflight': preflight, 'setup': setup, 'before': before, 'doctor': doctor, 'afterDoctor': after_doctor, 'doctorEvents': doctor_events, 'copy': copy, 'afterCopy': after_copy, 'recorderEvents': copied_events, 'checks': checks, 'pass': all(checks.values())}
         results.append(record)
         Path(output).write_text(json.dumps({'revision': revision, 'incomplete': True, 'results': results}, indent=2) + '\n')
     report = {'evidenceType': 'independent synthetic actual Darwin CLI with owned pbcopy recorders only; OS clipboard unreachable by PATH', 'revision': revision, 'source': str(Path(source).resolve()), 'binarySha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'runnerSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'scenarioSha256': hashlib.sha256(scenario_bytes).hexdigest(), 'node': node, 'platform': sys.platform, 'passed': sum(r['pass'] for r in results), 'total': len(results), 'results': results}
