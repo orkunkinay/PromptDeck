@@ -25,6 +25,7 @@ async function scriptRoot(name, source, committedState, gitDirectory) {
     git(directory, 'init', '-q');
     await writeFile(join(directory, '.git/objects/info/alternates'), join(gitDirectory, 'objects') + '\n');
     git(directory, 'update-ref', 'HEAD', contract.healthyRevision);
+    git(directory, 'read-tree', contract.healthyRevision);
   }
   return { directory, scriptSha256: hash(scriptBytes), stateSha256: hash(committedState) };
 }
@@ -97,9 +98,13 @@ async function correctness(sourceArg, revision, output) {
     const beforeState = await readFile(statePath(directory));
     const beforeEvidence = directory === synthetic.directory ? await readFile(join(directory, f.evidence)) : null;
     const headBefore = git(directory, 'rev-parse', 'HEAD').toString('utf8').trim();
+    const indexBefore = await readFile(join(directory, '.git/index'));
+    const refsBefore = git(directory, 'for-each-ref', '--format=%(refname) %(objectname)');
     const receipt = await command(directory, ['check']);
-    const observation = directory === synthetic.directory ? await unchanged(directory, beforeState, beforeEvidence, f.evidence) : { ledger: (await readFile(statePath(directory))).equals(beforeState), evidence: true, cleanIndex: true, head: git(directory, 'rev-parse', 'HEAD').toString('utf8').trim() };
-    const checks = { expectedStatus: specification.success ? receipt.status === 0 : receipt.status !== 0, noSignal: receipt.signal === null, message: specification.success ? receipt.stdout === 'Ledger checks passed.\n' : receipt.stderr.includes(specification.message), ledgerExact: observation.ledger, evidenceExact: observation.evidence, indexExact: observation.cleanIndex, headExact: headBefore === observation.head };
+    const observation = directory === synthetic.directory ? await unchanged(directory, beforeState, beforeEvidence, f.evidence) : { ledger: (await readFile(statePath(directory))).equals(beforeState), evidence: true, cleanIndex: git(directory, 'diff', '--cached', '--name-status').length === 0, head: git(directory, 'rev-parse', 'HEAD').toString('utf8').trim() };
+    observation.indexBytesExact = indexBefore.equals(await readFile(join(directory, '.git/index')));
+    observation.refsExact = refsBefore.equals(git(directory, 'for-each-ref', '--format=%(refname) %(objectname)'));
+    const checks = { expectedStatus: specification.success ? receipt.status === 0 : receipt.status !== 0, noSignal: receipt.signal === null, message: specification.success ? receipt.stdout === 'Ledger checks passed.\n' : receipt.stderr.includes(specification.message), ledgerExact: observation.ledger, evidenceExact: observation.evidence, indexExact: observation.cleanIndex && observation.indexBytesExact, refsExact: observation.refsExact, headExact: headBefore === observation.head };
     cases.push({ id: specification.id, expected: specification, receipt, observation, checks, passed: Object.values(checks).every(Boolean) });
   }
   await writeFile(statePath(synthetic.directory), encode(empty())); await writeFile(join(synthetic.directory, f.evidence), f.payload);
