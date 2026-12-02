@@ -429,3 +429,12 @@ private stdin pipe open to verify early validation, and pair it with a
 legitimate import that reads the same pipe. Test repeated option priority
 and the path syntax that stays supported.
 [CLI library targeting experiment](../experiments/058-cli-library-target-validation.md)
+
+## 057. Pair a feedback message with its real action
+
+Hold initial, retry and refresh replies separately. A genuine retry
+control should preserve the draft until the advertised action completes.
+Check cached settings after failure and verify the later deliberate input
+separately. Compare actual narrow screenshots and text element width
+before accepting a status that passes DOM and accessibility checks.
+[Palette status experiment](../experiments/057-palette-load-status.md)

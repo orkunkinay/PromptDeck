@@ -1,6 +1,6 @@
 # 057. Show whether the palette is waiting, unavailable or empty
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Accepted after narrow-layout and source refinements.
 
 ## Evidence and hypothesis
 
@@ -24,3 +24,13 @@ The palette treats an empty initial collection as a completed search. It stores 
 After the first failure, the palette advertises Enter retry. Tab should leave the editor through normal focus navigation and dismiss the palette without creating a retry. Pressing Tab while a deliberate retry waits should also leave, and its late reply should preserve the original draft. Keep the original Tab insertion action during the first load as a positive control. Freeze this separate check before inspecting the candidate's behavior.
 
 [Keyboard refinement](../evaluations/palette-load-status-v1/tab-recovery.mjs)
+
+## Results and decision
+
+The fixed headless suite improved from 0/6 cases and 36/49 checks to 6/6 and 49/49. The independent dark contenteditable suite improved from 1/4 to 4/4. Both observed truthful waiting and failure states, safe generic text, reload-only Enter retry and distinct successful zero results. The cached Ask mode survived a later failed refresh and retained its explicit Insert choice. The supplemental Tab comparison improved from 1/3 to 3/3. Failed and retrying Tab leave the editor and preserve the draft. An insertion requested during the original first load still inserts once.
+
+The first candidate passed all three comparisons. Its narrow failure title was clipped at 375 CSS pixels. The final revision shortened it to “Load failed”, measured at 70 CSS pixels of scroll and client width. It also removed the obsolete error field, scoped the additional rendering to initial failure and retry, and moved protected input checks before retry. The unchanged fixed and independent comparisons and Tab holdout still pass. Relevant prior pending, hidden-control, Ask and protected-field regressions pass.
+
+Commit `b5429fc` matches the independently tested content artifact. All palette measurements are synthetic headless results. The status trials use a controlled runtime callback and observe outgoing usage. Prior pending MV3 holdouts separately inspect persisted usage. Screen-reader speech, human comprehension and natural failure frequency remain unmeasured.
+
+[Fixed before and after](../evaluations/palette-load-status-v1/) · [Independent final review](../evaluations/palette-load-status-v1/independent/final-review.md) · [Narrow failure screenshot](../evaluations/palette-load-status-v1/independent/final-failed.png) · [Integration receipt](../evaluations/palette-load-status-v1/integrated-verification.json)
