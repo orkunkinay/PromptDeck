@@ -18,3 +18,9 @@ The palette treats an empty initial collection as a completed search. It stores 
 2. Pressing the advertised Enter retry from initial failure only reloads. It transitions through waiting to a normal matching or confirmed empty outcome with the exact draft, caret and focus intact. Once a match is available, a separate insertion action inserts it. Preserve existing ownership for an insertion requested during the original pending load.
 3. A successful zero-result response keeps normal Tab navigation and Escape dismissal. A ready matching search keeps its title, count, mode-specific key hint and positive insertion. During a failed refresh after readiness, the previously usable match and confirmed Ask setting remain usable. No side-effect, clipboard or usage request arises merely from showing status.
 4. Run distinct fixed and independent comparisons against exact accepted and candidate content builds using explicit headless isolation, deterministic held/failing responses and safe positive controls. Verify actual DOM and a Chromium accessibility-tree sample, package and types, and the prior pending-intent and hidden-control gates. Human comprehension, screen-reader speech and prevalence remain outside the tested scope.
+
+## Keyboard refinement holdout
+
+After the first failure, the palette advertises Enter retry. Tab should leave the editor through normal focus navigation and dismiss the palette without creating a retry. Pressing Tab while a deliberate retry waits should also leave, and its late reply should preserve the original draft. Keep the original Tab insertion action during the first load as a positive control. Freeze this separate check before inspecting the candidate's behavior.
+
+[Keyboard refinement](../evaluations/palette-load-status-v1/tab-recovery.mjs)
