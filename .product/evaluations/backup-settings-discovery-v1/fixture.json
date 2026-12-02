@@ -1,0 +1,145 @@
+{
+  "stamp": "2026-01-01T00:00:00.000Z",
+  "beforePrompts": [
+    {
+      "id": "before-owner",
+      "title": "Before synthetic owner",
+      "command": "/before-owner",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "BEFORE BODY Ω\nSaved history stays local.",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "before-owner",
+          "label": "Original",
+          "content": "BEFORE BODY Ω\nSaved history stays local.",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "beforeSettings": {
+    "schemaVersion": 1,
+    "theme": "dark",
+    "trigger": "::",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [
+      "before.invalid"
+    ],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "incomingPrompts": [
+    {
+      "id": "incoming-owner",
+      "title": "Incoming synthetic owner",
+      "command": "/incoming-owner",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "INCOMING BODY β\nExact replacement text.",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "incoming-owner",
+          "label": "Original",
+          "content": "INCOMING BODY β\nExact replacement text.",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "validIncomingSettings": {
+    "schemaVersion": 1,
+    "theme": "light",
+    "trigger": "@@",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [
+      "incoming.invalid"
+    ],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "safetyPrompts": [
+    {
+      "id": "earlier-safety",
+      "title": "Earlier safety point",
+      "command": "/earlier-safety",
+      "aliases": [],
+      "tags": [
+        "synthetic"
+      ],
+      "description": "Owned backup settings discovery",
+      "body": "EARLIER SAFETY BODY",
+      "defaultVersionId": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "earlier-safety",
+          "label": "Original",
+          "content": "EARLIER SAFETY BODY",
+          "changelog": "Synthetic fixture",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 3,
+      "useCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "malformed-replace",
+      "mode": "replace",
+      "malformed": true
+    },
+    {
+      "id": "malformed-merge-update",
+      "mode": "merge-update",
+      "malformed": true
+    },
+    {
+      "id": "malformed-merge-safe",
+      "mode": "merge-safe",
+      "malformed": true
+    },
+    {
+      "id": "valid-replace",
+      "mode": "replace",
+      "malformed": false
+    }
+  ]
+}
