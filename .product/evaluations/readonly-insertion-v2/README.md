@@ -21,3 +21,7 @@ Exact`fa8cd68a0da39930f0de6ac1c58444e6d018d9bb`, `/tmp/promptdeck-059-candidate-
 ## Final candidate
 
 Exact final`cda51d3ba5bb0d068fa65e12b60d8bf15bf3874e`, `/tmp/promptdeck-059-final-3Uc8Df`, matched content SHA256`ff4f9603e3a713d4ccffebe5b15aeece942fb3973ade97dc406b23055d41af08`: unchanged calibrated v2 **6/6 cases,42/42 predicates**. Separately requested revision replay; initial candidate and both original/calibrated baselines stay intact. Runner/scenario hashes match exactly. Fixed readonly, beforeinput transition, positive and modeled veto-fallback criteria pass; other-field event-path residuals are measured independently rather than claimed here. Final full raw/readable receipts retained. Context/server closed, owned profile removed; no observer changes/retries, actual desktop or OS clipboard activity.
+
+## Third candidate
+
+Exact`fbdfb8f4942557458840a10dfac6fc53e4a9d63c`, `/tmp/promptdeck-059-third-K4GpzJ`, verified content SHA256`2a67e751c0468b49dbaefd16a8f31086601152d54bb829d79a956bfcd980d903`: unchanged calibrated v2 **6/6 cases,42/42 predicates**. Separately requested revision replay with same runner/scenario hashes. Third raw/readable receipts stay separate; all earlier baselines/candidate evidence remain unchanged. No observer changes or retries. All fixed readonly, host-transition, writable/re-enabled and exact blocked-veto checks pass. This fixed matrix does not validate successful legacy clipboard transfer, which remains separately measured. Context/server closed and owned profile removed; no actual desktop or OS clipboard activity.
