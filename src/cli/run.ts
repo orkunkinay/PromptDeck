@@ -792,6 +792,12 @@ export async function run(argv: string[], io: CliIO): Promise<number> {
     return EXIT_OK;
   }
 
+  const libraryPath = flags.library;
+  if (libraryPath !== undefined && (typeof libraryPath !== "string" || libraryPath.length === 0)) {
+    io.stderr("--library requires a path value. Use --library=<path> when the path starts with '-'.");
+    return EXIT_ERROR;
+  }
+
   switch (command) {
     case "list":
       return cmdList(io, flags);
