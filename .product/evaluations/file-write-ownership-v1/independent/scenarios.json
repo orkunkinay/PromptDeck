@@ -1,0 +1,4 @@
+[
+  { "id": "paused-live-cli-add-native-edit", "ownerEnd": "commit", "expected": "Paused live CLI owner prevents native Save with truthful busy/dirty state. Resume and commit CLI, then explicit native retry keeps both." },
+  { "id": "killed-cli-owner-native-recovery", "ownerEnd": "kill-before-rename", "expected": "Busy native edit retains its dirty text. Kill the held owner before rename, then explicit native retry safely recovers its exact dead claim and saves the edit without claiming CLI success." }
+]
