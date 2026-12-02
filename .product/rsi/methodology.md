@@ -438,3 +438,12 @@ Check cached settings after failure and verify the later deliberate input
 separately. Compare actual narrow screenshots and text element width
 before accepting a status that passes DOM and accessibility checks.
 [Palette status experiment](../experiments/057-palette-load-status.md)
+
+## 059. Review event observers across internal and host actions
+
+Separate events from the focused editor and another control. Count a
+beforeinput notification separately from the setter and actual input.
+Check that a temporary node used by clipboard restoration cannot be
+interpreted as a user-selected editor. Keep the existing controlled
+fallback tests unchanged when a new guard passes its direct trials.
+[Readonly insertion experiment](../experiments/059-readonly-browser-insertion.md)

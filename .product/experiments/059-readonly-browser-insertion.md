@@ -1,6 +1,6 @@
 # 059. Respect a form field that becomes readonly
 
-Discovery is complete. The fixed comparison and product trial are unstarted.
+Accepted after revising event ownership and legacy clipboard compatibility.
 
 ## Evidence and hypothesis
 
@@ -23,3 +23,15 @@ The current controller treats readonly as an eligible text input, and the direct
 The candidate's input guard also runs for events from another control. Freeze a separate headless check before comparing the exact builds. A synthetic input or Enter event from a different readonly control should leave the focused writable draft and its palette intact. A later deliberate Enter in the focused control inserts once. Use a readonly change in the actual focused control as a blocked positive. Preserve the original fixed results separately.
 
 [Unrelated event holdout](../evaluations/readonly-insertion-v2/foreign-event-holdout.mjs)
+
+## Results and decision
+
+The final fixed suite improved from 3/6 cases and 31/42 checks to 6/6 and 42/42. Its original observer scored 2/6 because it treated the existing writable veto fallback as a readonly rejection and counted the temporary clipboard field's setter as a host mutation. A separate calibration was frozen before candidate trials. It retained all eleven readonly failures and verified the established guarded veto routes. The original results remain available.
+
+Actual MV3 holdouts improved from 0/4 groups and 42/68 checks to 4/4 and 68/68. The ready and pending readonly fields retain their exact drafts and carets. A host readonly transition in beforeinput emits that notification without an actual mutation, usage or implicit clipboard transfer. A fresh writable action after re-enabling inserts once and persists exactly one usage.
+
+The first candidate passed both registered suites but dismissed the active writable palette on a different readonly field's event. The separate holdout improved from 1/3 to 3/3 after restricting dismissal to the focused field. A second candidate still failed the existing clipboard outcome suite at 0/6 and timed out in the rich-veto suite. Its focus listener reacted to the extension's temporary readonly clipboard field before restoring the real editor. Restoring the original focus-in behavior recovered controlled clipboard at 6/6 and rich veto at 8/8. The final readonly, unrelated-event, text veto, visible credential, pending and palette-status controls all pass.
+
+Commit `145c576` matches the final tested content bytes. The trials measure synthetic native HTML text controls and controlled clipboard workflows. The independent MV3 receipts include actual saved usage. The experiment does not establish human frequency or the behavior of every opaque or rich editor.
+
+[Calibrated fixed evaluation](../evaluations/readonly-insertion-v2/) · [Independent final review](../evaluations/readonly-browser-insertion-v1/independent/independent-review.md) · [Preserved clipboard failure](../evaluations/readonly-insertion-v2/legacy-clipboard-regression.json) · [Integration receipt](../evaluations/readonly-insertion-v2/integrated-verification.json)
