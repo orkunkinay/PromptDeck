@@ -1,0 +1,68 @@
+{
+  "sourceRevision": "641037ce14dac80709eac760b25c92ba755ff70f",
+  "cliSha256": "404adc3608c1700217235142e9ded0ce49b5b76948388cda844f6d9052b99d57",
+  "outcomes": {
+    "passed": 13,
+    "total": 21
+  },
+  "namedChecks": {
+    "passed": 169,
+    "total": 187
+  },
+  "scripts": {
+    "run.mjs": "5ff9c85f5246702c785684246fd7407d7177116c4edbb966ddb97788ca9f479b",
+    "observe-fs.cjs": "7b6f19acf43f9df1512b770e1e85785161191973e6329cfef0b09e8cc072575a",
+    "editor.cjs": "41791b57e797149a322d02eb2ca4907ee59e1e4f4f161d7bd062f29371759662",
+    "scenarios.json": "6e87e747b550785733332f8a366b11ba85c11391e8040f061a08b93603043772"
+  },
+  "scenariosSha256": "6e87e747b550785733332f8a366b11ba85c11391e8040f061a08b93603043772",
+  "seedSha256": "9a2cfbe44ddc359b5dd917a93339bc0be48271f10541a37970ff84a3778ed166",
+  "raw": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "136a73a73335eb695ebfc860dc71d58ede3cfa319c90f7a5e87b06c7f7ac6a29",
+    "compressedSha256": "6a9be39abf2dc03c4999a5375e6954a1e2cda079b617a4ff1f9e90576578889c"
+  },
+  "temporaryRemoved": true,
+  "childrenRemaining": 0,
+  "observerRepairs": [],
+  "malformedStdin": [
+    {
+      "id": "add-held-missing-content",
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "EAGAIN: resource temporarily unavailable, read\n"
+      },
+      "bytesSent": 0,
+      "killedForRead": false
+    },
+    {
+      "id": "add-held-missing-file",
+      "events": [
+        {
+          "method": "readFileSync",
+          "role": "stdin",
+          "fd": 0
+        }
+      ],
+      "receipt": {
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "EAGAIN: resource temporarily unavailable, read\n"
+      },
+      "bytesSent": 0,
+      "killedForRead": false
+    }
+  ],
+  "guiOrNativeUI": false,
+  "clipboard": false
+}
