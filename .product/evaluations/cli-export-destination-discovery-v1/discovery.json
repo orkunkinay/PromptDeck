@@ -1,0 +1,312 @@
+{
+  "revision": "9bc0312e0128566a2319d87b78941deec9817587",
+  "source": "/tmp/promptdeck-export-discovery-OwhGWK",
+  "evidenceType": "synthetic actual packaged CLI capture, backup, import and self-target export",
+  "node": "v24.18.0",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-export-discovery-OwhGWK/bin/promptdeck.mjs",
+      "sha256": "cca467d41e2f8bff8526686ab252c0205d9cc2808564054cb21eac492613f237"
+    },
+    {
+      "path": "/tmp/promptdeck-export-discovery-OwhGWK/src/cli/run.ts",
+      "sha256": "9b28c3a4d0b9675a0977751e825f4e29c805e956c12880f2160b120a576fca42"
+    },
+    {
+      "path": "/tmp/promptdeck-export-discovery-OwhGWK/src/core/fileStore.ts",
+      "sha256": "eaf5ab0e82c3eba4622428f0b570269f9882768f7be449504b532d6b0cf5496a"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-export-destination-discovery-v1/run.mjs",
+      "sha256": "1707a1ed131f44baa3bcb1d9ab5a3a59df013ec6ca0ecd4e5e0de33bf98286ea"
+    }
+  ],
+  "normal": {
+    "add": {
+      "args": [
+        "add",
+        "/portable-capture",
+        "--title",
+        "Portability capture",
+        "--alias",
+        "portable-short",
+        "--tags",
+        "capture,reuse",
+        "--desc",
+        "Synthetic portability journey"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Added /portable-capture (portable-capture).\n"
+    },
+    "firstPrint": {
+      "args": [
+        "print",
+        "/portable-short",
+        "--exact"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "Capture α\r\nsecond line, no final newline",
+      "stdoutHex": "4361707475726520ceb10d0a7365636f6e64206c696e652c206e6f2066696e616c206e65776c696e65",
+      "stderr": ""
+    },
+    "edit": {
+      "args": [
+        "edit",
+        "/portable-capture",
+        "--content",
+        "Reusable β\nline two\n"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Updated /portable-capture (portable-capture).\n"
+    },
+    "exportSafe": {
+      "args": [
+        "export",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/safe-backup.json"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Exported backup to /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/safe-backup.json.\n"
+    },
+    "importFresh": {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/safe-backup.json",
+        "--mode",
+        "replace"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Imported (replace): 6 added, 0 merged, 5 replaced, 0 skipped.\n"
+    },
+    "restoredPrint": {
+      "args": [
+        "print",
+        "/portable-short",
+        "--exact"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "Reusable β\nline two\n",
+      "stdoutHex": "5265757361626c6520ceb20a6c696e652074776f0a",
+      "stderr": ""
+    },
+    "prompt": {
+      "id": "portable-capture",
+      "title": "Portability capture",
+      "command": "/portable-capture",
+      "aliases": [
+        "/portable-short"
+      ],
+      "tags": [
+        "capture",
+        "reuse"
+      ],
+      "description": "Synthetic portability journey",
+      "defaultVersionId": "v2",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "portable-capture",
+          "label": "Original",
+          "content": "Capture α\r\nsecond line, no final newline",
+          "changelog": "Created prompt",
+          "createdAt": "2026-12-02T12:03:06.578Z",
+          "createdBy": "local user",
+          "isDefault": false
+        },
+        {
+          "id": "v2",
+          "promptId": "portable-capture",
+          "label": "Current default",
+          "content": "Reusable β\nline two\n",
+          "changelog": "Saved edit",
+          "createdAt": "2026-12-02T12:03:06.710Z",
+          "createdBy": "local user",
+          "isDefault": true
+        }
+      ],
+      "variants": [],
+      "variables": {},
+      "createdAt": "2026-12-02T12:03:06.578Z",
+      "updatedAt": "2026-12-02T12:03:06.710Z",
+      "usageCount": 0,
+      "body": "Reusable β\nline two\n"
+    },
+    "checks": {
+      "allCommandsSuccessful": true,
+      "captureExact": true,
+      "twoVersionHistory": true,
+      "exportReadOnly": true,
+      "exactBackupRecords": true,
+      "exactImportedRecords": false,
+      "exactImportedSettings": true,
+      "reuseExact": true
+    }
+  },
+  "normalImportDifferences": [
+    {
+      "id": "paper-reading",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    },
+    {
+      "id": "blog-evolution",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    },
+    {
+      "id": "coding-agent-prod",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    },
+    {
+      "id": "research-critique",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    },
+    {
+      "id": "summarize-chapter",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    },
+    {
+      "id": "portable-capture",
+      "fields": [
+        {
+          "key": "useCount",
+          "before": {
+            "absent": true
+          },
+          "after": 0
+        }
+      ]
+    }
+  ],
+  "normalizedImportedRecordsMatch": true,
+  "selfExport": {
+    "exportSelf": {
+      "args": [
+        "export",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/self-target.json"
+      ],
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Exported backup to /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/self-target.json.\n"
+    },
+    "reuseAfterSelf": {
+      "args": [
+        "print",
+        "/portable-short",
+        "--exact"
+      ],
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Library file is not a valid PromptDeck library.\n"
+    },
+    "listAfterSelf": {
+      "args": [
+        "list"
+      ],
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Library file is not a valid PromptDeck library.\n"
+    },
+    "beforeKind": "promptdeck.library",
+    "afterKind": "promptdeck.backup",
+    "beforeBytesSha256": "7337e70d0fdd24d3255665e7a162bf1a6d76704753cd95fc014330fe9f7779d5",
+    "afterBytesSha256": "c58f7167a4f5b454be3d9584376f6b53d89c5e5ed96352e2056dd07965915a7e",
+    "libraryReplaced": true,
+    "backupStillContainsExactPrompts": true,
+    "failedReadsPreserveBackupBytes": true
+  },
+  "recovery": {
+    "importRecovery": {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-export-destination-9UNTXX/safe-backup.json",
+        "--mode",
+        "replace"
+      ],
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stdoutHex": "",
+      "stderr": "Library file is not a valid PromptDeck library.\n"
+    },
+    "targetBytesUnchanged": true,
+    "targetKind": "promptdeck.backup"
+  },
+  "raw": {
+    "path": "discovery.raw.json.gz",
+    "decodedSha256": "c2a3ea9e9180dea5fb288e7d2b202475148da6dbe355f947899a2ea8fa705d78",
+    "compressedSha256": "7334102380cabb2e4f2cc47c4e6d5c3fa0c768259ac24207d67d5ddb18fc3828",
+    "decodedBytes": 34691,
+    "compressedBytes": 4685
+  },
+  "sourceObservations": {
+    "nativeExport": {
+      "path": "extensions/vscode/src/extension.ts",
+      "sha256": "b125e693e3fca6d1f259a5f7af62e40420fcd272f70f081826f0ee70302445aa",
+      "observed": "exportBackup writes selected target.fsPath with fs.writeFileSync after reading openLibrary().exportBackupString()",
+      "nativeExecution": "not run"
+    },
+    "backupValidation": {
+      "path": "src/shared/backup/validateBackup.ts",
+      "sha256": "6583f734bf823f3fdbfbc960ab5d77da19006edd3844b2a8aa007b5b8619e884",
+      "observed": "Adds a fallback useCount property when absent during backup validation"
+    }
+  }
+}
