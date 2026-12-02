@@ -17,6 +17,7 @@ import {
   isProtectedInput,
   isEditableReplacement,
   isReadonlyTextInput,
+  isUnsupportedEmailInput,
   type EditableElement
 } from "./insertion/editable";
 import { insertOrCopy, isInsertionInputEvent } from "./insertion/insertionService";
@@ -216,7 +217,7 @@ export class PaletteController {
   }
 
   private onInput = (event: Event): void => {
-    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event) || this.ignoreEmailInput(event)) return;
     if (!this.settingsKnown) {
       const target = getActiveEditable();
       this.startupInputTarget = event.isTrusted && event instanceof InputEvent &&
@@ -244,6 +245,14 @@ export class PaletteController {
 
   private ignoreReadonlyInput(event?: Event): boolean {
     if (!isReadonlyTextInput(getDeepActiveElement())) return Boolean(event?.composedPath().some(isReadonlyTextInput));
+    this.startupInputTarget = null;
+    this.resetOpaqueInput();
+    if (this.state.open) this.dismiss();
+    return true;
+  }
+
+  private ignoreEmailInput(event?: Event): boolean {
+    if (!isUnsupportedEmailInput(getDeepActiveElement())) return Boolean(event?.composedPath().some(isUnsupportedEmailInput));
     this.startupInputTarget = null;
     this.resetOpaqueInput();
     if (this.state.open) this.dismiss();
@@ -290,7 +299,7 @@ export class PaletteController {
 
   private onKeyup = (event: KeyboardEvent): void => {
     if (!this.settingsKnown) return;
-    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event) || this.ignoreEmailInput(event)) return;
     if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Control", "Meta", "Alt", "Shift"].includes(event.key)) this.updateFromCaret();
   };
 
@@ -312,7 +321,7 @@ export class PaletteController {
       this.dismiss();
       return;
     }
-    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event) || this.ignoreEmailInput(event)) return;
     if (this.state.open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       void sendRuntimeMessage<void>({ type: "OPEN_OPTIONS" });
@@ -355,6 +364,7 @@ export class PaletteController {
 
   private updateFromCaret(): boolean {
     if (!this.settingsKnown) return false;
+    if (this.ignoreEmailInput()) return true;
     if (isHostDisabled(getCurrentHost(), this.settings.disabledHosts)) return false;
     const editable = getActiveEditable();
     if (!editable) return false;
@@ -418,8 +428,8 @@ export class PaletteController {
   }
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
-    if (this.ignoreReadonlyInput()) return;
-    if (this.commandLostEditability() || isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
+    if (this.ignoreReadonlyInput() || this.ignoreEmailInput()) return;
+    if (this.commandLostEditability() || isUnsupportedEmailInput(this.activeEditable) || isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
       this.resetOpaqueInput();
       this.dismiss();
       return;
@@ -443,7 +453,7 @@ export class PaletteController {
       await this.refreshData();
       if (!ownsIntent() || getDeepActiveElement() !== focus ||
         isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement())) return;
-      if (!isEditableReplacement(editable, command.start, command.end) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
+      if (!isEditableReplacement(editable, command.start, command.end) || isUnsupportedEmailInput(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
         this.resetOpaqueInput();
         this.dismiss();
         return;
@@ -481,7 +491,7 @@ export class PaletteController {
       isCurrent
     );
     if (result.stale) {
-      if (isCurrent() && (!isEditableReplacement(editable, command.start, command.end) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
+      if (isCurrent() && (!isEditableReplacement(editable, command.start, command.end) || isUnsupportedEmailInput(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
         this.resetOpaqueInput();
         this.dismiss();
       }

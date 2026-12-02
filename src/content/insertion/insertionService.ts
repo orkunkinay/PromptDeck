@@ -1,4 +1,4 @@
-import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isEditableReplacement, isReadonlyTextInput, isTextInput, type EditableElement } from "./editable";
+import { getActiveEditable, getDeepActiveElement, hasLostContentEditable, isEditableReplacement, isReadonlyTextInput, isUnsupportedEmailInput, isTextInput, type EditableElement } from "./editable";
 import { domPointForOffset, isEditableDomRange, serializeEditable } from "./serialize";
 import { createEditorAdapters, resolveEditorAdapter } from "../adapters/siteAdapter";
 
@@ -169,8 +169,10 @@ function setTextInputValue(element: HTMLInputElement | HTMLTextAreaElement, valu
 function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   if (!request.target || !isTextInput(request.target)) return directResult(false, "text-input", "No text input target");
   const element = request.target;
+  if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
   focusEditable(element);
+  if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   const beforeText = element.value;
   const start = request.preserveCommand ? element.selectionStart ?? element.value.length : request.replaceRange?.start ?? element.selectionStart ?? element.value.length;
   const end = request.preserveCommand ? element.selectionEnd ?? element.value.length : request.replaceRange?.end ?? element.selectionEnd ?? element.value.length;
@@ -179,6 +181,7 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const spacer = request.preserveCommand && before && !/\s$/.test(before) ? " " : "";
   const nextValue = `${before}${spacer}${request.text}${after}`;
   const accepted = dispatchBeforeInputEvent(element, request.text);
+  if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
   if (!accepted) {
     const applied = element.value !== beforeText && normalizeEditorText(element.value) === normalizeEditorText(nextValue);
@@ -351,6 +354,7 @@ const editorAdapters = createEditorAdapters({
 });
 
 async function tryDirectInsertion(request: InsertionRequest): Promise<InsertionResult> {
+  if (isUnsupportedEmailInput(request.target ?? getDeepActiveElement())) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   const element: EditableElement | null = request.target ?? getActiveEditable();
   try {
     if (!element) return directResult(false, "none", "No active editable");

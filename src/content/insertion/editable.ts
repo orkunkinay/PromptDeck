@@ -25,6 +25,10 @@ export function isTextInput(element: Element | null): element is HTMLInputElemen
   return ["text", "search", "email", "url", "tel", "password"].includes(type);
 }
 
+export function isUnsupportedEmailInput(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement && target.type === "email";
+}
+
 export function isReadonlyTextInput(target: EventTarget | null): boolean {
   return target instanceof Element && isTextInput(target) && target.readOnly;
 }
@@ -53,7 +57,7 @@ export function getDeepActiveElement(): Element | null {
 
 export function getActiveEditable(): EditableElement | null {
   const active = getDeepActiveElement();
-  if (isProtectedInput(active)) return null;
+  if (isProtectedInput(active) || isUnsupportedEmailInput(active)) return null;
   if (isTextInput(active)) return active;
   if (isContentEditableElement(active)) return (active.closest("[contenteditable='true']") as HTMLElement) || active;
   return null;
