@@ -1,0 +1,694 @@
+{
+  "kind": "vscode-insertion-outcome-v1",
+  "evidenceType": "synthetic",
+  "version": "1.147.0",
+  "cases": [
+    {
+      "id": "reversed-unicode-selection",
+      "passed": true,
+      "before": {
+        "text": "😀 before TARGET after",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "😀 before βeta after",
+        "eol": 1,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "😀 before TARGET after",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    10
+                  ],
+                  "end": [
+                    0,
+                    16
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  10
+                ],
+                "end": [
+                  0,
+                  16
+                ],
+                "text": "βeta"
+              }
+            ],
+            "after": {
+              "text": "😀 before βeta after",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "chatSessionInput:input-0",
+            "version": 2,
+            "changes": [
+              {
+                "text": "",
+                "rangeLength": 0
+              }
+            ]
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "βeta",
+                "rangeLength": 6
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "😀 before βeta after"
+    },
+    {
+      "id": "multiple-nonempty-reverse-order",
+      "passed": true,
+      "before": {
+        "text": "first XX last\nsecond YY done",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "first VALUE last\nsecond VALUE done",
+        "eol": 1,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "first XX last\nsecond YY done",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    1,
+                    7
+                  ],
+                  "end": [
+                    1,
+                    9
+                  ],
+                  "empty": false
+                },
+                {
+                  "start": [
+                    0,
+                    6
+                  ],
+                  "end": [
+                    0,
+                    8
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  1,
+                  7
+                ],
+                "end": [
+                  1,
+                  9
+                ],
+                "text": "VALUE"
+              },
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  6
+                ],
+                "end": [
+                  0,
+                  8
+                ],
+                "text": "VALUE"
+              }
+            ],
+            "after": {
+              "text": "first VALUE last\nsecond VALUE done",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "VALUE",
+                "rangeLength": 2
+              },
+              {
+                "text": "VALUE",
+                "rangeLength": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "first VALUE last\nsecond VALUE done"
+    },
+    {
+      "id": "crlf-crossline-selection",
+      "passed": true,
+      "before": {
+        "text": "ONE\r\nTWO\r\nTHREE",
+        "eol": 2,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "Oα\r\nβO\r\nTHREE",
+        "eol": 2,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ONE\r\nTWO\r\nTHREE",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    1
+                  ],
+                  "end": [
+                    1,
+                    2
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  1
+                ],
+                "end": [
+                  1,
+                  2
+                ],
+                "text": "α\nβ"
+              }
+            ],
+            "after": {
+              "text": "Oα\r\nβO\r\nTHREE",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "α\r\nβ",
+                "rangeLength": 6
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "Oα\r\nβO\r\nTHREE"
+    },
+    {
+      "id": "identical-partial-selected-unicode",
+      "passed": true,
+      "before": {
+        "text": "prefix 😀 suffix",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "prefix 😀 suffix",
+        "eol": 1,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "prefix 😀 suffix",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    7
+                  ],
+                  "end": [
+                    0,
+                    9
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  7
+                ],
+                "end": [
+                  0,
+                  9
+                ],
+                "text": "😀"
+              }
+            ],
+            "after": {
+              "text": "prefix 😀 suffix",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "😀",
+                "rangeLength": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "prefix 😀 suffix"
+    },
+    {
+      "id": "readonly-selected-different-text",
+      "passed": true,
+      "before": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": []
+      },
+      "after": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck could not insert into this editor. Choose an editable document and try again, or use Copy Prompt."
+          }
+        ],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1,
+              "uri": "pd-outcome-readonly:/holdout-1.txt",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    0,
+                    8
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  0
+                ],
+                "end": [
+                  0,
+                  8
+                ],
+                "text": "OTHER"
+              }
+            ],
+            "after": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1
+            }
+          }
+        ],
+        "changes": []
+      },
+      "expected": "ORIGINAL DOCUMENT"
+    }
+  ],
+  "active": true,
+  "observations": [
+    {
+      "id": "readonly-selected-same-text",
+      "before": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": []
+      },
+      "after": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1,
+              "uri": "pd-outcome-content:/holdout-0.txt",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    0,
+                    17
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  0
+                ],
+                "end": [
+                  0,
+                  17
+                ],
+                "text": "ORIGINAL DOCUMENT"
+              }
+            ],
+            "after": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1
+            }
+          }
+        ],
+        "changes": []
+      },
+      "expected": "ORIGINAL DOCUMENT",
+      "classification": "Ambiguous readonly intentional-noop boundary; not acceptance metric"
+    }
+  ],
+  "nativeApiObservation": {
+    "classification": "Direct VS Code API concurrency control, outside PromptDeck command acceptance cases",
+    "results": [
+      true,
+      false
+    ],
+    "text": "FIRSTORIGINAL DOCUMENT",
+    "version": 2
+  },
+  "profileRemoved": true,
+  "completed": true,
+  "passed": 5,
+  "total": 5,
+  "revision": "a056a256392b7904a2096d0a6dffe94452583c36",
+  "source": "/tmp/promptdeck-042-candidate-Da9KLz",
+  "executable": "/Applications/Visual Studio Code.app/Contents/MacOS/Code",
+  "exitCode": 0,
+  "clipboardInstrumentationSites": 3,
+  "originalBundleSha256": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+  "rendererObservations": [
+    {
+      "sequence": 0,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    },
+    {
+      "sequence": 1,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "title": "[Extension Development Host] PD-O38-READINESS",
+      "endpoint": "http://127.0.0.1:59833",
+      "verifiedNativeWorkbench": true,
+      "phase": "readiness",
+      "actualQuery": "",
+      "rows": [
+        "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation"
+      ],
+      "selectedRow": "/native-outcome-probeNative outcome probeSynthetic insertion outcome evaluation",
+      "targets": [
+        {
+          "id": "137241D94BBE47112DD26EF05FC9DD97",
+          "title": "[Extension Development Host] PD-O38-READINESS",
+          "url": "vscode-file://vscode-app/Applications/Visual%20Studio%20Code.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+        }
+      ]
+    }
+  ],
+  "sourceSha256": "b125e693e3fca6d1f259a5f7af62e40420fcd272f70f081826f0ee70302445aa",
+  "adapterSha256": "ecee053fe0789c505f5b878b1edbc6bf96a0cfddc7a96005eca7202014217864",
+  "fixtureSha256": "6883f128f101aab4a208effd8b36d40a788d6ee05d64eacb069833625e88ca99",
+  "scenariosSha256": "253df8ce5169d5929b3a55310e822ede7060f6c9f3e2db4e413e7fe4fe42b2bb",
+  "nativeLogs": "\nDevTools listening on ws://127.0.0.1:59833/devtools/browser/181b976c-26f4-4a32-99b7-3da9aba19e63\nWarning: 'remote-debugging-port' is not in the list of known options, but still passed to Electron/Chromium.\nWarning: 'remote-debugging-address' is not in the list of known options, but still passed to Electron/Chromium.\n\u001b[90m[main 2026-12-02T11:39:49.294Z]\u001b[0m [node-compile-cache] main: packaged cache enabled (status: enabled, configured: /Applications/Visual Studio Code.app/Contents/Resources/app/node-compile-cache/main, active: /Applications/Visual Studio Code.app/Contents/Resources/app/node-compile-cache/main/v24.22.1-arm64-d4bb394e)\n\u001b[90m[main 2026-12-02T11:39:49.565Z]\u001b[0m StorageMainService: creating application shared storage\n\u001b[90m[main 2026-12-02T11:39:49.638Z]\u001b[0m [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)\n\u001b[90m[main 2026-12-02T11:39:49.638Z]\u001b[0m [shared storage] Initializing fallback application storage (path: in-memory)\n\u001b[90m[main 2026-12-02T11:39:49.712Z]\u001b[0m [shared storage] Fallback application storage initialized with 3 items\n\u001b[90m[main 2026-12-02T11:39:49.713Z]\u001b[0m update#setState disabled\n\u001b[90m[main 2026-12-02T11:39:49.713Z]\u001b[0m update#ctor - updates are disabled by the environment\nVia 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.\nVia 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.\nVia 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.\n[RemoteAgentHost] Reconciling: desired=[], current=[]\n[AgentHost:renderer] Acquiring MessagePort to agent host...\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey=\"chat.currentLanguageModel.panel\" widgetViewKind=\"view\"\nStarted initializing default profile extensions in extensions installation folder. file:///var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd038-independent-q1PHwM/extensions\nCompleted initializing default profile extensions in extensions installation folder. file:///var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd038-independent-q1PHwM/extensions\n[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false\nLoading development extension at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd038-independent-q1PHwM/extension\nExtension 'github.copilot-chat' appears in product.json but enables LESS API proposals than the extension wants.\npackage.json (LOSES): agentSessionsWorkspace\nspeech\nstructuralDiff\nagentsWindowConfiguration\nchatDebug\nchatHooks\nenvIsConnectionMetered\nextensionsAny\nnewSymbolNamesProvider\ninteractive\ncodeActionAI\nactiveComment\ncommentReveal\ncontribCommentThreadAdditionalMenu\ncontribCommentsViewThreadMenus\ncontribChatEditorInlineGutterMenu\ndocumentFiltersExclusive\nembeddings\nfindTextInFiles\nfindTextInFiles2\nlanguageModelToolSupportsModel\nfindFiles2\ntextSearchProvider\nterminalDataWriteEvent\nterminalExecuteCommandEvent\nterminalSelection\nterminalQuickFixProvider\nmappedEditsProvider\naiRelatedInformation\naiSettingsSearch\nchatParticipantAdditions\ndefaultChatParticipant\ncontribSourceControlInputBoxMenu\nauthLearnMore\nauthIssuers\ntestObserver\naiTextSearchProvider\nchatParticipantPrivate\nchatProvider\ncontribDebugCreateConfiguration\nchatReferenceDiagnostic\ntextSearchProvider2\nchatReferenceBinaryData\nlanguageModelSystem\nlanguageModelCapabilities\nlanguageModelPricing\nlanguageModelRateLimit\ninlineCompletionsAdditions\nchatStatusItem\nchatInputNotification\ntaskProblemMatcherStatus\ncontribLanguageModelToolSets\ntextDocumentChangeReason\nresolvers\ntaskExecutionTerminal\ndataChannels\nlanguageModelThinkingPart\nchatSessionsProvider\ndevDeviceId\ncontribEditorContentMenu\nchatPromptFiles\nmcpServerDefinitions\ntabInputMultiDiff\nworkspaceTrust\nenvironmentPower\nterminalTitle\ntoolInvocationApproveCombination\nchatSessionCustomizationProvider\nproduct.json (WINS): agentSessionsWorkspace\nagentsWindowConfiguration\ninteractive\nterminalDataWriteEvent\nterminalExecuteCommandEvent\nterminalSelection\nterminalQuickFixProvider\nchatParticipantAdditions\ndefaultChatParticipant\nembeddings\nchatProvider\nmappedEditsProvider\naiRelatedInformation\naiSettingsSearch\ncodeActionAI\nfindTextInFiles\nfindTextInFiles2\ntextSearchProvider\ntextSearchProvider2\nactiveComment\ncommentReveal\ncontribSourceControlInputBoxMenu\ncontribCommentEditorActionsMenu\ncontribCommentThreadAdditionalMenu\ncontribCommentsViewThreadMenus\ncontribChatEditorInlineGutterMenu\nextensionAffinity\nnewSymbolNamesProvider\nfindFiles2\nchatReferenceDiagnostic\nextensionsAny\nauthLearnMore\nauthIssuers\ntestObserver\naiTextSearchProvider\ndocumentFiltersExclusive\nchatParticipantPrivate\ncontribDebugCreateConfiguration\ninlineCompletionsAdditions\nchatReferenceBinaryData\nlanguageModelSystem\nlanguageModelCapabilities\nlanguageModelThinkingPart\nlanguageModelToolSupportsModel\nchatStatusItem\ntaskProblemMatcherStatus\ncontribLanguageModelToolSets\ntextDocumentChangeReason\nresolvers\ntaskExecutionTerminal\ndataChannels\nchatSessionsProvider\nchatSessionCustomizationProvider\ndevDeviceId\ncontribEditorContentMenu\ntokenInformation\ntoolInvocationApproveCombination\nchatPromptFiles\nmcpServerDefinitions\ntabInputMultiDiff\nworkspaceTrust\nchatHooks\nchatDebug\nenvIsConnectionMetered\nenvironmentPower\nterminalTitle\nlanguageModelPricing\nlanguageModelRateLimit\nchatInputNotification\nspeech\nDELTA: structuralDiff\nProceeding with EXTRA proposals (structuralDiff) because extension is in development mode. Still, this EXTENSION WILL BE BROKEN unless product.json is updated.\nSettings Sync: Account status changed from uninitialized to unavailable\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey=\"chat.currentLanguageModel.panel\" widgetViewKind=\"view\"\n[RemoteAgentHost] Reconciling: desired=[], current=[]\n\u001b[90m[main 2026-12-02T11:39:54.143Z]\u001b[0m AgentHostProcessManager: agent host started\n[AgentHost:renderer] MessagePort acquired, creating client...\nStarted local extension host with pid 3105.\n[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false\n[CloudSandboxApi] No 'github' session with scopes [read:user, user:email, repo, workflow]\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey=\"chat.currentLanguageModel.panel\" widgetViewKind=\"view\"\n[RemoteAgentHostProtocol] Sending initialize: address=local clientId=689fae9c-5a60-494e-9bf7-324381e888bc requestId=1\n[RemoteAgentHostProtocol] Initialized: address=local clientId=689fae9c-5a60-494e-9bf7-324381e888bc durationMs=7080\n[AgentHost:renderer] Protocol connection established; clientId=689fae9c-5a60-494e-9bf7-324381e888bc\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[AgentHost] No signed-in session resolved for resource: https://api.github.com/repos\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[AgentHostCustomizationMarketplace] Unable to load session-bound SDK installation receipts { name: 'Error' }\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n[ChatModelSelection] event=no-model-at-toolbar-build surface=\"workbench\" sessionKey=\"agent-host-copilotcli\" conversationKey=\"agent-host-copilotcli:/untitled-d2573114-a272-487d-ae60-db16c741ba27\" modelTarget=\"agent-host-copilotcli\" storageKey=\"chat.currentLanguageModel.panel.agent-host-copilotcli\" widgetViewKind=\"view\"\n\u001b[90m[main 2026-12-02T11:40:00.819Z]\u001b[0m Extension host with pid 3105 exited with code: 0, signal: unknown.\n"
+}

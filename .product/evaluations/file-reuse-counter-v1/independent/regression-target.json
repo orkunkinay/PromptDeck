@@ -1,0 +1,125 @@
+{
+  "kind": "vscode-insertion-target-v1",
+  "evidenceType": "synthetic",
+  "version": "1.147.0",
+  "cases": [
+    {
+      "id": "return-original-editor-false",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "activeBefore": {
+          "sameOriginal": true,
+          "sameReturned": true,
+          "uri": "untitled:Untitled-1",
+          "selection": {
+            "start": {
+              "line": 0,
+              "character": 6
+            },
+            "end": {
+              "line": 0,
+              "character": 12
+            },
+            "active": {
+              "line": 0,
+              "character": 12
+            },
+            "anchor": {
+              "line": 0,
+              "character": 6
+            }
+          }
+        },
+        "first": "FIRST SYNTHETIC VALUE",
+        "second": "SECOND TARGET"
+      }
+    },
+    {
+      "id": "return-original-editor-true",
+      "passed": true,
+      "observed": {
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "activeBefore": {
+          "sameOriginal": true,
+          "sameReturned": true,
+          "uri": "untitled:Untitled-1",
+          "selection": {
+            "start": {
+              "line": 0,
+              "character": 6
+            },
+            "end": {
+              "line": 0,
+              "character": 12
+            },
+            "active": {
+              "line": 0,
+              "character": 12
+            },
+            "anchor": {
+              "line": 0,
+              "character": 6
+            }
+          }
+        },
+        "first": "FIRST SYNTHETIC VALUE",
+        "second": "SECOND TARGET"
+      }
+    },
+    {
+      "id": "same-document-different-pane",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck insertion stopped because the target editor changed or closed. Return to the intended editor and try again."
+          }
+        ],
+        "text": "SAME DOCUMENT",
+        "actuallyDifferent": true,
+        "activeSplit": true
+      }
+    },
+    {
+      "id": "initially-absent-editor-appears",
+      "passed": true,
+      "observed": {
+        "usageCount": 0,
+        "copies": [
+          "SYNTHETIC VALUE"
+        ],
+        "feedback": [
+          {
+            "kind": "showInformationMessage",
+            "message": "No active editor — prompt copied to the clipboard instead."
+          }
+        ],
+        "text": "LATER DOCUMENT"
+      }
+    }
+  ],
+  "active": true,
+  "completed": true,
+  "passed": 4,
+  "total": 4,
+  "sourceRevision": "a056a256392b7904a2096d0a6dffe94452583c36",
+  "sourceSha256": "b125e693e3fca6d1f259a5f7af62e40420fcd272f70f081826f0ee70302445aa",
+  "originalBundleSha256": "673b60e1554fda0cea5d3d519d925b343ebac8de86ae2051d31a80ab03deee91",
+  "scenariosSha256": "672ed5c6f2642ab355798efd263d239e4134e99d2d0003dfa7198e6afdcd4958",
+  "instrumentation": {
+    "temporaryGeneratedBundleOnly": true,
+    "nativeClipboardCallsReplaced": 3,
+    "feedbackCallsObserved": 21,
+    "nativeClipboard": "Replaced with a file recorder.",
+    "feedback": "Recorded and forwarded to VS Code.",
+    "input": "Native Quick Pick and input box accepted through VS Code commands."
+  }
+}
