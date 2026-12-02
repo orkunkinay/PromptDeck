@@ -41,7 +41,6 @@ interface State {
   selectedIndex: number;
   rect?: DOMRect;
   message?: string;
-  error?: string;
   expanded: boolean;
   askPending: boolean;
 }
@@ -65,6 +64,7 @@ export class PaletteController {
   private dom: PaletteDom;
   private prompts: Prompt[] = [];
   private promptsLoaded = false;
+  private initialLoadFailed = false;
   private refreshPromise: Promise<void> | null = null;
   private settings: PromptDeckSettings = defaultSettings;
   private activeEditable: EditableElement | null = null;
@@ -131,6 +131,7 @@ export class PaletteController {
   private async refreshData(): Promise<void> {
     if (this.refreshPromise) return this.refreshPromise;
     this.refreshPromise = this.loadData();
+    if (!this.promptsLoaded && this.initialLoadFailed) this.render();
     await this.refreshPromise;
   }
 
@@ -142,14 +143,14 @@ export class PaletteController {
       ]);
       this.prompts = prompts;
       this.promptsLoaded = true;
+      this.initialLoadFailed = false;
       this.settings = settings;
       this.refreshOpenState();
-    } catch (error) {
-      this.settings = defaultSettings;
-      const message = error instanceof Error ? error.message : "Could not load PromptDeck.";
-      this.setState({ error: message });
+    } catch {
+      if (!this.promptsLoaded) this.initialLoadFailed = true;
     } finally {
       this.refreshPromise = null;
+      if (!this.promptsLoaded && this.initialLoadFailed) this.render();
     }
   }
 
@@ -179,7 +180,6 @@ export class PaletteController {
     this.setState({
       results,
       selectedIndex: Math.min(this.state.selectedIndex, Math.max(0, results.length - 1)),
-      error: undefined
     });
   }
 
@@ -266,7 +266,8 @@ export class PaletteController {
       consumePromptDeckKeyboardEvent(event);
       this.select(this.nextIndex(-1));
     } else if (event.key === "Tab") {
-      if (this.promptsLoaded && this.state.results.length === 0 && !this.state.error && !this.state.message) {
+      if ((!this.promptsLoaded && this.initialLoadFailed) ||
+        (this.promptsLoaded && this.state.results.length === 0 && !this.state.message)) {
         this.resetOpaqueInput();
         this.dismiss();
         return;
@@ -328,7 +329,6 @@ export class PaletteController {
       expanded: false,
       askPending: false,
       message: undefined,
-      error: undefined
     });
   }
 
@@ -355,8 +355,12 @@ export class PaletteController {
     const ownsIntent = () =>
       attempt === this.insertionAttempt && this.state.open && this.state.command === command &&
       this.activeEditable === editable && this.opaqueInputTarget === opaqueTarget;
+    if (!this.promptsLoaded && (this.ignoreProtectedInput() || isProtectedInput(editable) || isProtectedInput(opaqueTarget))) return;
+    if (!this.promptsLoaded && this.initialLoadFailed) {
+      void this.refreshData();
+      return;
+    }
     if (!this.promptsLoaded) {
-      if (this.ignoreProtectedInput() || isProtectedInput(editable) || isProtectedInput(opaqueTarget)) return;
       const focus = getDeepActiveElement();
       const snapshot = editable ? getEditableSnapshot(editable) : null;
       await this.refreshData();
@@ -377,7 +381,7 @@ export class PaletteController {
     if (!selected || !this.state.command) return;
     const askChoice = this.settings.insertionMode === "ask" && this.state.askPending && !options.copy && !options.askChoice ? "direct" : options.askChoice;
     if (this.settings.insertionMode === "ask" && !options.copy && !askChoice) {
-      this.setState({ askPending: true, expanded: false, message: undefined, error: undefined });
+      this.setState({ askPending: true, expanded: false, message: undefined });
       return;
     }
     const resolved = resolvePromptContent(selected, command.suffix);
@@ -412,7 +416,7 @@ export class PaletteController {
 
   private dismiss(): void {
     this.setActiveEditable(null);
-    this.setState({ open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false, message: undefined, error: undefined });
+    this.setState({ open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false, message: undefined });
   }
 
   private setState(next: Partial<State>): void {
@@ -545,19 +549,26 @@ export class PaletteController {
     root.style.left = `${Math.max(12, Math.min(window.innerWidth - 520, this.state.rect?.left || 20))}px`;
 
     const selected = this.state.results[this.state.selectedIndex]?.prompt;
-    title.textContent = this.state.message || selected?.title || (this.state.command?.raw ? "No matching prompt" : `Type ${this.settings.trigger}`);
+    if (!this.promptsLoaded) {
+      const failed = this.initialLoadFailed && this.refreshPromise === null;
+      title.textContent = failed ? "Load failed" : "Loading prompts…";
+      hint.textContent = failed ? "Enter retry · Esc dismiss" : "Esc dismiss";
+    } else {
+      title.textContent = this.state.message || selected?.title || (this.state.command?.raw ? "No matching prompt" : `Type ${this.settings.trigger}`);
+      hint.textContent =
+        !selected
+          ? "Esc dismiss · Tab next"
+          : this.settings.insertionMode === "ask"
+            ? "Enter choose"
+            : this.settings.insertionMode === "clipboard"
+              ? "Enter copy"
+              : "Enter insert";
+    }
     hint.hidden = this.state.askPending || Boolean(this.state.message);
-    hint.textContent =
-      this.promptsLoaded && !selected && !this.state.error
-        ? "Esc dismiss · Tab next"
-        : this.settings.insertionMode === "ask"
-        ? "Enter choose"
-        : this.settings.insertionMode === "clipboard"
-          ? "Enter copy"
-          : "Enter insert";
     ask.hidden = !this.state.askPending || Boolean(this.state.message);
+    count.hidden = !this.promptsLoaded;
     count.textContent =
-      this.state.message
+      !this.promptsLoaded || this.state.message
         ? ""
         : this.state.results.length > 1
           ? `${this.state.selectedIndex + 1}/${this.state.results.length} Up/Down`
