@@ -1,6 +1,6 @@
 # 065. Stop insertion when an HTML editor loses editability
 
-Discovery and unchanged before-state comparison are complete. The first product trial is in progress.
+Accepted after separately verifying mutation authority and host keyboard continuation.
 
 ## Evidence and hypothesis
 
@@ -33,3 +33,13 @@ The independent actual MV3 run passed 2/5 groups and 71/80 predicates. Generic b
 The first candidate scored 8/8 fixed and 5/5 independently. A separate source review showed the existing controller could keep an open palette after a stale editability outcome. The frozen trusted-key comparison confirmed the consequence. The baseline consumed Enter and attempted clipboard fallback, then dismissed the palette. The first candidate prevented fallback, but kept the stale palette open and consumed both Enter and the following Tab. Both writable controls passed on both builds.
 
 Require the first key after a ready target loses editability to reach the host, dismiss the command tied to that target and preserve native Tab navigation. Preserve the original edit, selection, usage and clipboard predicates and the writable controls. The initial supplemental observer installed its listener after production's stopImmediatePropagation and could not record the canceled key. The paired correction installs it before product startup and keeps the original predicates. The incomplete receipt remains available. [Paired keyboard challenge](../evaluations/noneditable-content-v1/independent/keyboard-authority/paired-review.md)
+
+## Decision and learning
+
+The integrated change in `72dcbbd` cancels direct insertion when a recognized HTML target no longer permits editing. It owns keyboard actions only while the captured target is eligible. When the host changes editability during beforeinput, the adapter restores the original directional selection only if the temporary extension selection still owns both endpoints. A newer host selection and exact draft remain intact.
+
+Against the original baseline, the final fixed scores improved from 4/8 and 55/64 to 8/8 and 64/64. Independent MV3 moved from 2/5 and 71/80 to 5/5 and 80/80. The independent trusted-key comparison improved from 2/3 and 53/57 to 3/3 and 57/57, recovering the first candidate's 51/57 score. The first rejected key reaches the host and Tab moves to the next control. The measured invalidated actions produce no input, clipboard attempt or persisted use, and the writable controls retain their intended insertion behavior.
+
+The exact integrated build matches the independently measured artifacts. Root typecheck, 258 unit tests, the package policy and 10 scoped headless smokes passed. Controlled clipboard, normal veto, protected inputs, known readonly fields, startup intent and pending-action regressions passed. Eight optional IndexedDB unit cases remained skipped. VS Code was built offline with unchanged compiled entries. The separate locked-child discovery concerns a still-writable root. Host-window activity and natural workflow frequency remain outside these synthetic observations.
+
+[Integrated checks](../evaluations/noneditable-content-v1/integrated-verification.json) · [Independent acceptance](../evaluations/noneditable-content-v1/independent/independent-review.md) · [Locked child discovery](../evaluations/editable-island-discovery-v1/)
