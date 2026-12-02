@@ -1,0 +1,242 @@
+{
+  "revision": "ede7a6d22abbb1220a38dbb24f7adfe35254ce25",
+  "source": "/tmp/promptdeck-040-baseline-kPvYLn",
+  "evidenceType": "synthetic packaged CLI plus controlled source runtime",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "specSha256": "86980bddc601e0cc1504fce2bc72548ad80200e3375b70d485c92ff68395a0a5",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-040-baseline-kPvYLn/bin/promptdeck.mjs",
+      "sha256": "59516940f3cff38b063a975d6948db9a07d911b05cb6c0e9c76840befc57ddd5"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/fs-observer.cjs",
+      "sha256": "39c25b2dd3c6deb4407349fff144a7d0ffa2ca7bf9306d6be02e643e35fc1499"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/run.mjs",
+      "sha256": "1970d8f31ee7881a4ff105aa71b51251d420bcf991e255867380cccf2f12e76c"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/file-write-ownership-v1/controlled-driver.template.mjs",
+      "sha256": "b8711c50f8684c48ac8e91f03066c3de053b38431aa5b449338745cfdc27681b"
+    },
+    {
+      "path": "/tmp/promptdeck-040-baseline-kPvYLn/src/core/fileStore.ts",
+      "sha256": "aeb6b76a96addd7a12617ae8fe42276e219c192ea79b13b32a01bedfbcece5da"
+    },
+    {
+      "path": "/tmp/promptdeck-040-baseline-kPvYLn/src/core/library.ts",
+      "sha256": "dec5bb43ed47d2ac2be510573f231a38f7fd8008c088dee12b99bd697747506f"
+    },
+    {
+      "path": "/tmp/promptdeck-040-baseline-kPvYLn/src/cli/run.ts",
+      "sha256": "9b28c3a4d0b9675a0977751e825f4e29c805e956c12880f2160b120a576fca42"
+    }
+  ],
+  "passed": 5,
+  "total": 17,
+  "assertions": {
+    "passed": 65,
+    "total": 85
+  },
+  "raw": {
+    "path": "baseline.raw.json.gz",
+    "compression": "gzip",
+    "decodedSha256": "af6ea5802d205c3716882158d05d1de0225ed85bf168611bfa6bffae2c240383",
+    "compressedSha256": "1de633bb901412e5f35027a1d37c8d2c199b7b197748e7f6620995f5366c8915",
+    "decodedBytes": 849906,
+    "compressedBytes": 38265
+  },
+  "results": [
+    {
+      "id": "held-add-alpha-first",
+      "passed": false,
+      "checks": {
+        "heldBytesExact": true,
+        "firstAcknowledged": true,
+        "contenderOutcome": true,
+        "explicitRetrySucceeded": true,
+        "firstRecordRetained": false,
+        "initialRowsExact": true,
+        "secondRecordRetained": true
+      }
+    },
+    {
+      "id": "held-add-beta-first",
+      "passed": false,
+      "checks": {
+        "heldBytesExact": true,
+        "firstAcknowledged": true,
+        "contenderOutcome": true,
+        "explicitRetrySucceeded": true,
+        "firstRecordRetained": false,
+        "initialRowsExact": true,
+        "secondRecordRetained": true
+      }
+    },
+    {
+      "id": "settled-collision-distinct-from-busy",
+      "passed": true,
+      "checks": {
+        "firstSuccess": true,
+        "collisionFailure": true,
+        "distinctFromBusy": true,
+        "exactBytes": true
+      }
+    },
+    {
+      "id": "path-aliases-and-independent-library",
+      "passed": false,
+      "checks": {
+        "sameTargetDeclines": false,
+        "independentSucceeds": true,
+        "heldExact": false,
+        "retrySucceeds": true,
+        "ownerRetained": true
+      }
+    },
+    {
+      "id": "existing-read-only-during-write",
+      "passed": true,
+      "checks": {
+        "readsSucceed": true,
+        "noReadClaims": true,
+        "noReadRenames": true,
+        "exactBytes": true
+      }
+    },
+    {
+      "id": "rename-exception-release",
+      "passed": true,
+      "checks": {
+        "injected": true,
+        "failedBeforeCommit": true,
+        "oldBytes": true,
+        "nextSucceeds": true
+      }
+    },
+    {
+      "id": "killed-before-commit-two-recovery-processes",
+      "passed": false,
+      "checks": {
+        "killed": true,
+        "ownerData": true,
+        "oldStateBeforeRecovery": true,
+        "recoveryRecords": false,
+        "validRecoveryOutcomes": true,
+        "retries": true,
+        "deadClaimsRemoved": true
+      }
+    },
+    {
+      "id": "killed-after-native-commit",
+      "passed": true,
+      "checks": {
+        "killed": true,
+        "ownerData": true,
+        "oldStateBeforeRecovery": true,
+        "recoveryRecords": true,
+        "validRecoveryOutcomes": true,
+        "retries": true,
+        "deadClaimsRemoved": true
+      }
+    },
+    {
+      "id": "paused-live-owner",
+      "passed": false,
+      "checks": {
+        "refusesPausedOwner": false,
+        "oldBytes": false,
+        "ownerSucceeds": true
+      }
+    },
+    {
+      "id": "malformed-owner-stays-busy",
+      "passed": false,
+      "checks": {
+        "protocolObserved": false,
+        "conservativelyBusy": false,
+        "malformedRemains": false
+      },
+      "observedProtocol": false
+    },
+    {
+      "id": "cleanup-failure-after-native-commit",
+      "passed": false,
+      "checks": {
+        "cleanupActuallyFailed": false,
+        "commitProven": true,
+        "truthfulAcknowledgement": true,
+        "committedData": true,
+        "recovery": true
+      }
+    },
+    {
+      "id": "simultaneous-published-claims",
+      "passed": false,
+      "checks": {
+        "bothSnapshots": false,
+        "bothDeclineSafely": false,
+        "oldBytes": false,
+        "explicitRetries": false
+      }
+    },
+    {
+      "id": "first-use-seed-and-writer",
+      "passed": false,
+      "checks": {
+        "initialized": true,
+        "outcome": true,
+        "retry": true,
+        "savedPrompt": true,
+        "seedsExact": false
+      }
+    },
+    {
+      "id": "first-use-seedless-control",
+      "passed": true,
+      "checks": {
+        "successful": true,
+        "empty": true
+      }
+    },
+    {
+      "id": "merge-safe-import-after-later-add",
+      "passed": false,
+      "checks": {
+        "heldBytesExact": true,
+        "firstAcknowledged": true,
+        "contenderOutcome": true,
+        "explicitRetrySucceeded": true,
+        "firstRecordRetained": false,
+        "initialRowsExact": true,
+        "intendedMutation": true
+      }
+    },
+    {
+      "id": "settings-and-add",
+      "passed": false,
+      "checks": {
+        "heldBytesExact": true,
+        "firstAcknowledged": true,
+        "contenderOutcome": true,
+        "explicitRetrySucceeded": true,
+        "firstRecordRetained": false,
+        "initialRowsExact": true,
+        "intendedMutation": true
+      }
+    },
+    {
+      "id": "successful-copy-usage-busy",
+      "passed": false,
+      "checks": {
+        "oneCopy": true,
+        "successfulOutcome": true,
+        "noUsageRename": false,
+        "heldExact": false
+      }
+    }
+  ]
+}
