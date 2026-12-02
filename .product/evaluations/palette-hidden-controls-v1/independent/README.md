@@ -1,0 +1,9 @@
+# Independent hidden palette controls
+
+Frozen before candidate inspection. Three synthetic headless Chromium groups use a 440×720 viewport, dark color emulation and a contenteditable host, with four distinct records and a two-record tag query. The result menu must expose only actual results, while spare hidden options have no rectangles, center hit or accessibility node. Collapse, four actual options, filtering, a miss and recovery retain exact real names and selection. The second actual option inserts its own exact body and increments only its usage.
+
+Ask controls are absent from layout and AX before the actual Enter action. They become visible and accessible after that action without changing host text or caret. Escape closes them without usage. A fresh Ask followed by actual Insert preserves surrounding text, caret and one use. Copy is never selected; clipboard APIs are replaced with a throwing recorder inside the isolated extension context before typing. The recorder must remain unused.
+
+The host deliberately defines its own `[hidden]` display rule and `.pd-root`/`.pd-option` classes outside the extension's shadow tree. Their computed canary styles must retain the fixture's explicit display, padding and colors. Palette CSS must not change those host-owned rules. DOM and Chromium AX tree observations are separate; no screen-reader speech or compliance claim is made.
+
+Run `node .product/evaluations/palette-hidden-controls-v1/independent/run.mjs DIST REVISION OUTPUT_JSON [IMAGE_DIR]` only against an exact approved archive. It launches `headless:true` with a disposable profile and empty permissions, serves only owned loopback HTML, and sends page-local synthetic browser events. No desktop windows, OS input devices, global focus or clipboard operations are used. It records exact manifest/content hashes, fixture, host selection, option/action boxes and hit tests, nonignored AX nodes and stored state. Baseline is pending at freeze.
