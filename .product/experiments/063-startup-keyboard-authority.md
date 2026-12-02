@@ -32,3 +32,11 @@ The independent actual MV3 comparison passes 1/5 groups and 42/61 checks after a
 If the list fails first, an unsuperseded valid settings reply can still establish initial command authority. A later deliberate command can recover through a list retry. If a newer refresh has already started, the older settings reply cannot make its trigger active. Preserve real Tab navigation during that wait. Require exact one-time insertion under the subsequently confirmed new settings.
 
 [Late settings holdout](../evaluations/startup-keyboard-authority-v1/late-settings-holdout.mjs)
+
+## Cold-start compatibility revision
+
+The first candidate preserved the host's keys but failed four of ten existing headless smoke cases. The clipboard observer also stopped before attempting an action. Typing could finish before settings arrived, leaving a valid draft with no palette after confirmation. Preserve those receipts.
+
+Freeze a separate refinement before the next candidate. A trusted text edit in the same still-focused observable field can receive a passive command offer after settings confirm the actual trigger. A prior Enter, Tab, dismissal or focus change ends that opportunity. Neither settings arrival nor list arrival may execute an action. Exact draft and focus remain until a deliberate later insertion. Unknown settings continue to provide no palette ownership.
+
+[Early typing holdout](../evaluations/startup-keyboard-authority-v1/typed-before-settings.mjs)
