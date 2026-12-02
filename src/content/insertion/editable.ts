@@ -29,6 +29,10 @@ export function isReadonlyTextInput(target: EventTarget | null): boolean {
   return target instanceof Element && isTextInput(target) && target.readOnly;
 }
 
+export function hasLostContentEditable(target: EventTarget | null): boolean {
+  return target instanceof HTMLElement && !isTextInput(target) && target.isContentEditable === false;
+}
+
 export function isContentEditableElement(element: Element | null): element is HTMLElement {
   if (!(element instanceof HTMLElement)) return false;
   return Boolean(element.isContentEditable || element.contentEditable === "true" || element.closest("[contenteditable='true']"));

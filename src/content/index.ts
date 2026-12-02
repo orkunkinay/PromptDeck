@@ -13,6 +13,7 @@ import {
   getActiveEditable,
   getDeepActiveElement,
   getEditableSnapshot,
+  hasLostContentEditable,
   isProtectedInput,
   isReadonlyTextInput,
   type EditableElement
@@ -297,6 +298,11 @@ export class PaletteController {
       if (["Enter", "Tab", "Escape"].includes(event.key)) this.startupInputTarget = null;
       return;
     }
+    if (this.state.open && hasLostContentEditable(this.activeEditable)) {
+      this.resetOpaqueInput();
+      this.dismiss();
+      return;
+    }
     if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (this.state.open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
@@ -403,7 +409,7 @@ export class PaletteController {
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
     if (this.ignoreReadonlyInput()) return;
-    if (isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
+    if (hasLostContentEditable(this.activeEditable) || isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
       this.resetOpaqueInput();
       this.dismiss();
       return;
@@ -427,7 +433,7 @@ export class PaletteController {
       await this.refreshData();
       if (!ownsIntent() || getDeepActiveElement() !== focus ||
         isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement())) return;
-      if (isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
+      if (hasLostContentEditable(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
         this.resetOpaqueInput();
         this.dismiss();
         return;
@@ -465,7 +471,7 @@ export class PaletteController {
       isCurrent
     );
     if (result.stale) {
-      if (isCurrent() && (isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
+      if (isCurrent() && (hasLostContentEditable(editable) || isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
         this.resetOpaqueInput();
         this.dismiss();
       }
