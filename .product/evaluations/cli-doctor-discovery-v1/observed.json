@@ -1,0 +1,214 @@
+{
+  "revision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "source": "/tmp/promptdeck-050-product-baseline-jc7ZwM",
+  "evidenceType": "synthetic actual packaged CLI; no GUI or clipboard; absolute Node executable with owned empty child PATH",
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "bundleSha256": "e1df5449ea695132cf783446d2049ee3c85471c29cc5c35a03cd7accb92335f0",
+  "runnerSha256": "bb7e26cc63b55589f60734cba3ae5deba42652e52b0e26b1c86a5aa532da9227",
+  "results": [
+    {
+      "id": "absent-text",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-text/library.json",
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "entries": [],
+        "bytesSha256": null
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-text/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-text/library.json\nLibrary exists: no (created on first use)\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          ".library.json.promptdeck-writers",
+          "library.json"
+        ],
+        "bytesSha256": "f6b6b964a74c391b5df589b90257d9772e547f4c6d71028ff34e7281d89be959",
+        "promptCount": 5
+      }
+    },
+    {
+      "id": "absent-json",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-json/library.json",
+      "before": {
+        "exists": false,
+        "parentExists": false,
+        "entries": [],
+        "bytesSha256": null
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-json/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/absent-json/library.json\",\n  \"libraryExists\": false,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          ".library.json.promptdeck-writers",
+          "library.json"
+        ],
+        "bytesSha256": "69994b174df60435bd0d4542a524453f1a9c03dffd90dc2c93f19ce3736576a1",
+        "promptCount": 5
+      }
+    },
+    {
+      "id": "malformed-text",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json",
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "fce69665624e768f5209fa5e25b9ab6a8dec85d131f9e8ac41f8094f1d3f12ac"
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json is not valid JSON.\n"
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "fce69665624e768f5209fa5e25b9ab6a8dec85d131f9e8ac41f8094f1d3f12ac"
+      }
+    },
+    {
+      "id": "malformed-json",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json",
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "fce69665624e768f5209fa5e25b9ab6a8dec85d131f9e8ac41f8094f1d3f12ac"
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json",
+          "--json"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/malformed/library.json is not valid JSON.\n"
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "fce69665624e768f5209fa5e25b9ab6a8dec85d131f9e8ac41f8094f1d3f12ac"
+      }
+    },
+    {
+      "id": "healthy-text",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json",
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "f6b6b964a74c391b5df589b90257d9772e547f4c6d71028ff34e7281d89be959"
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "Library path:   /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json\nLibrary exists: yes\nPrompts:        5\nVersions:       5\nVariants:       5\nSchema version: 1\nTrigger:        ;;\nClipboard:      available\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "f6b6b964a74c391b5df589b90257d9772e547f4c6d71028ff34e7281d89be959",
+        "promptCount": 5
+      }
+    },
+    {
+      "id": "healthy-json",
+      "target": "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json",
+      "before": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "f6b6b964a74c391b5df589b90257d9772e547f4c6d71028ff34e7281d89be959"
+      },
+      "receipt": {
+        "args": [
+          "/tmp/promptdeck-050-product-baseline-jc7ZwM/bin/promptdeck.mjs",
+          "doctor",
+          "--library",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json",
+          "--json"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "{\n  \"libraryPath\": \"/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-doctor-discovery-dwSq7A/healthy/library.json\",\n  \"libraryExists\": true,\n  \"promptCount\": 5,\n  \"versionCount\": 5,\n  \"variantCount\": 5,\n  \"schemaVersion\": 1,\n  \"settingsTrigger\": \";;\",\n  \"clipboardAvailable\": true\n}\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": true,
+        "parentExists": true,
+        "entries": [
+          "library.json"
+        ],
+        "bytesSha256": "f6b6b964a74c391b5df589b90257d9772e547f4c6d71028ff34e7281d89be959",
+        "promptCount": 5
+      }
+    }
+  ],
+  "raw": {
+    "path": "observed.raw.json.gz",
+    "decodedSha256": "6788527d33d2f0bc2d7e41eb8f9e6cd9ccd9c889d76646559c3f26ba8cb4e934",
+    "compressedSha256": "d04d940a5baf9dd46fb667fb5d3eb67e56ad309d44ef40f18741cff396084935",
+    "decodedBytes": 84520
+  }
+}
