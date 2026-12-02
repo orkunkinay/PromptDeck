@@ -1,4 +1,3 @@
-import { normalizeTrigger } from "../content/commandDetection/commandParser";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Braces, FileText, GitBranch, Plus, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { Prompt, PromptVariant, PromptVariableDefinition } from "../shared/models/prompt";
@@ -161,7 +160,7 @@ export function PromptEditor({
   const savedBrowserCommand = browserTrigger !== undefined && !newPrompt && !missing && !creationUnconfirmed &&
     persistedPrompt && draft.command === persistedPrompt.command &&
     persistedPrompt.command.startsWith("/") && COMMAND_SLUG_PATTERN.test(persistedPrompt.command.slice(1))
-    ? normalizeTrigger(browserTrigger) + persistedPrompt.command.slice(1)
+    ? browserTrigger + persistedPrompt.command.slice(1)
     : undefined;
   const invalidAlias = draft.aliases.find((alias) => !COMMAND_SLUG_PATTERN.test(alias.replace(/^\//, "")));
   const aliasesInvalid = invalidAlias !== undefined;
