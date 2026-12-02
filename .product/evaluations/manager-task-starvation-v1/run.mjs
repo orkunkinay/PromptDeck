@@ -21,6 +21,7 @@ const started = performance.now(),
   deadline = started + protocol.caps.totalMs;
 const report = {
   kind: protocol.kind,
+  observerVersion: 2,
   revision,
   packageManifest: packaged.manifest,
   packageManifestSha: packaged.manifestSha256,
@@ -164,9 +165,22 @@ try {
     page.setDefaultTimeout(10000);
     page.on('pageerror', e => current.errors.push(sanitize(e.stack ?? e)));
     const cdp = await context.newCDPSession(page);
-    const commandLine = await cdp.send('Browser.getBrowserCommandLine');
-    current.actualLaunchArguments = commandLine.arguments.map(arg => sanitize(arg).replaceAll(temporary, '${PROFILE}'));
-    await cdp.detach();
+    try {
+      const commandLine = await cdp.send('Browser.getBrowserCommandLine');
+      current.actualLaunchArguments = commandLine.arguments.map(arg => sanitize(arg).replaceAll(temporary, '${PROFILE}'));
+      current.commandLineProvenance = { available: true };
+    } catch (error) {
+      const knownRestriction = 'Command line not returned because --enable-automation not set.';
+      if (!String(error).includes(knownRestriction)) throw error;
+      current.commandLineProvenance = {
+        available: false,
+        reason: knownRestriction,
+        configuredArgumentsRetained: true,
+        inferredActualArguments: false
+      };
+    } finally {
+      await cdp.detach();
+    }
     await page.goto('chrome-extension://' + new URL(worker.url()).host + '/src/options/index.html');
     await page.getByLabel('Prompt title', {
       exact: true
