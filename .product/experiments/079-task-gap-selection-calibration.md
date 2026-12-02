@@ -7,3 +7,9 @@ For this separately bounded trial, specify the same alphabetical first fixture a
 Keep one attempt with four fresh profiles in 100, 5,000, 5,000, 100 order, 90 seconds overall, 3 seconds per reveal and 1 MiB of raw evidence. Keep the original idle sample, guardrails, trusted query, count-ready, exact ordered rows, full gap and overlap measurements. Both large complete gaps must exceed 100 ms and twice the maximum small gap for the registered product observation. The first invalid required gate stops the run and any further repetition of this diagnostic in the current execution. Inconclusive findings defer the scheduling hypothesis. [Original protocol](077-manager-task-starvation.md)
 
 An observer that completes its gates answers a benchmark-method question. Its synthetic timing can motivate a separate experiment and cannot establish a product speedup, user impact or browser-stage attribution. No product source change is part of this trial.
+
+## Result and decision
+
+Closed as observation. The first 100-row arm reached the row click, then timed out on the exact selected-editor check before the zero query or any timing window. Three arms remained unstarted. No timing samples carry forward. Independent review found a 71-character generated title and a 30-character persistence limit, making the required raw-title match impossible on the normalized record. The post-click editor and library values were not recorded. Earlier stopped receipts remain available. [Final attempt](../evaluations/manager-task-starvation-v1/selection-first/receipt.md) · [Independent review](../evaluations/manager-task-starvation-v1/selection-first/independent-review.md)
+
+The run took 12.1 seconds and produced 8,440 bytes. Token use and monetary cost are unavailable. Defer the scheduling hypothesis and move to a separate opportunity. A future observer needs a verified persisted fixture before it enters any timing window, as well as an actual state snapshot on a setup mismatch.
