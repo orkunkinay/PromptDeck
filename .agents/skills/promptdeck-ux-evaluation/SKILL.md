@@ -18,3 +18,5 @@ For manager controls, exercise the actual focus sequence on both sides of releva
 For editor and clipboard journeys, verify the draft, focused element, directional selection, visible outcome and operation count after the final fallback. Use isolated clipboard observers with positive controls. Check normal and same-shadow focus transitions separately because a document listener can miss a move between fields that share a shadow host.
 
 Locate feedback by its accessible role and action, then record its bounds, scroll owner and overlap with focused controls. An offscreen message can make an otherwise correct export failure hard to recover from. A sidebar-only observer can also miss a visible alert. Preserve the initial observation and replay both builds after repairing the observer.
+
+For a native picker, read back the actual input and use an absent cue to verify filtering. Capture the visibly selected row before acceptance and verify the exact output afterward. A visible alias owner can remain below a prefix decoy that Enter would select. Keep rapid acceptance, query transitions and navigation separate from the settled result.
