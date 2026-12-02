@@ -1,0 +1,15 @@
+# File reuse counter parity v1
+
+Frozen preparation for [042](../../experiments/042-file-reuse-counter-parity.md). No baseline or candidate launch has occurred. The nine input combinations from the earlier discovery now each run two consecutive reuses, with authored history, settings, timestamp, read-only and ranking controls. The first baseline must use the accepted 041 comparator. Fixed scenario definitions are in `scenarios.json`.
+
+```sh
+node .product/evaluations/file-reuse-counter-v1/run.mjs SOURCE FULL_REVISION /tmp/file-reuse-counter.json
+```
+
+The Node side compiles the selected tracked CLI/core source and calls actual `run`/`createDefaultIO`, replacing the copy IO endpoint with a temporary file recorder. Each of the two calls starts an empty recorder, writes the exact passed copy string and reads it back after completion. The browser side compiles the selected repository and shared search source, then executes actual `recordUsage` against native Chromium IndexedDB. Its extension-notification storage endpoint is stubbed. There is no operating-system clipboard or user database. Full source, observer, driver, fixture and scenario hashes are emitted.
+
+Each fixture has a two-version history, default v2, an alias, a variant and authored metadata. Before reuse, actual file list/search/resolve/print must leave its full library bytes unchanged. Browser listing/search must preserve rows. The next two file and browser updates must agree on both counters, preserve authored/history/settings values, and produce a valid last-used timestamp within each actual operation interval. A second update increases each effective count once. Every query's actual result identities, scores and reasons must match before and after each update. The title-prefix companion establishes a below-cap tie, while the usage-20 cases retain the capped behavior. Extra exact command, description and absent queries guard the same fixture's broader retrieval behavior. The unchanged general evaluation remains a separate regression gate.
+
+The preserved 040 busy case must also run against the final candidate, using its untouched complete runner/spec. `successful-copy-usage-busy` requires one recorded successful copy, status 0, no usage rename during ownership contention and exact held bytes. Reuse the existing full 17-case gate rather than extracting and weakening its one predicate. Record its source/runner/spec hashes and results separately from the nine parity cases. Native VS Code insertion uses a distinct independent fixture, with the existing insertion-target/outcome controls where appropriate.
+
+Only syntax checks were performed during preparation. Synthetic completion and search results do not establish human ranking quality, user frequency or timing improvements. Historical overcounts are retained. No product, ledger, schema or migration changes are part of this suite. Temporary file and native browser resources close in `finally`; incomplete observer failures retain a structured error.
