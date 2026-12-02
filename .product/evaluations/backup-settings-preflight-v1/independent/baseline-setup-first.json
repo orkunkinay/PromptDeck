@@ -1,0 +1,59 @@
+{
+  "revision": "4fd8c59569265945deafdf6d7e9779b6b9cb5b89",
+  "dist": "/tmp/promptdeck-063-accepted-x67ZEm/dist",
+  "optionsPath": "/tmp/promptdeck-063-accepted-x67ZEm/dist/assets/options-CORwLQCv.js",
+  "optionsSha256": "4f36dc3489187ef8652c2f20d19fb70c0045007d653e562fcf5f98507ef24a72",
+  "fixtureSha256": "466eb80f82feb873f649e524a7d2d45d3e1b60d93de8d51f90edcb934d10842a",
+  "scenariosSha256": "ab488c649b87056af41642e9b343565afe6bdaeb1d5920147963674d4e8afe81",
+  "runnerSha256": "568bafffbc9710e784782e681a9f600d5e79234eaba286a26a2632c3e7d42229",
+  "evidenceType": "synthetic actual unpacked extension headless manager, real runtime handlers/IndexedDB/local storage",
+  "results": [
+    {
+      "scenario": {
+        "id": "favorite-array-replace",
+        "mode": "replace",
+        "kind": "malformed",
+        "requires": "Reject before prompt/settings/prior safety copy mutation or write dispatch; visible actionable settings/field guidance and safe Merge recovery, no raw canary"
+      },
+      "errors": [],
+      "checks": {},
+      "guard": {
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "execResults": [
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ],
+        "intact": true,
+        "passed": true
+      }
+    }
+  ],
+  "controls": {
+    "headless": true,
+    "userProfile": false,
+    "osInput": false,
+    "osFocus": false,
+    "clipboardBackend": false
+  },
+  "browser": "149.0.7827.55",
+  "observerFailure": "page.evaluate: Error: Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts.\n    at eval (eval at evaluate (:303:30), <anonymous>:1:70)\n    at async <anonymous>:329:30\n    at send (/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/backup-settings-preflight-v1/independent/run.mjs:15:349)\n    at /Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/backup-settings-preflight-v1/independent/run.mjs:15:466",
+  "cleanup": {
+    "browserClosed": true,
+    "ownedProfileRemoved": true
+  },
+  "passed": 0,
+  "total": 1
+}
