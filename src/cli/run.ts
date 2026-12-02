@@ -287,16 +287,17 @@ async function cmdAdd(
       io.stderr("Aborted: prompt document was unchanged or empty.");
       return EXIT_OK;
     }
+    let prompt: Prompt;
     try {
-      const prompt = libraryFrom(io, flags).addPrompt(parsePromptDocument(edited.text));
-      io.stderr(`Added ${prompt.command} (${prompt.id}).`);
-      return EXIT_OK;
+      prompt = libraryFrom(io, flags).addPrompt(parsePromptDocument(edited.text));
     } catch (err) {
       io.stderr(err instanceof Error ? err.message : "Could not add the prompt.");
+      retainEditorDraft(io, edited.text, edited.draft);
       return EXIT_ERROR;
-    } finally {
-      releaseEditorDraft(io, edited.draft);
     }
+    releaseEditorDraft(io, edited.draft);
+    io.stderr(`Added ${prompt.command} (${prompt.id}).`);
+    return EXIT_OK;
   }
   if (!commandToId(command)) {
     io.stderr("A command is required.");

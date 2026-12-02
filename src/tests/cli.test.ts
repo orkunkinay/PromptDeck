@@ -399,6 +399,31 @@ Edited body`
     expect(after.prompt.versions.length).toBe(1);
   });
 
+  it("retains an owned Add draft rejected by a saved command collision", async () => {
+    await addNote();
+    const before = fs.readFileSync(libPath, "utf8");
+    const draftPath = path.join(tmpDir, "rejected-add.prompt.md");
+    let disposed = false;
+    const text = `---
+command: /note
+title: Rejected edited Add
+aliases: []
+tags: []
+description: Local draft
+---
+Uncommitted local text`;
+    fs.writeFileSync(draftPath, text, { mode: 0o600 });
+    const h = makeHarness({
+      editInEditor: async () => ({ text, filePath: draftPath, dispose: () => { disposed = true; fs.unlinkSync(draftPath); } })
+    });
+    expect(await run(["add", "/note", "--edit"], h.io)).toBe(EXIT_ERROR);
+    expect(fs.readFileSync(libPath, "utf8")).toBe(before);
+    expect(fs.readFileSync(draftPath, "utf8")).toBe(text);
+    expect(disposed).toBe(false);
+    expect(h.err.join("\n")).toContain(draftPath);
+    expect(h.err.join("\n")).not.toContain("Uncommitted local text");
+  });
+
   it("retains an owned stale editor draft when further writes are unavailable", async () => {
     await addNote();
     const draftPath = path.join(tmpDir, "owned-editor-draft.prompt.md");
