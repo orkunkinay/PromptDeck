@@ -1,6 +1,6 @@
 # 067. Keep prompt insertion outside locked regions of an editable document
 
-Discovery complete. The fixed and independent comparisons still need freezing against the accepted product state.
+The fixed and independent comparisons are frozen against the accepted product. The first candidate is in progress.
 
 ## Evidence and hypothesis
 
@@ -8,8 +8,16 @@ A headless browser fixture seeded a command inside a connected `contenteditable=
 
 An editable parent can contain a region whose text the page protects from editing. PromptDeck should recognize commands and replace ranges only where the editor permits those effects. Use the native editing state and preserve correctly editable descendants. A root-level editability check alone cannot protect text inside a locked child. [HTML editing hosts](https://html.spec.whatwg.org/multipage/interaction.html#editing-apis) · [DOM range boundary rules](https://dom.spec.whatwg.org/#dom-range-intersectsnode)
 
+A ProseMirror integrator reported arrow-key selection behavior around a noneditable node view. Lexical's reconciler maintains editable boundary anchors around some noneditable decorators. These adjacent examples support testing normal cursor movement and range adjacency as separate concerns. They do not estimate PromptDeck incidence. [ProseMirror report](https://github.com/ProseMirror/prosemirror/issues/553) · [Lexical reconciler source](https://github.com/facebook/lexical/blob/main/packages/lexical/src/LexicalReconciler.ts)
+
 ## Challenge and validation
 
 Freeze the existing locked-focused target and trusted outer-caret paths. Require exact locked node identity, markup and text, no extension input, usage or implicit clipboard, and ordinary host key delivery for a rejected command. Compare a host-only journey. Keep ordinary inherited and plaintext-only editing, re-enabled nested editing and legitimate typed commands before or after a locked neighbor. An endpoint-only test could miss a locked node between editable endpoints. Challenge a covered interior and an adjacent boundary separately.
 
 Verify the insertion path separately if a host changes the relevant descendant before applying a command while the root remains editable. Observe the proposal, original or newer host selection, actual input and usage. Preserve writable rich editor, deliberate clipboard and opaque routes in their existing guarded fixtures. Keep semantic lookup and mutation in the same coordinate space. Minimize product changes until measurements make the necessary scope explicit. Use isolated headless profiles and report synthetic results separately from natural human prevalence.
+
+## Frozen before-state
+
+The corrected fixed baseline scored 6/9 groups and 45/60 checks on `72dcbbd`. All six legitimate writable controls pass. Three locked commands change the connected locked node, consume the key and send one usage request. Matching host-only actions leave the locked nodes intact. Two earlier comparison attempts remain available. Chromium removed an intended trailing space from the after-neighbor fixture during native typing, so a punctuated delimiter was preflighted and frozen before the matched run.
+
+The initial independent actual MV3 suite scored 0/6, including four misleading positive misses. Chromium's normal insertion produced a trusted native input and a separate extension input notification. The original predicate counted both as separate writes despite one exact body and one persisted use. One fixture also exposed native leading-space normalization. The calibrated paired suite scores 4/6 with all compatible controls passing. A command spanning a false interior node still mutates and persists one use. A descendant-only lock during beforeinput corrupts the editor's newer range and attempts guarded clipboard fallback. Its saved usage stays unchanged. [Fixed baseline](../evaluations/editable-island-v1/fixed/) · [Independent baseline](../evaluations/editable-island-v1/independent/)
