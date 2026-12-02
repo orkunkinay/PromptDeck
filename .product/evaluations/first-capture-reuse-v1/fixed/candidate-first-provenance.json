@@ -1,0 +1,156 @@
+{
+  "source": "/tmp/promptdeck-069-candidate-owAnz1",
+  "revision": "e921dbb2478cd6fe16f9ce61f89779a47136ebc0",
+  "evidenceType": "informed synthetic actual headless MV3 capture and insertion",
+  "browser": "149.0.7827.55",
+  "node": "v24.18.0",
+  "runnerSha256": "aeb35ce69b679c82c02e44510e55b777e3704d5ff274a1e92bc5b69b400dbad9",
+  "scenariosSha256": "1de856371463c4accc6a82c811627e0f339bc1aa9afedc86206facb7cecc5113",
+  "clipboardPrefixSha256": "5c647e298a08faa0dfb63ff755a2e40e667ce6f0bd02d6ebdae65d8e7469e35b",
+  "rawSha256": "706a4d3e7f05457f8cb922efe1cb71b76c72a7f140d8641679f224f34445aec7",
+  "sourceContentSha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38",
+  "instrumentedContentSha256": "8d2c0032a2e73ec678011f13d307c1171aab94a914ed0638264ff7ab8dcefaf3",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "4f9206730b6a47a03b91c6eb48795780dfcbd3c6fd0dd37a5b3a0537e89cea38"
+    },
+    {
+      "path": "assets/options-W45ITL7f.js",
+      "sha256": "819bd62a0ef29aaa3391207fd7c064560fee2ecaa2812e80ecff310b183cad6d"
+    }
+  ],
+  "matchedBaseline": {
+    "revision": "bf17f74674ce45242ff69bef0297e6dadae5c7b0",
+    "runnerSha256": "aeb35ce69b679c82c02e44510e55b777e3704d5ff274a1e92bc5b69b400dbad9",
+    "scenarioSha256": "1de856371463c4accc6a82c811627e0f339bc1aa9afedc86206facb7cecc5113"
+  },
+  "outcome": {
+    "passed": 5,
+    "total": 5,
+    "assertionsPassed": 50,
+    "assertionsTotal": 50
+  },
+  "directReuse": [
+    {
+      "id": "fresh-default-wide",
+      "sources": [
+        {
+          "tag": "CODE",
+          "fullText": ";;new-prompt",
+          "exactString": ";;new-prompt",
+          "box": {
+            "x": 509.53125,
+            "y": 482,
+            "width": 86.703125,
+            "height": 14,
+            "right": 596.234375,
+            "bottom": 496
+          },
+          "visible": true,
+          "overflow": 0
+        }
+      ],
+      "accessible": true,
+      "usedString": ";;new-prompt",
+      "method": "exact contiguous visible manager string",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "usageBefore": 0,
+      "usageAfter": 1
+    },
+    {
+      "id": "existing-custom-narrow",
+      "sources": [
+        {
+          "tag": "CODE",
+          "fullText": "::new-prompt",
+          "exactString": "::new-prompt",
+          "box": {
+            "x": 190.34375,
+            "y": 883,
+            "width": 86.703125,
+            "height": 14,
+            "right": 277.046875,
+            "bottom": 897
+          },
+          "visible": true,
+          "overflow": 0
+        }
+      ],
+      "accessible": true,
+      "usedString": "::new-prompt",
+      "method": "exact contiguous visible manager string",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "usageBefore": 1,
+      "usageAfter": 2
+    },
+    {
+      "id": "empty-field-default-wide",
+      "sources": [
+        {
+          "tag": "CODE",
+          "fullText": ";;new-prompt",
+          "exactString": ";;new-prompt",
+          "box": {
+            "x": 509.53125,
+            "y": 486,
+            "width": 86.703125,
+            "height": 14,
+            "right": 596.234375,
+            "bottom": 500
+          },
+          "visible": true,
+          "overflow": 0
+        }
+      ],
+      "accessible": true,
+      "usedString": ";;new-prompt",
+      "method": "exact contiguous visible manager string",
+      "checks": {
+        "exactBody": true,
+        "focusedComposer": true,
+        "exactCaret": true,
+        "oneActualUse": true,
+        "canonicalSavedCommand": true,
+        "savedAuthoringExact": true,
+        "zeroClipboard": true
+      },
+      "usageBefore": 2,
+      "usageAfter": 3
+    }
+  ],
+  "cleanup": {
+    "profileRemoved": true,
+    "serverClosed": true,
+    "browserClosed": true
+  },
+  "observerNotes": [
+    "All five groups completed in one run with no infrastructure error or retry.",
+    "Every saved composer journey used the exact string lifted from the visible CODE text; no fallback assembly was used in this candidate.",
+    "The baseline fallback remains explicitly storage-assisted, and candidate affordance results do not claim unaided human discovery."
+  ]
+}
