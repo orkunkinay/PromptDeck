@@ -1,0 +1,470 @@
+{
+  "source": "/tmp/promptdeck-055-accepted-sgmXpo",
+  "revision": "5fd4390cd56f5e4190f8f1eadf917967d8ee843c",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic production content script in explicit headless Chromium; mocked runtime list hold and outgoing usage boundary",
+  "contentSha256": "f4b5d9d6f136d46891b0154cf2f2eb219e68d49d90c6105252a3e71a53ee8ffc",
+  "hashes": {
+    "run.mjs": "5c3f43a47b85310b5b00b0804de03912e3dd2c9715b0215982f5dace29e4cfd5",
+    "scenarios.json": "bff2653c20cbb4b18489017fd70ab8ed9204fe777601a813b7febe35b2ae22ef"
+  },
+  "results": [
+    {
+      "id": "cross-field-changed",
+      "checks": {
+        "initialHold": true,
+        "exactHostState": false,
+        "usageBoundary": false,
+        "insertionBoundary": false,
+        "responseReleased": true
+      },
+      "before": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "pending": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": ";;bravo",
+          "start": 7,
+          "end": 7
+        },
+        "active": "b",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "after": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "BODY_bravo",
+          "start": 10,
+          "end": 10
+        },
+        "active": "b",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "bravo",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "b",
+            "data": "BODY_bravo",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "bravo",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "same-field-changed",
+      "checks": {
+        "initialHold": true,
+        "exactHostState": false,
+        "usageBoundary": false,
+        "insertionBoundary": false,
+        "responseReleased": true
+      },
+      "before": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "pending": {
+        "a": {
+          "text": ";;bravo",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "after": {
+        "a": {
+          "text": "BODY_bravo",
+          "start": 10,
+          "end": 10
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "bravo",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "a",
+            "data": "BODY_bravo",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "bravo",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "unchanged-pending",
+      "checks": {
+        "initialHold": true,
+        "exactHostState": true,
+        "usageBoundary": true,
+        "insertionBoundary": true,
+        "responseReleased": true
+      },
+      "before": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "pending": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "after": {
+        "a": {
+          "text": "BODY_alpha",
+          "start": 10,
+          "end": 10
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "a",
+            "data": "BODY_alpha",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "ready-positive",
+      "checks": {
+        "initialHold": true,
+        "exactHostState": true,
+        "usageBoundary": true,
+        "insertionBoundary": true,
+        "responseReleased": true
+      },
+      "before": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 0,
+        "usage": [],
+        "insertions": []
+      },
+      "pending": {
+        "a": {
+          "text": "BODY_alpha",
+          "start": 10,
+          "end": 10
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "a",
+            "data": "BODY_alpha",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "after": {
+        "a": {
+          "text": "BODY_alpha",
+          "start": 10,
+          "end": 10
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "a",
+            "data": "BODY_alpha",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "dismiss-latest-deliberate",
+      "checks": {
+        "initialHold": true,
+        "exactHostState": false,
+        "usageBoundary": false,
+        "insertionBoundary": false,
+        "responseReleased": true
+      },
+      "before": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "",
+          "start": 0,
+          "end": 0
+        },
+        "active": "a",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "pending": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": ";;bravo",
+          "start": 7,
+          "end": 7
+        },
+        "active": "b",
+        "held": 1,
+        "usage": [],
+        "insertions": []
+      },
+      "after": {
+        "a": {
+          "text": ";;alpha",
+          "start": 7,
+          "end": 7
+        },
+        "b": {
+          "text": "BODY_bravoavo",
+          "start": 10,
+          "end": 10
+        },
+        "active": "b",
+        "held": 0,
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "bravo",
+            "host": "127.0.0.1"
+          },
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "bravo",
+            "host": "127.0.0.1"
+          }
+        ],
+        "insertions": [
+          {
+            "id": "b",
+            "data": "BODY_bravo",
+            "inputType": "insertText"
+          },
+          {
+            "id": "b",
+            "data": "BODY_bravo",
+            "inputType": "insertText"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "bravo",
+          "host": "127.0.0.1"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "bravo",
+          "host": "127.0.0.1"
+        }
+      ]
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "passed": 2,
+  "total": 5,
+  "assertions": {
+    "passed": 16,
+    "total": 25
+  },
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "raw": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "cfdd11eb96f1d65ea32e5d65527dd34e28678f8efdb2d28c56edff486fd453dc",
+    "compressedSha256": "40fa5f916b8ccc2103f28e56a0e38a5b3febfc5fb66eb1cd02cf3f77d6a7c92a"
+  }
+}
