@@ -333,3 +333,11 @@ separately. Force a failure of subsequent recovery writes to verify whether
 the original document remains available. Preserve a small provenance record
 for large raw outputs so ledger recovery can validate the evidence cheaply.
 [External-editor experiment](../experiments/046-stale-cli-editor-save.md)
+
+## 047. Check whether an observational action initializes state
+
+Test a dry run before a storage path exists, including absent parents and
+hidden ownership directories. Pair the result with deliberate apply on an
+equivalent initial library. Verify both exact filesystem state and summary
+accuracy. Keep seedless, corrupt-existing and existing-library controls so an
+empty preview cannot stand in for correct planning. [Import preview experiment](../experiments/047-read-only-import-preview.md)
