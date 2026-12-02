@@ -1,0 +1,96 @@
+{
+  "evidenceType": "static calibration on exact immutable captured v2 snapshots, no product/browser execution; v2 scores unmodified",
+  "scriptSha256": "e7cd632c4ac678c382330d70ccd5c5c72d05117b00f87e0d867e5a16ae267096",
+  "cases": [
+    {
+      "file": "baseline-first-v2.json",
+      "sha256": "e4b3d768bd4f8cc20b91bda1c81090aba61c68c788bf5f0bcc230f2428755373",
+      "revision": "ae37079a92d48fe03ad9227efa232f6390169ea6",
+      "originalScore": {
+        "passed": 3,
+        "total": 5,
+        "assertions": {
+          "passed": 23,
+          "total": 35
+        }
+      },
+      "feedback": [
+        {
+          "id": "text-multiline-block",
+          "visible": true,
+          "text": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+          "old": false,
+          "corrected": false
+        },
+        {
+          "id": "search-multiline-block",
+          "visible": true,
+          "text": "✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha",
+          "old": false,
+          "corrected": false
+        }
+      ]
+    },
+    {
+      "file": "candidate-first-v2.json",
+      "sha256": "0ae545227dacedf0e9b2b9e753da1e802c5d8ca1e29cf6c2cca91196a45ed150",
+      "revision": "324804737d93d268f068f76eb2332602643cd561",
+      "originalScore": {
+        "passed": 3,
+        "total": 5,
+        "assertions": {
+          "passed": 33,
+          "total": 35
+        }
+      },
+      "feedback": [
+        {
+          "id": "text-multiline-block",
+          "visible": true,
+          "text": "✦Use a multiline editorCmd+Enter copy · Tab nextInsertCopy⚙Synthetic alphaexact alias/alpha",
+          "old": false,
+          "corrected": true
+        },
+        {
+          "id": "search-multiline-block",
+          "visible": true,
+          "text": "✦Use a multiline editorCmd+Enter copy · Tab nextInsertCopy⚙Synthetic alphaexact alias/alpha",
+          "old": false,
+          "corrected": true
+        }
+      ]
+    }
+  ],
+  "matcherExamples": [
+    {
+      "text": "Use a multiline editor",
+      "old": false,
+      "corrected": true
+    },
+    {
+      "text": "Use a multi-line editor",
+      "old": true,
+      "corrected": true
+    },
+    {
+      "text": "Use a multi line editor",
+      "old": true,
+      "corrected": true
+    },
+    {
+      "text": "This has line breaks",
+      "old": true,
+      "corrected": true
+    },
+    {
+      "text": "multiple lines",
+      "old": true,
+      "corrected": true
+    },
+    {
+      "text": "single-line",
+      "old": true,
+      "corrected": true
+    }
+  ]
+}

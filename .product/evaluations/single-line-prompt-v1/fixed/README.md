@@ -43,3 +43,14 @@ Original failed four-group/raw timeout stays intact, not counted as this complet
 Exact`324804737d93d268f068f76eb2332602643cd561`, `/tmp/promptdeck-070-candidate-cOAIfR`, verified content SHA256`42fe059cdb29194b5289b1016aca50d13cd2ac38494956039958f475f49fb6a8`: unchanged v2 **3/5 groups,33/35 predicates**, baseline3/5,23/35. First run, runner/scenario hashes identical, no observer change/retry. Both text/search blocked effects now pass: exact draft/caret/focus, zero setter/input/usage/clipboard, and following native Tab focuses next without effects. All textarea/single-line/explicit-copy controls remain7/7.
 
 Two failed predicates are feedback matcher limitations, not concealed product passes: actual visible text is `Use a multiline editor` and `Cmd+Enter copy · Tab next`. `paletteVisible` is true and Copy clause matches. Frozen regex`multi.line` requires a character between multi and line, so fails the ordinary joined word`multiline`. This conflicts with the prose intent to accept actionable multiline guidance. Original3/5,33/35 remains immutable; no success is retroactively claimed or criteria rewritten here. Independent semantic review or separately versioned paired evaluation is needed before resolving the matcher issue. Exact first raw/readable receipts preserve wording and flags. Context/server closed and owned profile removed; no actual OS clipboard, desktop or navigation.
+
+## Separately executable v3 feedback calibration
+
+Before revised build, freeze`run-v3.mjs`: sole predicate change accepts joined`multiline` via`multi.?line` alongside prior patterns. No action, effect, status, visibility, Copy-clause, failure exclusion or total35 count changes. Runner provenance label changes to its actual filename. V2 source and all raw2/firstcandidate outcomes remain unchanged. This repairs a prose/oracle inconsistency, not a product feature or retrospective v2 score.
+
+`calibrate-feedback.mjs` statically evaluates the exact captured v2 blocked snapshots and verifies old predicate reproduces each raw result. Accepted baseline stays false/false because it shows copy failure; first candidate's two visible`Use a multiline editor` messages change from false to true under corrected phrase matching. `feedback-calibration.json` records captured-file hashes/revisions/original scores and old/new predicate values; no raw score is relabeled. Positive examples confirm previous spellings stay recognized. No browser or product subprocess is launched for this calibration. Revised exact build must receive one live v3 run when supplied.
+
+```sh
+node .product/evaluations/single-line-prompt-v1/fixed/calibrate-feedback.mjs
+node .product/evaluations/single-line-prompt-v1/fixed/run-v3.mjs SOURCE REVISION OUTPUT.json
+```
