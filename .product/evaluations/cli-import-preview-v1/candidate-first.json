@@ -1,0 +1,451 @@
+{
+  "revision": "c875de628cc199fad0d834f260590192241f2c07",
+  "source": "/tmp/promptdeck-047-candidate-1Od1yL",
+  "evidenceType": "synthetic packaged CLI plus explicitly controlled seedless core",
+  "node": "v24.18.0",
+  "hashes": [
+    {
+      "path": "/tmp/promptdeck-047-candidate-1Od1yL/bin/promptdeck.mjs",
+      "sha256": "bd6a2beaf80cd63f8aa5c9f5d797d6f43a39741e2c839628e48585c957c7139c"
+    },
+    {
+      "path": "/tmp/promptdeck-047-candidate-1Od1yL/src/core/library.ts",
+      "sha256": "1524c69f54ae67ac356afa747f5f3009887aab6f7a025e20f1e3d1eff3fd6782"
+    },
+    {
+      "path": "/tmp/promptdeck-047-candidate-1Od1yL/src/core/fileStore.ts",
+      "sha256": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+    },
+    {
+      "path": "/tmp/promptdeck-047-candidate-1Od1yL/src/cli/run.ts",
+      "sha256": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-import-preview-v1/run.mjs",
+      "sha256": "437cdcf917c001d3bd142721ad3f3203043189b1ac2e2080856cabe84e0ece46"
+    },
+    {
+      "path": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck/.product/evaluations/cli-import-preview-v1/seedless.template.mjs",
+      "sha256": "12f916a2b54a407da4971422fb2d9faeb29205ddafc634cee928473f8b363c38"
+    }
+  ],
+  "scenarioSha256": "650c64c552767b9588516ff7706e4b462e38eecce25d140613197a90464476fc",
+  "fixtureSha256": "f247b46866e351440e8c76bec8d16d6a3224f86325a7f74ceb8e3c3e9c74c871",
+  "passed": 7,
+  "total": 7,
+  "assertions": {
+    "passed": 30,
+    "total": 30
+  },
+  "results": [
+    {
+      "id": "missing-text-preview-and-repeat",
+      "checks": {
+        "filesystemExact": true,
+        "correctOutcome": true,
+        "previewOutput": true,
+        "validCategories": true,
+        "repeatedEquivalent": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [],
+        "afterFirst": [],
+        "after": [],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "merge-safe",
+            "--dry-run"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "Dry run (merge-safe) — no changes written:\n  prompts in backup:        4\n  new:                      1\n  merged (added versions):  1\n  unchanged:                1\n  conflicts:                1\n  conflicts newer locally:  1\n",
+          "stderr": ""
+        },
+        "repeat": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "merge-safe",
+            "--dry-run"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "Dry run (merge-safe) — no changes written:\n  prompts in backup:        4\n  new:                      1\n  merged (added versions):  1\n  unchanged:                1\n  conflicts:                1\n  conflicts newer locally:  1\n",
+          "stderr": ""
+        },
+        "counts": {
+          "promptCount": 4,
+          "newPromptCount": 1,
+          "mergedPromptCount": 1,
+          "unchangedPromptCount": 1,
+          "conflictCount": 1,
+          "newerLocalCount": 1
+        },
+        "libraryExistsAfter": false
+      }
+    },
+    {
+      "id": "configured-json-preview",
+      "checks": {
+        "filesystemExact": true,
+        "correctOutcome": true,
+        "previewOutput": true,
+        "validCategories": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [],
+        "afterFirst": [],
+        "after": [],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "replace",
+            "--dry-run",
+            "--json"
+          ],
+          "configured": true,
+          "status": 0,
+          "signal": null,
+          "stdout": "{\n  \"mode\": \"replace\",\n  \"promptCount\": 4,\n  \"versionCount\": 5,\n  \"settingsIncluded\": true,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+          "stderr": ""
+        },
+        "repeat": null,
+        "counts": {
+          "mode": "replace",
+          "promptCount": 4,
+          "versionCount": 5,
+          "settingsIncluded": true,
+          "newPromptCount": 1,
+          "unchangedPromptCount": 1,
+          "mergedPromptCount": 1,
+          "conflictCount": 1,
+          "newerLocalCount": 1,
+          "settingsChangeCount": 0
+        },
+        "libraryExistsAfter": false
+      }
+    },
+    {
+      "id": "existing-library-exact",
+      "checks": {
+        "filesystemExact": true,
+        "correctOutcome": true,
+        "previewOutput": true,
+        "validCategories": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "511564473bcf0066582dfc20a0801936956b34061eb6240cec9a5ba61b9362ee",
+            "bytes": 11674
+          }
+        ],
+        "afterFirst": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "511564473bcf0066582dfc20a0801936956b34061eb6240cec9a5ba61b9362ee",
+            "bytes": 11674
+          }
+        ],
+        "after": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "511564473bcf0066582dfc20a0801936956b34061eb6240cec9a5ba61b9362ee",
+            "bytes": 11674
+          }
+        ],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "merge-safe",
+            "--dry-run",
+            "--json"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "{\n  \"mode\": \"merge-safe\",\n  \"promptCount\": 4,\n  \"versionCount\": 5,\n  \"settingsIncluded\": true,\n  \"newPromptCount\": 1,\n  \"unchangedPromptCount\": 1,\n  \"mergedPromptCount\": 1,\n  \"conflictCount\": 1,\n  \"newerLocalCount\": 1,\n  \"settingsChangeCount\": 0\n}\n",
+          "stderr": ""
+        },
+        "repeat": null,
+        "counts": {
+          "mode": "merge-safe",
+          "promptCount": 4,
+          "versionCount": 5,
+          "settingsIncluded": true,
+          "newPromptCount": 1,
+          "unchangedPromptCount": 1,
+          "mergedPromptCount": 1,
+          "conflictCount": 1,
+          "newerLocalCount": 1,
+          "settingsChangeCount": 0
+        },
+        "libraryExistsAfter": true
+      }
+    },
+    {
+      "id": "corrupt-existing-library",
+      "checks": {
+        "filesystemExact": true,
+        "correctOutcome": true,
+        "previewOutput": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "e22612313ebcda2fad74a0a3a75dd96a4ac81bba073354823529797ef479b28c",
+            "bytes": 26
+          }
+        ],
+        "afterFirst": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "e22612313ebcda2fad74a0a3a75dd96a4ac81bba073354823529797ef479b28c",
+            "bytes": 26
+          }
+        ],
+        "after": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "e22612313ebcda2fad74a0a3a75dd96a4ac81bba073354823529797ef479b28c",
+            "bytes": 26
+          }
+        ],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "merge-safe",
+            "--dry-run",
+            "--json"
+          ],
+          "configured": false,
+          "status": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Library file at /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/corrupt-existing-library/nested/library.json is not valid JSON.\n"
+        },
+        "repeat": null,
+        "counts": null,
+        "libraryExistsAfter": true
+      }
+    },
+    {
+      "id": "malformed-backup-missing-target",
+      "checks": {
+        "filesystemExact": true,
+        "correctOutcome": true,
+        "previewOutput": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [],
+        "afterFirst": [],
+        "after": [],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/bad-backup.json",
+            "--mode",
+            "merge-safe",
+            "--dry-run",
+            "--json"
+          ],
+          "configured": false,
+          "status": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "This backup is missing a prompts array.\n"
+        },
+        "repeat": null,
+        "counts": null,
+        "libraryExistsAfter": false
+      }
+    },
+    {
+      "id": "deliberate-first-use-apply",
+      "checks": {
+        "deliberateSuccess": true,
+        "seedPolicyAndNewCount": true,
+        "newAuthoredExact": true,
+        "unchangedSeedAuthored": true,
+        "conflictingSeedRetained": true,
+        "mergedVersionRetained": true,
+        "exactReuseBodies": true
+      },
+      "passed": true,
+      "evidence": {
+        "before": [],
+        "after": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/.library.json.promptdeck-writers",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "0d9fc6c1ff1e4960b67ab7e0ca9b1828787ca85e9ea34180dc486ef603de91e2",
+            "bytes": 12127
+          }
+        ],
+        "receipt": {
+          "args": [
+            "import",
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-import-preview-fixed-tkZiDc/good-backup.json",
+            "--mode",
+            "merge-safe"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Imported (merge-safe): 1 added, 1 merged, 0 replaced, 1 skipped.\n"
+        },
+        "reuse": {
+          "args": [
+            "print",
+            "/preview-alias",
+            "--exact"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "NEW exact α\n",
+          "stderr": ""
+        },
+        "mergedReuse": {
+          "args": [
+            "print",
+            "/blog-evolution",
+            "--exact"
+          ],
+          "configured": false,
+          "status": 0,
+          "signal": null,
+          "stdout": "MERGED exact β\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "explicit-core-seedless",
+      "checks": {
+        "firstAndRepeatedReadOnly": true,
+        "seedlessCounts": true,
+        "deliberateSeedlessApply": true,
+        "exactNewBody": true
+      },
+      "passed": true,
+      "evidence": {
+        "observed": {
+          "before": false,
+          "afterFirst": false,
+          "afterSecond": false,
+          "first": {
+            "promptCount": 4,
+            "versionCount": 5,
+            "settingsIncluded": true,
+            "newPromptCount": 4,
+            "unchangedPromptCount": 0,
+            "mergedPromptCount": 0,
+            "conflictCount": 0,
+            "newerLocalCount": 0,
+            "settingsChangeCount": 0
+          },
+          "second": {
+            "promptCount": 4,
+            "versionCount": 5,
+            "settingsIncluded": true,
+            "newPromptCount": 4,
+            "unchangedPromptCount": 0,
+            "mergedPromptCount": 0,
+            "conflictCount": 0,
+            "newerLocalCount": 0,
+            "settingsChangeCount": 0
+          },
+          "applied": {
+            "importedPromptCount": 4,
+            "mergedPromptCount": 0,
+            "skippedConflictCount": 0
+          },
+          "promptCount": 4
+        },
+        "before": [],
+        "after": [
+          {
+            "path": "nested",
+            "directory": true
+          },
+          {
+            "path": "nested/.library.json.promptdeck-writers",
+            "directory": true
+          },
+          {
+            "path": "nested/library.json",
+            "directory": false,
+            "sha256": "228ccb6bc3aa00d1646442eaad6e76cdb623971ded010456544860c1a7fd6626",
+            "bytes": 7896
+          }
+        ]
+      }
+    }
+  ],
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "49cf90a2950349380e22bce8bac3a64524f13e83c3c330a118e6652a97e0aa11",
+    "compressedSha256": "64a8a10cf9af2cf9311362613a9ce1cc985a16b3618f989e07eb5fb75a033d71",
+    "decodedBytes": 46944,
+    "compressedBytes": 5298
+  }
+}
