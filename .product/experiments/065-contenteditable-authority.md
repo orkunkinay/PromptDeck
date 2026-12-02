@@ -12,6 +12,8 @@ An insertion into a previously recognized editor should still require an editabl
 
 The generic fallback can mutate a DOM range even after native editability has changed. The rich path can select the replacement range before dispatch. Preserve the original selection when the fixture's host only changes editability and the extension alone changed the range. Reuse the existing stale action outcome and veto behavior. Keep observable HTML editing targets distinct from opaque editor integrations. Class-marker results are synthetic adapter coverage, with no claim about third-party frameworks.
 
+Input Events distinguishes an editing proposal from the resulting edit. Record the synthetic beforeinput proposal separately from input and saved usage. The Selection API exposes directional anchor and focus endpoints. Compare those endpoints before restoring a temporary extension selection, so restoration cannot overwrite a newer host selection. [Input Events draft](https://w3c.github.io/input-events/#events-inputevents) · [Selection API working draft](https://www.w3.org/TR/selection-api/#dom-selection-setbaseandextent)
+
 ## Criteria to freeze before implementation
 
 1. Open a palette in a known writable HTML editor. Change it to noneditable before the action and, separately, inside beforeinput without applying the requested text. Keep exact host text, selection and focus. Require no extension edit event, usage or implicit clipboard attempt. A beforeinput notification may still reach the host in the second case.
