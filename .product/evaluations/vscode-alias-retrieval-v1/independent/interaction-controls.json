@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scope": "independent interaction holdouts frozen before revised candidate inspection",
+  "cases": [
+    {"id":"absent-first-interaction-control","command":"insertPrompt","cue":"/qqzzabsent","expect":"absent"},
+    {"id":"exact-alias-explicit-cancel","command":"insertPrompt","cue":"/shipgate","expect":"cancel","cancel":true},
+    {"id":"exact-back-to-prefix","command":"insertPrompt","initialCue":"/shipgate","cue":"/shipgate-k","body":"PREFIX-DECOY"},
+    {"id":"prefix-to-exact","command":"insertPrompt","initialCue":"/shipgate-k","cue":"/shipgate","body":"CURRENT-AUDIT"},
+    {"id":"rapid-unique-alias-accept","command":"insertPrompt","cue":"/jzreview","body":"CURRENT-AUDIT","rapid":true},
+    {"id":"rapid-competitive-exact-accept","command":"insertPrompt","cue":"/shipgate","body":"CURRENT-AUDIT","rapid":true},
+    {"id":"explicit-decoy-if-still-visible","command":"insertPrompt","cue":"/shipgate","selectPrefix":"/shipgate-kitDeployment tools","body":"PREFIX-DECOY","optionalSelection":true}
+  ]
+}
