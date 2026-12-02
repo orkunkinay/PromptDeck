@@ -1,0 +1,13 @@
+# Independent O55 review
+
+Accept within the registered scope. The unchanged independent headless dark 440×720 contenteditable suite improves from 0/3 to 3/3 groups. Baseline spare options occupied boxes and accessibility-tree entries. Before genuine Ask choice, baseline Insert/Copy actions were exposed. Candidate renders exactly two or four relevant options, excludes hidden options from layout, center hit tests and Chromium AX, and exposes both actions only during actual Ask choice.
+
+Exact selected-body insertion, focused host and caret, one usage increment, unchanged authored library, cancellation, filtering, zero-match Enter, Escape, recovery and existing host CSS canaries pass in both versions. Clipboard instrumentation was installed and rejection-preflighted inside the actual extension isolated context. All observed copy counters remain zero.
+
+Source audit of exact 7bd6bccd4d08adebd3380cb1ab0e2dabe50e6335 shows one CSS selector expansion in src/content/index.ts from root-only hidden handling to root and descendants. The selector lives in the existing shadow stylesheet and preserves explicit visible display rules. Host hidden/class canaries retain their own important author styling. This directly explains both intended improvements without altering insertion, storage or clipboard logic.
+
+Candidate screenshots show two compact rows without blank slots and a dark narrow host with preserved surrounding text. AX captures support browser accessibility-tree absence, not real screen-reader usability or human task-time improvement. Synthetic single-browser observations do not establish adoption, satisfaction, or performance changes. The fixture does not cover every external editor or browser.
+
+Two observer faults preceded scoring and candidate inspection. Archive-root launch had no manifest and never reached a trial. A hardcoded editable double-space suffix differed from Chromium’s actual pre-insertion text and timed out after three snapshots. Both original runners and error history are retained. Calibration requires exact literal replacement in measured pre-insertion text and exact measured caret, with no normalization of the outcome. Per-snapshot checkpoints preserve subsequent errors. Baseline and candidate have identical runner and scenario hashes.
+
+Raw receipts include package SHA-256 values. Baseline content SHA equals f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20. Candidate content SHA equals f4b5d9d6f136d46891b0154cf2f2eb219e68d49d90c6105252a3e71a53ee8ffc. Contexts, owned profiles and loopback servers were closed and removed by awaited finally cleanup on every run. No child resources remain.
