@@ -1,0 +1,21 @@
+# Independent trigger acknowledgement holdout
+
+Preparation only; frozen before either comparison. No browser launched. Three synthetic actual MV3 cases: delayed first successful save acknowledgement with a subsequent real colon key, matching one-fill `::`, and empty/default normalization. Each starts from actual confirmed `;;`, one saved `/reuse-orchid` fixture, direct insertion, dark theme, disabled unrelated synthetic hostname and disabled variable memory. All unrelated settings must remain exact.
+
+The delayed case forwards every settings request unchanged to the real background. It holds only the first actual successful `SETTINGS_SAVE` reply; its write already completed. The next colon is an actual headless browser key after that reply is received and before it is released. Observe first field/caret `:`/1 and second `::`/2, actual trusted native input values and exact reply receipts. The hold has a 5-second automatic safety release, which makes the case fail if reached. Other requests continue normally, including real manager GET confirmations. No fake setting values, forced request count or required serial/coalescing policy.
+
+After explicit release, sample actual durable settings and the field every100ms for at most3seconds. Three consecutive equal field/store pairs with no pending save acknowledgement count as stable regardless of correctness; a stable wrong value is retained as a failed product outcome. Assert final field, caret and durable intended value, not merely an optimistic local draft. Every sampled executable field cue must match a successful delivered manager GET or SAVE confirmation. Pending guidance may disappear or retain a previously confirmed value; it may not describe an unconfirmed draft. This does not prescribe a latest-only confirmation presentation during overlap.
+
+The final cue must be contiguous in visible Command field text and actual nonignored AX. Its exact observed bytes drive a separate ordinary owned textarea: production offer, exact saved body, retained focus, one real stored use/host use and unchanged canonical slash/authored record. No reconstruction from trigger plus slug is used if the final cue is missing. The observer is copied from the previously frozen saved-command probe for this final step. Its geometry output is retained but not an O71 acceptance criterion.
+
+No natural timing/frequency, human task time, transport failure, external concurrent manager edit, simultaneous other-preference edit or clipboard behavior claim. This tests a real success acknowledgement delay and later durable convergence. Other-setting preservation is stored state integrity. The sampled cue confirmation check is bounded to the recorded intermediate/settled states, not continuous-frame proof.
+
+Explicit headless Chromium only, fresh owned temporary profile, actual local MV3 runtime/store, loopback composer,1280×900 viewport. No existing user profile, native UI, physical keyboard/mouse/focus, OS clipboard or product changes. Main and content-isolated clipboard APIs and copy/cut/paste commands are denied and preflighted before relevant actions. Guard identities and zero actual attempts are checked. Launch cap30seconds; per-run watchdog180seconds; three cases once per approved package, sequentially. Retain first raw receipts/faults and cleanup all owned resources.
+
+```sh
+node --check .product/evaluations/trigger-typing-v1/independent/run.mjs
+# Only after exact accepted post-O70 comparator release:
+node .product/evaluations/trigger-typing-v1/independent/run.mjs APPROVED_ARCHIVE EXACT_REVISION EXPECTED_MANIFEST_SHA NEW_OUTPUT.json
+```
+
+Manifest hashing is identical to the saved-command holdout: sorted options HTML/direct JS/CSS links and content bundle file digests, then SHA-256 of that JSON. It is an exact asset guard for those files, not independent verification of every transitive archive file. Coordinator supplies revision/archive identity. Reports retain hashes, actual browser version, native input events, request/reply chronology, delivered confirmation history, intermediate field/caret, durable snapshots, final DOM/AX and insertion history. Specifications and observer remain unchanged after launch; any observer defect gets a separately recorded version rather than replacing first evidence.

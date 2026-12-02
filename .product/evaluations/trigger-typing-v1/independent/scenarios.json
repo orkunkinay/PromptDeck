@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "frozenBeforeTrial": true,
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "cases": [
+    {
+      "id": "held-first-save-sequential-next-key",
+      "action": "sequential",
+      "expected": "::",
+      "hold": true
+    },
+    {
+      "id": "matching-one-fill",
+      "action": "fill",
+      "expected": "::",
+      "hold": false
+    },
+    {
+      "id": "empty-default-control",
+      "action": "empty",
+      "expected": ";;",
+      "hold": false
+    }
+  ],
+  "requires": [
+    "Forward SETTINGS_SAVE to real background unchanged; withhold first actual successful response only, permit subsequent saves and genuine GET replies",
+    "Actual first colon and real sequential next colon must leave immediate field/caret :/1 then ::/2 while first acknowledgement held",
+    "Final stable field and durable latest intended trigger exact; preserve every unrelated setting",
+    "Visible executable cue must come from a successful manager SETTINGS_GET or delivered SETTINGS_SAVE, never solely an optimistic draft",
+    "Use exact final visible cue in owned composer, exact saved body/focus and one actual persisted usage; preserve slash identity and authored data"
+  ],
+  "limits": "Synthetic bounded real acknowledgement delay, not measured natural latency or user frequency. No prescribed serial/coalescing strategy or exact request count. Other setting preservation is stored-state integrity, not simultaneous preference editing. Transport failure and cross-manager external edits excluded.",
+  "caps": {
+    "launchMs": 30000,
+    "watchdogMs": 180000,
+    "firstReplyHoldMs": 5000,
+    "settleMs": 3000,
+    "cases": 3,
+    "runPerPackage": 1
+  },
+  "schedule": "Freeze and offline checks only, wait for accepted post-O70 exact release before any launch."
+}
