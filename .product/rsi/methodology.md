@@ -279,3 +279,14 @@ observer's target path so two names for one file reach the same barrier.
 Hold a live owner, kill an isolated owner before and after commit, and compare
 exact saved bytes and later recovery. Keep copy success separate from its
 best-effort usage update. [File write experiment](../experiments/040-file-library-write-ownership.md)
+
+## 041. Compare visible instructions with the operation a user can perform
+
+Verify the saved setting, actual popup advice and editor behavior separately.
+A newly opened popup can teach the factory trigger while the editor expects the
+custom one. Include both a genuinely absent setting and supported legacy empty
+data. Hold and fail the same native read in separate controls, then verify the
+action that helps someone recover. Capture first-open geometry before clicks.
+Keep visual observations that fail to reproduce and distinguish them from
+product defects. Pair superseded historical controls without replacing their
+raw observations. [Popup guidance experiment](../experiments/041-popup-configured-trigger.md)
