@@ -44,6 +44,7 @@ export class LibraryBusyError extends Error {
 
 export interface FileTransaction {
   load(): LibraryFile;
+  readExisting(): LibraryFile | undefined;
   write(library: LibraryFile): void;
 }
 
@@ -157,6 +158,10 @@ export class FileStore {
           const library = createLibraryFile(this.seed ? seedPrompts : []);
           this.writeAtomic(destination, library, () => { committed = true; });
           return library;
+        },
+        readExisting: () => {
+          assertActive();
+          return fs.existsSync(destination) ? this.read(destination) : undefined;
         },
         write: (library) => {
           assertActive();

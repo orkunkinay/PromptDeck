@@ -95,6 +95,14 @@ describe("PromptLibrary", () => {
     expect(() => library.recordUsage(prompt.id)).toThrow(/not valid JSON/);
   });
 
+  it("rejects an expected edit without initializing a removed library", () => {
+    const library = new PromptLibrary({ path: libPath });
+    const expected = library.addPrompt({ command: "/expected-editor", content: "Saved before editing" });
+    fs.unlinkSync(libPath);
+    expect(() => library.updatePrompt(expected.command, { content: "Later draft" }, { expectedPrompt: expected })).toThrow(/changed since the editor opened/);
+    expect(fs.existsSync(libPath)).toBe(false);
+  });
+
   it("reports doctor info", () => {
     const library = new PromptLibrary({ path: libPath });
     const report = library.doctor();

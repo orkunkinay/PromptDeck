@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import type { Prompt, PromptDeckSettings, PromptVersion } from "../shared/models/prompt";
 import { searchPrompts, type SearchResult } from "../shared/search/fuzzySearch";
 import {
@@ -53,6 +54,15 @@ export interface SavePromptOptions {
   content?: string;
   /** Changelog note when creating or updating a version. */
   changelog?: string;
+}
+
+export interface UpdatePromptOptions {
+  expectedPrompt?: Prompt;
+}
+
+function promptAuthoringState(prompt: Prompt): unknown {
+  const { usageCount, useCount, lastUsedAt, hostUseStats, createdAt, updatedAt, ...authored } = prompt;
+  return authored;
 }
 
 function withSlash(value: string): string {
@@ -198,11 +208,15 @@ export class PromptLibrary {
   }
 
   /** Update a prompt's metadata and/or content, addressed by command/id/alias. */
-  updatePrompt(token: string, changes: UpdatePromptInput): Prompt {
+  updatePrompt(token: string, changes: UpdatePromptInput, options: UpdatePromptOptions = {}): Prompt {
     return this.store.transaction((transaction) => {
-      const library = transaction.load();
-      const existing = findPromptExact(library.prompts, parseToken(token).name);
-      if (!existing) throw new Error(`No prompt found for "${token}".`);
+      const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
+      const existing = library && findPromptExact(library.prompts, parseToken(token).name);
+      if (options.expectedPrompt && (!existing || existing.id !== options.expectedPrompt.id ||
+        !isDeepStrictEqual(promptAuthoringState(existing), promptAuthoringState(options.expectedPrompt)))) {
+        throw new Error("This prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.");
+      }
+      if (!library || !existing) throw new Error(`No prompt found for "${token}".`);
 
       let next: Prompt = { ...existing };
       if (changes.title !== undefined) next.title = limitPromptTitle(changes.title);

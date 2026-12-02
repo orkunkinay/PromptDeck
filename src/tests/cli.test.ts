@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PromptLibrary } from "../core/library";
 import { createBackup } from "../shared/backup";
 import { EXIT_CLIPBOARD, EXIT_ERROR, EXIT_NOT_FOUND, EXIT_OK, run, type CliIO } from "../cli/run";
@@ -380,6 +380,36 @@ Edited body`
     const after = new PromptLibrary({ path: libPath }).resolve("/note")!;
     expect(after.resolved.content).toBe("edited in place");
     expect(after.prompt.versions.length).toBe(1);
+  });
+
+  it("retains an owned stale editor draft when further writes are unavailable", async () => {
+    await addNote();
+    const draftPath = path.join(tmpDir, "owned-editor-draft.prompt.md");
+    let disposed = false;
+    let remoteBytes = "";
+    let editedText = "";
+    let restoreWrites = () => {};
+    const h = makeHarness({
+      editInEditor: async (initial) => {
+        new PromptLibrary({ path: libPath }).updatePrompt("/note", { content: "Newer saved body", minor: true });
+        remoteBytes = fs.readFileSync(libPath, "utf8");
+        editedText = initial.replace("v1 body", "Local unsaved body");
+        fs.writeFileSync(draftPath, editedText, { mode: 0o600 });
+        const writes = vi.spyOn(fs, "writeFileSync").mockImplementation(() => { throw new Error("No further writes"); });
+        restoreWrites = () => { writes.mockRestore(); };
+        return { text: editedText, filePath: draftPath, dispose: () => { disposed = true; fs.unlinkSync(draftPath); } };
+      }
+    });
+    try {
+      expect(await run(["edit", "/note", "--edit"], h.io)).toBe(EXIT_ERROR);
+      expect(fs.readFileSync(libPath, "utf8")).toBe(remoteBytes);
+      expect(fs.readFileSync(draftPath, "utf8")).toBe(editedText);
+      expect(disposed).toBe(false);
+      expect(h.err.join("\n")).toContain(draftPath);
+      expect(h.err.join("\n")).not.toContain("Local unsaved body");
+    } finally {
+      restoreWrites();
+    }
   });
 
   it("creates a new version for edit --edit --new-version", async () => {

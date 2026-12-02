@@ -20,6 +20,12 @@ export const EXIT_ERROR = 1;
 export const EXIT_NOT_FOUND = 2;
 export const EXIT_CLIPBOARD = 3;
 
+export interface EditorDraft {
+  text: string;
+  filePath: string;
+  dispose(): void;
+}
+
 export interface CliIO {
   stdout(text: string, appendNewline?: boolean): void;
   stderr(text: string): void;
@@ -35,7 +41,7 @@ export interface CliIO {
   /** Ask a yes/no terminal question. */
   confirm(question: string): boolean | Promise<boolean>;
   /** Open the user's editor with initial content; undefined means editor failed/cancelled. */
-  editInEditor(initial: string, ext?: string): Promise<string | undefined>;
+  editInEditor(initial: string, ext?: string): Promise<string | EditorDraft | undefined>;
   /** Optional terminal picker; returns the selected token, or undefined if cancelled. */
   interactivePick?(library: PromptLibrary): Promise<string | undefined>;
   platform: NodeJS.Platform;
@@ -215,12 +221,44 @@ function editConflict(flags: Record<string, string | boolean>): string | undefin
   return undefined;
 }
 
-async function readEditedDocument(io: CliIO, initial: string): Promise<{ text?: string; error?: string; aborted?: boolean }> {
+function releaseEditorDraft(io: CliIO, draft?: EditorDraft): void {
+  if (!draft) return;
+  try {
+    draft.dispose();
+  } catch {
+    io.stderr(`The edit finished, but its temporary draft could not be removed: ${draft.filePath}`);
+  }
+}
+
+function retainEditorDraft(io: CliIO, text: string, draft?: EditorDraft): void {
+  let filePath = draft?.filePath;
+  if (!filePath) {
+    let directory: string | undefined;
+    try {
+      directory = fs.mkdtempSync(path.join(os.tmpdir(), "promptdeck-edit-"));
+      filePath = path.join(directory, "prompt.prompt.md");
+      fs.writeFileSync(filePath, text, { encoding: "utf8", mode: 0o600 });
+    } catch {
+      if (directory) {
+        try { fs.rmSync(directory, { recursive: true, force: true }); } catch { /* Recovery failed before a draft was saved. */ }
+      }
+      io.stderr("The edited draft could not be saved to a recovery file. Keep the source editor's copy before closing it.");
+      return;
+    }
+  }
+  io.stderr(`Your edited draft is kept at ${filePath}. Open it to recover your changes before retrying.`);
+}
+
+async function readEditedDocument(io: CliIO, initial: string): Promise<{ text?: string; draft?: EditorDraft; error?: string; aborted?: boolean }> {
   const edited = await io.editInEditor(initial, ".prompt.md");
   if (edited === undefined) return { error: "Editor exited without saving a prompt document." };
-  if (!edited.trim()) return { aborted: true };
-  if (edited === initial) return { aborted: true };
-  return { text: edited };
+  const text = typeof edited === "string" ? edited : edited.text;
+  const draft = typeof edited === "string" ? undefined : edited;
+  if (!text.trim() || text === initial) {
+    releaseEditorDraft(io, draft);
+    return { aborted: true };
+  }
+  return { text, draft };
 }
 
 async function cmdAdd(
@@ -256,6 +294,8 @@ async function cmdAdd(
     } catch (err) {
       io.stderr(err instanceof Error ? err.message : "Could not add the prompt.");
       return EXIT_ERROR;
+    } finally {
+      releaseEditorDraft(io, edited.draft);
     }
   }
   if (!commandToId(command)) {
@@ -301,6 +341,7 @@ async function cmdEdit(
     return EXIT_ERROR;
   }
   if (flagBool(flags, "edit")) {
+    let changed: { text: string; draft?: EditorDraft } | undefined;
     try {
       const library = libraryFrom(io, flags);
       const resolution = library.resolve(token);
@@ -318,10 +359,10 @@ async function cmdEdit(
         io.stderr("Aborted: prompt document was unchanged or empty.");
         return EXIT_OK;
       }
+      changed = { text: edited.text, draft: edited.draft };
       const parsed = parsePromptDocument(edited.text);
       if (parsed.command !== resolution.prompt.command) {
-        io.stderr("Changing a prompt command is not supported when editing. Create a new prompt instead.");
-        return EXIT_ERROR;
+        throw new Error("Changing a prompt command is not supported when editing. Create a new prompt instead.");
       }
       const prompt = library.updatePrompt(token, {
         title: parsed.title,
@@ -330,12 +371,15 @@ async function cmdEdit(
         aliases: parsed.aliases,
         content: parsed.content,
         minor: !flagBool(flags, "new-version")
-      });
+      }, { expectedPrompt: resolution.prompt });
+      releaseEditorDraft(io, edited.draft);
+      changed = undefined;
       io.stderr(`Updated ${prompt.command} (${prompt.id}).`);
       return EXIT_OK;
     } catch (err) {
       const message = err instanceof Error ? err.message : "Could not edit the prompt.";
       io.stderr(message);
+      if (changed) retainEditorDraft(io, changed.text, changed.draft);
       return message.startsWith("No prompt found") ? EXIT_NOT_FOUND : EXIT_ERROR;
     }
   }
@@ -780,8 +824,9 @@ export function createDefaultIO(overrides: Partial<CliIO> = {}): CliIO {
     editInEditor: async (initial, ext = ".tmp") => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "promptdeck-edit-"));
       const filePath = path.join(dir, `prompt${ext}`);
+      let retained = false;
       try {
-        fs.writeFileSync(filePath, initial, "utf8");
+        fs.writeFileSync(filePath, initial, { encoding: "utf8", mode: 0o600 });
         const editor = process.env.EDITOR || process.env.VISUAL || "vi";
         const code = await new Promise<number | null>((resolve) => {
           const child = spawn(editor, [filePath], { stdio: "inherit", shell: true });
@@ -789,9 +834,11 @@ export function createDefaultIO(overrides: Partial<CliIO> = {}): CliIO {
           child.on("close", resolve);
         });
         if (code !== 0) return undefined;
-        return fs.readFileSync(filePath, "utf8");
+        const text = fs.readFileSync(filePath, "utf8");
+        retained = true;
+        return { text, filePath, dispose: () => fs.rmSync(dir, { recursive: true, force: true }) };
       } finally {
-        fs.rmSync(dir, { recursive: true, force: true });
+        if (!retained) fs.rmSync(dir, { recursive: true, force: true });
       }
     },
     platform: process.platform,
