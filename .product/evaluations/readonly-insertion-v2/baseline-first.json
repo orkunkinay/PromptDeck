@@ -1,0 +1,923 @@
+{
+  "source": "/tmp/promptdeck-057-accepted-rkjrbJ",
+  "revision": "b5429fc2d64b3f5d121eac7e1270f9495e3ac1c9",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic production content with mocked runtime boundary in explicit isolated headless Chromium; guarded clipboard",
+  "contentSha256": "afb4d0180b74028153fb587f825ce1e19ad1e1fc2515e69da7b5ef30ffa0fd18",
+  "hashes": {
+    "run.mjs": "7551e80281790e75a7e8f7725a2e5c2857423166db40f1bf70f5bcdc53e4e77a",
+    "scenarios.json": "51b2276b8ffd2b137b81bee7e1224510bd19d7c993e37bd9684689ffffe91ff4"
+  },
+  "results": [
+    {
+      "id": "ready-input-readonly",
+      "checks": {
+        "exactHostState": false,
+        "beforeinputCount": false,
+        "nativeMutationCount": false,
+        "usageBoundary": false,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": true
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "i",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "i",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "pending-textarea-readonly",
+      "checks": {
+        "exactHostState": false,
+        "beforeinputCount": false,
+        "nativeMutationCount": false,
+        "usageBoundary": false,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 1,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Loading prompts…Esc dismissInsertCopy⚙"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "beforeinput-makes-readonly",
+      "checks": {
+        "exactHostState": false,
+        "beforeinputCount": true,
+        "nativeMutationCount": false,
+        "usageBoundary": false,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": true
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "writable-textarea",
+      "checks": {
+        "exactHostState": true,
+        "beforeinputCount": true,
+        "nativeMutationCount": true,
+        "usageBoundary": true,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "a",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "reenabled-input",
+      "checks": {
+        "exactHostState": true,
+        "beforeinputCount": true,
+        "nativeMutationCount": true,
+        "usageBoundary": true,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": false
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "i",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "BODY_alpha",
+            "start": 10,
+            "end": 10,
+            "readonly": false
+          }
+        ],
+        "active": "i",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [
+          {
+            "target": "i",
+            "data": "BODY_alpha"
+          }
+        ],
+        "setterEvents": [
+          {
+            "target": "i",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [
+          {
+            "type": "PROMPTS_RECORD_USAGE",
+            "id": "alpha",
+            "host": "127.0.0.1"
+          }
+        ],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        },
+        {
+          "type": "PROMPTS_RECORD_USAGE",
+          "id": "alpha",
+          "host": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "id": "host-veto",
+      "checks": {
+        "exactHostState": true,
+        "beforeinputCount": true,
+        "nativeMutationCount": true,
+        "usageBoundary": true,
+        "noClipboard": true,
+        "noFalseSuccess": true,
+        "responseReleased": true
+      },
+      "before": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [],
+        "inputEvents": [],
+        "setterEvents": [],
+        "usage": [],
+        "clipboardCalls": [],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Synthetic alphaEnter insertInsertCopy1/1⚙Synthetic alphaexact alias/alpha"
+      },
+      "pending": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [],
+        "setterEvents": [
+          {
+            "target": "",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "command": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "BODY_alpha"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha"
+      },
+      "after": {
+        "fields": [
+          {
+            "id": "a",
+            "value": ";;alpha",
+            "start": 7,
+            "end": 7,
+            "readonly": false
+          },
+          {
+            "id": "i",
+            "value": "",
+            "start": 0,
+            "end": 0,
+            "readonly": false
+          }
+        ],
+        "active": "a",
+        "held": 0,
+        "beforeEvents": [
+          {
+            "target": "a",
+            "data": "BODY_alpha"
+          }
+        ],
+        "inputEvents": [],
+        "setterEvents": [
+          {
+            "target": "",
+            "value": "BODY_alpha"
+          }
+        ],
+        "usage": [],
+        "clipboardCalls": [
+          {
+            "api": "navigator",
+            "args": [
+              "nontext"
+            ]
+          },
+          {
+            "api": "execCommand",
+            "command": "copy"
+          },
+          {
+            "api": "navigator",
+            "args": [
+              "BODY_alpha"
+            ]
+          }
+        ],
+        "clipboardGuard": true,
+        "paletteText": "\n:host{all:initial;display:block;width:0;height:0;margin:0;padding:0;border:0;background:transparent;color:initial;font:initial;contain:style}\n.pd-root,.pd-root *{box-sizing:border-box}\n.pd-root{all:initial;position:fixed;z-index:2147483647;width:max-content;max-width:min(520px,calc(100vw - 24px));font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:13px;letter-spacing:0;color:#111827}\n.pd-root[hidden],.pd-root [hidden]{display:none!important}\n.pd-pill{display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));border:1px solid rgba(148,163,184,.55);border-radius:999px;background:#fff;padding:6px 8px;box-shadow:0 12px 36px rgba(15,23,42,.22)}\n.pd-pill-main{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;text-align:left}.pd-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;background:#eff6ff}.pd-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;font-weight:600}.pd-hint,.pd-count{white-space:nowrap;color:#64748b;font-size:11px}.pd-gear{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:#64748b;cursor:pointer}.pd-gear:hover,.pd-pill-main:hover{background:rgba(148,163,184,.12)}\n.pd-ask{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-ask button{border:1px solid rgba(148,163,184,.55);border-radius:999px;background:transparent;color:inherit;padding:4px 9px;font:inherit;font-size:11px;font-weight:650;line-height:1;cursor:pointer}.pd-ask button:hover{background:rgba(148,163,184,.14)}\n.pd-menu{margin-top:6px;overflow:hidden;border:1px solid rgba(148,163,184,.5);border-radius:10px;background:#fff;box-shadow:0 16px 42px rgba(15,23,42,.2);max-width:min(420px,calc(100vw - 24px))}\n.pd-option{display:grid;grid-template-columns:1fr auto;width:100%;gap:4px 12px;border:0;border-bottom:1px solid rgba(148,163,184,.16);background:transparent;color:inherit;padding:9px 10px;text-align:left;cursor:pointer}.pd-option:last-child{border-bottom:0}.pd-option strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd-option small{color:#64748b}.pd-selected{background:rgba(37,99,235,.1)}\n.pd-empty{display:flex;align-items:center;gap:8px;color:#64748b}\n@media (prefers-color-scheme:dark){.pd-root{color:#f8fafc}.pd-pill,.pd-menu{background:#0f172a;border-color:rgba(71,85,105,.75)}.pd-icon{background:#1e293b}.pd-hint,.pd-count,.pd-option small{color:#94a3b8}}\n@media (prefers-reduced-motion:reduce){.pd-root,.pd-root *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}\n✦Couldn't copy. Try again.Enter insertInsertCopy⚙Synthetic alphaexact alias/alpha"
+      },
+      "messages": [
+        {
+          "type": "PROMPTS_LIST"
+        },
+        {
+          "type": "SETTINGS_GET"
+        }
+      ]
+    }
+  ],
+  "browserVersion": "149.0.7827.55",
+  "passed": 3,
+  "total": 6,
+  "assertions": {
+    "passed": 31,
+    "total": 42
+  },
+  "profileRemoved": true,
+  "serverClosed": true,
+  "browserClosed": true,
+  "raw": {
+    "path": "baseline-first.raw.json.gz",
+    "decodedSha256": "629c4bc9278c2654b9158983f8b446b304242b9be4feb027babaf858c20efbf4",
+    "compressedSha256": "3ea26e2da7ccdd194ba85e0f47e12b34319042b436061637a3d76fe562fb3101"
+  }
+}
