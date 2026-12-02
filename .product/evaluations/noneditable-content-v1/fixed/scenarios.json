@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "settleMs": 200,
+  "cases": [
+    {
+      "id": "generic-ready-noneditable",
+      "rich": false,
+      "mode": "ready-off",
+      "success": false,
+      "beforeinput": 0
+    },
+    {
+      "id": "generic-beforeinput-noneditable",
+      "rich": false,
+      "mode": "beforeinput-off",
+      "success": false,
+      "beforeinput": 1
+    },
+    {
+      "id": "rich-ready-noneditable",
+      "rich": true,
+      "mode": "ready-off",
+      "success": false,
+      "beforeinput": 0
+    },
+    {
+      "id": "rich-beforeinput-noneditable",
+      "rich": true,
+      "mode": "beforeinput-off",
+      "success": false,
+      "beforeinput": 1
+    },
+    {
+      "id": "generic-writable",
+      "rich": false,
+      "mode": "writable",
+      "success": true,
+      "beforeinput": 1
+    },
+    {
+      "id": "rich-writable",
+      "rich": true,
+      "mode": "writable",
+      "success": true,
+      "beforeinput": 1
+    },
+    {
+      "id": "plaintext-writable",
+      "rich": false,
+      "mode": "plaintext",
+      "success": true,
+      "beforeinput": 1
+    },
+    {
+      "id": "generic-veto",
+      "rich": false,
+      "mode": "veto",
+      "success": false,
+      "beforeinput": 1
+    }
+  ],
+  "vetoClipboardCalls": [
+    {
+      "api": "navigator",
+      "args": [
+        "nontext"
+      ]
+    },
+    {
+      "api": "execCommand",
+      "cmd": "copy"
+    },
+    {
+      "api": "navigator",
+      "args": [
+        "BODY_alpha"
+      ]
+    }
+  ],
+  "rules": [
+    "Exact noneditable host text/selection/focus and zero input/usage/implicit clipboard",
+    "Beforeinput may notify host once before authority loss; no insertText or range mutation follows",
+    "Writable generic/class-selected/plaintext positives retain successful exact action counts",
+    "Established host-veto three blocked fallback routes are compatibility control",
+    "No real rich framework or persisted usage claim; in-page isolated headless only"
+  ]
+}
