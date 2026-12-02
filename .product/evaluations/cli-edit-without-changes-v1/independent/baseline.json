@@ -1,0 +1,186 @@
+{
+  "evidenceType": "independent actual packaged direct CLI no-change and explicit-empty editing",
+  "revision": "80a55dfeeb10419593a7c02d243ef112c73339a6",
+  "source": "/tmp/promptdeck-054-baseline-csF775",
+  "node": "v24.18.0",
+  "passed": 2,
+  "total": 5,
+  "assertionsPassed": 15,
+  "assertionsTotal": 24,
+  "scripts": {
+    "run.mjs": "7fbf36f4ef1df4b688824a55c7e75e36575f125c1595eb2198b22efe12ea17cc",
+    "scenarios.json": "df90760453136ba6bfd1a99ab2ab9d53225167cc4bcd25cfb37e5412d6eb9dd9"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "1efaeb69f2de2105db715d03409e58a69b86cbfe5f9c501ced5bc4b2d4540bcf",
+    "src/cli/run.ts": "762b05d2ac9447e0f722ab90f407b6e0d80995e07b73c43d56bd66bbc78ce518",
+    "src/core/library.ts": "a5441f3b28b77b0f7dc1288774f14fb3dc61615f34d86ea106ea3158c1b02fc8",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "temporaryFilesRemoved": true,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "8ac3afd0f687267b76ae07a398838c8e8dedd71431cdebcccdb2b5bd0366fcdf",
+    "compressedSha256": "2146579f95833cbd83a8c8b6126344c62bd96a54c22b273997334fd30a979aae",
+    "decodedBytes": 243793,
+    "compressedBytes": 10484
+  },
+  "results": [
+    {
+      "id": "alias-id-and-modifier-only-observational",
+      "checks": {
+        "allStatusesSuccessful": true,
+        "allActionableNoChangeReceipts": false,
+        "exactLibraryBytes": false,
+        "exactFilesystemTree": false,
+        "completeAuthoredHistorySettings": false
+      },
+      "pass": false,
+      "receipts": [
+        {
+          "args": [
+            "edit",
+            "/independent-alias"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /independent-empty (independent-empty).\n"
+        },
+        {
+          "args": [
+            "edit",
+            "INDEPENDENT-EMPTY",
+            "--minor"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /independent-empty (independent-empty).\n"
+        },
+        {
+          "args": [
+            "edit",
+            "/independent-empty",
+            "--new-version"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /independent-empty (independent-empty).\n"
+        }
+      ]
+    },
+    {
+      "id": "fuzzy-only-cue-stays-exact-not-found",
+      "checks": {
+        "notFoundStatus": true,
+        "exactNoMatchReceipt": true,
+        "exactLibraryBytes": true,
+        "exactFilesystemTree": false
+      },
+      "pass": false,
+      "receipts": {
+        "args": [
+          "edit",
+          "/independent-empt"
+        ],
+        "status": 2,
+        "signal": null,
+        "stdout": "",
+        "stderr": "No prompt found for \"/independent-empt\".\n"
+      }
+    },
+    {
+      "id": "absent-library-first-use-plan-stays-observational",
+      "checks": {
+        "knownSeedSuccessfulGuidance": false,
+        "knownSeedLeavesAbsent": false,
+        "missingStatusPreserved": true,
+        "missingLeavesAbsent": false,
+        "bothTreesExact": false
+      },
+      "pass": false,
+      "receipts": {
+        "known": {
+          "args": [
+            "edit",
+            "/paper-reading",
+            "--new-version"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /paper-reading (paper-reading).\n"
+        },
+        "missing": {
+          "args": [
+            "edit",
+            "/synthetic-unrecorded-qz"
+          ],
+          "status": 2,
+          "signal": null,
+          "stdout": "",
+          "stderr": "No prompt found for \"/synthetic-unrecorded-qz\".\n"
+        }
+      }
+    },
+    {
+      "id": "explicit-empty-values-remain-authored-writes",
+      "checks": {
+        "metadataAcknowledged": true,
+        "metadataCleared": true,
+        "metadataHistoryExact": true,
+        "emptyBodyAcknowledged": true,
+        "exactEmptyBody": true,
+        "minorVersionPreserved": true,
+        "stableIdentitySettings": true
+      },
+      "pass": true,
+      "receipts": {
+        "metadata": {
+          "args": [
+            "edit",
+            "/independent-empty",
+            "--desc="
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /independent-empty (independent-empty).\n"
+        },
+        "body": {
+          "args": [
+            "edit",
+            "/independent-empty",
+            "--content=",
+            "--minor"
+          ],
+          "status": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Updated /independent-empty (independent-empty).\n"
+        }
+      }
+    },
+    {
+      "id": "malformed-existing-library-preserves-read-error",
+      "checks": {
+        "readErrorStatus": true,
+        "actionableReadError": true,
+        "exactMalformedBytes": true
+      },
+      "pass": true,
+      "receipts": {
+        "args": [
+          "edit",
+          "/independent-empty"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Library file at /tmp/pd054-independent-xXd1ef/malformed/library.json is not valid JSON.\n"
+      }
+    }
+  ]
+}
