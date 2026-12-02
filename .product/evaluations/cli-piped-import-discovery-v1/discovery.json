@@ -1,0 +1,66 @@
+{
+  "revision": "6be0cf5baa753f7aa86b6f24b088fcdda7834443",
+  "source": "/tmp/promptdeck-052-baseline-6FXUCJ",
+  "node": "v24.18.0",
+  "evidenceType": "two synthetic packaged CLI transfer probes, no UI or terminal",
+  "runnerSha256": "49f275a8395c9b1e3c1a4bac2acb0321f245a6e8b5dcca82802ade35e4230cdd",
+  "artifacts": [
+    {
+      "path": "bin/promptdeck.mjs",
+      "sha256": "26f8a65a98b2a11be00ca259a15a2ae521af2565a6f7bae4f6038984c7d2dd46"
+    },
+    {
+      "path": "src/cli/run.ts",
+      "sha256": "a4bcd381941e4629e82019e9b9a07d2ee98f0cabb45e49758831a44b9b998555",
+      "trackedSourceExact": true
+    },
+    {
+      "path": "src/cli/args.ts",
+      "sha256": "512929bd24ed6f581b21aa21be24b927e977f709ad78ae87fc43c1fa5163b249",
+      "trackedSourceExact": true
+    }
+  ],
+  "contentHex": "506f727461626c6520726575736520cea90d0a7365636f6e64206c696e652c20657861637420656e64696e67",
+  "ordinaryChecks": {
+    "allCommandsSuccessful": true,
+    "backupRecordsExact": true,
+    "fileReuseExact": true,
+    "sourceBytesExact": true
+  },
+  "pipeObservations": {
+    "producerValidBackup": true,
+    "pipeBackupDataMatchesFileBackup": true,
+    "consumerSuccess": false,
+    "sourceBytesExact": true,
+    "noDestinationBeforeExplicitReuse": true
+  },
+  "pipeReceipts": {
+    "producerStatus": 0,
+    "consumerStatus": 1,
+    "consumerStderr": "ENOENT: no such file or directory, open '-'\n",
+    "targetExistsImmediately": false,
+    "followupPrintStatus": 2,
+    "targetExistsAfterExplicitPrint": true
+  },
+  "literalHyphen": {
+    "bareReadsExistingFile": true,
+    "explicitPathSuccessful": true,
+    "hyphenFileUnchanged": true,
+    "sourceBytesExact": true
+  },
+  "raw": {
+    "file": "discovery.raw.json.gz",
+    "sha256": "e441bd614a3b087effbce0f787e1abf5d3e569f71c4d63971675545e8ea329bc",
+    "compressedSha256": "141f70f72061ab20ab1306268162dd21185577ca402c8b8540ce13bf281add92"
+  },
+  "ownedChildrenClosed": true,
+  "ownedTemporaryTreeRemoved": true,
+  "uiUsed": false,
+  "tokenConsumption": null,
+  "costUsd": null,
+  "limitations": [
+    "The pipeline is producer stdout piped directly into consumer stdin through Node streams; an observation listener also records emitted bytes.",
+    "Printing into the missing destination after the failed import is an explicit follow-up action that may seed that library; immediate existence is measured first.",
+    "Import help currently promises a backup file and does not advertise stdin; this is an unsupported workflow observation, not a documented-contract regression."
+  ]
+}
