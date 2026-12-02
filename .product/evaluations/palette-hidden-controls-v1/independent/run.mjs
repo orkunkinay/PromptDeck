@@ -8,12 +8,14 @@ import { isDeepStrictEqual as equal } from 'node:util';
 
 const [distArg, revision, output, imageArg] = process.argv.slice(2);
 if (!output) throw Error('Usage: run.mjs DIST REVISION OUTPUT_JSON [IMAGE_DIR]');
-const dist = resolve(distArg), directory = await mkdtemp(resolve(tmpdir(), 'pd-palette-independent-'));
+const dist = resolve(distArg);
+await readFile(resolve(dist, 'manifest.json'));
+const directory = await mkdtemp(resolve(tmpdir(), 'pd-palette-independent-'));
 const images = imageArg ? resolve(imageArg) : null;
 if (images) await mkdir(images, { recursive: true });
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const pause = ms => new Promise(done => setTimeout(done, ms));
-const results = [];
+const results = [], snapshots = [];
 const html = '<!doctype html><title>Independent dark editable host</title><style>body{background:#181b22;color:#eee;margin:16px;font:14px monospace}#host{margin-top:190px;border:1px solid #777;min-height:70px;padding:12px}#host-canary-root{position:static;width:180px;color:rgb(30,190,110)}[hidden]{display:block!important}.pd-option{padding:3px;color:rgb(210,10,80)}#host-canary{width:160px;height:23px}</style><div class="pd-root" id="host-canary-root"><button hidden class="pd-option" id="host-canary">Host canary</button></div><div contenteditable="true" role="textbox" aria-label="Independent editor" id="host"></div><button id="next">Host next</button>';
 const server = createServer((_request, response) => { response.setHeader('Content-Type', 'text/html'); response.end(html); });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
@@ -37,8 +39,8 @@ try {
     await cdp.send('Runtime.enable'); await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#promptdeck-root').waitFor({ state: 'attached' });
     if (isolated === undefined) throw Error('Missing isolated content-script context');
-    const instrument = await cdp.send('Runtime.evaluate', { contextId: isolated, awaitPromise: true, returnByValue: true, expression: '(async()=>{document.documentElement.dataset.independentCopies="0";const rejectCopy=()=>{document.documentElement.dataset.independentCopies=String(+document.documentElement.dataset.independentCopies+1);throw Error("Clipboard disabled by independent fixture")};Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>rejectCopy()}});document.execCommand=command=>{if(command==="copy")return rejectCopy();return false;};let rejected=0;try{await navigator.clipboard.writeText("SYNTHETIC GUARD PREFLIGHT")}catch{rejected++}try{document.execCommand("copy")}catch{rejected++}const calls=+document.documentElement.dataset.independentCopies;document.documentElement.dataset.independentCopies="0";return{rejected,calls}})()' });
-    if (instrument.exceptionDetails || instrument.result?.value?.rejected !== 2 || instrument.result?.value?.calls !== 2) throw Error('Clipboard guard preflight failed');
+    const instrument = await cdp.send('Runtime.evaluate', { contextId: isolated, awaitPromise: true, returnByValue: true, expression: '(async()=>{document.documentElement.dataset.independentCopies="0";const rejectCopy=()=>{document.documentElement.dataset.independentCopies=String(+document.documentElement.dataset.independentCopies+1);throw Error("Clipboard disabled by independent fixture")};Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>rejectCopy()}});document.execCommand=command=>{if(command==="copy")return rejectCopy();return false;};let rejected=0;try{await navigator.clipboard.writeText("SYNTHETIC GUARD PREFLIGHT")}catch{rejected++}try{document.execCommand("copy")}catch{rejected++}const calls=+document.documentElement.dataset.independentCopies;document.documentElement.dataset.independentCopies="0";return{rejected,calls,runtimeId:chrome.runtime.id}})()' });
+    if (instrument.exceptionDetails || instrument.result?.value?.rejected !== 2 || instrument.result?.value?.calls !== 2 || instrument.result?.value?.runtimeId !== new URL(worker.url()).host) throw Error('Clipboard guard preflight failed');
     await pause(150); return { guardPreflight: instrument.result.value, page, cdp, field: page.getByRole('textbox', { name: 'Independent editor', exact: true }), palette: page.locator('#promptdeck-root') };
   }
   async function query(h, text) {
@@ -60,6 +62,8 @@ try {
     const exposed = ax.nodes.filter(n => !n.ignored).map(n => ({ role: n.role?.value, name: n.name?.value, properties: n.properties }));
     const result = { label, guardPreflight: h.guardPreflight, dom, exposed, axOptions: exposed.filter(n => n.role === 'option'), axActions: exposed.filter(n => n.role === 'button' && ['Insert selected prompt', 'Copy selected prompt'].includes(n.name)) };
     if (images) { result.screenshot = resolve(images, label + '.png'); await h.page.screenshot({ path: result.screenshot }); }
+    snapshots.push(result);
+    await writeFile(output + ".snapshots.json", JSON.stringify({ revision, snapshots }, null, 2) + "\n");
     return result;
   }
   const hiddenRows = s => s.dom.options.filter(o => o.hidden).every(o => o.width === 0 && o.height === 0 && o.rectangles === 0 && !o.hit);
@@ -79,10 +83,12 @@ try {
   const named = expanded.dom.options.filter(o => !o.hidden), expectedSelectedTitle = named[1]?.text.split('\n')[0];
   const secondTitle = fixtures.find(p => named[1]?.name?.startsWith(p.title + ','))?.title;
   await h.page.keyboard.press('ArrowDown'); const selected = await snapshot(h, 'dark-two-selected');
-  await h.page.keyboard.press('Enter'); const expectedBody = bodyFor(secondTitle);
-  await h.page.waitForFunction(expected => document.querySelector('#host').textContent === expected, 'LEFT ' + expectedBody + ' RIGHT');
+  const expectedBody = bodyFor(secondTitle), expectedText = selected.dom.host.text.replace(';;duo', expectedBody), expectedCaret = selected.dom.host.text.indexOf(';;duo') + expectedBody.length;
+  await h.page.keyboard.press('Enter');
+  await h.page.waitForFunction(expected => document.querySelector('#host').textContent === expected, expectedText);
+  await h.page.waitForFunction(() => document.querySelector('#promptdeck-root').shadowRoot.querySelector('.pd-root').hidden);
   const inserted = await snapshot(h, 'dark-two-inserted'), after = await send({ type: 'PROMPTS_LIST' }), selectedId = fixtures.find(p => p.title === secondTitle)?.id;
-  await record('narrow-dark-two-result-selection-insert', { collapsed, expanded, selected, inserted, before, after, secondTitle, expectedSelectedTitle }, { collapsedOptionsAbsent: collapsed.axOptions.length === 0 && collapsed.dom.options.every(o => o.rectangles === 0), exactTwoOptions: expectedRows(expanded, ['alpha', 'beta']), hostFocusAndCaret: expanded.dom.host.focused && selected.dom.host.focused && equal(expanded.dom.host, selected.dom.host), selectedSecond: selected.dom.options.filter(o => o.selected === 'true').length === 1 && selected.dom.options.find(o => o.selected === 'true')?.name?.startsWith(secondTitle + ','), exactInsert: inserted.dom.host.text === 'LEFT ' + expectedBody + ' RIGHT' && inserted.dom.host.focused && inserted.dom.host.selection[0] === 5 + expectedBody.length && inserted.dom.host.selection[1] === 5 + expectedBody.length, exactAuthored: equal(cleanAuthored(before), cleanAuthored(after)), oneUse: usageOne(before, after, selectedId), hostCssExact: [collapsed, expanded, selected, inserted].every(canaryExact), zeroClipboard: inserted.dom.copies === 0 });
+  await record('narrow-dark-two-result-selection-insert', { collapsed, expanded, selected, inserted, before, after, secondTitle, expectedSelectedTitle }, { collapsedOptionsAbsent: collapsed.axOptions.length === 0 && collapsed.dom.options.every(o => o.rectangles === 0), exactTwoOptions: expectedRows(expanded, ['alpha', 'beta']), hostFocusAndCaret: expanded.dom.host.focused && selected.dom.host.focused && equal(expanded.dom.host, selected.dom.host), selectedSecond: selected.dom.options.filter(o => o.selected === 'true').length === 1 && selected.dom.options.find(o => o.selected === 'true')?.name?.startsWith(secondTitle + ','), exactInsert: inserted.dom.host.text === expectedText && inserted.dom.host.focused && inserted.dom.host.selection[0] === expectedCaret && inserted.dom.host.selection[1] === expectedCaret, exactAuthored: equal(cleanAuthored(before), cleanAuthored(after)), oneUse: usageOne(before, after, selectedId), hostCssExact: [collapsed, expanded, selected, inserted].every(canaryExact), zeroClipboard: inserted.dom.copies === 0 });
   await h.cdp.detach(); await h.page.close();
   h = await host(); const filterBefore = await send({ type: 'PROMPTS_LIST' });
   await query(h, ';;indigo'); await h.page.keyboard.press('Control+ArrowDown'); const four = await snapshot(h, 'dark-four-expanded');
@@ -103,6 +109,7 @@ try {
   await query(h, 'LEFT ;;indigo-alpha'); await h.page.keyboard.press('Enter'); const pendingAgain = await snapshot(h, 'dark-ask-pending-again');
   await h.palette.getByRole('button', { name: 'Insert selected prompt', exact: true }).click();
   await h.page.waitForFunction(() => document.querySelector('#host').textContent === 'LEFT EXACT-alpha-Ω');
+  await h.page.waitForFunction(() => document.querySelector('#promptdeck-root').shadowRoot.querySelector('.pd-root').hidden);
   const askInserted = await snapshot(h, 'dark-ask-inserted'), askAfter = await send({ type: 'PROMPTS_LIST' });
   await record('ask-actions-appear-only-on-choice', { beforeChoice, pending, cancelled, afterCancel, pendingAgain, askInserted, askBefore, askAfter }, { beforeAbsent: noActions(beforeChoice), pendingPresent: !pending.dom.ask.hidden && pending.dom.ask.width > 0 && pending.dom.ask.height > 0 && pending.axActions.length === 2 && pending.dom.actions.every(a => a.width > 0 && a.height > 0 && a.hit), pendingRetainsHost: equal(beforeChoice.dom.host, pending.dom.host), cancellationClosed: cancelled.dom.root.rectangles === 0 && cancelled.axActions.length === 0 && equal(askBefore, afterCancel), insertedExact: askInserted.dom.host.text === 'LEFT EXACT-alpha-Ω' && askInserted.dom.host.focused && askInserted.dom.host.selection[0] === 'LEFT EXACT-alpha-Ω'.length && askInserted.dom.host.selection[1] === 'LEFT EXACT-alpha-Ω'.length, oneUse: usageOne(askBefore, askAfter, 'independent-alpha'), actionsCleaned: noActions(askInserted), hostCssExact: [beforeChoice, pending, cancelled, pendingAgain, askInserted].every(canaryExact), zeroClipboard: askInserted.dom.copies === 0 });
   await h.cdp.detach(); await h.page.close();

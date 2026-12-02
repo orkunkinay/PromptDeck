@@ -1,0 +1,39 @@
+{
+  "evidenceType": "independent observer setup history before scored baseline",
+  "firstAttempt": {
+    "revision": "720a9ae20572238ec193dbf5f26900321f11241f",
+    "suppliedPath": "/tmp/promptdeck-055-baseline-qMh0CN",
+    "requiredDistPath": "/tmp/promptdeck-055-baseline-qMh0CN/dist",
+    "error": "browserContext.waitForEvent: Timeout 30000ms exceeded while waiting for event serviceworker",
+    "cause": "Archive root was supplied where the runner requires a built extension dist directory. No manifest was present at the supplied root.",
+    "scoredObservations": 0,
+    "headlessContextClosed": true,
+    "ownedProfileRemoved": true,
+    "loopbackServerClosed": true
+  },
+  "beforeScoredBaseline": [
+    "Added a manifest existence precondition before creating a profile or launching a headless browser.",
+    "Verified corrected content bundle SHA-256 equals approved f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20.",
+    "Required the actual isolated world's chrome.runtime.id in clipboard guard preflight.",
+    "After exact text insertion, wait for the actual palette dismissal acknowledgement before cleanup DOM and AX snapshots. A concurrent fixed observer had identified that existing acknowledgement boundary."
+  ],
+  "criteriaChanged": false,
+  "originalObserver": "run-before-setup-preflight.mjs",
+  "secondAttempt": {
+    "error": "page.waitForFunction timeout at original hardcoded LEFT + body + RIGHT check",
+    "scoredGroups": 0,
+    "preservedScreenshots": [
+      "dark-two-collapsed",
+      "dark-two-expanded",
+      "dark-two-selected"
+    ],
+    "cause": "Chromium contenteditable normalized adjacent initial spaces during typing. Literal pre-insertion text differed from hardcoded initial suffix.",
+    "resourcesClosed": true
+  },
+  "calibration": {
+    "method": "Expected insertion is exact replacement of ;;duo in measured pre-insertion DOM text, caret is measured trigger offset plus fixture body length. No normalization of observed result.",
+    "criteriaChanged": false,
+    "snapshotCheckpoints": "Write each DOM and AX snapshot immediately to separate receipt.",
+    "completedBeforeCandidateInspection": true
+  }
+}
