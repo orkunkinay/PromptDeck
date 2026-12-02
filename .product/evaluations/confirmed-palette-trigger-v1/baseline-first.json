@@ -1,0 +1,5686 @@
+{
+  "revision": "145c576e96afd2864768281784c1062757ad0410",
+  "expectedContentSha256": "2a67e751c0468b49dbaefd16a8f31086601152d54bb829d79a956bfcd980d903",
+  "contentSha256": "2a67e751c0468b49dbaefd16a8f31086601152d54bb829d79a956bfcd980d903",
+  "runnerSha256": "1432ac7c7603da0cf573205511ccfb94acbefb406fc4c52bb00c1375cdf9bf52",
+  "scenariosSha256": "8d627a8fd083c4c2ffb3a63aff9e7ffb4bfd0ed0af0fecab1aaee125f15c2eb0",
+  "incomplete": false,
+  "evidenceType": "synthetic production content on a loopback page, callback runtime, independent held settings, DOM input and key events; no durable storage",
+  "controls": {
+    "headless": true,
+    "permissions": [],
+    "persistentProfile": false,
+    "operatingSystemInput": false,
+    "operatingSystemFocus": false,
+    "clipboardBackend": false
+  },
+  "browser": "149.0.7827.55",
+  "passed": 6,
+  "total": 12,
+  "results": [
+    {
+      "id": "initial-changed-later-enter",
+      "scenario": {
+        "id": "initial-changed-later-enter",
+        "phase": "initial",
+        "storedTrigger": "@@",
+        "timing": "after-confirmation",
+        "expectedInsert": false
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": false,
+        "finalUsage": false,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": false,
+        "postConfirmationKeyOwnership": false,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    },
+    {
+      "id": "initial-changed-pending-enter",
+      "scenario": {
+        "id": "initial-changed-pending-enter",
+        "phase": "initial",
+        "storedTrigger": "@@",
+        "timing": "pending",
+        "expectedInsert": false
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "already-consumed-key-before-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": false,
+        "finalUsage": false,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": false,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    },
+    {
+      "id": "initial-same-later-enter",
+      "scenario": {
+        "id": "initial-same-later-enter",
+        "phase": "initial",
+        "storedTrigger": ";;",
+        "timing": "after-confirmation",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "initial-same-pending-enter",
+      "scenario": {
+        "id": "initial-same-pending-enter",
+        "phase": "initial",
+        "storedTrigger": ";;",
+        "timing": "pending",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "already-consumed-key-before-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "fresh-configured-command",
+      "scenario": {
+        "id": "fresh-configured-command",
+        "phase": "initial",
+        "storedTrigger": "@@",
+        "timing": "after-confirmation",
+        "freshCommand": "@@birch",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "deliberate-fresh-command-after-settings",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    },
+    {
+      "id": "fresh-stale-command",
+      "scenario": {
+        "id": "fresh-stale-command",
+        "phase": "initial",
+        "storedTrigger": "@@",
+        "timing": "after-confirmation",
+        "freshCommand": ";;birch",
+        "expectedInsert": false
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": false,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "deliberate-fresh-command-after-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    },
+    {
+      "id": "disabled-host-pending-enter",
+      "scenario": {
+        "id": "disabled-host-pending-enter",
+        "phase": "initial",
+        "storedTrigger": "@@",
+        "disabledHost": true,
+        "timing": "pending",
+        "expectedInsert": false
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "already-consumed-key-before-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [
+                      "127.0.0.1"
+                    ],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [
+                      "127.0.0.1"
+                    ],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "later-confirmed-trigger-change",
+      "scenario": {
+        "id": "later-confirmed-trigger-change",
+        "phase": "refresh",
+        "storedTrigger": "@@",
+        "refreshTrigger": "##",
+        "timing": "after-confirmation",
+        "expectedInsert": false
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "ready-command-under-known-settings",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-refresh-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "##",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "##",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": false,
+        "finalUsage": false,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": false,
+        "postConfirmationKeyOwnership": false,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    },
+    {
+      "id": "later-same-trigger-ready-action",
+      "scenario": {
+        "id": "later-same-trigger-ready-action",
+        "phase": "refresh",
+        "storedTrigger": "@@",
+        "refreshTrigger": "@@",
+        "timing": "after-confirmation",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "ready-command-under-known-settings",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-refresh-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "ready-action-before-new-settings-confirmed",
+      "scenario": {
+        "id": "ready-action-before-new-settings-confirmed",
+        "phase": "refresh",
+        "storedTrigger": "@@",
+        "refreshTrigger": "##",
+        "timing": "before-refresh-confirmation",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "ready-command-under-known-settings",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-refresh-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "ready-action-before-new-settings-confirmed",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "##",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "##",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "failed-refresh-retains-known-trigger",
+      "scenario": {
+        "id": "failed-refresh-retains-known-trigger",
+        "phase": "refresh",
+        "storedTrigger": "@@",
+        "refreshTrigger": "##",
+        "settingsFailure": true,
+        "timing": "after-confirmation",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "ready-command-under-known-settings",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-refresh-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "later-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n@@birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": false,
+                  "error": "SYNTHETIC SETTINGS READ FAILURE"
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": "@@",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              },
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": false,
+                  "error": "SYNTHETIC SETTINGS READ FAILURE"
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": true,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "overlap-invalidates-then-fresh-command",
+      "scenario": {
+        "id": "overlap-invalidates-then-fresh-command",
+        "phase": "initial",
+        "storedTrigger": ";",
+        "timing": "after-confirmation",
+        "freshCommand": ";birch",
+        "expectedInsert": true
+      },
+      "guardPreflight": {
+        "identities": true,
+        "rejected": [
+          "read",
+          "readText",
+          "write",
+          "writeText"
+        ],
+        "results": [
+          false,
+          false
+        ],
+        "observed": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut"
+        ]
+      },
+      "enter": {
+        "defaultPrevented": true,
+        "trusted": false
+      },
+      "observations": [
+        {
+          "label": "startup-command-both-replies-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 1,
+              "settings": 1
+            },
+            "deliveries": [],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "matching-list-delivered-settings-held",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nLoading prompts…\nEsc dismiss\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 1
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "settings-result-delivered",
+          "observed": {
+            "value": "BEFORE\n;;birch\nAFTER",
+            "selection": [
+              14,
+              14
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "deliberate-fresh-command-after-settings",
+          "observed": {
+            "value": "BEFORE\n;birch\nAFTER",
+            "selection": [
+              13,
+              13
+            ],
+            "domFocus": "draft",
+            "rootHidden": false,
+            "visible": true,
+            "paletteText": "✦\nSynthetic Birch\nEnter insert\n1/1\n⚙",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              }
+            ],
+            "usageMessages": [],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        },
+        {
+          "label": "final-after-action-and-settings",
+          "observed": {
+            "value": "BEFORE\nBIRCH-EXACT Ω\nUse the saved instructions.\nAFTER",
+            "selection": [
+              48,
+              48
+            ],
+            "domFocus": "draft",
+            "rootHidden": true,
+            "visible": false,
+            "paletteText": "",
+            "pending": {
+              "list": 0,
+              "settings": 0
+            },
+            "deliveries": [
+              {
+                "kind": "list",
+                "response": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "trigger-birch",
+                      "command": "/birch",
+                      "title": "Synthetic Birch",
+                      "aliases": [],
+                      "tags": [],
+                      "description": "",
+                      "body": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "trigger-birch",
+                          "label": "Original",
+                          "content": "BIRCH-EXACT Ω\nUse the saved instructions.",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "settings",
+                "response": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "light",
+                    "trigger": ";",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                }
+              }
+            ],
+            "messages": [
+              {
+                "type": "PROMPTS_LIST"
+              },
+              {
+                "type": "SETTINGS_GET"
+              },
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "usageMessages": [
+              {
+                "type": "PROMPTS_RECORD_USAGE",
+                "id": "trigger-birch",
+                "host": "127.0.0.1"
+              }
+            ],
+            "clipboardCalls": [],
+            "guardsIntact": true
+          }
+        }
+      ],
+      "errors": [],
+      "checks": {
+        "pendingSettingsObserved": true,
+        "originalCommandVisible": true,
+        "retireConfirmedStaleCommand": false,
+        "priorKeyConsumptionRecorded": true,
+        "finalBody": true,
+        "finalUsage": true,
+        "finalPaletteClosed": true,
+        "finalFocusAndSelection": true,
+        "postConfirmationKeyOwnership": true,
+        "heldReadyActionPreserved": true,
+        "failedRefreshKeepsKnownCommand": true,
+        "noPageErrors": true,
+        "clipboardGuarded": true
+      },
+      "pass": false
+    }
+  ]
+}
