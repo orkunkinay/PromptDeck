@@ -14,3 +14,5 @@ Record these expectations before implementing O63. Run the original O61 observer
 | Equivalent trigger, both later refresh directions | The palette is already operating with confirmed settings. | Both directions preserve a legitimate open command and insert once. |
 
 The independent O61 auditor should retain both startup stale-command receipts, plus same-trigger and later-refresh positives. Keep the after-confirmation exact draft and zero unwanted usage visible even when an original provisional-visibility or intervening-key predicate no longer passes. The O63 fixed and independent host-default cases provide real headless newline and focus observations in place of synthetic pre-confirmation key ownership assumptions.
+
+The original equivalent-trigger observer requires a startup palette before settings are known and stops if that prerequisite is absent. Preserve that replay as executed. A separate selector runs its two previously named ready-refresh cases from frozen observer bytes, keeping their setup, comparisons and exact outcome rules. [Ready-refresh selector](ready-trigger-equivalence.mjs)
