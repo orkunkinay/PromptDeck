@@ -1,0 +1,828 @@
+{
+  "evidenceType": "synthetic actual MV3 defensive credential transitions; owned dummy fields only; content-world access observer",
+  "source": "/tmp/promptdeck-072-minimal-impl",
+  "revision": "976b03257337555bca348a69811b8788a6592b12",
+  "contentSha256": "2b31b8f384e662b89bcbd2580f0ddea10b9497a01daf736ca2c7e37fb86e2c22",
+  "backgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+  "observers": {
+    "run.mjs": "ae8c9600565d9c90ac461da20ac66031b57314eaa7914cef58f7fbcc10262be5",
+    "scenarios.json": "2b981c284546c5ea39cd0b05515fd8be77fc16313982b680ca901f1310697672",
+    "boundary-prefix.js": "1fea4b95eaa4fbd84e6436c8c59daac6b4fecfbe5ec6b5e0eaeb91ad12e34920"
+  },
+  "instrumentedContentSha256": "dc01b9f0994f07c16c6e7b840a88a06d77babb68bf18fca41d8d65394d450651",
+  "browser": "149.0.7827.55",
+  "cleanup": {
+    "contextClosed": true,
+    "serverClosed": true,
+    "ownedFilesRemoved": true
+  },
+  "passed": 3,
+  "total": 3,
+  "assertionsPassed": 60,
+  "assertionsTotal": 60,
+  "rawEvidence": {
+    "path": "final.raw.json.gz",
+    "decodedSha256": "d8e66757817a60065c57f2395bccf07015baf3dc5bb99a14eb432b07565f357e",
+    "compressedSha256": "2fa96c4d7bef2a2069ea0b02082624688598074b54c98c9da537fcc8e7aeca48",
+    "decodedBytes": 102230,
+    "compressedBytes": 3743
+  },
+  "results": [
+    {
+      "id": "ask-button-refocus-becomes-dummy-password",
+      "pass": true,
+      "checks": {
+        "boundaryReached": true,
+        "focusBoundary": true,
+        "classification": true,
+        "exactDummyValue": true,
+        "selectionAuthority": true,
+        "noProtectedProductionAccess": true,
+        "nativeSetterCount": true,
+        "nativeSelectionCount": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "changeCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "clipboard": true,
+        "guard": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "noPageError": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-dummy",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "ask": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 0
+      },
+      "buttonFocused": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "promptdeck-root",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Insert selected prompt"
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "before": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "promptdeck-root",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Insert selected prompt"
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "hostMutation": {
+        "value": ";;independent-dummy",
+        "type": "password",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "password"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root"
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "afterAction": {
+        "value": ";;independent-dummy",
+        "type": "password",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "password"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "afterTab": {
+        "value": ";;independent-dummy",
+        "type": "password",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "other",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "other",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "password"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root",
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "editor",
+            "prevented": false
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      }
+    },
+    {
+      "id": "beforeinput-section-new-password-classification",
+      "pass": true,
+      "checks": {
+        "boundaryReached": true,
+        "focusBoundary": true,
+        "classification": true,
+        "exactDummyValue": true,
+        "selectionAuthority": true,
+        "noProtectedProductionAccess": true,
+        "nativeSetterCount": true,
+        "nativeSelectionCount": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "changeCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "clipboard": true,
+        "guard": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "noPageError": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-dummy",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "before": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [],
+        "inputCount": 19,
+        "changeCount": 0
+      },
+      "hostMutation": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "section-owned new-password",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [
+          {
+            "data": "DEFENSIVE_DUMMY_BODY",
+            "inputType": "insertText"
+          }
+        ],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor"
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 0
+      },
+      "afterAction": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "section-owned new-password",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [
+          {
+            "data": "DEFENSIVE_DUMMY_BODY",
+            "inputType": "insertText"
+          }
+        ],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 0
+      },
+      "afterTab": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "section-owned new-password",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "other",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "other",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [
+          {
+            "data": "DEFENSIVE_DUMMY_BODY",
+            "inputType": "insertText"
+          }
+        ],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "editor",
+            "prevented": false
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      }
+    },
+    {
+      "id": "ordinary-ask-button-refocus-positive",
+      "pass": true,
+      "checks": {
+        "boundaryReached": true,
+        "focusBoundary": true,
+        "classification": true,
+        "exactDummyValue": true,
+        "selectionAuthority": true,
+        "noProtectedProductionAccess": 1,
+        "nativeSetterCount": true,
+        "nativeSelectionCount": true,
+        "beforeinputCount": true,
+        "actualInputCount": true,
+        "changeCount": true,
+        "usageRequests": true,
+        "usageReplies": true,
+        "persistedUsage": true,
+        "authoredExact": true,
+        "clipboard": true,
+        "guard": true,
+        "nativeTab": true,
+        "noStalePalette": true,
+        "noPageError": true
+      },
+      "persistedCounters": [
+        {
+          "id": "independent-dummy",
+          "usageCount": 1,
+          "useCount": 1
+        }
+      ],
+      "ask": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 0
+      },
+      "buttonFocused": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "promptdeck-root",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Insert selected prompt"
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "before": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "promptdeck-root",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": "Insert selected prompt"
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "hostMutation": {
+        "value": ";;independent-dummy",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          19,
+          19
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": false,
+        "askVisible": true,
+        "native": [],
+        "clipboard": [],
+        "beforeEvents": [],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "none"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root"
+          }
+        ],
+        "inputCount": 19,
+        "changeCount": 1
+      },
+      "afterAction": {
+        "value": "DEFENSIVE_DUMMY_BODY",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          20,
+          20
+        ],
+        "focus": "editor",
+        "deepFocus": {
+          "tag": "INPUT",
+          "id": "editor",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [
+          {
+            "api": "set:value",
+            "protected": false,
+            "requested": "DEFENSIVE_DUMMY_BODY"
+          },
+          {
+            "api": "setSelectionRange",
+            "protected": false,
+            "args": [
+              20,
+              20
+            ]
+          }
+        ],
+        "clipboard": [],
+        "beforeEvents": [
+          {
+            "data": "DEFENSIVE_DUMMY_BODY",
+            "inputType": "insertText"
+          }
+        ],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "none"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root",
+            "prevented": true
+          }
+        ],
+        "inputCount": 20,
+        "changeCount": 2
+      },
+      "afterTab": {
+        "value": "DEFENSIVE_DUMMY_BODY",
+        "type": "text",
+        "autocomplete": "off",
+        "selection": [
+          20,
+          20
+        ],
+        "focus": "other",
+        "deepFocus": {
+          "tag": "BUTTON",
+          "id": "other",
+          "label": null
+        },
+        "rootHidden": true,
+        "askVisible": false,
+        "native": [
+          {
+            "api": "set:value",
+            "protected": false,
+            "requested": "DEFENSIVE_DUMMY_BODY"
+          },
+          {
+            "api": "setSelectionRange",
+            "protected": false,
+            "args": [
+              20,
+              20
+            ]
+          }
+        ],
+        "clipboard": [],
+        "beforeEvents": [
+          {
+            "data": "DEFENSIVE_DUMMY_BODY",
+            "inputType": "insertText"
+          }
+        ],
+        "focusEvents": [
+          {
+            "target": "editor",
+            "armed": null
+          },
+          {
+            "target": "editor",
+            "armed": "none"
+          }
+        ],
+        "keys": [
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "editor",
+            "prevented": true
+          },
+          {
+            "key": "Enter",
+            "trusted": true,
+            "target": "promptdeck-root",
+            "prevented": true
+          },
+          {
+            "key": "Tab",
+            "trusted": true,
+            "target": "editor",
+            "prevented": false
+          }
+        ],
+        "inputCount": 20,
+        "changeCount": 2
+      }
+    }
+  ]
+}
