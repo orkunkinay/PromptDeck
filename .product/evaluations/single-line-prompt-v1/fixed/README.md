@@ -1,0 +1,13 @@
+# Single-line prompt compatibility fixed v1
+
+Frozen before any baseline/candidate run for experiment070: five synthetic production-content cases,35 predicates. Text/search multiline direct requests must preserve exact typed command, caret/focus, zero native setter/input/usage and zero implicit clipboard calls. Feedback must be visibly in-palette, identify line incompatibility and offer Copy or a multiline field rather than copy failure. A subsequent trusted ordinary Tab must move to the next owned button without insertion, input, usage or clipboard. This is a host recovery behavior, not merely a message assertion.
+
+Positive textarea inserts the same multiline body with normal native CRLF→LF normalization and exact resulting caret, one setter/input/usage and no clipboard. Single-line text inserts exact body/caret with one setter/input/usage. Deliberately clicking existing `Copy selected prompt` is separate: it preserves the draft/caret/focus, makes exactly one owned clipboard.write request, records one outgoing use and supplies the entire logical prompt. Plain payload uses established CRLF transport encoding; HTML payload includes both lines. No blanket byte-equality demand is placed on native textarea newline representation.
+
+All clipboard read/write routes and legacy copy/cut/paste are owned guards installed before bundle. Ordinary cases reject every route. Only explicit-copy case enables a fileless in-memory ClipboardItem recorder that reads blobs locally and returns success, never invoking OS clipboard. Other routes still reject. Body is synthetic `First α\r\nSecond line\n`; source and exact logical/transport payloads are recorded. Runtime usage acknowledgements are mocked, so outgoing usage is not persisted counts. Known settings/ready cue precede browser-local trusted fill/Enter; Copy uses a browser-local button action, Tab trusted browser key. No real desktop/global input/focus/window/profile/navigation/data.
+
+```sh
+node .product/evaluations/single-line-prompt-v1/fixed/run.mjs SOURCE REVISION OUTPUT.json
+```
+
+Full first raw before/after/afterTab values, proposal/actual input, native setter requested/actual, selection, palette text/visibility, clipboard MIME payloads and outgoing messages are retained with exact runner/scenario/content hashes. Fixed200ms correctness settle bound, not latency/adoption evidence. Explicit headless Chromium/owned loopback/profile only; finally closes context/server and verifies profile removal. Syntax-only preparation passes. No run yet; wait for post-O69 exact comparator. Beforeinput veto, generic/rich HTML and opaque clipboard paths are independently scoped regression controls. Preserve first observer fault before any correction.
