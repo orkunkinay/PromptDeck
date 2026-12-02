@@ -54,3 +54,9 @@ Before revised build, freeze`run-v3.mjs`: sole predicate change accepts joined`m
 node .product/evaluations/single-line-prompt-v1/fixed/calibrate-feedback.mjs
 node .product/evaluations/single-line-prompt-v1/fixed/run-v3.mjs SOURCE REVISION OUTPUT.json
 ```
+
+## Revised candidate, frozen v3
+
+Exact`cf90da1307591e2697a6ff91502af521bb0525a6`, `/tmp/promptdeck-070-final-haAsmf`, verified content SHA256`237c8b4b8a6eb581a74065414472f47b3364bcac60814eade95c53567cdb8b05`: frozen calibrated v3 **5/5 groups,35/35 predicates**. One requested live v3 run, no further change/retry. Compare accepted v2 baseline3/5,23/35 with static paired feedback calibration confirming baseline remains unchanged; first v2 candidate3/5,33/35 and original copy-observer fault remain visible/unrelabeled.
+
+Text/search block exact draft/caret/focus and zero setter/input/usage/implicit clipboard, show actionable visible multiline guidance, and let subsequent native Tab focus next without effects. Textarea normal LF, compatible single-line and separate Ask→Copy full CRLF/HTML/one-use/trigger-clear controls pass. Full final raw/readable traces record exact runner/scenario/content hashes. Legacy deniedClipboardAttempts label still denotes successful owned-write in Copy case, not OS transfer. Context/server closed and owned profile removed. No actual clipboard, navigation, global input or desktop activity. This is the fixed synthetic scope, not actual-user adoption evidence.
