@@ -14,6 +14,7 @@ import {
   getDeepActiveElement,
   getEditableSnapshot,
   isProtectedInput,
+  isReadonlyTextInput,
   type EditableElement
 } from "./insertion/editable";
 import { insertOrCopy, isInsertionInputEvent } from "./insertion/insertionService";
@@ -184,7 +185,7 @@ export class PaletteController {
   }
 
   private onInput = (event: Event): void => {
-    if (this.ignoreProtectedInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (isInsertionInputEvent(event)) return;
     if (this.updateFromCaret()) return;
     if (event instanceof InputEvent) this.updateFromOpaqueInput(event);
@@ -196,6 +197,13 @@ export class PaletteController {
 
   private ignoreProtectedInput(event?: Event): boolean {
     if (!event?.composedPath().some(isProtectedInput) && !isProtectedInput(getDeepActiveElement())) return false;
+    this.resetOpaqueInput();
+    if (this.state.open) this.dismiss();
+    return true;
+  }
+
+  private ignoreReadonlyInput(event?: Event): boolean {
+    if (!isReadonlyTextInput(getDeepActiveElement())) return Boolean(event?.composedPath().some(isReadonlyTextInput));
     this.resetOpaqueInput();
     if (this.state.open) this.dismiss();
     return true;
@@ -239,12 +247,12 @@ export class PaletteController {
   };
 
   private onKeyup = (event: KeyboardEvent): void => {
-    if (this.ignoreProtectedInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (!["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Control", "Meta", "Alt", "Shift"].includes(event.key)) this.updateFromCaret();
   };
 
   private onKeydown = (event: KeyboardEvent): void => {
-    if (this.ignoreProtectedInput(event)) return;
+    if (this.ignoreProtectedInput(event) || this.ignoreReadonlyInput(event)) return;
     if (this.state.open && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       void sendRuntimeMessage<void>({ type: "OPEN_OPTIONS" });
@@ -347,6 +355,12 @@ export class PaletteController {
   }
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
+    if (this.ignoreReadonlyInput()) return;
+    if (isReadonlyTextInput(this.activeEditable) || isReadonlyTextInput(this.opaqueInputTarget)) {
+      this.resetOpaqueInput();
+      this.dismiss();
+      return;
+    }
     const command = this.state.command;
     if (!command) return;
     const editable = this.activeEditable;
@@ -366,6 +380,11 @@ export class PaletteController {
       await this.refreshData();
       if (!ownsIntent() || getDeepActiveElement() !== focus ||
         isProtectedInput(editable) || isProtectedInput(opaqueTarget) || isProtectedInput(getDeepActiveElement())) return;
+      if (isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget)) {
+        this.resetOpaqueInput();
+        this.dismiss();
+        return;
+      }
       if (editable) {
         if (!editable.isConnected || getActiveEditable() !== editable) return;
         const current = getEditableSnapshot(editable);
@@ -398,7 +417,13 @@ export class PaletteController {
       explicitClipboard,
       isCurrent
     );
-    if (result.stale) return;
+    if (result.stale) {
+      if (isCurrent() && (isReadonlyTextInput(editable) || isReadonlyTextInput(opaqueTarget))) {
+        this.resetOpaqueInput();
+        this.dismiss();
+      }
+      return;
+    }
     if (!result.ok) {
       this.setState({ message: result.message, askPending: false });
       return;

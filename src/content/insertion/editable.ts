@@ -25,6 +25,10 @@ export function isTextInput(element: Element | null): element is HTMLInputElemen
   return ["text", "search", "email", "url", "tel", "password"].includes(type);
 }
 
+export function isReadonlyTextInput(target: EventTarget | null): boolean {
+  return target instanceof Element && isTextInput(target) && target.readOnly;
+}
+
 export function isContentEditableElement(element: Element | null): element is HTMLElement {
   if (!(element instanceof HTMLElement)) return false;
   return Boolean(element.isContentEditable || element.contentEditable === "true" || element.closest("[contenteditable='true']"));

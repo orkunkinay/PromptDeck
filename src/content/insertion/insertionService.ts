@@ -1,4 +1,4 @@
-import { getActiveEditable, getDeepActiveElement, isTextInput, type EditableElement } from "./editable";
+import { getActiveEditable, getDeepActiveElement, isReadonlyTextInput, isTextInput, type EditableElement } from "./editable";
 import { domPointForOffset, serializeEditable } from "./serialize";
 import { createEditorAdapters, resolveEditorAdapter } from "../adapters/siteAdapter";
 
@@ -169,6 +169,7 @@ function setTextInputValue(element: HTMLInputElement | HTMLTextAreaElement, valu
 function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   if (!request.target || !isTextInput(request.target)) return directResult(false, "text-input", "No text input target");
   const element = request.target;
+  if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
   focusEditable(element);
   const beforeText = element.value;
   const start = request.preserveCommand ? element.selectionStart ?? element.value.length : request.replaceRange?.start ?? element.selectionStart ?? element.value.length;
@@ -177,7 +178,9 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const after = element.value.slice(end);
   const spacer = request.preserveCommand && before && !/\s$/.test(before) ? " " : "";
   const nextValue = `${before}${spacer}${request.text}${after}`;
-  if (!dispatchBeforeInputEvent(element, request.text)) {
+  const accepted = dispatchBeforeInputEvent(element, request.text);
+  if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
+  if (!accepted) {
     const applied = element.value !== beforeText && normalizeEditorText(element.value) === normalizeEditorText(nextValue);
     return directResult(applied, "text-input", applied ? "Inserted" : "Editor declined insertion");
   }
@@ -424,7 +427,7 @@ export async function insertOrCopy(request: InsertionRequest, preferClipboard = 
   const modifier = navigator.platform.toLowerCase().includes("mac") ? "Cmd+V" : "Ctrl+V";
   if (!preferClipboard) {
     const inserted = await tryDirectInsertion(request);
-    if (inserted.ok) return inserted;
+    if (inserted.ok || inserted.stale) return inserted;
   }
 
   const target = request.target ?? getActiveEditable();
