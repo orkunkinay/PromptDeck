@@ -15,6 +15,7 @@ export interface InsertionResult {
   message: string;
   adapterId?: string;
   stale?: boolean;
+  constraint?: "single-line";
 }
 
 function createTextInputEvent(type: "beforeinput" | "input", text: string, inputType = "insertText"): InputEvent {
@@ -171,6 +172,9 @@ function insertIntoTextInput(request: InsertionRequest): InsertionResult {
   const element = request.target;
   if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   if (isReadonlyTextInput(element)) return { ...directResult(false, "text-input", "Target is readonly"), stale: true };
+  if (element instanceof HTMLInputElement && /[\r\n]/.test(request.text)) {
+    return { ...directResult(false, "text-input", "Use a multiline editor"), constraint: "single-line" };
+  }
   focusEditable(element);
   if (isUnsupportedEmailInput(element)) return { ...directResult(false, "text-input", "Target does not support text selection"), stale: true };
   const beforeText = element.value;
@@ -465,7 +469,7 @@ export async function insertOrCopy(request: InsertionRequest, preferClipboard = 
   const modifier = navigator.platform.toLowerCase().includes("mac") ? "Cmd+V" : "Ctrl+V";
   if (!preferClipboard) {
     const inserted = await tryDirectInsertion(request);
-    if (inserted.ok || inserted.stale) return inserted;
+    if (inserted.ok || inserted.stale || inserted.constraint) return inserted;
   }
 
   const target = request.target ?? getActiveEditable();

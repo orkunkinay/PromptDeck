@@ -20,7 +20,7 @@ import {
   isUnsupportedEmailInput,
   type EditableElement
 } from "./insertion/editable";
-import { insertOrCopy, isInsertionInputEvent } from "./insertion/insertionService";
+import { insertOrCopy, isInsertionInputEvent, type InsertionResult } from "./insertion/insertionService";
 import { consumePromptDeckKeyboardEvent, isPromptDeckOwnedKey } from "./keyboard/keyboardOwnership";
 
 const PALETTE_CSS = `
@@ -45,6 +45,7 @@ interface State {
   selectedIndex: number;
   rect?: DOMRect;
   message?: string;
+  constraint?: InsertionResult["constraint"];
   expanded: boolean;
   askPending: boolean;
 }
@@ -343,7 +344,7 @@ export class PaletteController {
       consumePromptDeckKeyboardEvent(event);
       this.select(this.nextIndex(-1));
     } else if (event.key === "Tab") {
-      if ((!this.promptsLoaded && this.initialLoadFailed) ||
+      if (this.state.constraint || (!this.promptsLoaded && this.initialLoadFailed) ||
         (this.promptsLoaded && this.state.results.length === 0 && !this.state.message)) {
         this.resetOpaqueInput();
         this.dismiss();
@@ -410,6 +411,7 @@ export class PaletteController {
       expanded: false,
       askPending: false,
       message: undefined,
+      constraint: undefined,
     });
   }
 
@@ -424,7 +426,7 @@ export class PaletteController {
   }
 
   private select(index: number): void {
-    this.setState({ selectedIndex: index });
+    this.setState({ selectedIndex: index, ...(this.state.constraint ? { constraint: undefined, message: undefined } : {}) });
   }
 
   private async insertSelected(options: { copy?: boolean; preserveCommand?: boolean; askChoice?: "direct" | "clipboard" } = {}): Promise<void> {
@@ -473,7 +475,7 @@ export class PaletteController {
     if (!selected || !this.state.command) return;
     const askChoice = this.settings.insertionMode === "ask" && this.state.askPending && !options.copy && !options.askChoice ? "direct" : options.askChoice;
     if (this.settings.insertionMode === "ask" && !options.copy && !askChoice) {
-      this.setState({ askPending: true, expanded: false, message: undefined });
+      this.setState({ askPending: true, expanded: false, message: undefined, constraint: undefined });
       return;
     }
     const resolved = resolvePromptContent(selected, command.suffix);
@@ -498,7 +500,8 @@ export class PaletteController {
       return;
     }
     if (!result.ok) {
-      this.setState({ message: result.message, askPending: false });
+      if (result.constraint && !isCurrent()) return;
+      this.setState({ message: result.message, constraint: result.constraint, askPending: false });
       return;
     }
     await sendRuntimeMessage<void>({ type: "PROMPTS_RECORD_USAGE", id: selected.id, host: location.hostname });
@@ -509,12 +512,12 @@ export class PaletteController {
       return;
     }
     this.resetOpaqueInput();
-    this.setState({ message: result.message, open: true, askPending: false });
+    this.setState({ message: result.message, constraint: undefined, open: true, askPending: false });
   }
 
   private dismiss(): void {
     this.setActiveEditable(null);
-    this.setState({ open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false, message: undefined });
+    this.setState({ open: false, command: null, results: [], selectedIndex: 0, expanded: false, askPending: false, message: undefined, constraint: undefined });
   }
 
   private setState(next: Partial<State>): void {
@@ -654,7 +657,9 @@ export class PaletteController {
     } else {
       title.textContent = this.state.message || selected?.title || (this.state.command?.raw ? "No matching prompt" : `Type ${this.settings.trigger}`);
       hint.textContent =
-        !selected
+        this.state.constraint
+          ? `${navigator.platform.toLowerCase().includes("mac") ? "Cmd" : "Ctrl"}+Enter copy`
+          : !selected
           ? "Esc dismiss · Tab next"
           : this.settings.insertionMode === "ask"
             ? "Enter choose"
@@ -662,7 +667,7 @@ export class PaletteController {
               ? "Enter copy"
               : "Enter insert";
     }
-    hint.hidden = this.state.askPending || Boolean(this.state.message);
+    hint.hidden = this.state.askPending || (Boolean(this.state.message) && !this.state.constraint);
     ask.hidden = !this.state.askPending || Boolean(this.state.message);
     count.hidden = !this.promptsLoaded;
     count.textContent =
