@@ -1,0 +1,4133 @@
+{
+  "evidenceType": "synthetic actual Chromium popup trigger contract",
+  "revision": "31d5570a2c6e9ecae53502896edfc1287c9ce645",
+  "dist": "/tmp/promptdeck-041-baseline-dWIvXp/dist",
+  "browser": "149.0.7827.55",
+  "popupSurface": "manifest default_popup page rendered in an isolated extension tab320px; actual manager button clicked",
+  "runnerSha256": "a8b68550691e92490a32a52c456555ec560e15a862ef1dbaac938137ea977261",
+  "scenarioSha256": "4d198907166d6d730a4215910613b3875a7d666de2a9e1152d5609cb5b867898",
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "2f0f61be5bb9f53e54cfd443cbfceb3a88c5b7c37774466e981e4829d6c37ad9"
+    },
+    {
+      "path": "background/index.js",
+      "sha256": "4bebe49a6afde4a791d6add20527b03d3aeaf9cb64ae286ecbfdf87b5c99b565"
+    },
+    {
+      "path": "content/index.js",
+      "sha256": "f37c69b98e345d9615152a82ad1c9c1b38ad6a57f5b7bbf53a99493c881fde20"
+    },
+    {
+      "path": "assets/popup-wF7CJ8e6.js",
+      "sha256": "968bd9935b82ff4c2c13dae5c558f52c7c5ef67d426dfba63067b59431eb72d2"
+    }
+  ],
+  "preflight": [
+    {
+      "callback": false,
+      "held": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [
+            {
+              "keys": "promptdeck.settings",
+              "callback": false,
+              "mode": "hold"
+            }
+          ],
+          "writes": [],
+          "ready": true,
+          "reply": {},
+          "held": true
+        }
+      },
+      "delivered": {}
+    },
+    {
+      "callback": true,
+      "held": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [
+            {
+              "keys": "promptdeck.settings",
+              "callback": false,
+              "mode": "hold"
+            },
+            {
+              "keys": "promptdeck.settings",
+              "callback": true,
+              "mode": "hold"
+            }
+          ],
+          "writes": [],
+          "ready": true,
+          "reply": {},
+          "held": true
+        }
+      },
+      "delivered": {}
+    },
+    {
+      "mode": "failure",
+      "receipt": {
+        "rejected": true,
+        "message": "Synthetic popup settings read failed"
+      }
+    }
+  ],
+  "passed": 3,
+  "total": 6,
+  "results": [
+    {
+      "id": "default-guidance-and-host",
+      "configuredTrigger": ";;",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "guidanceExactCue": true,
+        "actualConfiguredPalette": true,
+        "otherCueInactive": true,
+        "hostTextExact": true,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "hosts": [
+        {
+          "trigger": ";;",
+          "expectedOpen": true,
+          "visible": true,
+          "text": "BEFORE\n;;summarize-chapter",
+          "expectedText": "BEFORE\n;;summarize-chapter",
+          "palette": "✦\nSummarize Chapter\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        },
+        {
+          "trigger": "@@",
+          "expectedOpen": false,
+          "visible": false,
+          "text": "BEFORE\n@@summarize-chapter",
+          "expectedText": "BEFORE\n@@summarize-chapter",
+          "palette": null,
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        }
+      ],
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/default-guidance-and-host.png",
+      "pass": true
+    },
+    {
+      "id": "custom-guidance-and-host",
+      "configuredTrigger": "@@",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "guidanceExactCue": false,
+        "actualConfiguredPalette": true,
+        "otherCueInactive": true,
+        "hostTextExact": true,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "hosts": [
+        {
+          "trigger": "@@",
+          "expectedOpen": true,
+          "visible": true,
+          "text": "BEFORE\n@@summarize-chapter",
+          "expectedText": "BEFORE\n@@summarize-chapter",
+          "palette": "✦\nSummarize Chapter\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        },
+        {
+          "trigger": ";;",
+          "expectedOpen": false,
+          "visible": false,
+          "text": "BEFORE\n;;summarize-chapter",
+          "expectedText": "BEFORE\n;;summarize-chapter",
+          "palette": null,
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        }
+      ],
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/custom-guidance-and-host.png",
+      "pass": false
+    },
+    {
+      "id": "reverted-guidance-and-host",
+      "configuredTrigger": ";;",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "guidanceExactCue": true,
+        "actualConfiguredPalette": true,
+        "otherCueInactive": true,
+        "hostTextExact": true,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "hosts": [
+        {
+          "trigger": ";;",
+          "expectedOpen": true,
+          "visible": true,
+          "text": "BEFORE\n;;summarize-chapter",
+          "expectedText": "BEFORE\n;;summarize-chapter",
+          "palette": "✦\nSummarize Chapter\nEnter insert\nInsert\nCopy\n1/1\n⚙",
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        },
+        {
+          "trigger": "@@",
+          "expectedOpen": false,
+          "visible": false,
+          "text": "BEFORE\n@@summarize-chapter",
+          "expectedText": "BEFORE\n@@summarize-chapter",
+          "palette": null,
+          "selection": [
+            26,
+            26,
+            "none"
+          ]
+        }
+      ],
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": ";;",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/reverted-guidance-and-host.png",
+      "pass": true
+    },
+    {
+      "id": "held-settings-reply",
+      "configuredTrigger": "@@",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "realReadHeld": false,
+        "pendingNeutral": false,
+        "releasedExactCue": false,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "released": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/held-settings-reply.png",
+      "pass": false
+    },
+    {
+      "id": "failed-settings-read",
+      "configuredTrigger": "@@",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "failureInjected": false,
+        "noAssumedCue": false,
+        "usefulManagerRoute": false,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/failed-settings-read.png",
+      "pass": false
+    },
+    {
+      "id": "open-manager-action",
+      "configuredTrigger": "@@",
+      "settingsBefore": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsBefore": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "initial": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "checks": {
+        "actualManagerOpened": true,
+        "settingsExact": true,
+        "promptsExact": true,
+        "noWrites": true
+      },
+      "managerOpened": {
+        "url": "chrome-extension://knakomffmfdkcchkkhkhcgdnieiffchd/src/options/index.html",
+        "title": "Summarize Chapter",
+        "settings": {
+          "schemaVersion": 1,
+          "theme": "system",
+          "trigger": "@@",
+          "insertionMode": "prefer-direct",
+          "disabledHosts": [],
+          "favoritePromptIdsByHost": {},
+          "rememberVariableValues": true,
+          "telemetryEnabled": false
+        }
+      },
+      "after": {
+        "guidance": "Type ;; in any textbox.",
+        "text": "PromptDeck\n\nType ;; in any textbox.\n\nSummarize Chapter\n/summarize-chapter\nResearch Critique\n/research-critique\nCoding Agent Production Brief\n/coding-agent-prod\nBlog Evolution\n/blog-evolution\nPaper Reading Framework\n/paper-reading\nLocal-first. No prompt telemetry.",
+        "managerAction": {
+          "count": 1,
+          "enabled": true
+        },
+        "probe": {
+          "reads": [],
+          "writes": [],
+          "ready": false,
+          "reply": null,
+          "held": false
+        }
+      },
+      "settingsAfter": {
+        "schemaVersion": 1,
+        "theme": "system",
+        "trigger": "@@",
+        "insertionMode": "prefer-direct",
+        "disabledHosts": [],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": true,
+        "telemetryEnabled": false
+      },
+      "promptsAfter": [
+        {
+          "id": "summarize-chapter",
+          "title": "Summarize Chapter",
+          "command": "/summarize-chapter",
+          "aliases": [
+            "/chapter-summary"
+          ],
+          "tags": [
+            "reading",
+            "summary"
+          ],
+          "description": "Summarize a book chapter into notes and reusable takeaways.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "summarize-chapter",
+              "label": "Original",
+              "content": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "summarize-chapter_notes",
+              "promptId": "summarize-chapter",
+              "name": "Notes",
+              "suffix": "notes",
+              "content": "Convert this chapter into study notes:\n\n{{chapter_text}}\n\nUse headings, bullets, definitions, and questions for later review.",
+              "description": "Notes alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "chapter_text": {
+              "name": "chapter_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Summarize this chapter for {{audience}}.\n\nChapter text:\n{{chapter_text}}\n\nOutput format: {{output_format}}\n\nInclude a concise summary, key ideas, memorable passages, open questions, and actions."
+        },
+        {
+          "id": "research-critique",
+          "title": "Research Critique",
+          "command": "/research-critique",
+          "aliases": [
+            "/critique-research"
+          ],
+          "tags": [
+            "research",
+            "critique"
+          ],
+          "description": "Critique research claims with assumptions, counterexamples, and missing controls.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "research-critique",
+              "label": "Original",
+              "content": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "research-critique_academic",
+              "promptId": "research-critique",
+              "name": "Academic",
+              "suffix": "academic",
+              "content": "Provide an academic critique of this excerpt using {{citation_style}} style where citations are needed:\n\n{{paper_text}}\n\nFocus on validity, novelty, generalizability, and confounders.",
+              "description": "Academic alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Critique the following research argument.\n\nArgument or paper excerpt:\n{{paper_text}}\n\nContext:\n{{project_context}}\n\nReturn assumptions, methodological risks, plausible counterarguments, missing evidence, and a fair revised claim."
+        },
+        {
+          "id": "coding-agent-prod",
+          "title": "Coding Agent Production Brief",
+          "command": "/coding-agent-prod",
+          "aliases": [
+            "/coding-prod",
+            "/agent-prod"
+          ],
+          "tags": [
+            "engineering",
+            "agents"
+          ],
+          "description": "Brief a coding agent with production constraints and verification expectations.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "coding-agent-prod",
+              "label": "Original",
+              "content": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "coding-agent-prod_prod",
+              "promptId": "coding-agent-prod",
+              "name": "Prod",
+              "suffix": "prod",
+              "content": "Production implementation request:\n{{task}}\n\nContext:\n{{project_context}}\n\nPrioritize maintainability, small blast radius, user-friendly errors, and concrete test coverage.",
+              "description": "Prod alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "task": {
+              "name": "task",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Act as a senior engineer. Implement the requested change in a production-grade way.\n\nTask:\n{{task}}\n\nProject context:\n{{project_context}}\n\nConstraints:\n- Keep changes scoped.\n- Preserve existing behavior unless explicitly changed.\n- Add or update tests for risky logic.\n- Explain verification performed."
+        },
+        {
+          "id": "blog-evolution",
+          "title": "Blog Evolution",
+          "command": "/blog-evolution",
+          "aliases": [
+            "/blog",
+            "/evolve-blog"
+          ],
+          "tags": [
+            "writing",
+            "blog"
+          ],
+          "description": "Turn notes into a sharper blog outline and draft direction.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "blog-evolution",
+              "label": "Original",
+              "content": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "blog-evolution_long",
+              "promptId": "blog-evolution",
+              "name": "Long",
+              "suffix": "long",
+              "content": "Create a detailed long-form blog plan for {{audience}} from these notes:\n\n{{project_context}}\n\nInclude thesis, title options, section outline, examples, objections, and a closing arc.",
+              "description": "Long alternative",
+              "createdAt": "2026-12-02T11:30:40.729Z",
+              "updatedAt": "2026-12-02T11:30:40.729Z"
+            }
+          ],
+          "variables": {
+            "audience": {
+              "name": "audience",
+              "required": true,
+              "inputKind": "text"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "tone": {
+              "name": "tone",
+              "required": true,
+              "inputKind": "text"
+            },
+            "output_format": {
+              "name": "output_format",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.729Z",
+          "updatedAt": "2026-12-02T11:30:40.729Z",
+          "usageCount": 0,
+          "body": "Use these notes to evolve a blog post for {{audience}}.\n\nNotes:\n{{project_context}}\n\nTone: {{tone}}\nOutput format: {{output_format}}\n\nReturn a strong thesis, outline, opening hook, and revision risks."
+        },
+        {
+          "id": "paper-reading",
+          "title": "Paper Reading Framework",
+          "command": "/paper-reading",
+          "aliases": [
+            "/paper",
+            "/read-paper"
+          ],
+          "tags": [
+            "research",
+            "papers"
+          ],
+          "description": "Analyze a research paper with claims, evidence, limitations, and follow-up questions.",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "paper-reading",
+              "label": "Original",
+              "content": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next.",
+              "changelog": "Seed prompt",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "createdBy": "local user",
+              "isDefault": true
+            }
+          ],
+          "variants": [
+            {
+              "id": "paper-reading_short",
+              "promptId": "paper-reading",
+              "name": "Short",
+              "suffix": "short",
+              "content": "Summarize this paper in 8 bullets for a busy researcher.\n\nPaper text:\n{{paper_text}}\n\nMention the main claim, method, strongest evidence, weakest evidence, and one follow-up question.",
+              "description": "Short alternative",
+              "createdAt": "2026-12-02T11:30:40.728Z",
+              "updatedAt": "2026-12-02T11:30:40.728Z"
+            }
+          ],
+          "variables": {
+            "paper_text": {
+              "name": "paper_text",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "project_context": {
+              "name": "project_context",
+              "required": true,
+              "inputKind": "textarea"
+            },
+            "citation_style": {
+              "name": "citation_style",
+              "required": true,
+              "inputKind": "text"
+            }
+          },
+          "createdAt": "2026-12-02T11:30:40.728Z",
+          "updatedAt": "2026-12-02T11:30:40.728Z",
+          "usageCount": 0,
+          "body": "Read the following paper text and produce a structured research brief.\n\nPaper text:\n{{paper_text}}\n\nFocus area: {{project_context}}\nCitation style: {{citation_style}}\n\nReturn sections for thesis, methods, key claims, evidence quality, limitations, and questions to investigate next."
+        }
+      ],
+      "screenshot": "/tmp/pd-o41-fixed-baseline-images/open-manager-action.png",
+      "pass": true
+    }
+  ]
+}
