@@ -1,0 +1,5 @@
+# Responsive disclosure observer correction
+
+Initial exact accepted90155f35 baseline stopped before its first download because the observer unconditionally queried the Workspace&backups disclosure. The1280px desktop layout hides that toggle while export utilities are already shown. Exact initial raw and executed source remain preserved as baseline-initial.raw.json.gz and initial-observer.mjs.gz; no parser/product result follows from its incomplete0/3. All owned browser/profile/download resources closed/removed.
+
+The sampling/navigation correction first checks the actual Export selected Markdown button visibility, expands a visible disclosure only when needed, and then performs the same actual export. MetadataFields is serialized as an explicit Boolean for missing/failed parsed maps so a false predicate is not omitted by JSON encoding; its truth condition is unchanged. No expected format/body/string/array/saved/draft/byte predicate changes. Correction freezes before candidate inspection/execution; repeat the exact baseline under this observer and preserve both.
