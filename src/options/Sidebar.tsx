@@ -12,6 +12,7 @@ export function Sidebar({
   selected,
   query,
   settings,
+  settingsReady = true,
   settingsError,
   status,
   creatingPrompt,
@@ -33,6 +34,7 @@ export function Sidebar({
   selected?: Prompt;
   query: string;
   settings: PromptDeckSettings;
+  settingsReady?: boolean;
   settingsError?: string;
   status: string;
   creatingPrompt?: boolean;
@@ -125,20 +127,21 @@ export function Sidebar({
             <Settings size={15} className="text-[var(--pd-text-muted)]" />
             <h2 className="text-sm font-semibold text-[var(--pd-text)]">Workspace</h2>
           </div>
+          {!settingsReady ? <p role="status" className="mb-3 text-xs leading-5 text-[var(--pd-text-muted)]">Settings unavailable until loaded.</p> : null}
           {settingsError ? <p role="alert" className="mb-3 text-xs leading-5 text-[var(--pd-danger)]">{settingsError}</p> : null}
           <div className="space-y-3">
             <Field label="Trigger">
-              <TextInput value={settings.trigger} onChange={(event) => onSettings({ trigger: event.target.value || ";;" })} aria-label="PromptDeck trigger" />
+              <TextInput disabled={!settingsReady} value={settings.trigger} onChange={(event) => onSettings({ trigger: event.target.value || ";;" })} aria-label="PromptDeck trigger" />
             </Field>
             <Field label="Insertion">
-              <Select value={settings.insertionMode} onChange={(event) => onSettings({ insertionMode: event.target.value as PromptDeckSettings["insertionMode"] })}>
+              <Select disabled={!settingsReady} value={settings.insertionMode} onChange={(event) => onSettings({ insertionMode: event.target.value as PromptDeckSettings["insertionMode"] })}>
                 <option value="prefer-direct">Prefer direct insertion</option>
                 <option value="clipboard">Always copy</option>
                 <option value="ask">Ask every time</option>
               </Select>
             </Field>
             <Field label="Theme">
-              <Select value={settings.theme} onChange={(event) => onSettings({ theme: event.target.value as PromptDeckSettings["theme"] })}>
+              <Select disabled={!settingsReady} value={settings.theme} onChange={(event) => onSettings({ theme: event.target.value as PromptDeckSettings["theme"] })}>
                 <option value="system">System</option>
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>

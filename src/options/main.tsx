@@ -54,7 +54,7 @@ export function App() {
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
   const [confirmedSettings, setSettings] = useState<PromptDeckSettings>();
   const settings = confirmedSettings ?? defaultSettings;
-  const confirmedSettingsRef = useRef<PromptDeckSettings>(defaultSettings);
+  const confirmedSettingsRef = useRef<PromptDeckSettings>();
   const [settingsDraft, setSettingsDraft] = useState<Partial<PromptDeckSettings>>();
   const settingsDraftRef = useRef<Partial<PromptDeckSettings>>();
   const settingsEditGeneration = useRef(0);
@@ -118,10 +118,27 @@ export function App() {
       const settingsGeneration = settingsEditGeneration.current;
       const hadSettingsWrite = activeSettingsWrites.current > 0;
       if (hadSettingsWrite) settingsReloadPending.current = true;
-      const [nextPrompts, nextSettings] = await Promise.all([
-        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
-        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
-      ]);
+      const promptsRequest = sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" });
+      const settingsRequest = sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" }).then((nextSettings) => {
+        if (request !== latestLoadRequest.current) return nextSettings;
+        if (activeSettingsWrites.current > 0) settingsReloadPending.current = true;
+        if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
+          confirmedSettingsRef.current = nextSettings;
+          setSettings(nextSettings);
+          const remaining = { ...settingsDraftRef.current };
+          for (const key of Object.keys(remaining) as Array<keyof PromptDeckSettings>) {
+            if (JSON.stringify(remaining[key]) === JSON.stringify(nextSettings[key])) {
+              delete remaining[key];
+              delete settingsFieldGenerations.current[key];
+            }
+          }
+          settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
+          setSettingsDraft(settingsDraftRef.current);
+          if (!settingsDraftRef.current) setSettingsError(undefined);
+        }
+        return nextSettings;
+      });
+      const [nextPrompts] = await Promise.all([promptsRequest, settingsRequest]);
       if (request !== latestLoadRequest.current) return nextPrompts;
       const editing = editorSelectionRef.current;
       if (editing && editing.prompt.id !== stagedPromptRef.current?.id) {
@@ -138,21 +155,6 @@ export function App() {
         const local = railDrafts.current.get(item.id);
         return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
       }));
-      if (activeSettingsWrites.current > 0) settingsReloadPending.current = true;
-      if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
-        confirmedSettingsRef.current = nextSettings;
-        setSettings(nextSettings);
-        const remaining = { ...settingsDraftRef.current };
-        for (const key of Object.keys(remaining) as Array<keyof PromptDeckSettings>) {
-          if (JSON.stringify(remaining[key]) === JSON.stringify(nextSettings[key])) {
-            delete remaining[key];
-            delete settingsFieldGenerations.current[key];
-          }
-        }
-        settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
-        setSettingsDraft(settingsDraftRef.current);
-        if (!settingsDraftRef.current) setSettingsError(undefined);
-      }
       setSelectedId((current) => {
         const editing = editorSelectionRef.current;
         const retainDraft = ((editing?.dirty || editing?.detached) && editing.prompt.id === current) ||
@@ -551,6 +553,7 @@ export function App() {
   };
 
   const updateSettings = (patch: Partial<PromptDeckSettings>) => {
+    if (!confirmedSettingsRef.current) return;
     const generation = ++settingsEditGeneration.current;
     for (const key of Object.keys(patch) as Array<keyof PromptDeckSettings>) settingsFieldGenerations.current[key] = generation;
     const desired = { ...settingsDraftRef.current, ...patch };
@@ -558,12 +561,14 @@ export function App() {
     setSettingsDraft(desired);
     activeSettingsWrites.current += 1;
     const save = settingsSaveTail.current.then(async () => {
+      const confirmed = confirmedSettingsRef.current;
+      if (!confirmed) return;
       const sent = { ...settingsDraftRef.current };
       const sentGenerations = { ...settingsFieldGenerations.current };
       const keys = Object.keys(sent) as Array<keyof PromptDeckSettings>;
       if (!keys.length) return;
       const next = await sendRuntimeMessage<PromptDeckSettings>({
-        type: "SETTINGS_SAVE", settings: { ...confirmedSettingsRef.current, ...sent }
+        type: "SETTINGS_SAVE", settings: { ...confirmed, ...sent }
       });
       confirmedSettingsRef.current = next;
       setSettings(next);
@@ -687,6 +692,7 @@ export function App() {
           selected={selectedMissing || selectedNew ? undefined : selected}
           query={query}
           settings={settingsDraft ? { ...settings, ...settingsDraft } : settings}
+          settingsReady={confirmedSettings !== undefined}
           settingsError={settingsError}
           status={status}
           onQuery={setQuery}
