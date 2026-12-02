@@ -347,8 +347,13 @@
       "deadline": "2026-12-02T13:59:10.085Z",
       "maxIterations": 2,
       "iterations": [
-        "053-cli-backup-stdin-transfer"
-      ]
+        "053-cli-backup-stdin-transfer",
+        "054-cli-edit-without-changes"
+      ],
+      "closedAt": "2026-12-02T13:34:08.598Z",
+      "reason": "Completed backup pipe and read-only empty edit cycles",
+      "tokens": null,
+      "costUsd": null
     }
   ],
   "active": null,
@@ -5082,6 +5087,97 @@
           "evidence": ".product/experiments/053-cli-backup-stdin-transfer.md",
           "revision": "125e3f6e7c15f584a1db370a87073f5f6ad2fdbf",
           "sha256": "76ab0245a47a8938e8c802af6b97a9726e99bc9da7104f8024ed3113d0b2772e"
+        }
+      ]
+    },
+    {
+      "id": "054-cli-edit-without-changes",
+      "startedAt": "2026-12-02T13:27:02.646Z",
+      "checkpoints": [
+        {
+          "phase": "remember",
+          "time": "2026-12-02T13:27:02.712Z",
+          "evidence": ".product/intelligence.md",
+          "revision": "20c5a31677d448bebe02eda25c872bb3c0e1fe6a",
+          "sha256": "409cdafd947470db7b47b8e7ed2f859cc5c37ead320c8017212adb9734259bca"
+        },
+        {
+          "phase": "observe",
+          "time": "2026-12-02T13:27:02.756Z",
+          "evidence": ".product/evaluations/cli-empty-edit-discovery-v1/discovery.json",
+          "revision": "20c5a31677d448bebe02eda25c872bb3c0e1fe6a",
+          "sha256": "359f20b5f72e4c00c29d5cc01de7059204c41df29c24a409eb0153efa84187e1"
+        },
+        {
+          "phase": "hypothesise",
+          "time": "2026-12-02T13:27:02.808Z",
+          "evidence": ".product/experiments/054-cli-edit-without-changes.md",
+          "revision": "20c5a31677d448bebe02eda25c872bb3c0e1fe6a",
+          "sha256": "585c79f3730327aabd9ef31c99405a307468a06a958c31cf0eb674d90b0c8332"
+        },
+        {
+          "phase": "prioritise",
+          "time": "2026-12-02T13:27:02.859Z",
+          "evidence": ".product/experiments/054-cli-edit-without-changes.md",
+          "revision": "20c5a31677d448bebe02eda25c872bb3c0e1fe6a",
+          "sha256": "585c79f3730327aabd9ef31c99405a307468a06a958c31cf0eb674d90b0c8332"
+        },
+        {
+          "phase": "challenge",
+          "time": "2026-12-02T13:28:00.412Z",
+          "evidence": ".product/evaluations/cli-edit-without-changes-v1/independent/README.md",
+          "revision": "c8479342d81c495997778f35bc46a50559f7fa0c",
+          "sha256": "1f68ca2b979586dba8fecda1c927611535bb9b0492e5a4cfc7586889625d482b"
+        },
+        {
+          "phase": "experiment",
+          "time": "2026-12-02T13:34:08.291Z",
+          "evidence": ".product/evaluations/cli-observational-edit-v1/candidate-first.json",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "af94b65f88d1260d39b820d1f866f6cdb32e25b9bcbea45fc40c0089df921fb2"
+        },
+        {
+          "phase": "evaluate",
+          "time": "2026-12-02T13:34:08.338Z",
+          "evidence": ".product/evaluations/cli-observational-edit-v1/integrated-verification.json",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "0370be09d4d00fe223068743adcbb66c1c9ff0cf7f95444dc3aea308dd176728"
+        },
+        {
+          "phase": "independent-review",
+          "time": "2026-12-02T13:34:08.385Z",
+          "evidence": ".product/evaluations/cli-edit-without-changes-v1/independent/independent-review.md",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "887f335c7aaaa6418a88f44f8feaec4188c818bdd3680a0df966119e03139465"
+        },
+        {
+          "phase": "decide",
+          "time": "2026-12-02T13:34:08.429Z",
+          "evidence": ".product/experiments/054-cli-edit-without-changes.md",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "f257fec619b7964a5b96b03cc4da8dcfbf1023ff7f777c2a67ae7f9b172f24dc",
+          "result": "accept"
+        },
+        {
+          "phase": "learn",
+          "time": "2026-12-02T13:34:08.474Z",
+          "evidence": ".product/experiments/054-cli-edit-without-changes.md",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "f257fec619b7964a5b96b03cc4da8dcfbf1023ff7f777c2a67ae7f9b172f24dc"
+        },
+        {
+          "phase": "improve-loop",
+          "time": "2026-12-02T13:34:08.516Z",
+          "evidence": ".product/rsi/methodology.md",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "be6134fd0be64abb0186942b60047c3a0ab092462153d59d168845ba77c2d4d8"
+        },
+        {
+          "phase": "repeat",
+          "time": "2026-12-02T13:34:08.563Z",
+          "evidence": ".product/experiments/054-cli-edit-without-changes.md",
+          "revision": "8cc7697ec1b7119538cb15f33b22adba0cb5c633",
+          "sha256": "f257fec619b7964a5b96b03cc4da8dcfbf1023ff7f777c2a67ae7f9b172f24dc"
         }
       ]
     }
