@@ -1,0 +1,194 @@
+{
+  "baselineRevision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "candidateRevision": "930d5a8bf45507f2e1d00ca420a16c0eb21fac15",
+  "scheduling": "dedicated",
+  "measuredAt": "2026-12-02T12:53:57.899Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.18.0",
+  "loadAverageAtEnd": [
+    4.92236328125,
+    4.85888671875,
+    5.779296875
+  ],
+  "evidenceType": "four paired fixed wall-clock ledger checks in declared dedicated window",
+  "historicalRevision": "cc6e22e788dba1e861966a5179aee0a105c4b2ca",
+  "stateSha256": "0394c6a82a6e8dc8c6b1dd0c5eb8aee17ead9e56cd39fa714859b5b4c92341b9",
+  "baselineScriptSha256": "8c5d030c35209ac1040cdccd21af46bf232b4e694139955f3b02a11710346be7",
+  "candidateScriptSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc",
+  "runnerSha256": "9f4ebf0406d51b88adb22e00e75f41387472e0b58e267015291001a95d4fc3ea",
+  "scenariosSha256": "cfc0fc36b0ae0b0e7f150c5a5890b7c917539bf6247d46f5ddaa3134816a56d0",
+  "samples": [
+    {
+      "pair": 1,
+      "variant": "baseline",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/baseline-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 3.2965006249999997,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        3.29 real         1.17 user         1.14 sys\n            66191360  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              281357  page reclaims\n                5921  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                 939  messages sent\n                 850  messages received\n                   0  signals received\n                 369  voluntary context switches\n               10863  involuntary context switches\n          1796079480  instructions retired\n          1126478321  cycles elapsed\n            30968760  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 66191360
+      },
+      "passed": true
+    },
+    {
+      "pair": 1,
+      "variant": "candidate",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/candidate-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.22144074999999974,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        0.22 real         0.10 user         0.10 sys\n            71925760  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               20006  page reclaims\n                 273  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                2308  messages sent\n                1776  messages received\n                   0  signals received\n                   4  voluntary context switches\n                1985  involuntary context switches\n           443843765  instructions retired\n           220359878  cycles elapsed\n            36506384  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 71925760
+      },
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "variant": "candidate",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/candidate-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.2094530420000001,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        0.20 real         0.10 user         0.10 sys\n            71712768  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               20013  page reclaims\n                 274  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                2308  messages sent\n                1871  messages received\n                   0  signals received\n                   1  voluntary context switches\n                2229  involuntary context switches\n           444397143  instructions retired\n           219523330  cycles elapsed\n            36277008  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 71712768
+      },
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "variant": "baseline",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/baseline-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 2.807265292,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        2.80 real         1.26 user         1.26 sys\n            66977792  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              284180  page reclaims\n                5084  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                 939  messages sent\n                 822  messages received\n                   0  signals received\n                   7  voluntary context switches\n               15040  involuntary context switches\n          1803842061  instructions retired\n          1289400371  cycles elapsed\n            30247816  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 66977792
+      },
+      "passed": true
+    },
+    {
+      "pair": 3,
+      "variant": "baseline",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/baseline-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 2.6836457499999997,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        2.67 real         1.26 user         1.25 sys\n            65454080  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              286307  page reclaims\n                5072  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                 939  messages sent\n                 836  messages received\n                   0  signals received\n                   2  voluntary context switches\n               15860  involuntary context switches\n          1810982333  instructions retired\n          1248811557  cycles elapsed\n            30165872  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 65454080
+      },
+      "passed": true
+    },
+    {
+      "pair": 3,
+      "variant": "candidate",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/candidate-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.22290550000000076,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        0.22 real         0.11 user         0.11 sys\n            71811072  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               20460  page reclaims\n                 298  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                2307  messages sent\n                1818  messages received\n                   0  signals received\n                   5  voluntary context switches\n                2441  involuntary context switches\n           446632302  instructions retired\n           233299504  cycles elapsed\n            36408104  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 71811072
+      },
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "variant": "candidate",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/candidate-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.22037416699999995,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        0.21 real         0.11 user         0.10 sys\n            70778880  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               20767  page reclaims\n                 274  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                2306  messages sent\n                1811  messages received\n                   0  signals received\n                   2  voluntary context switches\n                2614  involuntary context switches\n           443666623  instructions retired\n           222184860  cycles elapsed\n            35343096  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 70778880
+      },
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "variant": "baseline",
+      "receipt": {
+        "executable": "/usr/bin/time",
+        "argv": [
+          "-l",
+          "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-eQaRji/baseline-timing/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 2.977430166,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": "        2.97 real         1.32 user         1.37 sys\n            63275008  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              290917  page reclaims\n                5067  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                 939  messages sent\n                 811  messages received\n                   0  signals received\n                   6  voluntary context switches\n               20128  involuntary context switches\n          1828654937  instructions retired\n          1331335247  cycles elapsed\n            29608912  peak memory footprint\n",
+        "maximumResidentSetSizeBytes": 63275008
+      },
+      "passed": true
+    }
+  ],
+  "baselineMedianSeconds": 2.892347729,
+  "candidateMedianSeconds": 0.22090745849999985,
+  "reduction": 0.9236234785032654,
+  "checks": {
+    "allHealthy": true,
+    "fourPairs": true,
+    "minimumReduction": true,
+    "baselineLedgerExact": true,
+    "candidateLedgerExact": true
+  },
+  "passed": true
+}
