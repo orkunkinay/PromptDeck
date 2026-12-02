@@ -13,3 +13,7 @@ node .product/evaluations/cli-doctor-observational-v1/run.mjs SOURCE REVISION OU
 ```
 
 Fixture is derived from committed discovery's seeded library, modified offline with fixed authored history/settings. Source and bundle hashes and fixture/scenario/runner hashes are recorded for paired comparison. Syntax-only preparation check passes; no product trial launched before this freeze. Held-writer ownership is already covered separately by fixed040 and is not duplicated. Missing permissions, other OS platforms and actual clipboard capability remain outside this gate.
+
+## First accepted baseline
+
+Exact accepted`883616c783f598002c6c5a56e97c074710a6f166`, `/tmp/promptdeck-050-product-baseline-jc7ZwM`, bundle SHA256`e1df5449ea695132cf783446d2049ee3c85471c29cc5c35a03cd7accb92335f0`: **3/7 scenarios,20/28 predicates**. First attempt, unchanged observer, no retries. All four missing scenarios fail observational absence and repeat-equivalent output: initialization creates each parent/library/ownership artifacts, then repeat reports existing. Their status and first fields pass. Healthy exact history/settings, malformed exact actionable error and deliberate initializer all pass. Full first raw and compact summary are retained. All bounded synchronous children settled and owned synthetic root was removed after measurement.
