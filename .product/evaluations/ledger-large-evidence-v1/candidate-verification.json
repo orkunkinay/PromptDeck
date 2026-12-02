@@ -1,0 +1,56 @@
+{
+  "kind": "Synthetic offline check of the bounded ledger candidate",
+  "baseline": {
+    "variant": "baseline",
+    "sourceRevision": "72dcbbd199e7764117d7c6a1a3f8b6d6654d7339",
+    "sourceSha256": "dfbe0716ebcb2c40c7fcb76057df083947585fb215ec893e854261b061899cbc"
+  },
+  "candidate": {
+    "variant": "candidate",
+    "sourceRevision": "b182357115f77ba9bc57fded4e593aebf9c449ce",
+    "sourceSha256": "741c438f3b12d70f16154ebc2c3e19980caad9e1762eaa9f4b08c7c37059d5ef"
+  },
+  "fixed": {
+    "baseline": "4/12,105/120",
+    "candidate": "12/12,120/120"
+  },
+  "healthy": {
+    "receipt": "performance/paired.json",
+    "sha256": "1292fb1c50db39774c6add00909906f920066840357898615b2ac253d633305a",
+    "pairs": 6,
+    "medians": {
+      "baseline": {
+        "ms": 254.44243700000027,
+        "rss": 73490432
+      },
+      "candidate": {
+        "ms": 261.12624949999986,
+        "rss": 73089024
+      }
+    },
+    "percentWallTimeChange": 2.6268465979201405,
+    "medianRssChangeBytes": -401408,
+    "pass": true,
+    "qualification": "First baseline sample was 683.2 ms. All samples remain included. One dedicated matched trial on this host is an acceptance check, not evidence of improved check speed."
+  },
+  "prior050": {
+    "fixed": {
+      "passed": 18,
+      "total": 18
+    },
+    "independent": {
+      "passed": 11,
+      "total": 11
+    },
+    "split": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "archive": {
+    "file": "prior-checker-regressions.raw.json.gz",
+    "sha256": "ee474f67c37fe5d5ec7e2f18864d00a4e6fff6b08a84ecbbf9488745c354c435",
+    "decodedSha256": "c086d979b9c8016c6b2fa0fd8273b84d6d485670d096fd04e821e5cd61b14f75"
+  },
+  "scope": "Owned local Git fixtures. No application, browser or VS Code change."
+}
