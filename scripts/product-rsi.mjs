@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   closeSync,
@@ -6,6 +6,7 @@ import {
   lstatSync,
   openSync,
   readFileSync,
+  readSync,
   renameSync,
   rmSync,
   writeFileSync
@@ -42,28 +43,65 @@ function git(...args) {
   return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
 }
 
-function evidenceAt(revision, path) {
-  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) fail(`Invalid evidence revision: ${revision}`);
-  try {
-    return execFileSync("git", ["cat-file", "blob", `${revision}:${path}`], {
-      cwd: root, stdio: ["ignore", "pipe", "pipe"]
+const evidenceLimit = 4 * 1024 * 1024;
+
+function streamEvidenceDigest(revision, path) {
+  return new Promise((resolveDigest, reject) => {
+    const child = spawn("git", ["cat-file", "blob", `${revision}:${path}`], {
+      cwd: root, stdio: ["ignore", "pipe", "ignore"]
     });
-  } catch {
+    const hash = createHash("sha256");
+    let size = 0;
+    let failure;
+    const stop = (error) => {
+      failure ??= error;
+      child.kill("SIGKILL");
+    };
+    const timer = setTimeout(() => stop(new Error(`Evidence streaming exceeded five seconds at ${revision}:${path}. Use a smaller committed receipt.`)), 5000);
+    child.on("error", (error) => { failure ??= error; });
+    child.stdout.on("error", stop);
+    child.stdout.on("data", (bytes) => {
+      size += bytes.length;
+      if (size > evidenceLimit) {
+        stop(new Error(`Evidence exceeds the 4 MiB limit at ${revision}:${path}. Use a smaller committed receipt.`));
+      } else if (!failure) {
+        hash.update(bytes);
+      }
+    });
+    child.on("close", (code, signal) => {
+      clearTimeout(timer);
+      if (failure) reject(failure);
+      else if (code !== 0 || signal) reject(new Error(`Cannot recover evidence at ${revision}:${path}.`));
+      else resolveDigest(hash.digest("hex"));
+    });
+  });
+}
+
+async function evidenceDigest(revision, path, large = false) {
+  if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) fail(`Invalid evidence revision: ${revision}`);
+  if (large) return streamEvidenceDigest(revision, path);
+  try {
+    return digest(execFileSync("git", ["cat-file", "blob", `${revision}:${path}`], {
+      cwd: root, stdio: ["ignore", "pipe", "pipe"], timeout: 5000, killSignal: "SIGKILL"
+    }));
+  } catch (error) {
+    if (error.code === "ENOBUFS") return streamEvidenceDigest(revision, path);
+    if (error.code === "ETIMEDOUT") fail(`Evidence recovery exceeded five seconds at ${revision}:${path}. Use a smaller committed receipt.`);
     fail(`Cannot recover evidence at ${revision}:${path}.`);
   }
 }
 
-function verifyEvidence(checkpoints) {
+async function verifyEvidence(checkpoints) {
   const groupSize = 32;
   const maxBuffer = 1024 * 1024;
 
-  function verifyDigest(entry, bytes) {
-    if (digest(bytes) !== entry.checkpoint.sha256) {
+  function verifyDigest(entry, sha256) {
+    if (sha256 !== entry.checkpoint.sha256) {
       fail(`Evidence checksum mismatch in ${entry.iteration}/${entry.checkpoint.phase}.`);
     }
   }
 
-  function verifyGroup(group) {
+  async function verifyGroup(group) {
     let output;
     try {
       output = execFileSync("git", ["cat-file", "--batch"], {
@@ -76,11 +114,11 @@ function verifyEvidence(checkpoints) {
       if (error.code === "ENOBUFS") {
         if (group.length === 1) {
           const entry = group[0];
-          verifyDigest(entry, evidenceAt(entry.checkpoint.revision, entry.checkpoint.evidence));
+          verifyDigest(entry, await evidenceDigest(entry.checkpoint.revision, entry.checkpoint.evidence));
         } else {
           const middle = Math.floor(group.length / 2);
-          verifyGroup(group.slice(0, middle));
-          verifyGroup(group.slice(middle));
+          await verifyGroup(group.slice(0, middle));
+          await verifyGroup(group.slice(middle));
         }
         return;
       }
@@ -100,7 +138,7 @@ function verifyEvidence(checkpoints) {
       if (!Number.isSafeInteger(size) || !Number.isSafeInteger(end) || end >= output.length || output[end] !== 10) {
         fail(`Invalid Git evidence response at ${entry.reference}.`);
       }
-      verifyDigest(entry, output.subarray(start, end));
+      verifyDigest(entry, digest(output.subarray(start, end)));
       offset = end + 1;
     }
     if (offset !== output.length) fail("Unexpected trailing Git evidence output.");
@@ -112,22 +150,40 @@ function verifyEvidence(checkpoints) {
     if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(revision)) fail(`Invalid evidence revision: ${revision}`);
     entry.reference = `${revision}:${evidence}`;
     if (/[\r\n\0]/.test(entry.reference)) {
-      if (group.length) verifyGroup(group);
+      if (group.length) await verifyGroup(group);
       group = [];
-      verifyDigest(entry, evidenceAt(revision, evidence));
+      verifyDigest(entry, await evidenceDigest(revision, evidence));
     } else {
       group.push(entry);
       if (group.length === groupSize) {
-        verifyGroup(group);
+        await verifyGroup(group);
         group = [];
       }
     }
   }
-  if (group.length) verifyGroup(group);
+  if (group.length) await verifyGroup(group);
 }
 
 function digest(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
+}
+
+function fileDigest(path) {
+  const descriptor = openSync(path, "r");
+  const buffer = Buffer.alloc(64 * 1024);
+  const hash = createHash("sha256");
+  let size = 0;
+  try {
+    let count;
+    while ((count = readSync(descriptor, buffer, 0, buffer.length, null)) > 0) {
+      size += count;
+      if (size > evidenceLimit) fail(`Evidence exceeds the 4 MiB limit at ${path}. Use a smaller committed receipt.`);
+      hash.update(buffer.subarray(0, count));
+    }
+    return { sha256: hash.digest("hex"), size };
+  } finally {
+    closeSync(descriptor);
+  }
 }
 
 function evidencePath(path) {
@@ -188,7 +244,7 @@ function verify(state, checkEvidence = false) {
       if (checkEvidence) evidenceChecks.push({ iteration: iteration.id, checkpoint });
     });
   }
-  if (checkEvidence) verifyEvidence(evidenceChecks);
+  if (checkEvidence) return verifyEvidence(evidenceChecks);
 }
 
 function show(state, json) {
@@ -212,7 +268,7 @@ function show(state, json) {
   }
 }
 
-function update(change) {
+async function update(change) {
   const lockPath = resolve(root, git("rev-parse", "--git-path", "promptdeck-rsi.lock"));
   let lock;
   try {
@@ -226,7 +282,7 @@ function update(change) {
     writeFileSync(lock, `${process.pid}\n`);
     const state = readState();
     verify(state);
-    change(state);
+    await change(state);
     verify(state);
     writeFileSync(temporary, `${JSON.stringify(state, null, 2)}\n`, { flag: "wx" });
     renameSync(temporary, statePath);
@@ -238,7 +294,7 @@ function update(change) {
   }
 }
 
-function main([command, ...args]) {
+async function main([command, ...args]) {
   if (!command || command === "--help") {
     console.log(help);
     return;
@@ -250,13 +306,13 @@ function main([command, ...args]) {
   }
   if (command === "check") {
     if (args.length) fail("Check takes no arguments.");
-    verify(readState(), true);
+    await verify(readState(), true);
     console.log("Ledger checks passed.");
     return;
   }
   if (command === "open") {
     if (args.length > 2) fail("Use open [minutes] [iterations].");
-    update((state) => {
+    await update((state) => {
       const previous = sessionOf(state);
       if (previous && !previous.closedAt) fail("The existing session is still open.");
       const minutes = positiveInteger(args[0] ?? state.defaults.minutes, "Minutes");
@@ -274,7 +330,7 @@ function main([command, ...args]) {
   if (command === "start") {
     const [id] = args;
     if (args.length !== 1 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail("Provide a lowercase iteration ID.");
-    update((state) => {
+    await update((state) => {
       const session = activeSession(state);
       if (state.active) fail(`Finish or resume ${state.active.id} first.`);
       if (session.iterations.length >= session.maxIterations) fail("Session iteration limit reached.");
@@ -290,14 +346,14 @@ function main([command, ...args]) {
     if (phase === "decide" ? !outcomes.includes(result) : result !== undefined) {
       fail("Only decide takes a result, and it requires a valid outcome.");
     }
-    update((state) => {
+    await update(async (state) => {
       activeSession(state);
       const expected = nextPhase(state.active);
       if (!expected || phase !== expected) fail(`Expected phase: ${expected ?? "start an iteration"}.`);
       const { absolute, local } = evidencePath(path);
       const revision = git("rev-parse", "HEAD");
-      const sha256 = digest(readFileSync(absolute));
-      if (digest(evidenceAt(revision, local)) !== sha256) fail(`Commit the current evidence before recording it: ${local}.`);
+      const { sha256, size } = fileDigest(absolute);
+      if (await evidenceDigest(revision, local, size > 1024 * 1024) !== sha256) fail(`Commit the current evidence before recording it: ${local}.`);
       state.active.checkpoints.push({
         phase, time: new Date().toISOString(), evidence: local,
         revision, sha256,
@@ -313,7 +369,7 @@ function main([command, ...args]) {
   if (command === "close") {
     const [reason, tokens, usd] = args;
     if (args.length > 3 || !reason?.trim()) fail("Use close <reason> [tokens] [usd].");
-    update((state) => {
+    await update((state) => {
       const session = sessionOf(state);
       if (!session || session.closedAt) fail("There is no open session.");
       session.closedAt = new Date().toISOString();
@@ -327,7 +383,7 @@ function main([command, ...args]) {
 }
 
 try {
-  main(process.argv.slice(2));
+  await main(process.argv.slice(2));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
