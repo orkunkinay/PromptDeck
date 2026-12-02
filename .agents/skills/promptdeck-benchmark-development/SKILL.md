@@ -30,3 +30,5 @@ For CLI output contracts, capture actual subprocess bytes and verify a receiving
 For file destination guards, compare the actual argument and filesystem identity. Include a differently spelled alias of the active file and a similar spelling that resolves to a legitimate separate output. Record absence, link identity and exact bytes on both sides of the operation. Use a first-use fixture to catch initialization before rejection.
 
 Before using an instrumented performance trace for attribution, preregister a reference-sampling and stopping rule. Short fixed-order reference pairs can drift enough to block larger measurements. Preserve stopped runs and report warmed compute separately from browser costs.
+
+Use diagnostics that prove the intended failure boundary. Exclude the fixture pathname when matching an error's explanation. A filename can accidentally satisfy a size-limit predicate, and a missing object can produce a nonzero exit before a checksum is ever compared.
