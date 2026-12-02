@@ -1,0 +1,11 @@
+# Independent native entered placeholder values
+
+Frozen before candidate inspection and before a native baseline launch. Seven distinct fixtures exercise actual Search→Insert and Copy actions. Values include repeated `__proto__`, `toString`, `hasOwnProperty`, `valueOf`, and the valid numeric/hyphen name `9-route`. Native InputBox observations retain the variable name, full widget text, initial prefilled value, exact entered value and actual accepted query.
+
+The Search path explicitly selects the existing Insert at cursor action, replaces a selected middle line, and preserves prefix/suffix. Copy uses only the generated-bundle file recorder and must leave both text and selection intact. Successful actions increment the selected prompt's existing usage from four to five exactly once, while unrelated prompt usage and every authored prompt field stay exact. Cancellation at the first or second variable retains the entire file library, document, selection and empty copy recorder. A repeated placeholder has one native input and reuses its entered value.
+
+Compatibility controls accept a saved `__proto__` default without retyping, enter empty text for an optional `__proto__` with a nonempty fallback, and retain the existing required-empty behavior for an ordinary variable. These outcomes distinguish entered empty values from defaults without introducing a new required-input policy. All schema fixtures use own variable definition entries.
+
+Run `node .product/evaluations/vscode-placeholder-values-v1/independent/run.mjs SOURCE REVISION OUTPUT_JSON [VSCODE_EXECUTABLE]`. The inherited native loopback harness verifies the exact synthetic extension-host title and native workbench URL before every input. It opens a disposable user-data profile, instruments only clipboard calls in a copied bundle, and removes its owned process/profile on exit. It never targets the user's existing native window or OS clipboard. Syntax checks are complete, with actual baseline behavior pending the accepted O43 comparator and coordinated native slot.
+
+This probe measures controlled native command outcomes and recorded usage. It does not measure human demand, latency, OS keyboard delivery, system clipboard compatibility or adoption. The fixed implementation and independent evidence remain separate decision inputs.
