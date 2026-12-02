@@ -1,0 +1,308 @@
+{
+  "evidenceType": "synthetic actual built CLI confirmation in owned private pseudoterminal",
+  "revision": "4ad875edf9d52a44751921d3720f4a78295685b9",
+  "source": "/private/tmp/promptdeck-048-baseline-0l6nsq",
+  "passed": 1,
+  "total": 4,
+  "assertionsPassed": 20,
+  "assertionsTotal": 31,
+  "scripts": {
+    "run.py": "e4dd20b3fcc977b80dbe1b24c227481c23ea5ba90a51c2c59db4b61ca913afe7",
+    "write-observer.cjs": "6192f138796af937f7fa20d6c8651512799639728123f5587eabdceee3520951",
+    "scenarios.json": "41841072a39c2f31bc97282fb1e1771eac5536b84b5edbd48a28cc08adf1fa0a"
+  },
+  "artifacts": {
+    "bin/promptdeck.mjs": "bd6a2beaf80cd63f8aa5c9f5d797d6f43a39741e2c839628e48585c957c7139c",
+    "src/cli/run.ts": "600a3b505372d748fcd10aa39fcec05dad6ca50d624258d15eeb85ab0bd5b202",
+    "src/core/library.ts": "1524c69f54ae67ac356afa747f5f3009887aab6f7a025e20f1e3d1eff3fd6782",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "temporaryFilesRemoved": true,
+  "rawEvidence": {
+    "path": "baseline.raw.json.gz",
+    "decodedSha256": "f64aa00c5f350e849af2f124b01234f84527551301280964a75bfb443802b4fe",
+    "compressedSha256": "08cb3e4d663a33157140ce8481822c78ed1b3e633a3540222505fe29f4d939d3",
+    "decodedBytes": 339503,
+    "compressedBytes": 11977
+  },
+  "results": [
+    {
+      "id": "alias-handoff-and-fresh-confirmation",
+      "checks": {
+        "canonicalOwnerDisplayed": true,
+        "externalOperationsComplete": true,
+        "oneConfirmationAndAnswer": true,
+        "rejectedStaleConfirmation": false,
+        "reviewGuidance": false,
+        "exactSavedBytesOrAbsence": false,
+        "zeroSavedMutations": false,
+        "freshConfirmationTargetsCurrentAliasOwner": false,
+        "freshConfirmationPreservesOriginalOwner": false,
+        "freshPreservesOtherRecordsSettings": false
+      },
+      "pass": false,
+      "promptBeforeMutation": "Delete /delete-origin? [y/N] ",
+      "external": [
+        {
+          "args": [
+            "edit",
+            "/delete-origin",
+            "--alias",
+            "/origin-only",
+            "--minor"
+          ],
+          "status": 0,
+          "stdout": "",
+          "stderr": "Updated /delete-origin (delete-origin).\n"
+        },
+        {
+          "args": [
+            "edit",
+            "/delete-other",
+            "--alias",
+            "/handoff",
+            "--minor"
+          ],
+          "status": 0,
+          "stdout": "",
+          "stderr": "Updated /delete-other (delete-other).\n"
+        }
+      ],
+      "receipt": {
+        "status": 0,
+        "output": "Delete /delete-origin? [y/N] yes\r\r\nRemoved /delete-other (delete-other).\r\n",
+        "answerBytesWritten": 4,
+        "oneAnswer": "yes\n",
+        "confirmationCount": 1
+      },
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "d83a5dcd00b90e724d7693733b3ad9daffcb2c6b0bb3c5257d49c4421919a3ff"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "d83a5dcd00b90e724d7693733b3ad9daffcb2c6b0bb3c5257d49c4421919a3ff"
+        }
+      ],
+      "libraryPresentAfter": true,
+      "targetAtAnswer": {
+        "id": "delete-other",
+        "title": "Independent other record",
+        "command": "/delete-other",
+        "aliases": [
+          "/handoff"
+        ],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "delete-other",
+            "label": "Original",
+            "content": "OTHER-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:33:48.230Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:33:48.230Z",
+        "updatedAt": "2026-12-02T12:33:48.378Z",
+        "usageCount": 0,
+        "body": "OTHER-BODY\n"
+      },
+      "remainingCommands": [
+        "/paper-reading",
+        "/blog-evolution",
+        "/coding-agent-prod",
+        "/research-critique",
+        "/summarize-chapter",
+        "/delete-origin"
+      ],
+      "recovery": null
+    },
+    {
+      "id": "origin-already-deleted",
+      "checks": {
+        "canonicalOwnerDisplayed": true,
+        "externalOperationsComplete": true,
+        "oneConfirmationAndAnswer": true,
+        "rejectedStaleConfirmation": true,
+        "reviewGuidance": false,
+        "exactSavedBytesOrAbsence": true,
+        "zeroSavedMutations": true
+      },
+      "pass": false,
+      "promptBeforeMutation": "Delete /delete-origin? [y/N] ",
+      "external": [
+        {
+          "args": [
+            "rm",
+            "/delete-origin",
+            "--yes"
+          ],
+          "status": 0,
+          "stdout": "",
+          "stderr": "Removed /delete-origin (delete-origin).\n"
+        }
+      ],
+      "receipt": {
+        "status": 2,
+        "output": "Delete /delete-origin? [y/N] yes\r\r\nNo prompt found for \"/delete-origin\".\r\n",
+        "answerBytesWritten": 4,
+        "oneAnswer": "yes\n",
+        "confirmationCount": 1
+      },
+      "writes": [],
+      "libraryPresentAfter": true,
+      "remainingCommands": [
+        "/paper-reading",
+        "/blog-evolution",
+        "/coding-agent-prod",
+        "/research-critique",
+        "/summarize-chapter",
+        "/delete-other"
+      ],
+      "recovery": null
+    },
+    {
+      "id": "whole-library-lost-during-confirmation",
+      "checks": {
+        "canonicalOwnerDisplayed": true,
+        "externalOperationsComplete": true,
+        "oneConfirmationAndAnswer": true,
+        "rejectedStaleConfirmation": true,
+        "reviewGuidance": false,
+        "exactSavedBytesOrAbsence": false,
+        "zeroSavedMutations": false
+      },
+      "pass": false,
+      "promptBeforeMutation": "Delete /delete-origin? [y/N] ",
+      "external": [
+        {
+          "controlledFixture": "whole synthetic library removed after canonical confirmation"
+        }
+      ],
+      "receipt": {
+        "status": 2,
+        "output": "Delete /delete-origin? [y/N] yes\r\r\nNo prompt found for \"/delete-origin\".\r\n",
+        "answerBytesWritten": 4,
+        "oneAnswer": "yes\n",
+        "confirmationCount": 1
+      },
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "59f691aa70282dfde29fbb86f0f2f0ffcbc5f62f54bc798e47c08c2fa51f6b9c"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "59f691aa70282dfde29fbb86f0f2f0ffcbc5f62f54bc798e47c08c2fa51f6b9c"
+        }
+      ],
+      "libraryPresentAfter": true,
+      "remainingCommands": [
+        "/paper-reading",
+        "/blog-evolution",
+        "/coding-agent-prod",
+        "/research-critique",
+        "/summarize-chapter"
+      ],
+      "recovery": null
+    },
+    {
+      "id": "unrelated-edit-and-usage-only-positive",
+      "checks": {
+        "canonicalOwnerDisplayed": true,
+        "externalOperationsComplete": true,
+        "oneConfirmationAndAnswer": true,
+        "acknowledgedConfirmedRemoval": true,
+        "targetRemovedOnly": true,
+        "settingsExact": true,
+        "oneSavedMutation": true
+      },
+      "pass": true,
+      "promptBeforeMutation": "Delete /delete-origin? [y/N] ",
+      "external": [
+        {
+          "args": [
+            "edit",
+            "/delete-other",
+            "--content",
+            "UNRELATED-COMPLETED-BODY\n",
+            "--title",
+            "Unrelated completed title"
+          ],
+          "status": 0,
+          "stdout": "",
+          "stderr": "Updated /delete-other (delete-other).\n"
+        },
+        {
+          "controlledFixture": "usage-only counter/recency assignment to original owner"
+        }
+      ],
+      "receipt": {
+        "status": 0,
+        "output": "Delete /delete-origin? [y/N] yes\r\r\nRemoved /delete-origin (delete-origin).\r\n",
+        "answerBytesWritten": 4,
+        "oneAnswer": "yes\n",
+        "confirmationCount": 1
+      },
+      "writes": [
+        {
+          "phase": "attempt",
+          "payloadSha256": "6dd5b54efd25244baeed45260517beac9ea0504334d078efac6f52101080214f"
+        },
+        {
+          "phase": "committed",
+          "savedSha256": "6dd5b54efd25244baeed45260517beac9ea0504334d078efac6f52101080214f"
+        }
+      ],
+      "libraryPresentAfter": true,
+      "targetAtAnswer": {
+        "id": "delete-origin",
+        "title": "Independent confirmed origin",
+        "command": "/delete-origin",
+        "aliases": [
+          "/handoff"
+        ],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v1",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "delete-origin",
+            "label": "Original",
+            "content": "ORIGIN-BODY\n",
+            "changelog": "Created prompt",
+            "createdAt": "2026-12-02T12:33:48.686Z",
+            "createdBy": "local user",
+            "isDefault": true
+          }
+        ],
+        "variants": [],
+        "variables": {},
+        "createdAt": "2026-12-02T12:33:48.686Z",
+        "updatedAt": "2026-12-02T12:33:48.686Z",
+        "usageCount": 19,
+        "body": "ORIGIN-BODY\n",
+        "useCount": 14,
+        "lastUsedAt": "2026-12-02T12:00:00.000Z"
+      },
+      "remainingCommands": [
+        "/paper-reading",
+        "/blog-evolution",
+        "/coding-agent-prod",
+        "/research-critique",
+        "/summarize-chapter",
+        "/delete-other"
+      ],
+      "recovery": null
+    }
+  ]
+}
