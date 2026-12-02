@@ -540,3 +540,17 @@ capability and error in order. Compare field bytes, input events and the
 following host key with usage and clipboard attempts. Use the same body
 in a supported field to distinguish an unsupported control from an
 invalid prompt value. [Email input experiment](../experiments/068-email-insertion-capability.md)
+
+## 069. Test the handoff between visible instructions and reuse
+
+Separate the ability to finish from the availability of a direct cue.
+An informed first journey successfully assembled a command from two
+visible controls. The fixed fallback used confirmed settings and the
+stored slash record. Label those sources separately. For the new cue,
+lift the exact visible substring and type it directly into an owned
+editor. Check saved content, usage, geometry and the exposed text.
+Measure actual field width alongside viewport width. Inspect final entry
+imports when reusing a pure helper across surfaces. The manager cue
+initially pulled in a standalone parser asset even though it needed only
+the established default. Rerun unchanged behavior against the reduced
+package. [Saved command cue](../experiments/069-first-capture-reuse.md)
