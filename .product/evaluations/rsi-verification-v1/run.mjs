@@ -1,5 +1,5 @@
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, writeFile, symlink, rm, access } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, access } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir, platform, arch, loadavg } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -21,7 +21,11 @@ async function scriptRoot(name, source, committedState, gitDirectory) {
   const directory = join(temporary, name); await mkdir(join(directory, 'scripts'), { recursive: true }); await mkdir(join(directory, '.product/rsi'), { recursive: true });
   const scriptBytes = await readFile(join(source, 'scripts/product-rsi.mjs'));
   await writeFile(join(directory, 'scripts/product-rsi.mjs'), scriptBytes); await writeFile(statePath(directory), committedState);
-  if (gitDirectory) await symlink(gitDirectory, join(directory, '.git'), 'dir');
+  if (gitDirectory) {
+    git(directory, 'init', '-q');
+    await writeFile(join(directory, '.git/objects/info/alternates'), join(gitDirectory, 'objects') + '\n');
+    git(directory, 'update-ref', 'HEAD', contract.healthyRevision);
+  }
   return { directory, scriptSha256: hash(scriptBytes), stateSha256: hash(committedState) };
 }
 function command(directory, parameters, timed = false) {

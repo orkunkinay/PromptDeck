@@ -1,0 +1,653 @@
+{
+  "revision": "883616c783f598002c6c5a56e97c074710a6f166",
+  "source": "/Users/orkunkinay/Desktop/Start-up_demos/PromptDeck",
+  "evidenceType": "synthetic fixed ledger verification correctness, Git and temporary files only",
+  "node": "v24.18.0",
+  "git": "git version 2.45.0",
+  "runnerSha256": "a7387f68f600abe6b9055fcdfb2a550a66ab558789da08e26d498ad74edc980f",
+  "scenariosSha256": "cfc0fc36b0ae0b0e7f150c5a5890b7c917539bf6247d46f5ddaa3134816a56d0",
+  "scriptSha256": "8c5d030c35209ac1040cdccd21af46bf232b4e694139955f3b02a11710346be7",
+  "historicalRevision": "cc6e22e788dba1e861966a5179aee0a105c4b2ca",
+  "historicalStateSha256": "0394c6a82a6e8dc8c6b1dd0c5eb8aee17ead9e56cd39fa714859b5b4c92341b9",
+  "checkpoints": 552,
+  "binaryFixtureSha256": "22fce093216c48ee600070e35d75ce3220de62c6b834d23f97913d5b219144e7",
+  "cases": [
+    {
+      "id": "exact-historical-ledger",
+      "expected": {
+        "id": "exact-historical-ledger",
+        "success": true
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/healthy/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 2.891088625,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "79e520020b07963b7d276b185e59a9de6b06efc3"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "empty-ledger",
+      "expected": {
+        "id": "empty-ledger",
+        "success": true
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.024681916,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "resumable-ledger",
+      "expected": {
+        "id": "resumable-ledger",
+        "success": true
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.030514042000000244,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "binary-spaced-path-and-repeated-reference",
+      "expected": {
+        "id": "binary-spaced-path-and-repeated-reference",
+        "success": true
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.1181174159999996,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "working-copy-drift",
+      "expected": {
+        "id": "working-copy-drift",
+        "success": true
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 0,
+        "signal": null,
+        "seconds": 0.08107795799999985,
+        "stdout": "Ledger checks passed.\n",
+        "stderr": ""
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "phase-order",
+      "expected": {
+        "id": "phase-order",
+        "success": false,
+        "message": "Out-of-order checkpoint"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.02454445799999985,
+        "stdout": "",
+        "stderr": "Out-of-order checkpoint in synthetic-complete.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid-decision",
+      "expected": {
+        "id": "invalid-decision",
+        "success": false,
+        "message": "Missing decision"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.06512545899999986,
+        "stdout": "",
+        "stderr": "Missing decision in synthetic-complete.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid-revision",
+      "expected": {
+        "id": "invalid-revision",
+        "success": false,
+        "message": "Invalid evidence revision"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.026001166999999895,
+        "stdout": "",
+        "stderr": "Invalid evidence revision: invalid\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-revision",
+      "expected": {
+        "id": "missing-revision",
+        "success": false,
+        "message": "Cannot recover evidence"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.03123945800000001,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 0000000000000000000000000000000000000000:.product/evidence/binary evidence with spaces.bin.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "missing-blob-path",
+      "expected": {
+        "id": "missing-blob-path",
+        "success": false,
+        "message": "Cannot recover evidence"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.03226216599999998,
+        "stdout": "",
+        "stderr": "Cannot recover evidence at 0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862:.product/evidence/missing.bin.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "wrong-digest",
+      "expected": {
+        "id": "wrong-digest",
+        "success": false,
+        "message": "Evidence checksum mismatch"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.03133270799999991,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in synthetic-complete/remember.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "later-repeated-reference-wrong-digest",
+      "expected": {
+        "id": "later-repeated-reference-wrong-digest",
+        "success": false,
+        "message": "Evidence checksum mismatch"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.07950566600000002,
+        "stdout": "",
+        "stderr": "Evidence checksum mismatch in synthetic-complete/repeat.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "duplicate-iteration",
+      "expected": {
+        "id": "duplicate-iteration",
+        "success": false,
+        "message": "Duplicate iteration"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.08216883399999961,
+        "stdout": "",
+        "stderr": "Duplicate iteration: synthetic-complete\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "incomplete-completed-iteration",
+      "expected": {
+        "id": "incomplete-completed-iteration",
+        "success": false,
+        "message": "Incomplete iteration"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.02845595800000001,
+        "stdout": "",
+        "stderr": "Incomplete iteration: synthetic-complete\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    },
+    {
+      "id": "unsupported-ledger-version",
+      "expected": {
+        "id": "unsupported-ledger-version",
+        "success": false,
+        "message": "Unsupported ledger version"
+      },
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "check"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.024544541000000208,
+        "stdout": "",
+        "stderr": "Unsupported ledger version.\n"
+      },
+      "observation": {
+        "ledger": true,
+        "evidence": true,
+        "cleanIndex": true,
+        "head": "0e5d4a2ecd8dfe89b46a8825c6da6a2ac4330862"
+      },
+      "checks": {
+        "expectedStatus": true,
+        "noSignal": true,
+        "message": true,
+        "ledgerExact": true,
+        "evidenceExact": true,
+        "indexExact": true,
+        "headExact": true
+      },
+      "passed": true
+    }
+  ],
+  "mutationControls": [
+    {
+      "id": "open-start-advance-close",
+      "receipts": [
+        {
+          "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "argv": [
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+            "open",
+            "45",
+            "2"
+          ],
+          "status": 0,
+          "signal": null,
+          "seconds": 0.03281295799999998,
+          "stdout": "No active iteration.\nSession 1 · open · 0s elapsed · 0/2 iterations\nDeadline: 2026-12-02T13:31:47.934Z\n",
+          "stderr": ""
+        },
+        {
+          "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "argv": [
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+            "start",
+            "synthetic-mutation"
+          ],
+          "status": 0,
+          "signal": null,
+          "seconds": 0.034496333999999934,
+          "stdout": "Iteration synthetic-mutation · next: remember\nSession 1 · open · 0s elapsed · 1/2 iterations\nDeadline: 2026-12-02T13:31:47.934Z\n",
+          "stderr": ""
+        },
+        {
+          "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "argv": [
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+            "advance",
+            "remember",
+            ".product/evidence/binary evidence with spaces.bin"
+          ],
+          "status": 0,
+          "signal": null,
+          "seconds": 0.04521424999999999,
+          "stdout": "Iteration synthetic-mutation · next: observe\nSession 1 · open · 0s elapsed · 1/2 iterations\nDeadline: 2026-12-02T13:31:47.934Z\n",
+          "stderr": ""
+        },
+        {
+          "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+          "argv": [
+            "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+            "close",
+            "Synthetic fixture completed",
+            "-",
+            "-"
+          ],
+          "status": 0,
+          "signal": null,
+          "seconds": 0.04247616699999981,
+          "stdout": "Iteration synthetic-mutation · next: observe\nSession 1 · closed · 0s elapsed · 1/2 iterations\nStop reason: Synthetic fixture completed\n",
+          "stderr": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "wrong-phase-preserves-ledger",
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "advance",
+          "learn",
+          ".product/evidence/binary evidence with spaces.bin"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.03590337499999987,
+        "stdout": "",
+        "stderr": "Expected phase: observe.\n"
+      },
+      "passed": true
+    },
+    {
+      "id": "occupied-lock-preserves-ledger",
+      "receipt": {
+        "executable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+        "argv": [
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/scripts/product-rsi.mjs",
+          "open",
+          "45",
+          "2"
+        ],
+        "status": 1,
+        "signal": null,
+        "seconds": 0.03569629200000009,
+        "stdout": "",
+        "stderr": "Ledger is locked at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-rsi-verification-aVwLBm/synthetic/.git/promptdeck-rsi.lock. Check its owner before recovering it.\n"
+      },
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18
+}
