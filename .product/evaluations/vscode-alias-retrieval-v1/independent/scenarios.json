@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "independent native reuse picker aliases",
+  "cases": [
+    {"id":"absent-first-control","command":"insertPrompt","cue":"/qqzzabsent","expect":"absent"},
+    {"id":"unique-exact-alias","command":"insertPrompt","cue":"/jzreview","body":"CURRENT-AUDIT"},
+    {"id":"unique-bare-alias","command":"insertPrompt","cue":"jzreview","body":"CURRENT-AUDIT"},
+    {"id":"exact-alias-competitive-one-enter","command":"insertPrompt","cue":"/shipgate","body":"CURRENT-AUDIT","hardChallenge":true},
+    {"id":"ambiguous-bare-explicit-owner","command":"insertPrompt","cue":"shipgate","selectPrefix":"/release-auditRelease audit","body":"CURRENT-AUDIT"},
+    {"id":"canonical-default","command":"insertPrompt","cue":"/release-audit","body":"CURRENT-AUDIT"},
+    {"id":"title-control","command":"insertPrompt","cue":"Release audit","body":"CURRENT-AUDIT"},
+    {"id":"description-control","command":"insertPrompt","cue":"Assess rollout hazards","body":"CURRENT-AUDIT"},
+    {"id":"fuzzy-canonical-control","command":"insertPrompt","cue":"rlsaud","body":"CURRENT-AUDIT","freezeBaselineIdentity":true},
+    {"id":"fuzzy-description-control","command":"insertPrompt","cue":"rllthz","body":"CURRENT-AUDIT","freezeBaselineIdentity":true},
+    {"id":"variant-control","command":"insertPrompt","cue":"/release-audit:compact","body":"COMPACT-AUDIT"},
+    {"id":"historical-version-control","command":"insertPrompt","cue":"/release-audit:v1","body":"OLD-AUDIT"},
+    {"id":"shared-search-insert","command":"searchPrompt","cue":"/jzreview","body":"CURRENT-AUDIT","action":"Insert at cursor"},
+    {"id":"copy-recorder-only","command":"copyPrompt","cue":"/jzreview","body":"CURRENT-AUDIT","copyOnly":true},
+    {"id":"explicit-cancel-matching","command":"insertPrompt","cue":"/release-audit","expect":"cancel","cancel":true}
+  ]
+}
