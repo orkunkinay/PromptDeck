@@ -6,6 +6,8 @@ import { Button, Card, Field, Select, TextInput, cx } from "./ui";
 
 export function Sidebar({
   prompts,
+  readState = "ready",
+  onRetry,
   results,
   selected,
   query,
@@ -25,6 +27,8 @@ export function Sidebar({
   onDeleteAll
 }: {
   prompts: Prompt[];
+  readState?: "loading" | "retrying" | "failed" | "ready";
+  onRetry?(): void;
   results: ReturnType<typeof searchPrompts>;
   selected?: Prompt;
   query: string;
@@ -74,9 +78,13 @@ export function Sidebar({
       <div className="pd-sidebar-prompts px-3 py-3">
         <div className="mb-2 flex items-center justify-between px-2">
           <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--pd-text-muted)]">Prompts</span>
-          <span className="text-xs tabular-nums text-[var(--pd-text-muted)]">{prompts.length}</span>
+          <span className="text-xs tabular-nums text-[var(--pd-text-muted)]">{readState === "ready" ? prompts.length : ""}</span>
         </div>
         <div className="space-y-1">
+          {readState !== "ready" ? <div className="rounded-xl border border-dashed border-[var(--pd-border)] p-4 text-sm text-[var(--pd-text-muted)]">
+            <p role={readState === "failed" ? "alert" : "status"}>{readState === "failed" ? "Could not load prompts." : "Loading prompts…"}</p>
+            {onRetry && (readState === "failed" || readState === "retrying") ? <Button className="mt-3" aria-disabled={readState === "retrying"} onClick={onRetry}>Retry</Button> : null}
+          </div> : null}
           {results.map((result) => {
             const isActive = result.prompt.id === selected?.id;
             return (
@@ -98,7 +106,7 @@ export function Sidebar({
               </button>
             );
           })}
-          {results.length === 0 ? <div className="rounded-xl border border-dashed border-[var(--pd-border)] p-4 text-sm text-[var(--pd-text-muted)]">No prompts match your search.</div> : null}
+          {readState === "ready" && prompts.length > 0 && query.trim().length > 0 && results.length === 0 ? <div role="status" className="rounded-xl border border-dashed border-[var(--pd-border)] p-4 text-sm text-[var(--pd-text-muted)]">No prompts match your search.</div> : null}
         </div>
       </div>
 

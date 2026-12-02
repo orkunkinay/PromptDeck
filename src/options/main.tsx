@@ -47,6 +47,7 @@ const SETTINGS_SAVE_ERROR = "Could not confirm settings. Edit the setting again 
 
 export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
+  const [libraryReadState, setLibraryReadState] = useState<"loading" | "retrying" | "failed" | "ready">("loading");
   const [persistedPrompts, setPersistedPrompts] = useState<Prompt[]>([]);
   const [editorSaving, setEditorSaving] = useState(false);
   const railDrafts = useRef(new Map<string, Prompt>());
@@ -70,6 +71,7 @@ export function App() {
   const [editorSession, setEditorSession] = useState(0);
   const latestSaveRequest = useRef(0);
   const latestLoadRequest = useRef(0);
+  const libraryRetryRequest = useRef<number>();
   const pendingCreations = useRef(new Set<string>());
   const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean; snapshotDraft: () => string }>();
   const editorSelectionRef = useRef(editorSelection);
@@ -111,55 +113,72 @@ export function App() {
 
   const load = useCallback(async (): Promise<Prompt[]> => {
     const request = ++latestLoadRequest.current;
-    const settingsGeneration = settingsEditGeneration.current;
-    const hadSettingsWrite = activeSettingsWrites.current > 0;
-    if (hadSettingsWrite) settingsReloadPending.current = true;
-    const [nextPrompts, nextSettings] = await Promise.all([
-      sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
-      sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
-    ]);
-    if (request !== latestLoadRequest.current) return nextPrompts;
-    const editing = editorSelectionRef.current;
-    if (editing && editing.prompt.id !== stagedPromptRef.current?.id) {
-      const missing = !nextPrompts.some((prompt) => prompt.id === editing.prompt.id);
-      const detached = missing && (editing.dirty || Boolean(editing.detached));
-      if (Boolean(editing.detached) !== detached) {
-        const next = { ...editing, detached };
-        editorSelectionRef.current = next;
-        setEditorSelection(next);
-      }
-    }
-    setPersistedPrompts(nextPrompts);
-    setPrompts(nextPrompts.map((item) => {
-      const local = railDrafts.current.get(item.id);
-      return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
-    }));
-    if (activeSettingsWrites.current > 0) settingsReloadPending.current = true;
-    if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
-      confirmedSettingsRef.current = nextSettings;
-      setSettings(nextSettings);
-      const remaining = { ...settingsDraftRef.current };
-      for (const key of Object.keys(remaining) as Array<keyof PromptDeckSettings>) {
-        if (JSON.stringify(remaining[key]) === JSON.stringify(nextSettings[key])) {
-          delete remaining[key];
-          delete settingsFieldGenerations.current[key];
+    setLibraryReadState((current) => current === "ready" || current === "retrying" ? current : "loading");
+    try {
+      const settingsGeneration = settingsEditGeneration.current;
+      const hadSettingsWrite = activeSettingsWrites.current > 0;
+      if (hadSettingsWrite) settingsReloadPending.current = true;
+      const [nextPrompts, nextSettings] = await Promise.all([
+        sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
+        sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
+      ]);
+      if (request !== latestLoadRequest.current) return nextPrompts;
+      const editing = editorSelectionRef.current;
+      if (editing && editing.prompt.id !== stagedPromptRef.current?.id) {
+        const missing = !nextPrompts.some((prompt) => prompt.id === editing.prompt.id);
+        const detached = missing && (editing.dirty || Boolean(editing.detached));
+        if (Boolean(editing.detached) !== detached) {
+          const next = { ...editing, detached };
+          editorSelectionRef.current = next;
+          setEditorSelection(next);
         }
       }
-      settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
-      setSettingsDraft(settingsDraftRef.current);
-      if (!settingsDraftRef.current) setSettingsError(undefined);
+      setPersistedPrompts(nextPrompts);
+      setPrompts(nextPrompts.map((item) => {
+        const local = railDrafts.current.get(item.id);
+        return local ? { ...item, versions: local.versions, defaultVersionId: local.defaultVersionId } : item;
+      }));
+      if (activeSettingsWrites.current > 0) settingsReloadPending.current = true;
+      if (!hadSettingsWrite && activeSettingsWrites.current === 0 && settingsGeneration === settingsEditGeneration.current) {
+        confirmedSettingsRef.current = nextSettings;
+        setSettings(nextSettings);
+        const remaining = { ...settingsDraftRef.current };
+        for (const key of Object.keys(remaining) as Array<keyof PromptDeckSettings>) {
+          if (JSON.stringify(remaining[key]) === JSON.stringify(nextSettings[key])) {
+            delete remaining[key];
+            delete settingsFieldGenerations.current[key];
+          }
+        }
+        settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
+        setSettingsDraft(settingsDraftRef.current);
+        if (!settingsDraftRef.current) setSettingsError(undefined);
+      }
+      setSelectedId((current) => {
+        const editing = editorSelectionRef.current;
+        const retainDraft = ((editing?.dirty || editing?.detached) && editing.prompt.id === current) ||
+          stagedPromptRef.current?.id === current;
+        return current && (nextPrompts.some((prompt) => prompt.id === current) || retainDraft) ? current : nextPrompts[0]?.id || "";
+      });
+      setLibraryReadState("ready");
+      return nextPrompts;
+    } catch (error) {
+      if (request === latestLoadRequest.current) setLibraryReadState((current) => current === "ready" ? current : "failed");
+      throw error;
     }
-    setSelectedId((current) => {
-      const editing = editorSelectionRef.current;
-      const retainDraft = ((editing?.dirty || editing?.detached) && editing.prompt.id === current) ||
-        stagedPromptRef.current?.id === current;
-      return current && (nextPrompts.some((prompt) => prompt.id === current) || retainDraft) ? current : nextPrompts[0]?.id || "";
-    });
-    return nextPrompts;
   }, []);
 
+  const retryLibrary = () => {
+    if (libraryReadState !== "failed" || libraryRetryRequest.current === latestLoadRequest.current) return;
+    const request = latestLoadRequest.current + 1;
+    libraryRetryRequest.current = request;
+    setLibraryReadState("retrying");
+    void load().catch(() => {}).finally(() => {
+      if (libraryRetryRequest.current === request) libraryRetryRequest.current = undefined;
+    });
+  };
+
   useEffect(() => {
-    void load();
+    void load().catch(() => {});
   }, [load]);
 
   useEffect(() => {
@@ -182,7 +201,7 @@ export function App() {
       if (reloadTimer !== undefined) window.clearTimeout(reloadTimer);
       reloadTimer = window.setTimeout(() => {
         reloadTimer = undefined;
-        void load();
+        void load().catch(() => {});
       }, OPTIONS_STORAGE_RELOAD_DELAY_MS);
     };
 
@@ -662,6 +681,8 @@ export function App() {
       sidebar={
         <Sidebar
           prompts={prompts}
+          readState={libraryReadState}
+          onRetry={retryLibrary}
           results={results}
           selected={selectedMissing || selectedNew ? undefined : selected}
           query={query}
@@ -684,7 +705,7 @@ export function App() {
       rail={selected && !selectedMissing && !selectedNew ? <VersionRail prompt={selected} saving={editorSaving} onDraftChange={updateSelectedDraftFromRail} /> : undefined}
       theme={settings.theme}
     >
-      {selected ? <PromptEditor key={editorSession} browserTrigger={confirmedBrowserTrigger} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} focusTitleOnMount={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} /> : <EmptyState onCreate={createPrompt} />}
+      {selected ? <PromptEditor key={editorSession} browserTrigger={confirmedBrowserTrigger} prompt={selected} persistedPrompt={persistedPrompts.find((item) => item.id === selected.id)} missing={selectedMissing} newPrompt={selectedNew} focusTitleOnMount={selectedNew} creationUnconfirmed={unconfirmedCreation === selected.id} status={status} railProposal={railProposal} onDraftStateChange={updateEditorSelection} onDiscardDeleted={discardDeletedDraft} onDiscardNew={discardNewPrompt} onCheckCreation={checkUnconfirmedCreation} onReadLatest={readLatestPrompt} onSave={savePrompt} onDelete={deletePrompt} />  : libraryReadState === "ready" ? <EmptyState onCreate={createPrompt} trigger={confirmedBrowserTrigger} /> : null}
       {feedback ? (
         <div className={cx(
           "fixed left-4 right-4 top-4 z-30 flex items-center justify-between gap-3 rounded-xl border p-3 text-sm shadow-lg sm:bottom-4 sm:left-auto sm:top-auto sm:max-w-sm",
