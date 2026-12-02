@@ -1,0 +1,272 @@
+{
+  "source": "/tmp/promptdeck-071-accepted-NDqe7Z",
+  "effectiveRevision": "45821783d4ee7163389b275e1279d22e2de84b3c",
+  "originalSuppliedRevision": "4356493d0a81af4a9908b9829e2b1f21a344d88c",
+  "evidenceType": "synthetic actual headless selected Markdown download with independent safe YAML parsing",
+  "optionsPath": "assets/options-A0RUmO9h.js",
+  "optionsSha256": "a6fefbd3a191a289203b307283c0dd6ed32ac8b9d1230b34e9de5260fe66a0be",
+  "sourceMarkdownSha256": "1c0897189e944fe7390ca4ee464c10db828d06e7d0b69909fe1d954bc1675ab4",
+  "parser": {
+    "package": "yaml",
+    "version": "1.10.2",
+    "entryPath": "/Users/orkunkinay/node_modules/yaml/index.js",
+    "entrySha256": "145dbabcabca47bb130bb2d32a81fca9d62e6d9fcbd5d8944bf793e286e925da",
+    "packageSha256": "3091f0d17b401278a58ff14eeaeed09dbe0da1cd703ab28f2c6802cf34d66673",
+    "options": {
+      "schema": "core",
+      "version": "1.2",
+      "maxAliasCount": 0,
+      "merge": false,
+      "uniqueKeys": true
+    },
+    "controls": [
+      {
+        "id": "valid-empty-arrays",
+        "yaml": "id: control\ncommand: /control\naliases: []\ntags: []\ndefaultVersionId: v1\n",
+        "expected": {
+          "id": "control",
+          "command": "/control",
+          "aliases": [],
+          "tags": [],
+          "defaultVersionId": "v1"
+        },
+        "parsed": {
+          "errors": [],
+          "warnings": [],
+          "value": {
+            "id": "control",
+            "command": "/control",
+            "aliases": [],
+            "tags": [],
+            "defaultVersionId": "v1"
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "valid-quoted-tag-strings",
+        "yaml": "id: control\ncommand: /control\naliases: [\"/control-alias\"]\ntags: [\"review: source\", \"phase #1\", \"true\", \"false\", \"null\", \"001\"]\ndefaultVersionId: v1\n",
+        "expected": {
+          "id": "control",
+          "command": "/control",
+          "aliases": [
+            "/control-alias"
+          ],
+          "tags": [
+            "review: source",
+            "phase #1",
+            "true",
+            "false",
+            "null",
+            "001"
+          ],
+          "defaultVersionId": "v1"
+        },
+        "parsed": {
+          "errors": [],
+          "warnings": [],
+          "value": {
+            "id": "control",
+            "command": "/control",
+            "aliases": [
+              "/control-alias"
+            ],
+            "tags": [
+              "review: source",
+              "phase #1",
+              "true",
+              "false",
+              "null",
+              "001"
+            ],
+            "defaultVersionId": "v1"
+          }
+        },
+        "pass": true
+      }
+    ],
+    "setupNote": "Package exports prevented require(\"yaml/package.json\") before browser launch; version was read from the resolved installed package directory. No dependency was added."
+  },
+  "secondaryParser": {
+    "package": "js-yaml",
+    "version": "4.1.0",
+    "schema": "CORE_SCHEMA",
+    "entrySha256": "7d1ebc0d9929b9124997b439d1a1fd9aff8feb6bb0a1b59e977ea638944f34ba"
+  },
+  "files": {
+    "run.mjs": "efb48b6b0cfb18bcc304a2a87530d53976a091a27c8048219c254508a48c9c93",
+    "first-mislabeled-source.json": "44d91f1e47ffb4e2e385974f9784cf581f5803768c611181c38dcdd2b8e239ae",
+    "discovery.json": "371545c28558f5631fccf6b8736f47086fc3c8f3d728c5caef18b6aab2f6a676",
+    "empty-lists.md": "d0fe680dafa89f921c832767a9a04b660bbd5928ddfb1f8c0d166c457d172af2",
+    "ordinary-lists.md": "7faa83680087bf387d959833a047b298d311653a38cfddaefd6767a0863521fc",
+    "yaml-looking-tags.md": "7e0735e2f98d64191e21850b0f478d918f56993a5f47cb3dec85c82cfe3a7c6f",
+    "audit-downloads.mjs": "3f1adfeea9b39934b0a20a2c5c9d0ee3908852a6b1f8d5a276327dd9d6fab05f",
+    "parser-agreement.json": "0592d707d63f10bbbde78389c68f2caaeb96925313923d43178b8af378c24e82"
+  },
+  "sourceChecks": [
+    {
+      "path": "src/options/main.tsx",
+      "archiveSha256": "cebcd337f06701244f00797e4aa0fe9aa93e35bbb30be4727eca17d366610b64",
+      "acceptedRevisionSha256": "cebcd337f06701244f00797e4aa0fe9aa93e35bbb30be4727eca17d366610b64",
+      "originalDeclaredSha256": "3e3da1468d4b9c65a25deb862607778fd031413a8dd1bda1eacf6812dd1cff79",
+      "acceptedExact": true,
+      "originalDeclaredExact": false
+    },
+    {
+      "path": "src/options/Sidebar.tsx",
+      "archiveSha256": "3c7c5113f2480f06a5c862cf8bbb6cc31f54be8a7f7c07f6cf6a9e8879e973c7",
+      "acceptedRevisionSha256": "3c7c5113f2480f06a5c862cf8bbb6cc31f54be8a7f7c07f6cf6a9e8879e973c7",
+      "originalDeclaredSha256": "2d2a00f8da2e79c634236aec5744f9177bb651d4ab6c48d76b38a9c6467954b4",
+      "acceptedExact": true,
+      "originalDeclaredExact": false
+    },
+    {
+      "path": "src/shared/importExport/markdown.ts",
+      "archiveSha256": "1c0897189e944fe7390ca4ee464c10db828d06e7d0b69909fe1d954bc1675ab4",
+      "acceptedRevisionSha256": "1c0897189e944fe7390ca4ee464c10db828d06e7d0b69909fe1d954bc1675ab4",
+      "originalDeclaredSha256": "1c0897189e944fe7390ca4ee464c10db828d06e7d0b69909fe1d954bc1675ab4",
+      "acceptedExact": true,
+      "originalDeclaredExact": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "empty-lists",
+      "originalTags": [],
+      "parsedTags": null,
+      "parsingErrors": [
+        {
+          "name": "YAMLSemanticError",
+          "message": "Implicit map keys need to be followed by map values"
+        },
+        {
+          "name": "YAMLSemanticError",
+          "message": "Implicit map keys need to be followed by map values"
+        }
+      ],
+      "checks": {
+        "actualAuthoredMetadata": true,
+        "parserAcceptedFrontmatter": false,
+        "idExact": false,
+        "commandExact": false,
+        "aliasArrayExact": false,
+        "tagArrayExact": false,
+        "defaultVersionExact": false,
+        "bodyExact": true,
+        "filenameExact": true,
+        "noOtherPromptIdentifiers": true,
+        "noOtherPromptBodies": true,
+        "noSettingsFields": true,
+        "exportReadOnly": true,
+        "zeroClipboard": true
+      },
+      "download": {
+        "filename": "prompt_68945dea-d799-46d3-9647-6256391e6d77.md",
+        "bytes": 193,
+        "sha256": "d0fe680dafa89f921c832767a9a04b660bbd5928ddfb1f8c0d166c457d172af2"
+      }
+    },
+    {
+      "id": "ordinary-lists",
+      "originalTags": [
+        "review",
+        "local"
+      ],
+      "parsedTags": [
+        "review",
+        "local"
+      ],
+      "parsingErrors": [],
+      "checks": {
+        "actualAuthoredMetadata": true,
+        "parserAcceptedFrontmatter": true,
+        "idExact": true,
+        "commandExact": true,
+        "aliasArrayExact": true,
+        "tagArrayExact": true,
+        "defaultVersionExact": true,
+        "bodyExact": true,
+        "filenameExact": true,
+        "noOtherPromptIdentifiers": true,
+        "noOtherPromptBodies": true,
+        "noSettingsFields": true,
+        "exportReadOnly": true,
+        "zeroClipboard": true
+      },
+      "download": {
+        "filename": "prompt_8070bb4e-e17e-4c8f-a6dd-9888ae96b780.md",
+        "bytes": 231,
+        "sha256": "7faa83680087bf387d959833a047b298d311653a38cfddaefd6767a0863521fc"
+      }
+    },
+    {
+      "id": "yaml-looking-tags",
+      "originalTags": [
+        "review: source",
+        "phase #1",
+        "true",
+        "false",
+        "null",
+        "001"
+      ],
+      "parsedTags": [
+        {
+          "review": "source"
+        },
+        "phase",
+        true,
+        false,
+        null,
+        1
+      ],
+      "parsingErrors": [],
+      "checks": {
+        "actualAuthoredMetadata": true,
+        "parserAcceptedFrontmatter": true,
+        "idExact": true,
+        "commandExact": true,
+        "aliasArrayExact": true,
+        "tagArrayExact": false,
+        "defaultVersionExact": true,
+        "bodyExact": true,
+        "filenameExact": true,
+        "noOtherPromptIdentifiers": true,
+        "noOtherPromptBodies": true,
+        "noSettingsFields": true,
+        "exportReadOnly": true,
+        "zeroClipboard": true
+      },
+      "download": {
+        "filename": "prompt_404cf6c5-def3-417f-affa-4e50d62f7699.md",
+        "bytes": 293,
+        "sha256": "7e0735e2f98d64191e21850b0f478d918f56993a5f47cb3dec85c82cfe3a7c6f"
+      }
+    }
+  ],
+  "originalAssertionSummary": {
+    "passed": 35,
+    "total": 42
+  },
+  "safeYamlPositiveControls": [
+    {
+      "id": "valid-empty-arrays",
+      "pass": true
+    },
+    {
+      "id": "valid-quoted-tag-strings",
+      "pass": true
+    }
+  ],
+  "independentParsersAgree": true,
+  "cleanup": {
+    "profileRemoved": true,
+    "browserClosed": true
+  },
+  "notes": [
+    "One actual three-prompt headless authoring/export run. No source/product/runtime reply changes.",
+    "The only run metadata label error is explicitly corrected with accepted options and source hashes; original raw remains immutable.",
+    "Both parsers were already installed; safe core schemas parse only owned synthetic downloaded bytes. No dependency or remote content added.",
+    "Empty parse errors cascade to ID/command/list predicates;35/42 is an observation summary, not a user-success or adoption score.",
+    "Exact bodies, filenames, selected-only privacy, read-only exports and zero clipboard passed for all three files."
+  ]
+}

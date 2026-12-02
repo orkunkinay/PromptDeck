@@ -1,0 +1,68 @@
+{
+  "evidenceType": "offline second independent safe parser audit of the original downloaded bytes",
+  "package": "js-yaml",
+  "version": "4.1.0",
+  "entry": "/Users/orkunkinay/node_modules/js-yaml/index.js",
+  "entrySha256": "7d1ebc0d9929b9124997b439d1a1fd9aff8feb6bb0a1b59e977ea638944f34ba",
+  "schema": "CORE_SCHEMA",
+  "customTypes": false,
+  "newDependency": false,
+  "browserLaunch": false,
+  "results": [
+    {
+      "id": "empty-lists",
+      "downloadedSha256": "d0fe680dafa89f921c832767a9a04b660bbd5928ddfb1f8c0d166c457d172af2",
+      "sameRecordedBytes": true,
+      "error": {
+        "name": "YAMLException",
+        "message": "can not read an implicit mapping pair; a colon is missed (4:3)\n\n 1 | id: prompt_68945dea-d799-46d3-9647 ...\n 2 | command: /markdown-empty\n 3 | aliases:\n 4 | []\n-------^\n 5 | tags:\n 6 | []"
+      },
+      "agreesWithFirstParser": true,
+      "tagStringsExact": false
+    },
+    {
+      "id": "ordinary-lists",
+      "downloadedSha256": "7faa83680087bf387d959833a047b298d311653a38cfddaefd6767a0863521fc",
+      "sameRecordedBytes": true,
+      "value": {
+        "id": "prompt_8070bb4e-e17e-4c8f-a6dd-9888ae96b780",
+        "command": "/markdown-ordinary",
+        "aliases": [
+          "/md-short"
+        ],
+        "tags": [
+          "review",
+          "local"
+        ],
+        "defaultVersionId": "v1"
+      },
+      "agreesWithFirstParser": true,
+      "tagStringsExact": true
+    },
+    {
+      "id": "yaml-looking-tags",
+      "downloadedSha256": "7e0735e2f98d64191e21850b0f478d918f56993a5f47cb3dec85c82cfe3a7c6f",
+      "sameRecordedBytes": true,
+      "value": {
+        "id": "prompt_404cf6c5-def3-417f-affa-4e50d62f7699",
+        "command": "/markdown-structured",
+        "aliases": [
+          "/md-edge"
+        ],
+        "tags": [
+          {
+            "review": "source"
+          },
+          "phase",
+          true,
+          false,
+          null,
+          1
+        ],
+        "defaultVersionId": "v1"
+      },
+      "agreesWithFirstParser": true,
+      "tagStringsExact": false
+    }
+  ]
+}
