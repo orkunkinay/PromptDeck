@@ -11,3 +11,11 @@ The compatibility scorer passes a controlled projection that changes only the se
 ```sh
 node .product/evaluations/markdown-export-metadata-v1/legacy-comparison.mjs O31_BEFORE.json O31_AFTER.json REPORT.json
 ```
+
+## Separate character round trip
+
+The first candidate passed the actual browser cases. A formatter-level discovery found that merely quoting several control or noncharacter values still left literal code points that Psych rejected. A separately frozen check sends twelve synthetic tag strings through the actual formatter source and independent local Node YAML and Ruby Psych parsers. Require every decoded string and body exactly, including C0/C1 controls, Unicode separators and ordinary Unicode. This is source-level coverage for string data accepted through existing records. It uses evaluator tools already available here and adds no product dependency.
+
+```sh
+node .product/evaluations/markdown-export-metadata-v1/character-roundtrip.mjs SOURCE FULL_REVISION OUTPUT.json
+```
