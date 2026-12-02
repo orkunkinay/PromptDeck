@@ -1,0 +1,540 @@
+{
+  "kind": "vscode-insertion-outcome-v1",
+  "evidenceType": "synthetic",
+  "version": "1.147.0",
+  "cases": [
+    {
+      "id": "reversed-unicode-selection",
+      "passed": false,
+      "before": {
+        "text": "😀 before TARGET after",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "chatSessionInput:input-0",
+            "version": 2,
+            "changes": [
+              {
+                "text": "",
+                "rangeLength": 0
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "text": "😀 before TARGET after",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "chatSessionInput:input-0",
+            "version": 2,
+            "changes": [
+              {
+                "text": "",
+                "rangeLength": 0
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "😀 before βeta after"
+    },
+    {
+      "id": "multiple-nonempty-reverse-order",
+      "passed": true,
+      "before": {
+        "text": "first XX last\nsecond YY done",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "first VALUE last\nsecond VALUE done",
+        "eol": 1,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "first XX last\nsecond YY done",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    1,
+                    7
+                  ],
+                  "end": [
+                    1,
+                    9
+                  ],
+                  "empty": false
+                },
+                {
+                  "start": [
+                    0,
+                    6
+                  ],
+                  "end": [
+                    0,
+                    8
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  1,
+                  7
+                ],
+                "end": [
+                  1,
+                  9
+                ],
+                "text": "VALUE"
+              },
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  6
+                ],
+                "end": [
+                  0,
+                  8
+                ],
+                "text": "VALUE"
+              }
+            ],
+            "after": {
+              "text": "first VALUE last\nsecond VALUE done",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "VALUE",
+                "rangeLength": 2
+              },
+              {
+                "text": "VALUE",
+                "rangeLength": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "first VALUE last\nsecond VALUE done"
+    },
+    {
+      "id": "crlf-crossline-selection",
+      "passed": true,
+      "before": {
+        "text": "ONE\r\nTWO\r\nTHREE",
+        "eol": 2,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "Oα\r\nβO\r\nTHREE",
+        "eol": 2,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ONE\r\nTWO\r\nTHREE",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    1
+                  ],
+                  "end": [
+                    1,
+                    2
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  1
+                ],
+                "end": [
+                  1,
+                  2
+                ],
+                "text": "α\nβ"
+              }
+            ],
+            "after": {
+              "text": "Oα\r\nβO\r\nTHREE",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "α\r\nβ",
+                "rangeLength": 6
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "Oα\r\nβO\r\nTHREE"
+    },
+    {
+      "id": "identical-partial-selected-unicode",
+      "passed": true,
+      "before": {
+        "text": "prefix 😀 suffix",
+        "eol": 1,
+        "version": 1,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          }
+        ]
+      },
+      "after": {
+        "text": "prefix 😀 suffix",
+        "eol": 1,
+        "version": 2,
+        "isDirty": true,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "prefix 😀 suffix",
+              "version": 1,
+              "uri": "untitled:Untitled-1",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    7
+                  ],
+                  "end": [
+                    0,
+                    9
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  7
+                ],
+                "end": [
+                  0,
+                  9
+                ],
+                "text": "😀"
+              }
+            ],
+            "after": {
+              "text": "prefix 😀 suffix",
+              "version": 2
+            }
+          }
+        ],
+        "changes": [
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 1,
+            "changes": []
+          },
+          {
+            "uri": "untitled:Untitled-1",
+            "version": 2,
+            "changes": [
+              {
+                "text": "😀",
+                "rangeLength": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "prefix 😀 suffix"
+    },
+    {
+      "id": "readonly-selected-different-text",
+      "passed": true,
+      "before": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": []
+      },
+      "after": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [
+          {
+            "kind": "showWarningMessage",
+            "message": "PromptDeck could not insert into this editor. Choose an editable document and try again, or use Copy Prompt."
+          }
+        ],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1,
+              "uri": "pd-outcome-readonly:/holdout-1.txt",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    0,
+                    8
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  0
+                ],
+                "end": [
+                  0,
+                  8
+                ],
+                "text": "OTHER"
+              }
+            ],
+            "after": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1
+            }
+          }
+        ],
+        "changes": []
+      },
+      "expected": "ORIGINAL DOCUMENT"
+    }
+  ],
+  "active": true,
+  "observations": [
+    {
+      "id": "readonly-selected-same-text",
+      "before": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 0,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [],
+        "changes": []
+      },
+      "after": {
+        "text": "ORIGINAL DOCUMENT",
+        "eol": 1,
+        "version": 1,
+        "isDirty": false,
+        "isClosed": false,
+        "usageCount": 1,
+        "copies": [],
+        "feedback": [],
+        "nativeEdits": [
+          {
+            "before": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1,
+              "uri": "pd-outcome-content:/holdout-0.txt",
+              "selections": [
+                {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    0,
+                    17
+                  ],
+                  "empty": false
+                }
+              ]
+            },
+            "result": true,
+            "operations": [
+              {
+                "kind": "replace",
+                "start": [
+                  0,
+                  0
+                ],
+                "end": [
+                  0,
+                  17
+                ],
+                "text": "ORIGINAL DOCUMENT"
+              }
+            ],
+            "after": {
+              "text": "ORIGINAL DOCUMENT",
+              "version": 1
+            }
+          }
+        ],
+        "changes": []
+      },
+      "expected": "ORIGINAL DOCUMENT",
+      "classification": "Ambiguous readonly intentional-noop boundary; not acceptance metric"
+    }
+  ],
+  "nativeApiObservation": {
+    "classification": "Direct VS Code API concurrency control, outside PromptDeck command acceptance cases",
+    "results": [
+      true,
+      false
+    ],
+    "text": "FIRSTORIGINAL DOCUMENT",
+    "version": 2
+  },
+  "completed": true,
+  "passed": 4,
+  "total": 5,
+  "sourceRevision": "ff74760bb288afbbf06396244220e628e0a34e14",
+  "sourceSha256": "e0c0cbab2fa64bd51049751e2b4dbe4dafac8db2ab79ac6b345d35b5464769f1",
+  "originalBundleSha256": "b82045a92e15c07c5116343afa53b03c333157782e09178236a30de82d8b10af",
+  "scenariosSha256": "441af371724b4bc77c2a8e5cf893f6d53d0ed826b44bcde8c10f8bb072d56e96",
+  "independentProbeSha256": "21e18873c1e1509b33481e78cb612a60b4f0d6881fbcdd3778a5ae0efe4d2f77",
+  "fixtureProvenance": "Independent holdouts in probe; inherited scenariosSha256 refers only to copied developer manifest",
+  "instrumentation": {
+    "temporaryGeneratedBundleOnly": true,
+    "nativeClipboardCallsReplaced": 3,
+    "feedbackCallsObserved": 21,
+    "nativeClipboard": "Replaced with a file recorder.",
+    "feedback": "Recorded and forwarded to VS Code.",
+    "input": "Native Quick Pick and input box accepted through VS Code commands."
+  }
+}
