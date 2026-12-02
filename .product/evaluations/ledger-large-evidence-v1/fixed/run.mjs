@@ -54,7 +54,7 @@ try{
    refsExact:before.refs===after.refs,
    scratchClean:JSON.stringify(before.scratch)===JSON.stringify(after.scratch),
    lockOwnership:spec.lock?lockAfter==='owned-other-writer-canary\n':lockAfter===null,
-   resourceReason:!spec.resource||/limit|4\s*MiB|4194304|size|large|exceed|maximum/i.test(advance.stderr||'')};
+   resourceReason:!spec.resource||/limit|4\s*MiB|4194304|size|large|exceed|maximum/i.test((advance.stderr||'').replaceAll('.product/'+spec.file,''))};
   if(spec.lock)await fs.unlink(lockPath);
   const historical=state();historical.active.checkpoints=spec.group?[checkpoint('small.bin'),checkpoint(spec.file,'observe')]:[checkpoint(spec.file)];
   if(spec.wrong)historical.active.checkpoints[0].sha256='0'.repeat(64);
@@ -62,7 +62,7 @@ try{
   if(!spec.missing)await fs.writeFile(path.join(temp,'.product',spec.file),'UNCOMMITTED DIFFERENT BYTES');
   const checkBefore=await snapshot();const check=invoke(['check']);const checkAfter=await snapshot();
   const checkExpected=spec.lock?'pass':spec.expected;
-  const checkChecks={outcome:checkExpected==='pass'?check.exitCode===0:check.exitCode!==0,readOnly:JSON.stringify(checkBefore)===JSON.stringify(checkAfter),resourceReason:!spec.resource||/limit|4\s*MiB|4194304|size|large|exceed|maximum/i.test(check.stderr||'')};
+  const checkChecks={outcome:checkExpected==='pass'?check.exitCode===0:check.exitCode!==0,readOnly:JSON.stringify(checkBefore)===JSON.stringify(checkAfter),resourceReason:!spec.resource||/limit|4\s*MiB|4194304|size|large|exceed|maximum/i.test((check.stderr||'').replaceAll('.product/'+spec.file,''))};
   report.cases.push({id:spec.id,expectedAdvance:spec.wrong?'pass':spec.expected,expectedCheck:checkExpected,advance,check,advanceChecks:advChecks,checkChecks,pass:[...Object.values(advChecks),...Object.values(checkChecks)].every(Boolean)});
   if(fixtures.has(spec.file))await fs.writeFile(path.join(temp,'.product',spec.file),fixtures.get(spec.file));
  }
