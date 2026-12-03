@@ -259,6 +259,7 @@ async function importBackup(): Promise<void> {
     const raw = JSON.parse(fs.readFileSync(uris[0].fsPath, "utf8"));
     const result = openLibrary().importBackup(raw, mode as "merge-safe" | "merge-update" | "replace");
     vscode.window.showInformationMessage(
+      result.settingsOnly ? "PromptDeck settings restored. Current prompts and history were kept." :
       `PromptDeck import (${mode}): ${result.importedPromptCount} added, ${result.mergedPromptCount} merged, ` +
         `${result.replacedPromptCount} replaced, ${result.skippedConflictCount} skipped.`
     );

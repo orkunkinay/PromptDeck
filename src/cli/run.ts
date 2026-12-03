@@ -651,6 +651,10 @@ function cmdImport(io: CliIO, positionals: string[], flags: Record<string, strin
         io.stdout(JSON.stringify({ mode, ...summary }, null, 2));
         return EXIT_OK;
       }
+      if (plan.backup.data.prompts.length === 0) {
+        io.stdout("Dry run (merge-update): restore settings only; keep all current prompts and history. No changes written.");
+        return EXIT_OK;
+      }
       io.stdout(`Dry run (${mode}) — no changes written:`);
       io.stdout(`  prompts in backup:        ${summary.promptCount}`);
       io.stdout(`  new:                      ${summary.newPromptCount}`);
@@ -668,6 +672,10 @@ function cmdImport(io: CliIO, positionals: string[], flags: Record<string, strin
 
   try {
     const result = library.importBackup(raw, mode);
+    if (result.settingsOnly) {
+      io.stderr("Settings restored. Current prompts and history were kept.");
+      return EXIT_OK;
+    }
     io.stderr(
       `Imported (${mode}): ${result.importedPromptCount} added, ${result.mergedPromptCount} merged, ` +
         `${result.replacedPromptCount} replaced, ${result.skippedConflictCount} skipped.`

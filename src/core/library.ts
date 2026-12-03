@@ -3,6 +3,7 @@ import type { Prompt, PromptDeckSettings, PromptVersion } from "../shared/models
 import { searchPrompts, type SearchResult } from "../shared/search/fuzzySearch";
 import {
   applyImportPlanToState,
+  isSettingsOnlyBackup,
   createBackup,
   createImportPlan,
   stringifyBackup,
@@ -356,6 +357,14 @@ export class PromptLibrary {
     if (!validation.ok) throw new Error(validation.errors.join("\n"));
     validateImportSettings(validation.backup, mode);
     return this.store.transaction((transaction) => {
+      if (isSettingsOnlyBackup(validation.backup)) {
+        const library = transaction.restoreSettings(validation.backup.data.settings!);
+        return {
+          prompts: library.prompts, settings: library.settings, settingsOnly: true,
+          importedPromptCount: 0, mergedPromptCount: 0, skippedConflictCount: 0, replacedPromptCount: 0,
+          mode, warnings: validation.warnings
+        };
+      }
       const library = transaction.load();
       const plan = createImportPlan(library.prompts, library.settings, validation.backup);
       const result = applyImportPlanToState(plan, mode);

@@ -46,6 +46,7 @@ export interface FileTransaction {
   load(): LibraryFile;
   readExisting(): LibraryFile | undefined;
   write(library: LibraryFile): void;
+  restoreSettings(settings: PromptDeckSettings): LibraryFile;
 }
 
 const localOwner = createHash("sha256").update(os.hostname()).digest("hex");
@@ -180,6 +181,14 @@ export class FileStore {
         write: (library) => {
           assertActive();
           this.writeAtomic(destination, library, () => { committed = true; });
+        },
+        restoreSettings: (settings) => {
+          assertActive();
+          const raw = fs.existsSync(destination) ? this.readRaw(destination) : this.initialLibrary();
+          const library = coerceLibrary(raw);
+          // Validate through the usual reader, but retain the persisted records and unknown fields.
+          this.writeAtomic(destination, { ...(raw as LibraryFile), settings }, () => { committed = true; });
+          return { ...library, settings };
         }
       };
       const result = action(transaction);
@@ -246,6 +255,10 @@ export class FileStore {
   }
 
   private read(destination: string): LibraryFile {
+    return coerceLibrary(this.readRaw(destination));
+  }
+
+  private readRaw(destination: string): unknown {
     const raw = fs.readFileSync(destination, "utf8");
     let parsed: unknown;
     try {
@@ -253,7 +266,7 @@ export class FileStore {
     } catch {
       throw new Error(`Library file at ${this.path} is not valid JSON.`);
     }
-    return coerceLibrary(parsed);
+    return parsed;
   }
 
   private writeAtomic(destination: string, library: LibraryFile, onCommit: () => void): void {

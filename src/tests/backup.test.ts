@@ -306,3 +306,38 @@ describe("backup import/export", () => {
     });
   });
 });
+
+
+describe("complete settings-only backups", () => {
+  it("accepts explicit current-schema settings and requires merge-update without prompt changes", () => {
+    const validation = validateBackup(createBackup([], settings));
+    expect(validation.ok).toBe(true);
+    if (!validation.ok) return;
+    const current = [clonePrompt(seedPrompts[0])];
+    const plan = createImportPlan(current, defaultSettings, validation.backup);
+    expect(() => applyImportPlanToState(plan, "merge-safe")).toThrow(/settings only.*merge-update/i);
+    expect(() => applyImportPlanToState(plan, "replace")).toThrow(/settings only.*merge-update/i);
+    const result = applyImportPlanToState(plan, "merge-update");
+    expect(result.settingsOnly).toBe(true);
+    expect(result.prompts).toBe(current);
+    expect(result.settings).toEqual(settings);
+    expect(result.replacedPromptCount).toBe(0);
+  });
+
+  it("rejects inferred emptiness, legacy and incomplete or malformed raw settings", () => {
+    const valid = createBackup([], settings);
+    const invalid = [
+      { ...valid, schemaVersion: 0 },
+      { ...valid, schemaVersion: 0, data: { settings } },
+      { ...valid, data: { settings } },
+      { ...valid, data: { prompts: {}, settings } },
+      { ...valid, data: { prompts: [] } },
+      { ...valid, data: { prompts: [], settings: null } },
+      { ...valid, data: { prompts: [], settings: { trigger: "::" } } },
+      { ...valid, data: { prompts: [], settings: { ...settings, rememberVariableValues: "yes" } } },
+      { ...valid, data: { prompts: [], settings: { ...settings, telemetryEnabled: true } } },
+      { ...valid, data: { prompts: [], settings: { ...settings, schemaVersion: 2 } } }
+    ];
+    for (const backup of invalid) expect(validateBackup(backup).ok).toBe(false);
+  });
+});

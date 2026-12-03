@@ -7,6 +7,7 @@ import type { Prompt, PromptDeckSettings } from "../shared/models/prompt";
 import type { FirstSaveResult } from "../shared/models/messages";
 import {
   applyImportPlanToState,
+  isSettingsOnlyBackup,
   IMPORT_SETTINGS_ERROR,
   backupFilename,
   createBackup,
@@ -21,6 +22,7 @@ import { promptToMarkdown } from "../shared/importExport/markdown";
 import { IMPORT_COMMITTED_ERROR, IMPORT_STALE_ERROR } from "../shared/backup/types";
 import { sendRuntimeMessage } from "../shared/runtime/sendMessage";
 import { searchPrompts } from "../shared/search/fuzzySearch";
+import { isSettings } from "../shared/settings/validateSettings";
 import { defaultSettings } from "../shared/settings/defaultSettings";
 import { SETTINGS_KEY } from "../shared/settings/settingsService";
 import { createPromptFromCommand } from "../shared/storage/promptRepository";
@@ -531,7 +533,7 @@ export function App() {
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
       setPendingImport({ fileName: file.name, plan: createImportPlan(currentPrompts, currentSettings, validation.backup) });
-      setImportMode("merge-safe");
+      setImportMode(isSettingsOnlyBackup(validation.backup) ? "merge-update" : "merge-safe");
       setReplaceConfirmation("");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Import failed");
@@ -548,6 +550,52 @@ export function App() {
     let replacementRequested = false;
     try {
       const result = applyImportPlanToState(pendingImport.plan, importMode);
+      if (result.settingsOnly) {
+        setFeedback(undefined);
+        const settingsSnapshot = (settings: PromptDeckSettings) => JSON.stringify(settings, (_key, value: unknown) =>
+          value && typeof value === "object" && !Array.isArray(value)
+            ? Object.fromEntries(Object.entries(value).sort(([first], [second]) => first.localeCompare(second)))
+            : value
+        );
+        await settingsSaveTail.current;
+        const ownedFields = { ...settingsFieldGenerations.current };
+        ++settingsEditGeneration.current;
+        activeSettingsWrites.current += 1;
+        let restored = false;
+        try {
+          const saved = await sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_SAVE", settings: result.settings }, { retry: false });
+          if (!isSettings(saved) || settingsSnapshot(saved) !== settingsSnapshot(result.settings)) {
+            throw new Error("Settings response did not confirm the requested preferences.");
+          }
+          restored = true;
+          confirmedSettingsRef.current = saved;
+          setSettings(saved);
+          const remaining = { ...settingsDraftRef.current };
+          for (const key of Object.keys(ownedFields) as Array<keyof PromptDeckSettings>) {
+            if (settingsFieldGenerations.current[key] === ownedFields[key]) {
+              delete remaining[key];
+              delete settingsFieldGenerations.current[key];
+            }
+          }
+          settingsDraftRef.current = Object.keys(remaining).length ? remaining : undefined;
+          setSettingsDraft(settingsDraftRef.current);
+          if (!settingsDraftRef.current) setSettingsError(undefined);
+          ++settingsEditGeneration.current;
+        } catch {
+          setFeedback({ message: "Settings restore could not be confirmed. Reload the manager and review settings before trying again.", error: true });
+        } finally {
+          activeSettingsWrites.current -= 1;
+          settingsReloadPending.current = false;
+        }
+        if (restored) try {
+          await load();
+          showSuccess("Settings restored. Your prompts and recovery backup were kept.");
+        } catch {
+          setFeedback({ message: "Settings restored, but the manager could not refresh. Reload the manager to review them.", error: true });
+        }
+        setPendingImport(null);
+        return;
+      }
       if (!result.prompts.every(isPrompt)) {
         const safeAvailable = importMode !== "merge-safe" &&
           applyImportPlanToState(pendingImport.plan, "merge-safe").prompts.every(isPrompt);
@@ -618,7 +666,7 @@ export function App() {
   };
 
   const updateSettings = (patch: Partial<PromptDeckSettings>) => {
-    if (!confirmedSettingsRef.current) return;
+    if (!confirmedSettingsRef.current || applyingImportRef.current) return;
     const generation = ++settingsEditGeneration.current;
     for (const key of Object.keys(patch) as Array<keyof PromptDeckSettings>) settingsFieldGenerations.current[key] = generation;
     const desired = { ...settingsDraftRef.current, ...patch };

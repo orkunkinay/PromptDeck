@@ -10,7 +10,7 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => globalThis.setTimeout(resolve, ms));
 }
 
-export function sendRuntimeMessage<T>(message: RuntimeMessage): Promise<T> {
+export function sendRuntimeMessage<T>(message: RuntimeMessage, options: { retry?: boolean } = {}): Promise<T> {
   const send = (attempt: number): Promise<T> =>
     new Promise((resolve, reject) => {
       chrome.runtime.sendMessage(message, (response: RuntimeResponse<T>) => {
@@ -19,7 +19,7 @@ export function sendRuntimeMessage<T>(message: RuntimeMessage): Promise<T> {
           const errorMessage = lastError.message || "Runtime request failed.";
           const guardedWrite = (message.type === "PROMPTS_REPLACE_ALL" && message.expectedPrompts !== undefined) ||
             (message.type === "PROMPTS_SAVE" && message.expectedPrompt !== undefined);
-          if (attempt === 0 && !guardedWrite && isTransientRuntimeError(errorMessage)) {
+          if (attempt === 0 && options.retry !== false && !guardedWrite && isTransientRuntimeError(errorMessage)) {
             void delay(RETRY_BACKOFF_MS)
               .then(() => send(1))
               .then(resolve, reject);

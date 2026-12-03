@@ -208,7 +208,17 @@ export function createImportPlan(currentPrompts: Prompt[], currentSettings: Prom
 
 export const IMPORT_SETTINGS_ERROR = "Backup settings are invalid. Choose Merge safely to import prompts while keeping current settings.";
 
+export const SETTINGS_ONLY_MODE_ERROR = "This backup contains settings only. Use Merge and update (CLI: --mode merge-update) to restore settings without changing prompts.";
+
+export function isSettingsOnlyBackup(backup: PromptDeckBackup): boolean {
+  return backup.data.prompts.length === 0;
+}
+
 export function validateImportSettings(backup: PromptDeckBackup, mode: ImportMode): void {
+  if (isSettingsOnlyBackup(backup)) {
+    if (mode !== "merge-update") throw new Error(SETTINGS_ONLY_MODE_ERROR);
+    if (!isSettings(backup.data.settings)) throw new Error(IMPORT_SETTINGS_ERROR);
+  }
   if (mode !== "merge-safe" && backup.data.settings !== undefined && !isSettings(backup.data.settings)) {
     throw new Error(IMPORT_SETTINGS_ERROR);
   }
@@ -216,6 +226,18 @@ export function validateImportSettings(backup: PromptDeckBackup, mode: ImportMod
 
 export function applyImportPlanToState(plan: ImportPlan, mode: ImportMode): ImportResult {
   validateImportSettings(plan.backup, mode);
+  if (isSettingsOnlyBackup(plan.backup)) {
+    return {
+      prompts: plan.currentPrompts,
+      settings: plan.backup.data.settings!,
+      importedPromptCount: 0,
+      mergedPromptCount: 0,
+      skippedConflictCount: 0,
+      replacedPromptCount: 0,
+      settingsOnly: true,
+      mode
+    };
+  }
   if (mode === "replace") {
     return {
       prompts: plan.backup.data.prompts,

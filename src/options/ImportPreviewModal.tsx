@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { FileArchive, GitCompareArrows } from "lucide-react";
-import type { ImportMode, ImportPlan } from "../shared/backup";
+import { isSettingsOnlyBackup, type ImportMode, type ImportPlan } from "../shared/backup";
 import { Badge, Button, Card, Field, SectionHeader, TextInput, cx } from "./ui";
 
 export function ImportPreviewModal({
@@ -30,6 +30,7 @@ export function ImportPreviewModal({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const noticeRef = useRef<HTMLParagraphElement>(null);
   const headingId = useId();
+  const settingsOnly = isSettingsOnlyBackup(plan.backup);
   const destructive = mode === "replace";
   const canApply = !destructive || confirmation === "REPLACE";
 
@@ -108,7 +109,7 @@ export function ImportPreviewModal({
           <div className="flex items-start justify-between gap-4">
             <div>
               <Badge tone="blue">Import preview</Badge>
-              <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)] outline-none">Backup & migration</h2>
+              <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-[var(--pd-text)] outline-none">{settingsOnly ? "Restore settings" : "Backup & migration"}</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--pd-text-muted)]">Importing changes only this browser’s local PromptDeck data. Nothing is uploaded.</p>
             </div>
             <Button variant="ghost" onClick={onCancel} disabled={busy}>
@@ -145,8 +146,8 @@ export function ImportPreviewModal({
           </Card>
 
           <Card className="p-4">
-            <SectionHeader icon={<GitCompareArrows size={16} />} title="Import impact" description="Review what will be added, skipped, updated, or replaced before applying." />
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <SectionHeader icon={<GitCompareArrows size={16} />} title={settingsOnly ? "Settings only" : "Import impact"} description={settingsOnly ? "Restore the saved preferences. Your current prompts, history and recovery backup will be kept." : "Review what will be added, skipped, updated, or replaced before applying."} />
+            {!settingsOnly ? <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-[var(--pd-bg-subtle)] p-3">
                 <div className="text-2xl font-semibold text-[var(--pd-text)]">{plan.summary.newPromptCount}</div>
                 <div className="text-xs text-[var(--pd-text-muted)]">new prompts</div>
@@ -171,7 +172,7 @@ export function ImportPreviewModal({
                 <div className="text-2xl font-semibold text-[var(--pd-text)]">{plan.summary.settingsChangeCount}</div>
                 <div className="text-xs text-[var(--pd-text-muted)]">settings changes</div>
               </div>
-            </div>
+            </div> : null}
             {plan.conflicts.length ? (
               <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
                 {plan.conflicts.slice(0, 3).map((conflict) => (
@@ -193,6 +194,7 @@ export function ImportPreviewModal({
         </div>
 
         <div className="border-t border-[var(--pd-border)] p-6">
+          {!settingsOnly ? <>
           <h3 className="text-sm font-semibold text-[var(--pd-text)]">Choose import strategy</h3>
           <div className="mt-3 grid gap-3">
             {strategies.map((strategy) => (
@@ -215,6 +217,7 @@ export function ImportPreviewModal({
               </button>
             ))}
           </div>
+          </> : null}
 
           {destructive ? (
             <Field label="Confirm replace" hint="Type REPLACE to delete current local data and restore this backup. A safety snapshot is saved first." className="mt-4">
@@ -229,7 +232,7 @@ export function ImportPreviewModal({
               Cancel
             </Button>
             <Button variant={destructive ? "danger" : "primary"} disabled={!canApply || busy} onClick={onApply}>
-              Apply import
+              {settingsOnly ? "Restore settings" : "Apply import"}
             </Button>
           </div>
         </div>

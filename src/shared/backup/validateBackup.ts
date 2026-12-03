@@ -1,4 +1,5 @@
 import type { Prompt, PromptDeckSettings } from "../models/prompt";
+import { isSettings } from "../settings/validateSettings";
 import { defaultSettings } from "../settings/defaultSettings";
 import { backupCommandTokens } from "./commandTokens";
 import { migrateBackupToCurrent } from "./migrateBackup";
@@ -108,7 +109,12 @@ export function validateBackup(raw: unknown): ValidationResult {
     });
   }
 
-  if (prompts.length === 0 && errors.length === 0) errors.push("This backup is empty.");
+  const explicitSettingsOnly = isRecord(raw) && raw.kind === BACKUP_KIND && raw.schemaVersion === BACKUP_SCHEMA_VERSION &&
+    isRecord(raw.data) && Array.isArray(raw.data.prompts) && raw.data.prompts.length === 0 && isSettings(raw.data.settings) &&
+    raw.data.settings.schemaVersion === defaultSettings.schemaVersion;
+  if (prompts.length === 0 && errors.length === 0 && !explicitSettingsOnly) {
+    errors.push("This backup is empty or does not contain complete valid settings.");
+  }
 
   if (errors.length > 0) {
     const damaged = errors.filter((error) => error.startsWith("Prompt ")).length;

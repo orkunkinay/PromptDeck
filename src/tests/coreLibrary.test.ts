@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PromptLibrary } from "../core/library";
+import { defaultSettings } from "../shared/settings/defaultSettings";
 import { createBackup } from "../shared/backup";
 import { seedPrompts } from "../shared/seedPrompts";
 import type { Prompt } from "../shared/models/prompt";
@@ -176,5 +177,51 @@ describe("PromptLibrary", () => {
     const { plan } = library.planImport(backup);
     expect(plan.summary.newPromptCount).toBe(1);
     expect(library.list()).toHaveLength(0); // unchanged
+  });
+});
+
+
+describe("settings-only restore", () => {
+  it("previews without initialization and refuses other modes before first use", () => {
+    const library = new PromptLibrary({ path: libPath, seed: false });
+    const backup = createBackup([], { ...defaultSettings, theme: "dark", trigger: "::" });
+    expect(library.planImport(backup, "merge-update").plan.summary.promptCount).toBe(0);
+    expect(fs.existsSync(libPath)).toBe(false);
+    for (const mode of ["merge-safe", "replace"] as const) {
+      expect(() => library.planImport(backup, mode)).toThrow(/merge-update/);
+      expect(() => library.importBackup(backup, mode)).toThrow(/merge-update/);
+      expect(fs.existsSync(libPath)).toBe(false);
+    }
+  });
+
+  it("keeps raw supported legacy prompt records and unknown library fields exact", () => {
+    const rawPrompt = {
+      id: "legacy", title: "Legacy", command: "/legacy", defaultVersionId: "v1",
+      versions: [{ id: "v1", content: "saved ${value}" }],
+      body: "independent legacy body", variables: {}, legacyField: { keep: true }
+    };
+    const raw = { kind: "promptdeck.library", schemaVersion: 1, updatedAt: "2026-01-01T00:00:00.000Z",
+      prompts: [rawPrompt], settings: defaultSettings, futureLibraryField: ["preserved"] };
+    fs.writeFileSync(libPath, JSON.stringify(raw));
+    const library = new PromptLibrary({ path: libPath, seed: false });
+    const settings = { ...defaultSettings, trigger: "::" };
+    library.importBackup(createBackup([], settings), "merge-update");
+    const after = JSON.parse(fs.readFileSync(libPath, "utf8"));
+    expect(after.prompts).toEqual(raw.prompts);
+    expect(after.futureLibraryField).toEqual(raw.futureLibraryField);
+    expect(after.settings).toEqual(settings);
+  });
+
+  it("restores settings while preserving every stored prompt and historical version", () => {
+    const library = new PromptLibrary({ path: libPath, seed: false });
+    library.addPrompt({ command: "/kept", content: "original" });
+    library.updatePrompt("/kept", { content: "current" });
+    const before = JSON.parse(fs.readFileSync(libPath, "utf8"));
+    const settings = { ...defaultSettings, theme: "dark" as const, trigger: "::", insertionMode: "ask" as const };
+    const result = library.importBackup(createBackup([], settings), "merge-update");
+    const after = JSON.parse(fs.readFileSync(libPath, "utf8"));
+    expect(result.settingsOnly).toBe(true);
+    expect(after.prompts).toEqual(before.prompts);
+    expect(after.settings).toEqual(settings);
   });
 });

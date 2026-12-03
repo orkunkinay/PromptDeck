@@ -171,6 +171,82 @@ describe("options manager", () => {
     }
   });
 
+  it("restores settings after an earlier acknowledged and queued preference edit", async () => {
+    const item = prompt("paper", "Paper Prompt", "/paper");
+    let savedSettings = defaultSettings;
+    const runtime = installChromeMock(() => [item], () => savedSettings);
+    const fallback = runtime.sendMessage.getMockImplementation()!;
+    const saves: string[] = [];
+    let releaseFirstSave: (() => void) | undefined;
+    runtime.sendMessage.mockImplementation((message, callback) => {
+      if (message.type !== "SETTINGS_SAVE") return fallback(message, callback);
+      const requested = (message as RuntimeTestMessage & { settings: PromptDeckSettings }).settings;
+      savedSettings = requested;
+      saves.push(requested.trigger);
+      const acknowledge = () => callback({ ok: true, data: requested });
+      if (saves.length === 1) releaseFirstSave = acknowledge;
+      else acknowledge();
+    });
+
+    const dialog = HTMLDialogElement.prototype;
+    const showModal = Object.getOwnPropertyDescriptor(dialog, "showModal");
+    const close = Object.getOwnPropertyDescriptor(dialog, "close");
+    Object.defineProperties(dialog, {
+      showModal: { configurable: true, value(this: HTMLDialogElement) { this.open = true; } },
+      close: { configurable: true, value(this: HTMLDialogElement) { this.open = false; } }
+    });
+
+    try {
+      root = createRoot(container);
+      await act(async () => root?.render(<App />));
+      const trigger = container.querySelector<HTMLInputElement>('[aria-label="PromptDeck trigger"]')!;
+      const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+      async function changeTrigger(value: string) {
+        await act(async () => {
+          setValue.call(trigger, value);
+          trigger.dispatchEvent(new Event("input", { bubbles: true }));
+          await flushPromises();
+        });
+      }
+      await changeTrigger("!!");
+      expect(releaseFirstSave).toBeTypeOf("function");
+      await changeTrigger("??");
+      expect(saves).toEqual(["!!"]);
+
+      const data = JSON.stringify({
+        kind: "promptdeck.backup", schemaVersion: 1, appVersion: "0.1.0", exportedAt: "2026-01-01T00:00:00.000Z",
+        data: { prompts: [], settings: { ...defaultSettings, trigger: "%%" } }
+      });
+      const file = new File([data], "settings-backup.json", { type: "application/json" });
+      Object.defineProperty(file, "text", { value: async () => data });
+      const fileInput = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+      Object.defineProperty(fileInput, "files", { value: [file], configurable: true });
+      await act(async () => {
+        fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+        await flushPromises();
+      });
+      const restore = Array.from(container.querySelectorAll<HTMLButtonElement>("dialog button"))
+        .find(button => button.textContent?.trim() === "Restore settings");
+      expect(restore).toBeDefined();
+      await act(async () => { restore?.click(); await flushPromises(); });
+      expect(saves).toEqual(["!!"]);
+
+      await act(async () => { releaseFirstSave?.(); await flushPromises(); });
+      expect(saves).toEqual(["!!", "??", "%%"]);
+      expect(savedSettings).toEqual({ ...defaultSettings, trigger: "%%" });
+      expect(trigger.value).toBe("%%");
+      expect(container.textContent).toContain("Settings restored");
+      expect(runtime.sendMessage.mock.calls.some(([message]) => message.type === "PROMPTS_REPLACE_ALL")).toBe(false);
+    } finally {
+      if (root) await act(async () => root?.unmount());
+      root = undefined;
+      if (showModal) Object.defineProperty(dialog, "showModal", showModal);
+      else Reflect.deleteProperty(dialog, "showModal");
+      if (close) Object.defineProperty(dialog, "close", close);
+      else Reflect.deleteProperty(dialog, "close");
+    }
+  });
+
   it("exports and composes split manager modules", async () => {
     const item = prompt("paper", "Paper Prompt", "/paper");
     root = createRoot(container);

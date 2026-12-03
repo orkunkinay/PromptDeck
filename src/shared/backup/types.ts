@@ -64,6 +64,7 @@ export interface ImportPlan {
 }
 
 export interface ImportResult {
+  settingsOnly?: boolean;
   prompts: Prompt[];
   settings: PromptDeckSettings;
   importedPromptCount: number;
