@@ -1,0 +1,399 @@
+{
+  "kind": "Exact O98 paired late-outcome authority",
+  "results": [
+    {
+      "arm": "baseline",
+      "revision": "585d26e46f1b29d1d5ccc112a95ff5582850dbe7",
+      "groups": [
+        3,
+        3
+      ],
+      "checks": [
+        52,
+        52
+      ],
+      "wallMs": 10437,
+      "rawSha256": "052fe514f0cdced539accaceee2df78fbd6220c8c629f5e29ed52f4f1b703a9a",
+      "rawBytes": 473330,
+      "contained": true,
+      "cases": [
+        {
+          "id": "notification-after-commit",
+          "reply": {
+            "ok": false,
+            "error": "Prompts were imported, but local change notification failed. Reload the manager before another import."
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274217304,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274217304,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "clear",
+                "store": "prompts",
+                "at": 1796274217305,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274217305,
+                "id": "o97-incumbent",
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274217305,
+                "id": "o97-valid-new",
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "completedAt": 1796274217305,
+            "trusted": true
+          },
+          "notificationInjection": true,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "exactKnownAppliedMarker": true,
+            "oneCommittedTransactionBeforeNotification": true,
+            "actualCleanupAndDeadlines": true
+          }
+        },
+        {
+          "id": "lost-successful-reply",
+          "reply": {
+            "ok": true
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274218581,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274218581,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "clear",
+                "store": "prompts",
+                "at": 1796274218581,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274218581,
+                "id": "o97-incumbent",
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274218581,
+                "id": "o97-valid-new",
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "completedAt": 1796274218582,
+            "trusted": true
+          },
+          "notificationInjection": false,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "oneHiddenActualSuccess": true,
+            "uncertainNotKnownApplied": true,
+            "actualCleanupAndDeadlines": true
+          }
+        },
+        {
+          "id": "stale-preview",
+          "reply": {
+            "ok": false,
+            "error": "The local prompt library changed. Review the refreshed import preview before applying."
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274220176,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274220176,
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "aborted": true,
+            "abortedAt": 1796274220180,
+            "abortTrusted": true
+          },
+          "notificationInjection": false,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "exactStaleMarker": true,
+            "exactOneRealConcurrentSave": true,
+            "refreshedPreviewRetained": true,
+            "actualCleanupAndDeadlines": true
+          }
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "revision": "184286a869d2b60c9eba23728899241e9d9a287f",
+      "groups": [
+        3,
+        3
+      ],
+      "checks": [
+        52,
+        52
+      ],
+      "wallMs": 19624,
+      "rawSha256": "c0df5af027b78b2d07eb05e7dc2d4b50cd5920b71e1876639b3be6de6ec8b0b1",
+      "rawBytes": 464434,
+      "contained": true,
+      "cases": [
+        {
+          "id": "notification-after-commit",
+          "reply": {
+            "ok": false,
+            "error": "Prompts were imported, but local change notification failed. Reload the manager before another import."
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274274562,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274274562,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "clear",
+                "store": "prompts",
+                "at": 1796274274563,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274274563,
+                "id": "o97-incumbent",
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274274563,
+                "id": "o97-valid-new",
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "completedAt": 1796274274563,
+            "trusted": true
+          },
+          "notificationInjection": true,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "exactKnownAppliedMarker": true,
+            "oneCommittedTransactionBeforeNotification": true,
+            "actualCleanupAndDeadlines": true
+          }
+        },
+        {
+          "id": "lost-successful-reply",
+          "reply": {
+            "ok": true
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274276034,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274276034,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "clear",
+                "store": "prompts",
+                "at": 1796274276035,
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274276035,
+                "id": "o97-incumbent",
+                "returned": true,
+                "successTrusted": true
+              },
+              {
+                "method": "put",
+                "store": "prompts",
+                "at": 1796274276035,
+                "id": "o97-valid-new",
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "completedAt": 1796274276035,
+            "trusted": true
+          },
+          "notificationInjection": false,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "oneHiddenActualSuccess": true,
+            "uncertainNotKnownApplied": true,
+            "actualCleanupAndDeadlines": true
+          }
+        },
+        {
+          "id": "stale-preview",
+          "reply": {
+            "ok": false,
+            "error": "The local prompt library changed. Review the refreshed import preview before applying."
+          },
+          "actualTransaction": {
+            "stores": [
+              "prompts"
+            ],
+            "startedAt": 1796274277785,
+            "operations": [
+              {
+                "method": "getAll",
+                "store": "prompts",
+                "at": 1796274277785,
+                "returned": true,
+                "successTrusted": true
+              }
+            ],
+            "aborted": true,
+            "abortedAt": 1796274277785,
+            "abortTrusted": true
+          },
+          "notificationInjection": false,
+          "checks": {
+            "oneTrustedApply": true,
+            "oneReplacementOnly": true,
+            "exactExpectedSnapshot": true,
+            "exactEligibleSubmission": true,
+            "exactDurableRecords": true,
+            "exactUnchangedSettings": true,
+            "exactActualImportTransaction": true,
+            "actualOperationAuthority": true,
+            "noSettingsWrite": true,
+            "earlierToFreshRecovery": true,
+            "freshManagerReadsExactRecords": true,
+            "guardsAndErrors": true,
+            "truthfulOutcome": true,
+            "noReplayAfterFreshRead": true,
+            "exactStaleMarker": true,
+            "exactOneRealConcurrentSave": true,
+            "refreshedPreviewRetained": true,
+            "actualCleanupAndDeadlines": true
+          }
+        }
+      ]
+    }
+  ]
+}
