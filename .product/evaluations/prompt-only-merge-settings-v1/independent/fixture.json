@@ -1,0 +1,136 @@
+{
+  "arms": [
+    {
+      "id": "prompt-only-after-replacement",
+      "mode": "merge-update",
+      "hold": true,
+      "included": false
+    },
+    {
+      "id": "included-settings-merge",
+      "mode": "merge-update",
+      "hold": false,
+      "included": true
+    },
+    {
+      "id": "prompt-only-replace-defaults",
+      "mode": "replace",
+      "hold": false,
+      "included": false
+    }
+  ],
+  "beforePrompts": [
+    {
+      "id": "o90-independent-local",
+      "title": "Independent local history",
+      "command": "/o90-local",
+      "aliases": [
+        "/o90-local-alias"
+      ],
+      "body": "LOCAL SECOND REVISION",
+      "tags": [],
+      "description": "",
+      "defaultVersionId": "v2",
+      "versions": [
+        {
+          "id": "v1",
+          "promptId": "o90-independent-local",
+          "label": "Original",
+          "content": "PERSISTED ALPHA",
+          "changelog": "Fixture setup",
+          "createdBy": "local user",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "isDefault": false
+        },
+        {
+          "id": "v2",
+          "promptId": "o90-independent-local",
+          "label": "Revised",
+          "content": "LOCAL SECOND REVISION",
+          "changelog": "Fixture setup",
+          "createdBy": "local user",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "isDefault": true
+        }
+      ],
+      "variables": {},
+      "variants": [],
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "usageCount": 2,
+      "useCount": 2
+    }
+  ],
+  "backup": {
+    "kind": "promptdeck.backup",
+    "schemaVersion": 1,
+    "appVersion": "0.1.0",
+    "exportedAt": "2026-01-01T00:00:00.000Z",
+    "data": {
+      "prompts": [
+        {
+          "id": "o90-independent-incoming",
+          "title": "Independent incoming",
+          "command": "/o90-incoming",
+          "aliases": [
+            "/o90-incoming-alias"
+          ],
+          "body": "INDEPENDENT IMPORT α\nsecond line",
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v1",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "o90-independent-incoming",
+              "label": "Original",
+              "content": "INDEPENDENT IMPORT α\nsecond line",
+              "changelog": "Fixture setup",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ]
+    }
+  },
+  "beforeSettings": {
+    "schemaVersion": 1,
+    "theme": "light",
+    "trigger": "::",
+    "insertionMode": "ask",
+    "disabledHosts": [
+      "synthetic-disabled.invalid"
+    ],
+    "favoritePromptIdsByHost": {
+      "synthetic-favorite.invalid": [
+        "o90-independent-local"
+      ]
+    },
+    "rememberVariableValues": false,
+    "telemetryEnabled": false
+  },
+  "externalTrigger": "!?90",
+  "importedSettings": {
+    "theme": "dark",
+    "trigger": "%%90",
+    "rememberVariableValues": false
+  },
+  "defaultSettings": {
+    "schemaVersion": 1,
+    "theme": "system",
+    "trigger": ";;",
+    "insertionMode": "prefer-direct",
+    "disabledHosts": [],
+    "favoritePromptIdsByHost": {},
+    "rememberVariableValues": true,
+    "telemetryEnabled": false
+  }
+}
