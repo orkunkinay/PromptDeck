@@ -1,0 +1,2412 @@
+{
+  "kind": "synthetic-actual-two-surface-title-portability-discovery",
+  "sourceRevision": "0a8dc3fb1b34749142d1714923c32752a1af5318",
+  "releaseSha256": "d7e353d31d1c33cea72f16c4fc65a2856ed80f37aec41664158e83e9c55a8aeb",
+  "optionsSha256": "ad16fdb029f0340ecd7e7fb4bd1f2b842953fb5cb40847272ef1b32fc6bc57fd",
+  "cliSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7",
+  "fixtureSha256": "a32e95a7d938d006698cc3a7c95852b197e5e65c823fda368566d5076c8ed712",
+  "cli": [
+    {
+      "args": [
+        "import",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd093-first-hXoEOZ/owned-tmp/pd-title-portability-IIGOyj/input.json",
+        "--mode",
+        "merge-safe"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "",
+      "stderr": "Imported (merge-safe): 2 added, 0 merged, 0 replaced, 0 skipped.\n"
+    },
+    {
+      "args": [
+        "export",
+        "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd093-first-hXoEOZ/owned-tmp/pd-title-portability-IIGOyj/cli-export.json"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "",
+      "stderr": "Exported backup to /var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd093-first-hXoEOZ/owned-tmp/pd-title-portability-IIGOyj/cli-export.json.\n"
+    },
+    {
+      "args": [
+        "search",
+        "NEBULAMNEMONIC",
+        "--json"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "[\n  {\n    \"score\": 300,\n    \"reason\": \"title\",\n    \"id\": \"p93-a\",\n    \"title\": \"Research review reusable workflow NEBULAMNEMONIC\",\n    \"command\": \"/portable-research\",\n    \"aliases\": [],\n    \"tags\": [],\n    \"description\": \"\",\n    \"defaultVersionId\": \"v2\",\n    \"versions\": [\n      {\n        \"id\": \"v1\",\n        \"label\": \"Original\"\n      },\n      {\n        \"id\": \"v2\",\n        \"label\": \"Current\"\n      }\n    ],\n    \"variants\": [],\n    \"usageCount\": 0\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "/portable-research",
+        "--json"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "{\n  \"id\": \"p93-a\",\n  \"title\": \"Research review reusable workflow NEBULAMNEMONIC\",\n  \"command\": \"/portable-research\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Current\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"SECOND RESEARCH BODY\\nStable second line.\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "search",
+        "KITEANCHOR",
+        "--json"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "[\n  {\n    \"score\": 400,\n    \"reason\": \"title prefix\",\n    \"id\": \"p93-b\",\n    \"title\": \"KITEANCHOR brief\",\n    \"command\": \"/portable-brief\",\n    \"aliases\": [],\n    \"tags\": [],\n    \"description\": \"\",\n    \"defaultVersionId\": \"v2\",\n    \"versions\": [\n      {\n        \"id\": \"v1\",\n        \"label\": \"Original\"\n      },\n      {\n        \"id\": \"v2\",\n        \"label\": \"Current\"\n      }\n    ],\n    \"variants\": [],\n    \"usageCount\": 0\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "show",
+        "/portable-brief",
+        "--json"
+      ],
+      "explicitOwnedLibrary": true,
+      "status": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "{\n  \"id\": \"p93-b\",\n  \"title\": \"KITEANCHOR brief\",\n  \"command\": \"/portable-brief\",\n  \"aliases\": [],\n  \"tags\": [],\n  \"description\": \"\",\n  \"defaultVersionId\": \"v2\",\n  \"versions\": [\n    {\n      \"id\": \"v1\",\n      \"label\": \"Original\"\n    },\n    {\n      \"id\": \"v2\",\n      \"label\": \"Current\"\n    }\n  ],\n  \"variants\": [],\n  \"usageCount\": 0,\n  \"resolved\": {\n    \"kind\": \"default\",\n    \"content\": \"SECOND BRIEF BODY\\nStable second line.\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "queries": [
+    {
+      "surface": "cli",
+      "query": "NEBULAMNEMONIC",
+      "id": "p93-a",
+      "matches": [
+        {
+          "score": 300,
+          "reason": "title",
+          "id": "p93-a",
+          "title": "Research review reusable workflow NEBULAMNEMONIC",
+          "command": "/portable-research",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "label": "Original"
+            },
+            {
+              "id": "v2",
+              "label": "Current"
+            }
+          ],
+          "variants": [],
+          "usageCount": 0
+        }
+      ],
+      "exactCommand": "/portable-research",
+      "resolved": {
+        "id": "p93-a",
+        "title": "Research review reusable workflow NEBULAMNEMONIC",
+        "command": "/portable-research",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "label": "Original"
+          },
+          {
+            "id": "v2",
+            "label": "Current"
+          }
+        ],
+        "variants": [],
+        "usageCount": 0,
+        "resolved": {
+          "kind": "default",
+          "content": "SECOND RESEARCH BODY\nStable second line."
+        }
+      }
+    },
+    {
+      "surface": "cli",
+      "query": "KITEANCHOR",
+      "id": "p93-b",
+      "matches": [
+        {
+          "score": 400,
+          "reason": "title prefix",
+          "id": "p93-b",
+          "title": "KITEANCHOR brief",
+          "command": "/portable-brief",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "label": "Original"
+            },
+            {
+              "id": "v2",
+              "label": "Current"
+            }
+          ],
+          "variants": [],
+          "usageCount": 0
+        }
+      ],
+      "exactCommand": "/portable-brief",
+      "resolved": {
+        "id": "p93-b",
+        "title": "KITEANCHOR brief",
+        "command": "/portable-brief",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "label": "Original"
+          },
+          {
+            "id": "v2",
+            "label": "Current"
+          }
+        ],
+        "variants": [],
+        "usageCount": 0,
+        "resolved": {
+          "kind": "default",
+          "content": "SECOND BRIEF BODY\nStable second line."
+        }
+      }
+    },
+    {
+      "surface": "browser",
+      "id": "p93-a",
+      "query": "NEBULAMNEMONIC",
+      "actualQuery": "NEBULAMNEMONIC",
+      "resultCommands": [],
+      "resultIds": [],
+      "exact": {
+        "command": "portable-research",
+        "title": "Research review reusable workf",
+        "content": "SECOND RESEARCH BODY\nStable second line."
+      }
+    },
+    {
+      "surface": "browser",
+      "id": "p93-b",
+      "query": "KITEANCHOR",
+      "actualQuery": "KITEANCHOR",
+      "resultCommands": [
+        "/portable-brief"
+      ],
+      "resultIds": [
+        "p93-b"
+      ],
+      "exact": {
+        "command": "portable-brief",
+        "title": "KITEANCHOR brief",
+        "content": "SECOND BRIEF BODY\nStable second line."
+      }
+    }
+  ],
+  "errors": [],
+  "blockedRequests": [],
+  "cliImport": {
+    "args": [
+      "import",
+      "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd093-first-hXoEOZ/owned-tmp/pd-title-portability-IIGOyj/input.json",
+      "--mode",
+      "merge-safe"
+    ],
+    "explicitOwnedLibrary": true,
+    "status": 0,
+    "signal": null,
+    "errorCode": null,
+    "stdout": "",
+    "stderr": "Imported (merge-safe): 2 added, 0 merged, 0 replaced, 0 skipped.\n"
+  },
+  "cliStored": {
+    "kind": "promptdeck.library",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-03T03:34:07.177Z",
+    "prompts": [
+      {
+        "id": "p93-a",
+        "command": "/portable-research",
+        "title": "Research review reusable workflow NEBULAMNEMONIC",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND RESEARCH BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-a",
+            "label": "Original",
+            "content": "FIRST RESEARCH BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-a",
+            "label": "Current",
+            "content": "SECOND RESEARCH BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      },
+      {
+        "id": "p93-b",
+        "command": "/portable-brief",
+        "title": "KITEANCHOR brief",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND BRIEF BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-b",
+            "label": "Original",
+            "content": "FIRST BRIEF BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-b",
+            "label": "Current",
+            "content": "SECOND BRIEF BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "light",
+      "trigger": "::",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "synthetic-disabled.invalid"
+      ],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    }
+  },
+  "cliExport": {
+    "kind": "promptdeck.backup",
+    "schemaVersion": 1,
+    "appVersion": "0.1.0",
+    "exportedAt": "2026-12-03T03:34:07.307Z",
+    "data": {
+      "prompts": [
+        {
+          "id": "p93-a",
+          "command": "/portable-research",
+          "title": "Research review reusable workflow NEBULAMNEMONIC",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND RESEARCH BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-a",
+              "label": "Original",
+              "content": "FIRST RESEARCH BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-a",
+              "label": "Current",
+              "content": "SECOND RESEARCH BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "p93-b",
+          "command": "/portable-brief",
+          "title": "KITEANCHOR brief",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND BRIEF BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-b",
+              "label": "Original",
+              "content": "FIRST BRIEF BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-b",
+              "label": "Current",
+              "content": "SECOND BRIEF BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "::",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "synthetic-disabled.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    }
+  },
+  "cliAfterRetrieval": {
+    "kind": "promptdeck.library",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-03T03:34:07.177Z",
+    "prompts": [
+      {
+        "id": "p93-a",
+        "command": "/portable-research",
+        "title": "Research review reusable workflow NEBULAMNEMONIC",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND RESEARCH BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-a",
+            "label": "Original",
+            "content": "FIRST RESEARCH BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-a",
+            "label": "Current",
+            "content": "SECOND RESEARCH BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      },
+      {
+        "id": "p93-b",
+        "command": "/portable-brief",
+        "title": "KITEANCHOR brief",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND BRIEF BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-b",
+            "label": "Original",
+            "content": "FIRST BRIEF BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-b",
+            "label": "Current",
+            "content": "SECOND BRIEF BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "light",
+      "trigger": "::",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "synthetic-disabled.invalid"
+      ],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    }
+  },
+  "guardInitial": {
+    "denied": 4,
+    "exec": [
+      false,
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut",
+      "execCommand:paste"
+    ],
+    "intact": true
+  },
+  "guardReload": {
+    "denied": 4,
+    "exec": [
+      false,
+      false,
+      false
+    ],
+    "calls": [
+      "read",
+      "readText",
+      "write",
+      "writeText",
+      "execCommand:copy",
+      "execCommand:cut",
+      "execCommand:paste"
+    ],
+    "intact": true
+  },
+  "browserBefore": {
+    "prompts": [],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "light",
+      "trigger": "::",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "synthetic-disabled.invalid"
+      ],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    },
+    "durable": {
+      "settings": {
+        "promptdeck.settings": {
+          "disabledHosts": [
+            "synthetic-disabled.invalid"
+          ],
+          "favoritePromptIdsByHost": {},
+          "insertionMode": "ask",
+          "rememberVariableValues": false,
+          "schemaVersion": 1,
+          "telemetryEnabled": false,
+          "theme": "light",
+          "trigger": "::"
+        }
+      },
+      "prompts": []
+    },
+    "ui": {
+      "receipts": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        }
+      ],
+      "gestures": [],
+      "guard": {
+        "intact": true,
+        "calls": []
+      }
+    }
+  },
+  "preview": {
+    "text": "Import preview\nBackup & migration\n\nImporting changes only this browser’s local PromptDeck data. Nothing is uploaded.\n\nCancel\nBackup file\n\nportable-titles.json\n\nExported\n01/01/2026, 00:00:00\nSchema\nv1\nPrompts\n2\nVersions\n4\nSettings\nNot included\nImport impact\n\nReview what will be added, skipped, updated, or replaced before applying.\n\n2\nnew prompts\n0\nunchanged\n0\nversion merges\n0\nconflicts\n0\nnewer local\n0\nsettings changes\nChoose import strategy\nMerge safely\nRecommended\n\nAdd new prompts and keep your current local prompts when there is a conflict.\n\nMerge and update\n\nAdd new prompts and replace matching local prompts with the backup version.\n\nReplace all local data\n\nDelete current local PromptDeck data and restore the backup exactly.\n\nCancel\nApply import",
+    "selected": [
+      "Merge safely"
+    ]
+  },
+  "browserAfterImport": {
+    "prompts": [
+      {
+        "id": "p93-b",
+        "command": "/portable-brief",
+        "title": "KITEANCHOR brief",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND BRIEF BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-b",
+            "label": "Original",
+            "content": "FIRST BRIEF BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-b",
+            "label": "Current",
+            "content": "SECOND BRIEF BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      },
+      {
+        "id": "p93-a",
+        "command": "/portable-research",
+        "title": "Research review reusable workf",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND RESEARCH BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-a",
+            "label": "Original",
+            "content": "FIRST RESEARCH BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-a",
+            "label": "Current",
+            "content": "SECOND RESEARCH BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "light",
+      "trigger": "::",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "synthetic-disabled.invalid"
+      ],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    },
+    "durable": {
+      "settings": {
+        "promptdeck.settings": {
+          "disabledHosts": [
+            "synthetic-disabled.invalid"
+          ],
+          "favoritePromptIdsByHost": {},
+          "insertionMode": "ask",
+          "rememberVariableValues": false,
+          "schemaVersion": 1,
+          "telemetryEnabled": false,
+          "theme": "light",
+          "trigger": "::"
+        }
+      },
+      "prompts": [
+        {
+          "id": "p93-a",
+          "command": "/portable-research",
+          "title": "Research review reusable workf",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND RESEARCH BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-a",
+              "label": "Original",
+              "content": "FIRST RESEARCH BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-a",
+              "label": "Current",
+              "content": "SECOND RESEARCH BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0,
+          "commandTokens": [
+            "/portable-research"
+          ]
+        },
+        {
+          "id": "p93-b",
+          "command": "/portable-brief",
+          "title": "KITEANCHOR brief",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND BRIEF BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-b",
+              "label": "Original",
+              "content": "FIRST BRIEF BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-b",
+              "label": "Current",
+              "content": "SECOND BRIEF BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0,
+          "commandTokens": [
+            "/portable-brief"
+          ]
+        }
+      ]
+    },
+    "ui": {
+      "receipts": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": [
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workflow NEBULAMNEMONIC",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ],
+            "expectedPrompts": []
+          },
+          "reply": {
+            "ok": true
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        }
+      ],
+      "gestures": [
+        {
+          "type": "input",
+          "trusted": false,
+          "label": "INPUT"
+        },
+        {
+          "type": "change",
+          "trusted": false,
+          "label": "INPUT"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "H2"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Merge safelyRecommendedAdd new prompts and keep your current local prompts when there is a conflict."
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "Merge safelyRecommendedAdd new prompts and keep your current local prompts when there is a conflict."
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Apply import"
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "Apply import"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "H2"
+        }
+      ],
+      "guard": {
+        "intact": true,
+        "calls": []
+      }
+    }
+  },
+  "browserExport": {
+    "kind": "promptdeck.backup",
+    "schemaVersion": 1,
+    "appVersion": "0.1.0",
+    "exportedAt": "2026-12-03T03:34:11.919Z",
+    "data": {
+      "prompts": [
+        {
+          "id": "p93-b",
+          "command": "/portable-brief",
+          "title": "KITEANCHOR brief",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND BRIEF BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-b",
+              "label": "Original",
+              "content": "FIRST BRIEF BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-b",
+              "label": "Current",
+              "content": "SECOND BRIEF BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0
+        },
+        {
+          "id": "p93-a",
+          "command": "/portable-research",
+          "title": "Research review reusable workf",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND RESEARCH BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-a",
+              "label": "Original",
+              "content": "FIRST RESEARCH BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-a",
+              "label": "Current",
+              "content": "SECOND RESEARCH BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0
+        }
+      ],
+      "settings": {
+        "schemaVersion": 1,
+        "theme": "light",
+        "trigger": "::",
+        "insertionMode": "ask",
+        "disabledHosts": [
+          "synthetic-disabled.invalid"
+        ],
+        "favoritePromptIdsByHost": {},
+        "rememberVariableValues": false,
+        "telemetryEnabled": false
+      }
+    }
+  },
+  "browserDownload": {
+    "suggestedFilename": "promptdeck-backup-2026-12-03.json",
+    "bytes": 2912,
+    "sha256": "f9aef9a85ede64cf6256f21ef496795193e1456fbe1903f7e81c680403083ea8"
+  },
+  "browserAfterRetrieval": {
+    "prompts": [
+      {
+        "id": "p93-b",
+        "command": "/portable-brief",
+        "title": "KITEANCHOR brief",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND BRIEF BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-b",
+            "label": "Original",
+            "content": "FIRST BRIEF BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-b",
+            "label": "Current",
+            "content": "SECOND BRIEF BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      },
+      {
+        "id": "p93-a",
+        "command": "/portable-research",
+        "title": "Research review reusable workf",
+        "aliases": [],
+        "tags": [],
+        "description": "",
+        "body": "SECOND RESEARCH BODY\nStable second line.",
+        "defaultVersionId": "v2",
+        "versions": [
+          {
+            "id": "v1",
+            "promptId": "p93-a",
+            "label": "Original",
+            "content": "FIRST RESEARCH BODY\nStable first line.",
+            "changelog": "First fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "isDefault": false
+          },
+          {
+            "id": "v2",
+            "promptId": "p93-a",
+            "label": "Current",
+            "content": "SECOND RESEARCH BODY\nStable second line.",
+            "changelog": "Second fixture revision",
+            "createdBy": "local user",
+            "createdAt": "2026-01-02T00:00:00.000Z",
+            "isDefault": true
+          }
+        ],
+        "variables": {},
+        "variants": [],
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-02T00:00:00.000Z",
+        "usageCount": 0,
+        "useCount": 0
+      }
+    ],
+    "settings": {
+      "schemaVersion": 1,
+      "theme": "light",
+      "trigger": "::",
+      "insertionMode": "ask",
+      "disabledHosts": [
+        "synthetic-disabled.invalid"
+      ],
+      "favoritePromptIdsByHost": {},
+      "rememberVariableValues": false,
+      "telemetryEnabled": false
+    },
+    "durable": {
+      "settings": {
+        "promptdeck.settings": {
+          "disabledHosts": [
+            "synthetic-disabled.invalid"
+          ],
+          "favoritePromptIdsByHost": {},
+          "insertionMode": "ask",
+          "rememberVariableValues": false,
+          "schemaVersion": 1,
+          "telemetryEnabled": false,
+          "theme": "light",
+          "trigger": "::"
+        }
+      },
+      "prompts": [
+        {
+          "id": "p93-a",
+          "command": "/portable-research",
+          "title": "Research review reusable workf",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND RESEARCH BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-a",
+              "label": "Original",
+              "content": "FIRST RESEARCH BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-a",
+              "label": "Current",
+              "content": "SECOND RESEARCH BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0,
+          "commandTokens": [
+            "/portable-research"
+          ]
+        },
+        {
+          "id": "p93-b",
+          "command": "/portable-brief",
+          "title": "KITEANCHOR brief",
+          "aliases": [],
+          "tags": [],
+          "description": "",
+          "body": "SECOND BRIEF BODY\nStable second line.",
+          "defaultVersionId": "v2",
+          "versions": [
+            {
+              "id": "v1",
+              "promptId": "p93-b",
+              "label": "Original",
+              "content": "FIRST BRIEF BODY\nStable first line.",
+              "changelog": "First fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "isDefault": false
+            },
+            {
+              "id": "v2",
+              "promptId": "p93-b",
+              "label": "Current",
+              "content": "SECOND BRIEF BODY\nStable second line.",
+              "changelog": "Second fixture revision",
+              "createdBy": "local user",
+              "createdAt": "2026-01-02T00:00:00.000Z",
+              "isDefault": true
+            }
+          ],
+          "variables": {},
+          "variants": [],
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-02T00:00:00.000Z",
+          "usageCount": 0,
+          "useCount": 0,
+          "commandTokens": [
+            "/portable-brief"
+          ]
+        }
+      ]
+    },
+    "ui": {
+      "receipts": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": []
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_REPLACE_ALL",
+            "prompts": [
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workflow NEBULAMNEMONIC",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ],
+            "expectedPrompts": []
+          },
+          "reply": {
+            "ok": true
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        },
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "p93-b",
+                "command": "/portable-brief",
+                "title": "KITEANCHOR brief",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND BRIEF BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-b",
+                    "label": "Original",
+                    "content": "FIRST BRIEF BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-b",
+                    "label": "Current",
+                    "content": "SECOND BRIEF BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              },
+              {
+                "id": "p93-a",
+                "command": "/portable-research",
+                "title": "Research review reusable workf",
+                "aliases": [],
+                "tags": [],
+                "description": "",
+                "body": "SECOND RESEARCH BODY\nStable second line.",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "p93-a",
+                    "label": "Original",
+                    "content": "FIRST RESEARCH BODY\nStable first line.",
+                    "changelog": "First fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "p93-a",
+                    "label": "Current",
+                    "content": "SECOND RESEARCH BODY\nStable second line.",
+                    "changelog": "Second fixture revision",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-02T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-02T00:00:00.000Z",
+                "usageCount": 0,
+                "useCount": 0
+              }
+            ]
+          }
+        },
+        {
+          "message": {
+            "type": "SETTINGS_GET"
+          },
+          "reply": {
+            "ok": true,
+            "data": {
+              "schemaVersion": 1,
+              "theme": "light",
+              "trigger": "::",
+              "insertionMode": "ask",
+              "disabledHosts": [
+                "synthetic-disabled.invalid"
+              ],
+              "favoritePromptIdsByHost": {},
+              "rememberVariableValues": false,
+              "telemetryEnabled": false
+            }
+          }
+        }
+      ],
+      "gestures": [
+        {
+          "type": "input",
+          "trusted": false,
+          "label": "INPUT"
+        },
+        {
+          "type": "change",
+          "trusted": false,
+          "label": "INPUT"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "H2"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Merge safelyRecommendedAdd new prompts and keep your current local prompts when there is a conflict."
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "Merge safelyRecommendedAdd new prompts and keep your current local prompts when there is a conflict."
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Apply import"
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "Apply import"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "H2"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": " Export backup"
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": " Export backup"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "input",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "input",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "change",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Research review reusable workf/portable-research"
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "Research review reusable workf/portable-research"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "input",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "input",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "change",
+          "trusted": true,
+          "label": "Search prompts"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "label": "KITEANCHOR brief/portable-brief"
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "label": "KITEANCHOR brief/portable-brief"
+        }
+      ],
+      "guard": {
+        "intact": true,
+        "calls": []
+      }
+    }
+  },
+  "observation": [
+    {
+      "id": "p93-a",
+      "inputTitle": "Research review reusable workflow NEBULAMNEMONIC",
+      "cliTitle": "Research review reusable workflow NEBULAMNEMONIC",
+      "browserTitle": "Research review reusable workf",
+      "cliTitleExact": true,
+      "browserTitleExact": false,
+      "cliOtherFieldsExact": true,
+      "browserOtherFieldsExact": true,
+      "cliExportTitle": "Research review reusable workflow NEBULAMNEMONIC",
+      "browserExportTitle": "Research review reusable workf"
+    },
+    {
+      "id": "p93-b",
+      "inputTitle": "KITEANCHOR brief",
+      "cliTitle": "KITEANCHOR brief",
+      "browserTitle": "KITEANCHOR brief",
+      "cliTitleExact": true,
+      "browserTitleExact": true,
+      "cliOtherFieldsExact": true,
+      "browserOtherFieldsExact": true,
+      "cliExportTitle": "KITEANCHOR brief",
+      "browserExportTitle": "KITEANCHOR brief"
+    }
+  ],
+  "validity": {
+    "exactIdsAndHistories": true,
+    "cliRetrievalReadOnly": true,
+    "browserRetrievalReadOnly": true,
+    "exactExports": true,
+    "exactRawBrowserStore": true,
+    "ordinaryCommandRetrieval": true,
+    "actualImportOnlyMutation": true,
+    "settingsPreserved": true,
+    "guarded": true,
+    "noErrors": true
+  },
+  "browserCloseEvent": true,
+  "closeCompleted": true,
+  "cleanup": {
+    "closeCompleted": true,
+    "ownedTemporaryRemoved": true,
+    "deadlineHit": false
+  }
+}
