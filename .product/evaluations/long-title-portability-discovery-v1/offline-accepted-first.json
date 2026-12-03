@@ -1,0 +1,57 @@
+{
+  "kind": "offline-exact-long-title-parser-validator-preflight",
+  "revision": "0a8dc3fb1b34749142d1714923c32752a1af5318",
+  "optionsSha256": "ad16fdb029f0340ecd7e7fb4bd1f2b842953fb5cb40847272ef1b32fc6bc57fd",
+  "fixtureSha256": "a32e95a7d938d006698cc3a7c95852b197e5e65c823fda368566d5076c8ed712",
+  "sourceHashes": {
+    "src/shared/backup/parseBackup.ts": "d93175f926aae09c961b114c7403be3320645718f674cbc96c93257620a62681",
+    "src/shared/settings/defaultSettings.ts": "024348d68a440fabaae8a79622fea5aac9059f0cb45604782204e8c183034af5",
+    "src/shared/backup/commandTokens.ts": "fd706de429a0c91bae3d23d38e06c20df1b6ccc45b96de6be6981db902276304",
+    "src/shared/backup/types.ts": "8314aee74087d598a4f4a7d4215255a43766e00aeccf7c91a00fd38a06fcaec1",
+    "src/shared/backup/migrateBackup.ts": "44378771b596e3ce5b41588611c936afb5c4795b2d1d1d17dd2cb8d4ea22dd8e",
+    "src/shared/backup/validateBackup.ts": "6583f734bf823f3fdbfbc960ab5d77da19006edd3844b2a8aa007b5b8619e884"
+  },
+  "cases": [
+    {
+      "id": "actual-json-parse-complete-two-version-titles-no-settings",
+      "pass": true
+    },
+    {
+      "id": "malformed-json-rejected-by-parser",
+      "pass": true
+    },
+    {
+      "id": "missing-history-rejected-by-validator",
+      "pass": true,
+      "errors": [
+        "This backup is damaged: 1 prompt record issues were found.",
+        "Prompt 1 has no version history."
+      ]
+    },
+    {
+      "id": "wrong-file-extension-rejected",
+      "pass": true
+    }
+  ],
+  "browserLaunches": 0,
+  "normalizedSettingsOwnProperty": true,
+  "normalizedSettingsValueIsUndefined": true,
+  "titleConstruct": [
+    {
+      "id": "p93-a",
+      "word": "NEBULAMNEMONIC",
+      "title": "Research review reusable workflow NEBULAMNEMONIC",
+      "utf16Length": 48,
+      "wordUtf16Index": 34
+    },
+    {
+      "id": "p93-b",
+      "word": "KITEANCHOR",
+      "title": "KITEANCHOR brief",
+      "utf16Length": 16,
+      "wordUtf16Index": 0
+    }
+  ],
+  "bundleSha256": "fad779d10c5c9e67feb95fba9aaa33c90c16c54372249ab012a94c8d7951d634",
+  "passed": true
+}
