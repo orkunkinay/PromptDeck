@@ -43,6 +43,7 @@ async function save() {
   const bytes = Buffer.from(JSON.stringify(report, null, 2) + '\n');
   if (bytes.length > 4 * 1024 * 1024) {
     report.observerFailure = 'Stopped at Raw4MiB limit';
+    if (report.summary) report.summary.allPassed = false;
     await fs.writeFile(output, JSON.stringify({ revision, observerFailure: report.observerFailure, rawBytes: bytes.length, summary: { allPassed: false }, cleanup: report.cleanup }) + '\n');
     throw new Error(report.observerFailure);
   }
