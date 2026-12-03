@@ -1,0 +1,17 @@
+# 102. Warn before reloading a manager with an unsaved draft
+
+The calibrated O101 dirty arm showed a trusted edit and a visible unsaved state. The browser reloaded without a warning and the exact reopened prompt showed the original saved content. The clean and acknowledged Save controls retained their respective versions. O101 establishes the hazard for the tested current Chrome document. [Fixed observation](../evaluations/manager-dirty-reload-v1/first/assessment.json)
+
+**Hypothesis.** Use the current editor's authored dirty state to request the browser's own leave warning. Staying should preserve the exact active draft and storage. Explicitly proceeding should reload the document and show the exact saved record. Clean, reverted and fully acknowledged saves should remain free of warnings. An untouched staged New should also reload without a warning. An edited local New and later edits in the current editor should use the same dirty-state rule.
+
+## Smallest reversible candidate
+
+Attach a document `beforeunload` listener only while the current editor owns an authored change. Reuse the existing draft comparison and preserve Save, local history and all in-page discard actions. Let the browser supply the wording and navigation decision. No draft is written to storage to implement the warning.
+
+## Predetermined gates
+
+- Keep the exact accepted O101 package, observations and controls immutable. Use the same actual headless reload API and a positive calibration on the candidate. For the exact O101 dirty input, require one genuine `beforeunload` warning on the first attempt, a verified cancellation with the same document and exact edited fields and zero writes, then one warning on a separate deliberate reload and acceptance followed by a distinct document and the exact original saved history. Preserve exact related and unrelated native data. Both clean and explicit Save controls must still complete with zero dialogs and their exact respective durable records and editor contents.
+- Independently hold out edit then revert, untouched and edited local New, a rail-only draft, and a held Save with later input. Verify browser dialog handling and post-action editor identity. During a held Save, observe a real committed reply before releasing it, verify that the later input stays unsaved after adoption, and require a leave warning with no duplicate write. Rail-only loss and actual field values require explicit state and history checks. A dirty record removed elsewhere must remain protected if the existing editor keeps its draft. Exercise its later deliberate discard or recovery where the fixture reaches it without changing ownership rules.
+- Run existing validated sidebar and New draft holdouts, unit and build checks on exact source. Decline the candidate if a clean user receives a warning, if a dirty cancellation loses work, if a later draft causes an extra save, or if the causal owned interaction and durable data remain unverified. Headless navigation will use only exact released packages and owned profiles. Any resource, observer or unsupported navigation stop leaves its affected claim unresolved.
+
+This experiment covers browser-managed navigation warnings where Chrome allows them. The browser can suppress a warning without prior activation or in other lifecycle conditions. Native close, crash recovery, assistive-technology speech and user incidence remain separate questions. [HTML navigation conditions](https://html.spec.whatwg.org/multipage/browsing-the-web.html#checking-if-unloading-is-canceled)
