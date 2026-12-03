@@ -1,0 +1,7 @@
+# Investigate the original file-ownership holdout
+
+The first O80 candidate scored 16/17 in the unchanged O40 suite. The simultaneous-claims group recorded both real directory snapshots. One Add committed once, its competitor declined with a busy result and zero renames, and the retry for the already committed Add reported a collision. The two final records both exist. The original group still fails its three predicates that require both attempts to decline, exact pre-retry bytes and both retries to succeed.
+
+The group exercises Add and file ownership. The two O80 changes are confined to Remove, and the exact file-store source and complete O40 observer match the accepted O76 comparator. The product liveness check follows the captured directory scan. If one child declines and exits before the peer checks its PID, the peer can then apply safely. The raw attempt does not observe the PID probe ordering, so this is a mechanism hypothesis.
+
+Run the frozen O40 suite once against the original pinned O76 package, with a separate first-comparator receipt and the same observer. Keep the candidate's failed score. Check the exact publications, renames, outcomes and saved history. A matching old-package failure can identify a pre-existing nondeterministic requirement to investigate separately. If the comparator does not reproduce, keep the unresolved difference and withhold integration until independent review can establish the boundary without replacing the original checks. This is a comparison, with no second candidate run.
