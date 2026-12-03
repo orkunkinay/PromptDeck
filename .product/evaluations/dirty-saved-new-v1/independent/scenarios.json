@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cases": [
+    "rail-only-New-decisions",
+    "held-save-later-New-cancel"
+  ],
+  "fixture": {
+    "a": {
+      "id": "o81-a",
+      "title": "O81 Alpha",
+      "command": "/o81-a",
+      "content": "PERSISTED ALPHA",
+      "aliases": [
+        "/alpha81"
+      ]
+    },
+    "b": {
+      "id": "o81-b",
+      "title": "O81 Beta",
+      "command": "/o81-b",
+      "content": "PERSISTED BETA",
+      "aliases": [
+        "/beta81"
+      ]
+    }
+  },
+  "draft": {
+    "title": "O81 Alpha edited",
+    "content": "UNSAVED ALPHA TEXT\nsecond line",
+    "aliases": "/alpha81, /edited81",
+    "changelog": "Unsaved note81"
+  },
+  "dialogPolicy": "Record/dismiss Cancel questions; accept only separately armed second rail-only New. No staged editor typing before return.",
+  "independent": {
+    "railLabel": "LOCAL RAIL LABEL 86",
+    "submittedDescription": "EARLIER SAVED DESCRIPTION 86",
+    "submittedNote": "Earlier version note86",
+    "laterDescription": "LATER UNSAVED DESCRIPTION 86",
+    "laterTags": "late86, retained86",
+    "holdMs": 10000
+  }
+}
