@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "discovery-only; fixture authority gates are not product acceptance scores",
+  "database": "PromptDeckDB",
+  "stores": ["prompts", "meta"],
+  "seedMarker": "seeded",
+  "viewport": {"width": 320, "height": 640},
+  "fixture": {
+    "cedar": {"id":"popup-cedar-owned","title":"Cedar reusable review","command":"/cedar-owned","aliases":[],"content":"OWNED CEDAR CONTENT"},
+    "orchid": {"id":"popup-orchid-owned","title":"Orchid release checklist","command":"/orchid-owned","aliases":[],"content":"OWNED ORCHID CONTENT"}
+  },
+  "configuredTrigger": "!?",
+  "cases": ["populated", "completed-empty-seeded", "bounded-native-pending", "popup-only-native-version-error"],
+  "pending": {"maxRequests":4096,"maxDurationMs":2000,"releaseWaitMs":3000,"methods":"Alternating native get on prompts and meta in one earlier readwrite transaction; no put/add/delete/clear; stop enqueuing on release and await genuine complete"},
+  "pendingProof": ["Earlier blocker active over prompts+meta before the popup's actual scoped transaction/read","Popup native repository read requested but not completed while blocker is active","Observer-requested release stops reads, blocker genuinely completes, then popup prompt read and exact rows finish","If bounded cap expires before proof, retain stopped/inconclusive setup. Do not increase cap or score pending from blank DOM alone"],
+  "versionError": "Know actual native db.version first; require >=2; only popup realm forwards actual IDBFactory.open(PromptDeckDB) to knownVersion-1 and records genuine request VersionError. No fake error or success. Existing prep options tab closes before actual Open manager, so recovery loads a new untouched options tab.",
+  "readCompletion": "Observe native prompt-store cursor terminal-null/getAll success plus actual transaction completion, not DOM blank or PROMPTS_LIST mock",
+  "durableComparison": "Same complete actual native prompts+meta snapshot before/after, including derived commandTokens. Public fixture/API rows are separate and never equated to raw store objects.",
+  "guards": "O85 strict headless, zero permissions, extension-origin-only page requests, all clipboard APIs rejected and all execCommand calls blocked with seven-call preflight, unexpected dialogs dismissed, actual Chromium binary and Git/archive/artifact preflight",
+  "limits": {"caseMs":30000,"overallMs":120000,"rawBytes":2097152,"closureMs":5000},
+  "observations": "Actual 320px geometry, header/trigger guidance, row titles/commands, live/status/alert nodes and Open manager bounds/hit/AX. Separate absent status, task consequence and working recovery. Manifest page is not a native toolbar invocation; AX is not AT speech.",
+  "schedule": "No Chromium or product runtime until separate coordinator release; offline own-fixture/syntax/Git/file checks only before release"
+}
