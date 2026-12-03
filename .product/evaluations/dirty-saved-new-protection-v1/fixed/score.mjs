@@ -35,7 +35,7 @@ const results = raw.cases.map(c => {
       checks.usableStageFocus = after.ui.active === 'Prompt title' && title.selection[0] === 0 && title.selection[1] === title.value.length && title.value.length > 0;
       checks.untouchedStageReturnsSaved = equal(values(final), values(original)) && equal(final.extra.rail, original.extra.rail) && equal(final.extra.defaultVersion, original.extra.defaultVersion) && !final.ui.unsavedIndicator;
     } else if (c.kind === 'failed-read') {
-      checks.failureKeepsDraft = equal(values(before), values(after)) && equal(values(before), values(final)) && after.ui.unsavedIndicator && equal(before.extra.rail, after.extra.rail);
+      checks.failureKeepsDraft = equal(values(before), values(after)) && equal(values(before), values(final)) && equal(before.extra.rail, after.extra.rail) && after.extra.query === before.extra.query && final.extra.query === before.extra.query && equal(after.ui.selectedCommands, ['/o81-a']);
       checks.failureFeedback = /could not read|failed|unavailable|try again/i.test(after.ui.bodyText) && c.newBoundary.deliveredReply?.ok === false;
     } else {
       const later = state('later-owned-state-before-release');
