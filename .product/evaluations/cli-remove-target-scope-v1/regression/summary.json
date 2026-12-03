@@ -1,0 +1,260 @@
+[
+  {
+    "name": "o48-fixed-first",
+    "revision": "d14d20135525d944ce8aafe48f2fc9e2443b80de",
+    "groups": {
+      "passed": 7,
+      "total": 7
+    },
+    "assertions": {
+      "passed": 70,
+      "total": 70
+    },
+    "failures": [
+      {
+        "id": "stale-versioned-edit",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "nativePromptBeforeMutation": true,
+          "nonzeroConflict": true,
+          "actionableReview": true,
+          "libraryBytesExact": true,
+          "libraryNotTouched": true,
+          "currentRecordExact": true,
+          "explicitFreshConfirmation": true
+        }
+      },
+      {
+        "id": "stale-same-command-recreated",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "nativePromptBeforeMutation": true,
+          "nonzeroConflict": true,
+          "actionableReview": true,
+          "libraryBytesExact": true,
+          "libraryNotTouched": true,
+          "currentRecordExact": true,
+          "equalIdRecreationPrecondition": true
+        }
+      },
+      {
+        "id": "ordinary-affirmative",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "nativePromptBeforeMutation": true,
+          "success": true,
+          "onlyTargetRemoved": true
+        }
+      },
+      {
+        "id": "ordinary-cancel",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "nativePromptBeforeMutation": true,
+          "cancelSuccess": true,
+          "cancelBytesExact": true,
+          "cancelNotTouched": true
+        }
+      },
+      {
+        "id": "explicit-yes-bypass",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "success": true,
+          "onlyTargetRemoved": true
+        }
+      },
+      {
+        "id": "noninteractive-bypass",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "success": true,
+          "onlyTargetRemoved": true
+        }
+      },
+      {
+        "id": "unrelated-change",
+        "checks": {
+          "exactConfirmationCount": true,
+          "singleOrNoAnswer": true,
+          "noWaitingRetry": true,
+          "mutationCompleted": true,
+          "settingsExact": true,
+          "unrelatedRecordsExact": true,
+          "nativePromptBeforeMutation": true,
+          "success": true,
+          "onlyTargetRemoved": true
+        }
+      }
+    ],
+    "raw": {
+      "file": "o48-fixed-first.raw.json.gz",
+      "bytes": 725480,
+      "sha256": "137f331799bab9bef0fbc4efe41a567626273d0c25be65f9f5fcbbfd5fd08804",
+      "compressedBytes": 27351,
+      "compressedSha256": "8a9dbad99d4edcff3face012c5ebf7961a197c30f39e34e434901511606f9798"
+    }
+  },
+  {
+    "name": "o48-independent-first",
+    "revision": "d14d20135525d944ce8aafe48f2fc9e2443b80de",
+    "groups": {
+      "passed": 4,
+      "total": 4
+    },
+    "assertions": {
+      "passed": 31,
+      "total": 31
+    },
+    "failures": [
+      {
+        "id": "alias-handoff-and-fresh-confirmation",
+        "checks": {
+          "canonicalOwnerDisplayed": true,
+          "externalOperationsComplete": true,
+          "oneConfirmationAndAnswer": true,
+          "rejectedStaleConfirmation": true,
+          "reviewGuidance": true,
+          "exactSavedBytesOrAbsence": true,
+          "zeroSavedMutations": true,
+          "freshConfirmationTargetsCurrentAliasOwner": true,
+          "freshConfirmationPreservesOriginalOwner": true,
+          "freshPreservesOtherRecordsSettings": true
+        }
+      },
+      {
+        "id": "origin-already-deleted",
+        "checks": {
+          "canonicalOwnerDisplayed": true,
+          "externalOperationsComplete": true,
+          "oneConfirmationAndAnswer": true,
+          "rejectedStaleConfirmation": true,
+          "reviewGuidance": true,
+          "exactSavedBytesOrAbsence": true,
+          "zeroSavedMutations": true
+        }
+      },
+      {
+        "id": "whole-library-lost-during-confirmation",
+        "checks": {
+          "canonicalOwnerDisplayed": true,
+          "externalOperationsComplete": true,
+          "oneConfirmationAndAnswer": true,
+          "rejectedStaleConfirmation": true,
+          "reviewGuidance": true,
+          "exactSavedBytesOrAbsence": true,
+          "zeroSavedMutations": true
+        }
+      },
+      {
+        "id": "unrelated-edit-and-usage-only-positive",
+        "checks": {
+          "canonicalOwnerDisplayed": true,
+          "externalOperationsComplete": true,
+          "oneConfirmationAndAnswer": true,
+          "acknowledgedConfirmedRemoval": true,
+          "targetRemovedOnly": true,
+          "settingsExact": true,
+          "oneSavedMutation": true
+        }
+      }
+    ],
+    "raw": {
+      "file": "o48-independent-first.raw.json.gz",
+      "bytes": 375862,
+      "sha256": "ff33c1fe48df904ec134c65ea513b8beef9069c491c49c526c8a18c966aa59ad",
+      "compressedBytes": 13356,
+      "compressedSha256": "caa2d9e2c188976985c4921c67ecda1f41b30b38c424fab775b509bf12dbab9c"
+    }
+  },
+  {
+    "name": "o40-fixed-first",
+    "revision": "d14d20135525d944ce8aafe48f2fc9e2443b80de",
+    "groups": {
+      "passed": 16,
+      "total": 17
+    },
+    "assertions": {
+      "passed": 82,
+      "total": 85
+    },
+    "failures": [
+      {
+        "id": "simultaneous-published-claims",
+        "checks": {
+          "bothSnapshots": true,
+          "bothDeclineSafely": false,
+          "oldBytes": false,
+          "explicitRetries": false
+        }
+      }
+    ],
+    "raw": {
+      "file": "o40-fixed-first.raw.json.gz",
+      "bytes": 823604,
+      "sha256": "7c038e8a4e0925565771d0c06076d62ba47ada0e0224ea8469e0552aa5773eec",
+      "compressedBytes": 46492,
+      "compressedSha256": "05c63394f7b7cc193525a35eab4b6ad25cd13634ab8db741787b08580dae2e14"
+    }
+  },
+  {
+    "name": "o40-control-first",
+    "revision": "8e145e9f0dad71d3bc6882f2d78aa9e435d81a50",
+    "groups": {
+      "passed": 16,
+      "total": 17
+    },
+    "assertions": {
+      "passed": 82,
+      "total": 85
+    },
+    "failures": [
+      {
+        "id": "simultaneous-published-claims",
+        "checks": {
+          "bothSnapshots": true,
+          "bothDeclineSafely": false,
+          "oldBytes": false,
+          "explicitRetries": false
+        }
+      }
+    ],
+    "raw": {
+      "file": "o40-control-first.raw.json.gz",
+      "bytes": 826730,
+      "sha256": "59d9e09014ff17b6c12b11bb68414df827f9c025a66527d2551c74259f256465",
+      "compressedBytes": 46508,
+      "compressedSha256": "475841552473258f68611b916e0d7a993d9d5494a93c9455d89d843110bb06ae"
+    }
+  }
+]
