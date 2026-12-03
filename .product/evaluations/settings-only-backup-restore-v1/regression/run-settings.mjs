@@ -10,13 +10,17 @@ const [releasePath, rawPath, ownedParent] = process.argv.slice(2);
 if (!releasePath || !rawPath || !ownedParent) throw Error('EXACT_RELEASE NEW_RAW OWNED_PARENT required');
 const release = JSON.parse(await fs.readFile(releasePath));
 const original = '.product/evaluations/backup-settings-browser-v1/run.mjs';
+const initialCandidate = '.product/evaluations/settings-only-backup-restore-v1/candidate-verification.json';
+const noReplayCandidate = '.product/evaluations/settings-only-backup-restore-v1/candidate-transport-verification.json';
+const candidatePath = release.candidateVerificationPath ?? initialCandidate;
+if (![initialCandidate, noReplayCandidate].includes(candidatePath)) throw Error('Unexpected candidate receipt');
 const required = [
   '.product/evaluations/settings-only-backup-restore-v1/regression/run-settings.mjs',
   original,
   '.product/evaluations/backup-settings-browser-v1/fixture.json',
   '.product/evaluations/manager-render-diagnosis-v1/observer.mjs',
   '.product/evaluations/v1/run-owned-chromium.py',
-  '.product/evaluations/settings-only-backup-restore-v1/candidate-verification.json'
+  candidatePath
 ];
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const exactRevision = revision => execFileSync('git', ['rev-parse', '--verify', `${revision}^{commit}`],
@@ -29,7 +33,7 @@ for (const [file, hash] of Object.entries(release.observerHashes)) {
   const committed = execFileSync('git', ['show', `${release.freezeRevision}:${file}`], { timeout: 3000, maxBuffer: 4194304 });
   if (!actual.equals(committed) || sha(actual) !== hash) throw Error(`Exact observer mismatch: ${file}`);
 }
-const candidate = JSON.parse(await fs.readFile(required.at(-1)));
+const candidate = JSON.parse(await fs.readFile(candidatePath));
 if (candidate.verified !== true || release.revision !== candidate.revision ||
     await fs.realpath(release.source) !== await fs.realpath(candidate.source) ||
     release.optionsSha256 !== candidate.optionsSha256) throw Error('Exact candidate artifact required');
