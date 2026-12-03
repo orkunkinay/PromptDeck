@@ -60,7 +60,7 @@ async function closeOwned() {
 try {
   for (const kind of spec.cases) {
     if (deadlineHit) throw new Error('Overall90s cap reached');
-    current = { kind, states: [], dialogs: [], errors: [], blockedRequests: [] };
+    current = { kind, phase: 'setup', states: [], dialogs: [], errors: [], blockedRequests: [] };
     report.active = current;
     const profile = path.join(temporary, kind);
     context = await chromium.launchPersistentContext(profile, {
@@ -82,7 +82,7 @@ try {
     page.setDefaultTimeout(5000);
     page.on('pageerror', error => current.errors.push(String(error)));
     page.on('dialog', async dialog => {
-      current.dialogs.push({ type: dialog.type(), message: dialog.message(), policy: 'dismiss' });
+      current.dialogs.push({ phase: current.phase, type: dialog.type(), message: dialog.message(), policy: 'dismiss' });
       await dialog.dismiss();
     });
     await page.goto(origin + '/src/options/index.html');
@@ -117,13 +117,15 @@ try {
       start.ui.fields['Prompt content'].value !== spec.draft.content || start.ui.fields.Aliases.value !== spec.draft.aliases ||
       start.ui.fields.Changelog.value !== spec.draft.changelog)) throw new Error('Actual authored dirty values not confirmed');
     const readCount = await page.evaluate(() => window.observerReceipts.filter(r => r.message.type === 'PROMPTS_LIST').length);
+    current.phase = 'actual-New';
     await page.getByRole('button', { name: 'New prompt', exact: true }).click();
     await page.waitForFunction(() => !document.querySelector('[aria-label="New prompt"]').disabled);
     await settle(page);
     const afterNew = await snapshot(page, 'after-New-settled-or-dialog-dismissed');
     current.states.push(afterNew);
     current.freshRead = afterNew.ui.receipts.filter(r => r.message.type === 'PROMPTS_LIST').slice(readCount).map(r => ({ ok: r.reply?.ok, ids: r.reply?.data?.map(p => p.id) }));
-    current.stageObserved = typeof afterNew.ui.fields.Command?.value === 'string' &&
+    current.stageObserved = afterNew.ui.newStageMarkerPresent && afterNew.ui.newStageMarkerVisible &&
+      typeof afterNew.ui.fields.Command?.value === 'string' &&
       afterNew.ui.fields.Command.value.length > 0 && Boolean(afterNew.ui.fields['Prompt title']) &&
       Boolean(afterNew.ui.fields['Prompt content']) &&
       !before.saved.some(p => p.command.slice(1) === afterNew.ui.fields.Command.value) &&
@@ -131,10 +133,16 @@ try {
     if (!current.dialogs.length && (!current.freshRead.some(r => r.ok && equal(r.ids?.sort(), ['o81-a', 'o81-b'])) || !current.stageObserved)) {
       throw new Error('No genuine fresh-list/actual-stage observation; state retained');
     }
+    current.phase = 'return-to-saved-A';
     await selectCommand(page, spec.fixture.a.command);
     await settle(page);
     const final = await snapshot(page, 'returned-to-saved-A');
     current.states.push(final);
+    current.finalIdentityVerified = final.ui.fields.Command?.value === spec.fixture.a.command.slice(1) &&
+      equal(final.ui.selectedCommands, [spec.fixture.a.command]) && !final.ui.newStageMarkerPresent &&
+      final.saved.some(prompt => prompt.id === spec.fixture.a.id && prompt.command === spec.fixture.a.command);
+    if (!current.finalIdentityVerified) throw new Error('Final saved A identity mismatch; exact state retained');
+    current.phase = 'complete';
     const clicks = final.ui.gestures.filter(g => g.type === 'click');
     current.observation = {
       savedLibraryExact: equal(before.saved, final.saved),

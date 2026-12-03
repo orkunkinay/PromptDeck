@@ -75,6 +75,8 @@ export async function snapshot(page, label) {
       }));
       return {
         fields,
+        newStageMarkerPresent: Boolean(document.querySelector('[data-pd-editor-new]')),
+        newStageMarkerVisible: [...document.querySelectorAll('[data-pd-editor-new]')].some(element => element.getClientRects().length > 0),
         active: document.activeElement?.getAttribute('aria-label') || document.activeElement?.tagName,
         selectedCommands: [...document.querySelectorAll('.pd-sidebar-prompts button[aria-current="true"] div.mt-1')].map(e => e.textContent.trim()),
         unsavedIndicator: [...document.querySelectorAll('span')].some(e => e.textContent.trim() === 'Unsaved changes' && e.getClientRects().length),
