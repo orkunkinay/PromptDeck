@@ -19,3 +19,11 @@ This is an evidence-gathering cycle. Exact durable state and the actual receipt 
 - Preserve all three journeys in one first sequence within 120 seconds, with 30 seconds per profile and an outer 135-second cap. Store a bounded raw receipt and the first actual visible outcome. Pin source, executable, package and observer inputs. Deny clipboard and external page requests in each owned profile.
 
 The existing stale-preview, committed-notification-failure and unconfirmed-transport outcomes remain separate benchmarks. A future candidate needs positive evidence for each outcome because a negative response alone cannot determine whether a write committed. [Guarded import and partial outcomes](../evaluations/import-staleness-v1/)
+
+## Observation and learning
+
+Confirmed all three predicted outcomes across 45/45 checks. Both exact validator refusals preserved the existing library and preferences while the manager reported uncertainty and asked the user to reload. Merge safely used the same mixed file bytes and added the valid record while retaining the incumbent and skipping the conflict. All three Apply attempts refreshed the recovery copy with the exact prior data. [First results](../evaluations/backup-validation-refusal-discovery-v1/first/score.json) · [Independent review](../evaluations/backup-validation-refusal-discovery-v1/independent-review.md)
+
+The 8.451-second first sequence used three verified owned headless profiles. Source-only preflight passed all five effective-list and validator controls. The first raw receipt is 333,949 bytes. Token and monetary accounting are unavailable. Product source stayed at the accepted O96 build. Real frequency, user comprehension and assistive speech require separate evidence.
+
+The observer records a trustworthy unexpected reply independently of whether a hypothesis matches. Exact-byte mode comparisons and precise refusal receipts let future experiments improve recovery feedback while preserving the behavior of safe merges. The next hypothesis is to validate the effective replacement before recovery or persistence and give the user a usable choice within the reviewed preview.
