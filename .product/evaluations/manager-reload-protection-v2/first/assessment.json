@@ -1,0 +1,122 @@
+{
+  "kind": "Synthetic fixed manager reload protection with calibrated CDP decision authority",
+  "resource": {
+    "exactRaw": true,
+    "profileIdentities": true,
+    "quiescence": true,
+    "deadline": true
+  },
+  "resourceVerified": true,
+  "observedArms": {
+    "count": 4,
+    "kinds": [
+      "calibration",
+      "clean",
+      "dirty",
+      "explicit-save"
+    ],
+    "complete": [
+      "calibration",
+      "clean",
+      "dirty",
+      "explicit-save"
+    ],
+    "outcomes": [
+      {
+        "kind": "calibration",
+        "complete": true,
+        "checks": {
+          "calibrated": true,
+          "guarded": true,
+          "noSyntheticSideEffects": true,
+          "noErrors": true,
+          "closed": true,
+          "calibratedEventAuthority": true
+        }
+      },
+      {
+        "kind": "clean",
+        "complete": true,
+        "observation": "control-completed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "cleanControl": true,
+          "noProductControlWarning": true,
+          "calibratedEventAuthority": true
+        }
+      },
+      {
+        "kind": "dirty",
+        "complete": true,
+        "observation": "warned-stayed-then-deliberately-proceeded",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "dirtyBeforeReload": true,
+          "noSaveBeforeReload": true,
+          "originalDurableDraftAbsent": true,
+          "exactFirstWarningStay": true,
+          "exactReviewedDraftBeforeSecondAction": true,
+          "separateSecondReloadWarning": true,
+          "explicitProceedNewReloadDocument": true,
+          "exactOriginalDurableHistoryAfterProceed": true,
+          "deliberateReopenedSavedEditor": true,
+          "zeroWritesThroughStayAndProceed": true,
+          "proceedGuard": true,
+          "calibratedEventAuthority": true
+        }
+      },
+      {
+        "kind": "explicit-save",
+        "complete": true,
+        "observation": "control-completed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "explicitSaveControl": true,
+          "exactOneSave": true,
+          "noProductControlWarning": true,
+          "calibratedEventAuthority": true
+        }
+      }
+    ]
+  },
+  "runnerExitCode": 0,
+  "comparisonComplete": true,
+  "observationDeadlineMet": true,
+  "outcome": "fixed-candidate-pass",
+  "hypothesis": "warning-protection-supported-on-this-configuration",
+  "observedDirtyOutcome": "warned-stayed-then-deliberately-proceeded",
+  "scope": "Synthetic candidate current extension-document reload only; no browser-quit, native window-close, crash, prevalence or other-configuration claim"
+}
