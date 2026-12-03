@@ -1,0 +1,7 @@
+# Exact CLI removal candidate
+
+Candidate source `d14d20135525d944ce8aafe48f2fc9e2443b80de` changes only `src/cli/run.ts` and `src/core/library.ts` relative to the frozen fixed baseline evidence commit. The exact source archive built with the repository's existing CLI command has bundle SHA-256 `df1ffb90850d3b1a12fe86feb96abd3e28337f7cca697413002371d3e5db635e`. Its archived CLI and library source hashes are `be84d33a8047cd28e65e2696925e7affd67646c0480c812c37ba5f26dbb1d80f` and `88bffdea80311293de8a9e9f103cff6d62b27824391265f78d86acf2b32e0277`.
+
+Direct removal qualifies the complete address against a read-only snapshot before a write transaction. Interactive confirmation qualifies the same complete address before loading an authoritative record to name in the prompt. The transaction resolves the complete address and checks the existing confirmed authoring snapshot. General read/edit suffix handling did not change. [Frozen criteria](../../experiments/080-cli-remove-target-scope.md)
+
+The previous session expired while the built candidate and first baseline receipts were already recorded. Recovery verified the ledger, unchanged source and bundle, and no owned trial process. The candidate is released once in the renewed session. Both original baselines and their stopping rules carry forward. The inactive wall-clock interval supplies no evaluation or resource-usage sample. [Fixed baseline](baseline-first.json) · [Independent baseline](independent/baseline-first.md)
