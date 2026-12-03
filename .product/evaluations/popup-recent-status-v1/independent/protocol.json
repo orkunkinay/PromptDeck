@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "kind": "synthetic-independent-popup-recent-status-acceptance",
+  "database": "PromptDeckDB",
+  "stores": [
+    "prompts",
+    "meta"
+  ],
+  "seedMarker": "seeded",
+  "viewport": {
+    "width": 320,
+    "height": 640
+  },
+  "fixture": {
+    "record0": {
+      "id": "o92-row-0",
+      "title": "O92 H distinct title",
+      "command": "/o92-0",
+      "aliases": [
+        "/alternate92-0"
+      ],
+      "content": "EXACT O92 BODY 0\nsecond line"
+    },
+    "record1": {
+      "id": "o92-row-1",
+      "title": "O92 G distinct title",
+      "command": "/o92-1",
+      "aliases": [
+        "/alternate92-1"
+      ],
+      "content": "EXACT O92 BODY 1\nsecond line"
+    },
+    "record2": {
+      "id": "o92-row-2",
+      "title": "O92 F distinct title",
+      "command": "/o92-2",
+      "aliases": [
+        "/alternate92-2"
+      ],
+      "content": "EXACT O92 BODY 2\nsecond line"
+    },
+    "record3": {
+      "id": "o92-row-3",
+      "title": "O92 E distinct title",
+      "command": "/o92-3",
+      "aliases": [
+        "/alternate92-3"
+      ],
+      "content": "EXACT O92 BODY 3\nsecond line"
+    },
+    "record4": {
+      "id": "o92-row-4",
+      "title": "O92 D distinct title",
+      "command": "/o92-4",
+      "aliases": [
+        "/alternate92-4"
+      ],
+      "content": "EXACT O92 BODY 4\nsecond line"
+    },
+    "record5": {
+      "id": "o92-row-5",
+      "title": "O92 C distinct title",
+      "command": "/o92-5",
+      "aliases": [
+        "/alternate92-5"
+      ],
+      "content": "EXACT O92 BODY 5\nsecond line"
+    },
+    "record6": {
+      "id": "o92-row-6",
+      "title": "O92 B distinct title",
+      "command": "/o92-6",
+      "aliases": [
+        "/alternate92-6"
+      ],
+      "content": "EXACT O92 BODY 6\nsecond line"
+    },
+    "record7": {
+      "id": "o92-row-7",
+      "title": "O92 A distinct title",
+      "command": "/o92-7",
+      "aliases": [
+        "/alternate92-7"
+      ],
+      "content": "EXACT O92 BODY 7\nsecond line"
+    }
+  },
+  "configuredTrigger": "<>",
+  "cases": [
+    "bounded-native-pending",
+    "settings-failed-list-success",
+    "settings-held-list-success"
+  ],
+  "pending": {
+    "maxRequests": 4096,
+    "maxDurationMs": 2000,
+    "releaseWaitMs": 3000,
+    "methods": "Alternating native get on prompts and meta in one earlier readwrite transaction; no put/add/delete/clear; stop enqueuing on release and await genuine complete"
+  },
+  "pendingProof": [
+    "Earlier blocker active over prompts+meta before the popup's actual scoped transaction/read",
+    "Popup native repository read requested but not completed while blocker is active",
+    "Observer-requested release stops reads, blocker genuinely completes, then popup prompt read and exact rows finish",
+    "If bounded cap expires before proof, retain stopped/inconclusive setup. Do not increase cap or score pending from blank DOM alone"
+  ],
+  "versionError": "Know actual native db.version first; require >=2; only popup realm forwards actual IDBFactory.open(PromptDeckDB) to knownVersion-1 and records genuine request VersionError. No fake error or success. Existing prep options tab closes before actual Open manager, so recovery loads a new untouched options tab.",
+  "readCompletion": "Observe native prompt-store cursor terminal-null/getAll success plus actual transaction completion, not DOM blank or PROMPTS_LIST mock",
+  "durableComparison": "Same complete actual native prompts+meta snapshot before/after, including derived commandTokens. Public fixture/API rows are separate and never equated to raw store objects.",
+  "guards": "O85 strict headless, zero permissions, extension-origin-only page requests, all clipboard APIs rejected and all execCommand calls blocked with seven-call preflight, unexpected dialogs dismissed, actual Chromium binary and Git/archive/artifact preflight",
+  "limits": {
+    "caseMs": 30000,
+    "overallMs": 90000,
+    "rawBytes": 2097152,
+    "closureMs": 5000
+  },
+  "observations": "Actual 320px geometry, header/trigger guidance, row titles/commands, live/status/alert nodes and Open manager bounds/hit/AX. Separate absent status, task consequence and working recovery. Manifest page is not a native toolbar invocation; AX is not AT speech.",
+  "schedule": "No Chromium or product runtime until separate coordinator release; offline own-fixture/syntax/Git/file checks only before release",
+  "prelaunchHardening": {
+    "launch": "Remaining launch timeout is min(15s, overall remaining, case remaining); register close listener before checking late return and close before setup if deadline elapsed",
+    "setup": "Exact complete raw identities plus ordered unique lowercase commandTokens from Git-matched source, exact seeded-only metadata including empty case",
+    "pending": "Same two-RAF DOM/geometry/AX/status capture before release, but skip pending PNG and filesystem I/O until release; same finite caps and genuine completion gate"
+  },
+  "independentScope": "Eight complete records; native pending plus opposite settings failure and genuine settings hold; no browser launch until released"
+}
