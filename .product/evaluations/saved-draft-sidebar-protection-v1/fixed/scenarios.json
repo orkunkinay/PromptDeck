@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cases": [
+    "cancel-same-row",
+    "affirmative-discard",
+    "rail-discard",
+    "clean-navigation",
+    "completed-save-navigation"
+  ],
+  "fixture": {
+    "a": {
+      "id": "o81-a",
+      "title": "O81 Alpha",
+      "command": "/o81-a",
+      "content": "PERSISTED ALPHA",
+      "aliases": [
+        "/alpha81"
+      ]
+    },
+    "b": {
+      "id": "o81-b",
+      "title": "O81 Beta",
+      "command": "/o81-b",
+      "content": "PERSISTED BETA",
+      "aliases": [
+        "/beta81"
+      ]
+    }
+  },
+  "draft": {
+    "title": "O81 Alpha edited",
+    "content": "UNSAVED ALPHA TEXT\nsecond line",
+    "aliases": "/alpha81, /edited81",
+    "changelog": "Unsaved note81"
+  },
+  "dialogPolicy": "Cancel case dismisses, affirmative and rail accept through owned headless protocol; other controls record unexpected dialogs."
+}

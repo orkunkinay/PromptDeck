@@ -1,0 +1,25 @@
+# Saved sidebar draft protection fixed v1
+
+Prepared before any runtime or candidate execution under preregistration1270d70. O81/O82 observers and first raw remain untouched. Uses the calibrated complete metadata generator from manager-fixture-preflight-v1; offline fixture checks pass, with both persisted titles below30characters and required createdBy/changelog retained.
+
+```sh
+node .product/evaluations/saved-draft-sidebar-protection-v1/fixed/preflight.mjs
+node .product/evaluations/saved-draft-sidebar-protection-v1/fixed/run.mjs EXACT_SOURCE_ROOT EXACT_REVISION OPTIONS_SHA256 EXECUTABLE_SHA256 NEW_RAW_JSON
+node .product/evaluations/saved-draft-sidebar-protection-v1/fixed/score.mjs NEW_RAW_JSON NEW_SCORE_JSON
+```
+
+Five fixed fresh-profile journeys:
+
+- Dirty text/metadata A: click the same active row without a question or draft change, then B and Cancel through owned browser dialog protocol. Exact four authored fields, unsaved indicator, selected A and query remain; invoking B row retains browser-local focus. Return to A still preserves the draft.
+- Independent dirty A: affirm one truthful discard question, select exact B, return A clean from persisted state, with exact full saved library/query and zero mutation attempts.
+- Version-rail-only label edit: confirm discard, B then A. Exact saved v1 label/default/version history reappears, unsaved state disappears and no stale rail proposal survives; full library stays exact. This avoids adding a second version solely to exercise a label edit.
+- Clean A→B→A: immediate, no question, no write, exact fields/store/query.
+- Own completed Save→B→A: acknowledged exact edited title/body/aliases and version changelog before navigation; one deliberate PROMPTS_SAVE, no question, saved edited state survives cleanly.
+
+The query is o81, which keeps both exact command rows available. Select only the unique visible button containing the exact nested command. Runtime preflight verifies actual persisted A/B records, bare editor command, selected row, title/body/aliases before gestures; dirty preflight verifies all authored text and visible Unsaved changes. Snapshots record query, rail labels/default, actual active/focused command, all fields, full library and every runtime reply/request. Scoring compares values rather than caret normalization for ordinary navigation. It separately checks exact chosen default and saved versions via the full library.
+
+Only affirmative-discard and rail-discard dialogs are accepted; Cancel, clean and Save controls dismiss any dialog and record it, so unexpected questions fail their frozen policy. Questions use the isolated headless dialog protocol with wholly synthetic data; no user data is discarded. Playwright browser-local trusted events are observed, nonzero and at least two navigation clicks. No native device/global input/window interaction occurs.
+
+Reuse guarded runtime plumbing from the reviewed O82 observer: pinned actual options/executable hashes before launch; fresh owned profile per case; no granted permissions; exact own-extension-origin page route only; all navigator clipboard methods and execCommand copy/cut/paste denied without delegation; seven-route owned preflight; exclusive0600 new output;90-second overall watchdog,4MiB output cap, five-second page/cleanup bounds and15-second launch bound. Record close event, successful close, no owned pages and removed profile. Preserve partial raw on any first fault and report before repair. Fixture setup writes only the owned synthetic extension store; measured non-Save journeys must attempt no mutation. No product, ledger, user session, real clipboard or network operation is part of this suite.
+
+No browser trial has run. Baseline/candidate must use the same frozen runner/scorer and separate exact released artifacts. Offline preparation consists only of syntax and complete fixture-shape checks using the already actual-validator-calibrated generator. Independent different fields/keyboard/in-flight Save and O25/O29/O33/O39 regressions remain separate requirements. This experiment covers saved-sidebar selection only; New, close/reload and multi-draft storage are outside scope. No latency, adoption or natural-frequency inference is made.
