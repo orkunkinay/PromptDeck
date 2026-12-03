@@ -1,0 +1,9 @@
+# Independent review of the New departure discovery
+
+The 88,288-byte first raw matches SHA-256 `f61febb2d53bb6b920d3212e9358a1bcb4ecd1527dc870479a35091cd4b0ab75`. The release revision names the verified Git object. Options, main source, runner, helper, scenarios and fixture match the actual archived package and frozen files. The offline check rejected the old mistyped identifier before any browser opened. [Release](baseline-release.json) · [First receipt](first-receipt.json)
+
+Before New, saved A has an actual Unsaved changes indicator and exact edited title, aliases, body and note. The New click sends a real successful list read with the two saved IDs. The visible transient stage has the nonempty command and no selected saved row, with New Prompt focused and selected. No stage field receives an input gesture. Returning to A restores its exact stored editor values and loses all four local changes with zero questions and zero mutation attempts. The complete two-record saved library is deeply equal. [First raw](first-raw.json)
+
+The clean control also reaches the actual New stage with title focus and returns to the expected saved A. Both cases use two trusted local clicks, pass the seven-route guard preflights, record zero clipboard calls or off-origin requests, and close and remove their owned profiles. These are owned lifecycle receipts. The test has no outcome for a held Save, a failed read after consent, a later input competing with New, a rail-only draft or external saved changes.
+
+Proceed to a narrow deliberate-departure experiment. Ask before initiating New from a dirty saved prompt, then retain that draft until a successful still-current stage transition. Independently hold the read response and test a failed read, later input and pending acknowledged work. [Product experiment](../../experiments/086-protect-unsaved-edits-on-new.md)
