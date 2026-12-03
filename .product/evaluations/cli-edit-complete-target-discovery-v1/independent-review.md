@@ -1,0 +1,7 @@
+# Independent review of direct CLI edit scope
+
+The five cases completed with their exact read controls and stored readback. The four qualified edits each exited successfully and reported `Updated /incident (incident-owner).` In each case the only record change was the base prompt's default v2 content, its mirrored body and the update time. The library update time also changed. The complete older v1, variant, settings and unrelated record remained unchanged.
+
+The version and alias-variant read controls returned their exact distinct byte sequences. The unique literal `/incident:v1` record was read independently by ID. The direct edit of its complete command left that literal owner untouched and changed the base record's v2. The unknown suffix produced the same default-version update. The ordinary unsuffixed control changed exactly its intended owner. All post-action reads left the stored bytes unchanged.
+
+The 317,174-byte decompressed raw matches SHA-256 `d975baf46f3f4bd389d82bcc5d76999a67f3cec261cf19a3d56f44a1bd91f93e`. All 21 direct subprocesses were reaped and the owned files were removed within the registered deadline. The observed product result supports testing a complete whole-target constraint at each edit entry point. Actual evidence here covers direct `--content --minor` and supplies no interactive editor or user-frequency measurement. [Assessment](first/assessment.json) · [Registered design](../../experiments/103-cli-edit-complete-target-discovery.md)
