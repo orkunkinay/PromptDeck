@@ -39,6 +39,11 @@ async function until(predicate, label) {
     await delay(5);
   }
 }
+function publish(file, text) {
+  const temporary = `${file}.tmp-${process.pid}`;
+  fs.writeFileSync(temporary, text);
+  fs.renameSync(temporary, file);
+}
 function read(file) { return JSON.parse(fs.readFileSync(file, 'utf8')); }
 function marker(slot, suffix) { return path.join(control, `${slot}.${suffix}`); }
 function state(library) {
@@ -95,13 +100,13 @@ try {
   const owners = ['a', 'b'].map(slot => ({ slot, ...read(marker(slot, 'claim.json')) }));
   if (owners[0].pid !== a.child.pid || owners[1].pid !== b.child.pid) throw Error('Child handshake PID mismatch');
   const namespace = path.join(root, '.paired.json.promptdeck-writers');
-  fs.writeFileSync(path.join(control, 'peers.json'), JSON.stringify({ library, namespace, owners }));
+  publish(path.join(control, 'peers.json'), JSON.stringify({ library, namespace, owners }));
   await until(() => fs.existsSync(marker('a', 'scan.json')) && fs.existsSync(marker('b', 'scan.json')), 'two original native scans');
   const scans = ['a', 'b'].map(slot => read(marker(slot, 'scan.json')));
   if (!scans.every(scan => owners.every(owner => scan.entries.some(entry => entry.name === path.basename(owner.claim))))) {
     throw Error('Native snapshots did not both contain both exact claims');
   }
-  fs.writeFileSync(path.join(control, 'release-scans'), 'native scan snapshots captured');
+  publish(path.join(control, 'release-scans'), 'native scan snapshots captured');
   await until(() => fs.existsSync(marker('a', 'live.json')) && fs.existsSync(marker('b', 'live.json')), 'two native peer liveness receipts');
   const live = ['a', 'b'].map(slot => read(marker(slot, 'live.json')));
   if (!live.every((receipt, i) => receipt.ownPid === owners[i].pid && receipt.pid === owners[1 - i].pid &&
@@ -109,7 +114,7 @@ try {
       receipt.peerClaim === owners[1 - i].claim && receipt.ownClaimExists && receipt.peerClaimExists)) {
     throw Error('Native peer liveness receipts not exact successful pair');
   }
-  fs.writeFileSync(path.join(control, 'release-live'), 'both real successful peer checks observed');
+  publish(path.join(control, 'release-live'), 'both real successful peer checks observed');
   const receipts = await Promise.all([a.done, b.done]);
   const traces = ['a', 'b'].map(slot => read(marker(slot, 'trace.json')));
   const beforeRetry = state(library);
@@ -128,6 +133,7 @@ try {
   report.retries = { receipts: [retryA, retryB], after: state(library),
     checks: { explicitBothSuccess: [retryA, retryB].every(receipt => receipt.status === 0 && /Added /.test(receipt.stderr)),
       exactBothRecordsAndOriginal: exactAdded(library, [['/live-a', 'A exact α\n'], ['/live-b', 'B exact β\n']]) } };
+  if (!Object.values(report.retries.checks).every(Boolean)) throw Error('Explicit retries failed; stop before uncontended arm');
   const singleLibrary = path.join(root, 'uncontended.json');
   fs.writeFileSync(singleLibrary, fixtureBytes);
   const singleReceipt = await start('single', singleLibrary, '/live-single', 'SINGLE exact\n', 'observe').done;

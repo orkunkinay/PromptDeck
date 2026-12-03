@@ -13,7 +13,9 @@ const marker = suffix => path.join(control, `${slot}.${suffix}`);
 function write(file, value) {
   const text = JSON.stringify(value);
   if (Buffer.byteLength(text) > 1024 * 1024) throw Error('Observer trace exceeds 1 MiB');
-  fs.writeFileSync(file, text);
+  const temporary = `${file}.tmp-${process.pid}`;
+  fs.writeFileSync(temporary, text);
+  native.renameSync(temporary, file);
 }
 function save() { write(marker('trace.json'), state); }
 function wait(file) {
