@@ -17,7 +17,7 @@ import { ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { createVersion } from "../shared/versioning/versionService";
 import { commandToId, limitPromptTitle, nowIso, titleFromCommand } from "../shared/utils/id";
 import { FileStore, LibraryBusyError, LIBRARY_SCHEMA_VERSION, normalizePrompt, type FileStoreOptions } from "./fileStore";
-import { findPromptExact, parseToken, resolveToken, type TokenResolution } from "./resolve";
+import { findPromptExact, findPromptForRemoval, parseToken, resolveToken, type TokenResolution } from "./resolve";
 
 export interface ImportSummary extends ImportResult {
   warnings: string[];
@@ -259,12 +259,11 @@ export class PromptLibrary {
 
   /** Remove a prompt addressed by command/id/alias. Returns the removed prompt. */
   removePrompt(token: string, options: RemovePromptOptions = {}): Prompt {
-    const address = token.trim();
     const missing = `No prompt found for "${token}". Use the whole prompt's exact command, alias or ID.`;
-    if (!options.expectedPrompt && !findPromptExact(this.store.readSnapshot().prompts, address)) throw new Error(missing);
+    if (!options.expectedPrompt && !findPromptForRemoval(this.store.readSnapshot().prompts, token)) throw new Error(missing);
     return this.store.transaction((transaction) => {
       const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
-      const existing = library && findPromptExact(library.prompts, address);
+      const existing = library && findPromptForRemoval(library.prompts, token);
       if (options.expectedPrompt && !matchesExpectedPrompt(existing, options.expectedPrompt)) {
         throw new Error("This prompt changed since confirmation began. Review the current prompt and confirm deletion again.");
       }

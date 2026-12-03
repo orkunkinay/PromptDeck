@@ -10,7 +10,7 @@ import { clipboardAvailable as defaultClipboardAvailable, copyToClipboard, type 
 import { parsePromptDocument, promptTemplate, serializePromptDocument } from "../core/promptDocument";
 import { compilePrompt } from "../shared/promptCompiler/compiler";
 import { commandToId } from "../shared/utils/id";
-import { findPromptExact, parseToken, type TokenResolution } from "../core/resolve";
+import { findPromptExact, findPromptForRemoval, parseToken, type TokenResolution } from "../core/resolve";
 import { flagBool, flagString, parseArgs } from "./args";
 
 export const VERSION = "0.1.0";
@@ -428,13 +428,12 @@ async function cmdRemove(io: CliIO, positionals: string[], flags: Record<string,
   }
   try {
     const library = libraryFrom(io, flags);
-    const address = token.trim();
     const missing = `No prompt found for "${token}". Use the whole prompt's exact command, alias or ID.`;
     let expectedPrompt: Prompt | undefined;
     if (io.stdinIsTTY() && !flagBool(flags, "yes")) {
-      let existing = findPromptExact(library.store.readSnapshot().prompts, address);
+      let existing = findPromptForRemoval(library.store.readSnapshot().prompts, token);
       if (!existing) throw new Error(missing);
-      existing = findPromptExact(library.list(), address);
+      existing = findPromptForRemoval(library.list(), token);
       if (!existing) throw new Error(missing);
       const confirmed = await io.confirm(`Delete ${existing.command}? [y/N] `);
       if (!confirmed) {

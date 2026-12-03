@@ -26,18 +26,32 @@ function normalizeCommand(value: string): string {
   return value.toLowerCase().replace(/^\//, "");
 }
 
+function matchesExactAddress(prompt: Prompt, needle: string): boolean {
+  return normalizeCommand(prompt.command) === needle || prompt.id.toLowerCase() === needle ||
+    prompt.aliases.some((alias) => normalizeCommand(alias) === needle);
+}
+
 /**
- * Find a prompt by exact command, alias, or id (case-insensitive). Used for
+ * Find the first prompt by exact command, alias, or id (case-insensitive). Used for
  * destructive/addressing operations where fuzzy matching would be unsafe.
  */
 export function findPromptExact(prompts: Prompt[], name: string): Prompt | undefined {
   const needle = normalizeCommand(name);
   if (!needle) return undefined;
-  return prompts.find((prompt) => {
-    if (normalizeCommand(prompt.command) === needle) return true;
-    if (prompt.id.toLowerCase() === needle) return true;
-    return prompt.aliases.some((alias) => normalizeCommand(alias) === needle);
-  });
+  return prompts.find((prompt) => matchesExactAddress(prompt, needle));
+}
+
+/** Resolve a whole removal address only when exactly one record owns it. */
+export function findPromptForRemoval(prompts: Prompt[], token: string): Prompt | undefined {
+  const needle = normalizeCommand(token.trim());
+  if (!needle) return undefined;
+  let owner: Prompt | undefined;
+  for (const prompt of prompts) {
+    if (!matchesExactAddress(prompt, needle)) continue;
+    if (owner) throw new Error(`Ambiguous prompt target "${token}". Use a unique command, alias or ID for the prompt you want to remove.`);
+    owner = prompt;
+  }
+  return owner;
 }
 
 /**
