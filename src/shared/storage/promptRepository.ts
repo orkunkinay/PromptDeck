@@ -20,11 +20,11 @@ export interface PromptRepository {
   ensureSeeded(): Promise<void>;
 }
 
-function normalizePrompt(prompt: Prompt): Prompt {
+function normalizePrompt(prompt: Prompt, options: { preserveTitle?: boolean } = {}): Prompt {
   const defaultVersion = prompt.versions.find((version) => version.id === prompt.defaultVersionId) || prompt.versions[0];
   return {
     ...prompt,
-    title: limitPromptTitle(prompt.title),
+    title: options.preserveTitle ? prompt.title : limitPromptTitle(prompt.title),
     command: prompt.command.startsWith("/") ? prompt.command : `/${prompt.command}`,
     aliases: (prompt.aliases || []).map((alias) => (alias.startsWith("/") ? alias : `/${alias}`)),
     tags: prompt.tags || [],
@@ -103,7 +103,9 @@ export class DexiePromptRepository implements PromptRepository {
         lastUsedAt: existing.lastUsedAt,
         hostUseStats: existing.hostUseStats
       } : {};
-      let next = normalizePrompt({ ...prompt, ...usage, updatedAt: nowIso() });
+      let next = normalizePrompt({ ...prompt, ...usage, updatedAt: nowIso() }, {
+        preserveTitle: existing !== undefined && prompt.title === existing.title
+      });
 
       const content = options.content;
       if (existing && !options.minorEdit && content !== undefined) {
@@ -199,7 +201,7 @@ export class DexiePromptRepository implements PromptRepository {
         if (promptSnapshot(current) !== promptSnapshot(expectedPrompts)) throw new Error(IMPORT_STALE_ERROR);
       }
       await db.prompts.clear();
-      await db.prompts.bulkPut(prompts.map((prompt) => toStoredPrompt(normalizePrompt(prompt))));
+      await db.prompts.bulkPut(prompts.map((prompt) => toStoredPrompt(normalizePrompt(prompt, { preserveTitle: true }))));
     });
     try {
       await notifyPromptDeckStateChanged("import");
