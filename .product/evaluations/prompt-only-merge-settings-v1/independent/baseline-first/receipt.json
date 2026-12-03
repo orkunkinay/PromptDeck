@@ -1,0 +1,125 @@
+{
+  "kind": "First independent O90 baseline, original fixed observer outcomes retained",
+  "revision": "05b73b5e5ff4ab7baf182aad9af7d59fd2ae38ad",
+  "hashes": {
+    "runnerSha256": "661418728cad5b54baee09dda59101bd218d8f0cc25d7cf822206f135a9c3db8",
+    "fixtureSha256": "308b06fe2e386fc002f08906a75f6d93661fa7291496bf2c6e12496dedc43ea3",
+    "helperSha256": "a6d436afb6e86f0e3e92f499646679f393c964456bbffb0a89a48027b1c0174f"
+  },
+  "captures": [
+    {
+      "file": "first.raw.json.gz",
+      "decodedBytes": 414108,
+      "decodedSha256": "c9d48e6a1f5c475ec7b85bf77f47cd475a795a322557b9f52d69e874b2f18dc3",
+      "gzipBytes": 21132,
+      "gzipSha256": "08a2e7a724d399743b315fb24f263e1f2d070f046f05309a23cc7c68da673e17"
+    },
+    {
+      "file": "first.stdout.gz",
+      "decodedBytes": 1519,
+      "decodedSha256": "35057ee510c926662fa9a4d26c9df46efbbeb975da7caee03d2b255e2f64ad47",
+      "gzipBytes": 381,
+      "gzipSha256": "8240767b6dc6185609cabd1060bec29c907eadc5362e7f9b00f822af4a681903"
+    },
+    {
+      "file": "first.stderr.gz",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzipBytes": 20,
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    }
+  ],
+  "originalSummary": {
+    "completed": 3,
+    "passed": 0,
+    "total": 3,
+    "allPassed": false
+  },
+  "arms": [
+    {
+      "id": "prompt-only-after-replacement",
+      "checks": {
+        "exactSavedPrompts": true,
+        "exactRawSavedPrompts": false,
+        "exactSavedPreferences": false,
+        "exactRecoveryPrompts": true,
+        "exactRecoverySettings": true,
+        "exactSettingsPayload": true,
+        "exactMutationOrdering": false,
+        "actualAcknowledgements": true,
+        "expectedPromptSnapshot": true,
+        "trustedChoiceAndApply": true,
+        "distinctHeldPeerCommit": true,
+        "replaceGuard": true,
+        "noObserverErrorsOrDialogs": true,
+        "clipboardGuards": true
+      },
+      "passed": false,
+      "mutations": [
+        "PROMPTS_REPLACE_ALL",
+        "SETTINGS_SAVE"
+      ]
+    },
+    {
+      "id": "included-settings-merge",
+      "checks": {
+        "exactSavedPrompts": true,
+        "exactRawSavedPrompts": false,
+        "exactSavedPreferences": true,
+        "exactRecoveryPrompts": true,
+        "exactRecoverySettings": true,
+        "exactSettingsPayload": true,
+        "exactMutationOrdering": true,
+        "actualAcknowledgements": true,
+        "expectedPromptSnapshot": true,
+        "trustedChoiceAndApply": true,
+        "distinctHeldPeerCommit": true,
+        "replaceGuard": true,
+        "noObserverErrorsOrDialogs": true,
+        "clipboardGuards": true
+      },
+      "passed": false,
+      "mutations": [
+        "PROMPTS_REPLACE_ALL",
+        "SETTINGS_SAVE"
+      ]
+    },
+    {
+      "id": "prompt-only-replace-defaults",
+      "checks": {
+        "exactSavedPrompts": true,
+        "exactRawSavedPrompts": false,
+        "exactSavedPreferences": true,
+        "exactRecoveryPrompts": true,
+        "exactRecoverySettings": true,
+        "exactSettingsPayload": true,
+        "exactMutationOrdering": true,
+        "actualAcknowledgements": true,
+        "expectedPromptSnapshot": true,
+        "trustedChoiceAndApply": true,
+        "distinctHeldPeerCommit": true,
+        "replaceGuard": true,
+        "noObserverErrorsOrDialogs": true,
+        "clipboardGuards": true
+      },
+      "passed": false,
+      "mutations": [
+        "PROMPTS_REPLACE_ALL",
+        "SETTINGS_SAVE"
+      ]
+    }
+  ],
+  "observerFailure": null,
+  "calibrationIssue": "All three raw IndexedDB comparisons omitted the real internal commandTokens index field from expected fixture. Public exact prompts/history and recovery pass. Original scores remain unchanged; any correction needs separate source-grounded prospective calibration.",
+  "candidateRun": false,
+  "cleanup": {
+    "exitStatus": 0,
+    "outerBoundSeconds": 105,
+    "outerBoundExpired": false,
+    "elapsedMs": 10126.717,
+    "rawBytes": 414108,
+    "ownedProfileProcessesRemaining": [],
+    "ownedTemporaryChildrenRemaining": [],
+    "ownedBrowserTempRemoved": true
+  }
+}
