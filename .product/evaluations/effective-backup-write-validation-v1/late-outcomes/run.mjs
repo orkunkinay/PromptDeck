@@ -191,11 +191,23 @@ try {
         record.concurrentReceipts = await peer.evaluate(() => structuredClone(window.observerReceipts));
       }
       if (arm.id === 'stale-preview') await worker.evaluate(() => { globalThis.lateOutcome.transactions = []; });
+      await manager.evaluate(() => {
+        window.fixedReviewNode = document.querySelector('dialog[open]');
+        window.fixedReviewTextBeforeApply = window.fixedReviewNode?.innerText;
+      });
       record.applyStartedAt = Date.now();
       await manager.getByRole('button', { name: 'Apply import', exact: true }).click();
       const outcomeText = arm.id === 'notification-after-commit' ? 'Prompts were imported, but settings or the manager could not be refreshed.' :
         arm.id === 'lost-successful-reply' ? 'The import outcome could not be confirmed.' : 'Review the refreshed import preview before applying.';
-      await manager.getByRole('status').filter({ hasText: outcomeText }).first().waitFor();
+      await manager.waitForFunction(() => {
+        const replied = window.observerReceipts.some(item => item.message.type === 'PROMPTS_REPLACE_ALL' && Object.hasOwn(item, 'reply'));
+        if (!replied) return false;
+        const dialog = document.querySelector('dialog[open]');
+        if (!dialog) return true;
+        const apply = [...dialog.querySelectorAll('button')].find(button => button.textContent.trim() === 'Apply import');
+        return dialog === window.fixedReviewNode && dialog.innerText !== window.fixedReviewTextBeforeApply &&
+          Boolean(apply && !apply.disabled) && dialog.getAttribute('aria-busy') !== 'true';
+      });
       await settle(manager);
       record.after = await snapshot(manager, peer, 'settled-no-replay'); record.afterAt = Date.now(); record.states.push(record.after);
       record.workerTrace = await worker.evaluate(() => {
