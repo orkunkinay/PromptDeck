@@ -1,0 +1,28 @@
+{
+  "kind": "Matched effective backup pre-write validation fixed comparison",
+  "runtimeReleaseRequired": true,
+  "prospective": true,
+  "acceptedProductDecision": "585d26e46f1b29d1d5ccc112a95ff5582850dbe7",
+  "namedFreeze": null,
+  "browserLaunches": 0,
+  "cliExecutions": 0,
+  "productExecutions": 0,
+  "limits": {
+    "overallMs": 120000,
+    "caseMs": 30000,
+    "operationMs": 5000,
+    "closureMs": 5000,
+    "outerMs": 135000,
+    "rawBytes": 4194304
+  },
+  "requiredCases": [
+    "new-invalid-safe",
+    "mixed-safe-skip",
+    "mixed-update-refusal"
+  ],
+  "interpretation": "A proved guarded refusal can be a valid observation. Misleading UI wording is recorded separately. Any setup, guard, action, evidence or cleanup failure stops the first sequence as inconclusive; no retry or replacement baseline.",
+  "sourcePin": null,
+  "preregistration": "098-validate-effective-backup-write.md",
+  "baselineMethod": "100d162",
+  "baselineRaw": "350ed17"
+}
