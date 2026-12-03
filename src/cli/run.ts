@@ -428,10 +428,14 @@ async function cmdRemove(io: CliIO, positionals: string[], flags: Record<string,
   }
   try {
     const library = libraryFrom(io, flags);
-    const existing = library.resolve(token)?.prompt;
-    if (!existing) throw new Error(`No prompt found for "${token}".`);
+    const address = token.trim();
+    const missing = `No prompt found for "${token}". Use the whole prompt's exact command, alias or ID.`;
     let expectedPrompt: Prompt | undefined;
     if (io.stdinIsTTY() && !flagBool(flags, "yes")) {
+      let existing = findPromptExact(library.store.readSnapshot().prompts, address);
+      if (!existing) throw new Error(missing);
+      existing = findPromptExact(library.list(), address);
+      if (!existing) throw new Error(missing);
       const confirmed = await io.confirm(`Delete ${existing.command}? [y/N] `);
       if (!confirmed) {
         io.stderr("Aborted.");

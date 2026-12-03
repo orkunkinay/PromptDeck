@@ -259,13 +259,16 @@ export class PromptLibrary {
 
   /** Remove a prompt addressed by command/id/alias. Returns the removed prompt. */
   removePrompt(token: string, options: RemovePromptOptions = {}): Prompt {
+    const address = token.trim();
+    const missing = `No prompt found for "${token}". Use the whole prompt's exact command, alias or ID.`;
+    if (!options.expectedPrompt && !findPromptExact(this.store.readSnapshot().prompts, address)) throw new Error(missing);
     return this.store.transaction((transaction) => {
       const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
-      const existing = library && findPromptExact(library.prompts, parseToken(token).name);
+      const existing = library && findPromptExact(library.prompts, address);
       if (options.expectedPrompt && !matchesExpectedPrompt(existing, options.expectedPrompt)) {
         throw new Error("This prompt changed since confirmation began. Review the current prompt and confirm deletion again.");
       }
-      if (!library || !existing) throw new Error(`No prompt found for "${token}".`);
+      if (!library || !existing) throw new Error(missing);
       library.prompts = library.prompts.filter((prompt) => prompt.id !== existing.id);
       transaction.write(library);
       return existing;
