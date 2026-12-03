@@ -1,0 +1,9 @@
+# Backup scope and configuration portability
+
+Reviewed on 2026-12-03 for the empty own-backup question. Mozilla's bookmark documentation distinguishes replacement restoration from merging and warns that restoration overwrites existing bookmarks. This establishes a precedent for communicating effect before an operation. It supplies no current behavior evidence about empty PromptDeck files. [Firefox bookmark recovery](https://support.mozilla.org/en-US/kb/restore-bookmarks-from-backup-or-move-them#restoring-from-backups)
+
+Visual Studio Code documents local file export and import of settings profiles through its Profiles editor. This is a comparable way to transfer configuration independently from authored content. It supplies no evidence of demand for a separate PromptDeck preferences feature. [VS Code Profiles](https://code.visualstudio.com/docs/configure/profiles#_share-profiles)
+
+WCAG 2.2 expects a component with keyboard focus to remain at least partly visible. A control below the initial viewport may still be accessible after scrolling or focus. This distinction supports the decision to defer changing the recovery footer until a navigation check identifies an actual failure. [Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum)
+
+PromptDeck's existing mode copy states that Replace all local data deletes current data. The planner would take the incoming prompt list verbatim on that mode. A zero-count exception also risks an unrelated malformed-file path because v0 migration supplies a fallback empty array for missing prompts. Exact current own exports have an explicit array and meaningful saved settings. These source distinctions belong in any later hypothesis and regression gates. [Preview modes](../../../src/options/ImportPreviewModal.tsx) · [Planner](../../../src/shared/backup/importPlan.ts) · [Migration](../../../src/shared/backup/migrateBackup.ts)
