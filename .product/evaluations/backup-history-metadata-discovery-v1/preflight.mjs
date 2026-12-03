@@ -10,8 +10,10 @@ import { verifyRelease, sha } from '../popup-library-readiness-discovery-v1/pref
 const [releasePath, output] = process.argv.slice(2);
 if (!output) throw Error('RELEASE_JSON NEW_JSON required');
 const release = await verifyRelease(JSON.parse(await fs.readFile(releasePath)));
+const requestedSource = release.source;
+release.source = await fs.realpath(requestedSource);
 const fixtures = JSON.parse(await fs.readFile(new URL('./fixtures.json', import.meta.url)));
-const report = { release, kind: 'Exact parser and inert persistence handler preflight', cases: [], sourceHashes: {} };
+const report = { release, kind: 'Exact parser and inert persistence handler preflight', requestedSource, canonicalSource: release.source, cases: [], sourceHashes: {} };
 function checkInputs(bundle) {
   for (const input of Object.keys(bundle.metafile.inputs)) {
     if (input === '<stdin>' || input.startsWith('inert:')) continue;
@@ -49,6 +51,7 @@ try {
       }));
     } }] });
   assert.equal(substituted.size, 2);
+  report.inertSubstitutions = [...substituted];
   checkInputs(handler);
   for (const input of dependencies.keys()) {
     const relative = path.relative(release.source, input);
@@ -86,6 +89,9 @@ try {
   report.noDurablePersistence = true;
   report.parserBundleSha256 = sha(parser.outputFiles[0].contents);
   report.handlerBundleSha256 = sha(handler.outputFiles[0].contents);
+} catch (error) {
+  report.error = String(error.stack ?? error);
+  process.exitCode = 1;
 } finally {
   stop();
 }
