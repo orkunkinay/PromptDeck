@@ -1,0 +1,7 @@
+# Independent review of the first navigation run
+
+The 37,314-byte first raw receipt matches SHA-256 `e1f6b00a7c0caa49b9a9824082f186de3cc02c4bf1706d4cb284a73382456f47`. It names the exact frozen runner `e13d78e`, accepted options bundle and pinned Chromium executable. The actual page opened on the five seed records and recorded a rejected replacement. It contains zero completed cases, authored gestures or navigation dialogs. The active seed editor and its saved state remain intact in the fault snapshot. [First raw](first-raw.json) · [Summary](first-receipt.json)
+
+Both generated version objects omit string `changelog` and `createdBy: "local user"`. The actual pinned background requires those two fields in `isPromptVersion`. This is a specific malformed-fixture explanation for the recorded generic replacement error. The run supplies no evidence about leaving a dirty saved prompt. The owned context close event, returned closure and removed profiles are recorded. [Runtime validator](../../../src/background/index.ts)
+
+Close this first observation as inconclusive. A separately registered preflight can exercise the exact background handler with inert storage, reproduce the original rejection, and check complete metadata before spending another browser trial. Preserve independent conditions for the real saved fixture and editor after runtime replacement. [Next bounded experiment](../../experiments/082-manager-fixture-preflight.md)
