@@ -1,0 +1,15 @@
+# 108. Show backup refusals at the point of import
+
+On the integrated browser build, an empty desktop manager rejected invalid JSON and rendered the message below the viewport. The prior `Backup exported` success was visible both immediately before choosing the file and after the rejection. The narrow manager displayed the newer-schema refusal as an ordinary paragraph below the library delete action. Both actual journeys retained every saved prompt, setting and recovery value. The two inputs and widths differ, and the results do not isolate the effect of either one. [O107 comparison](../evaluations/pre-preview-backup-feedback-v1/first/assessment.json)
+
+**Hypothesis.** Put pre-preview refusal text in the manager's existing visible dismissible feedback region and clear the previous backup notification when a selected file starts processing. This makes the current action's outcome available without scrolling and preserves the failure's exact explanation. Successful backup preview and ordinary prompt editing keep their existing feedback and state semantics.
+
+## Frozen product gates
+
+- Replay both exact O107 files and viewport actions. Desktop malformed JSON and narrow newer-schema input each show one exact fully visible error with the browser alert role. The prior desktop success must be proved visible immediately before file selection and gone after the actual refusal. Full text fits the viewport and owns sampled hits, with a real screenshot. Neither refusal sends a write, refreshes the recovery copy or changes native and public saved state.
+- Independently select an invalid backup while a populated manager contains an unsaved editor draft. Observe the expected alert and unchanged complete draft, persisted record history, settings and recovery. Dismiss the alert, then open the exact populated O105 file and Cancel its real preview. Use the normal visible controls and check no stale error, Save state mix-up, prompt or settings write, or data change.
+- Keep the actual parser and shared validator, mode and active-preview recovery logic, their wording and existing successful flows. Capture failures and both prior and current UI states before reading or scrolling changes what is visible. Verify exact built packages and standard regression checks. An accessibility-tree alert role measures exposure only. No native-app, user clipboard, human perception or prevalence claim belongs in this experiment.
+
+## Challenge and smallest experiment
+
+The browser already has a feedback region that accounted for a fully visible alert in O106. Pre-preview file errors can use that region rather than the prompt status that the library sidebar and active editor share. Reusing it avoids a new control, new modal or separate warning design. A later valid file should clear the preceding error and reach the existing named preview. Verify error text length and Dismiss reachability when existing validation supplies multiple details. Avoid moving keyboard focus as part of showing the alert. [Visible feedback precedent](../evaluations/settings-only-backup-restore-v1/transport/calibrated-first/assessment.json)
