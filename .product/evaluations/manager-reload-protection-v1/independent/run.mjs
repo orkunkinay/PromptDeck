@@ -11,6 +11,7 @@ import { observePreparationDialogs, createIndependentBoundary } from './reload.m
 import { exactData, editorIdentity } from '../../manager-dirty-reload-v1/gates.mjs';
 import { installObservers, guardPreflight, send, settle, selectCommand } from '../../dirty-saved-new-discovery-v1/helpers.mjs';
 import { remainingLaunchBudget, registerAndCheckLaunch } from '../../popup-library-readiness-discovery-v1/launch-budget.mjs';
+import { sha } from '../../popup-library-readiness-discovery-v1/preflight.mjs';
 const [releasePath, output, parent] = process.argv.slice(2);
 if (!parent || !output) throw Error('EXACT_RELEASE NEW_RAW OWNED_PARENT required');
 const release = await released(releasePath);
@@ -80,12 +81,60 @@ try {
       await page.goto(origin + '/' + release.optionsPage);
       await page.getByLabel('Prompt title', { exact: true }).waitFor();
       record.guard = await guardPreflight(page);
+      record.startupBeforeSeed = await capture(page, target.id);
+      const seedMessage = { type: 'PROMPTS_REPLACE_ALL', prompts: library };
+      const seedText = JSON.stringify(seedMessage);
+      record.setupSeed = { startedAt: Date.now(), request: seedMessage, requestText: seedText,
+        requestBytes: Buffer.byteLength(seedText), requestSha256: sha(seedText) };
+      await save();
       let seedTimer;
       try {
-        await Promise.race([send(page, { type: 'PROMPTS_REPLACE_ALL', prompts: library }), new Promise((_, reject) => {
+        await Promise.race([send(page, seedMessage), new Promise((_, reject) => {
           seedTimer = setTimeout(() => reject(Error('Seed10s bound')), protocol.limits.seedMs);
         })]);
       } finally { clearTimeout(seedTimer); }
+      record.setupSeed.receivedAt = Date.now();
+      record.setupSeed.actualReceipts = await page.evaluate(() => structuredClone(window.observerReceipts.filter(r =>
+        r.message.type === 'PROMPTS_REPLACE_ALL')));
+      const [seedReceipt] = record.setupSeed.actualReceipts;
+      if (seedReceipt?.reply) {
+        record.setupSeed.replyText = JSON.stringify(seedReceipt.reply);
+        record.setupSeed.replyBytes = Buffer.byteLength(record.setupSeed.replyText);
+        record.setupSeed.replySha256 = sha(record.setupSeed.replyText);
+      }
+      record.seedAcknowledgedState = await capture(page, target.id); // actual UI can still show startup rows
+      record.setupSeed.exactAcknowledged = record.setupSeed.actualReceipts.length === 1 &&
+        equal(seedReceipt.message, seedMessage) && seedReceipt.reply?.ok === true;
+      record.setupSeed.exactNativeAndPublic = exactData(record.seedAcknowledgedState.fingerprints, expected);
+      await save();
+      if (!record.setupSeed.exactAcknowledged || !record.setupSeed.exactNativeAndPublic) throw Error('Exact real seed acknowledgement/native setup mismatch');
+      record.phase = 'setup-reload';
+      record.setupReload = { startedAt: Date.now(), beforeDocument: {
+        id: record.seedAcknowledgedState.document.id, url: record.seedAcknowledgedState.document.url,
+        navigationType: record.seedAcknowledgedState.document.navigationType
+      } };
+      await save();
+      await page.reload({ timeout: protocol.limits.reloadMs }); // ordinary clean setup boundary, not a product arm
+      record.setupReload.resolvedAt = Date.now();
+      await page.getByLabel('Prompt title', { exact: true }).waitFor();
+      record.setupReloadGuard = await guardPreflight(page);
+      record.automaticAfterSetupReload = await capture(page, target.id);
+      const automatic = record.automaticAfterSetupReload;
+      record.setupReload.checks = {
+        distinctDocument: automatic.document.id !== record.setupReload.beforeDocument.id,
+        sameUrl: automatic.document.url === record.setupReload.beforeDocument.url,
+        realReload: automatic.document.navigationType === 'reload',
+        initializedReadyManager: automatic.editor.rowCount === library.length && automatic.document.saved &&
+          !automatic.document.unsaved && !automatic.form.newDraft && !automatic.form.retainedDeleted,
+        exactNativeAndPublic: exactData(automatic.fingerprints, expected),
+        exactSettingsAndStorage: equal(automatic.settings, record.seedAcknowledgedState.settings) &&
+          equal(automatic.storage, record.seedAcknowledgedState.storage),
+        freshGuard: record.setupReloadGuard.denied === 4 && automatic.editor.guard.intact && automatic.editor.guard.calls.length === 0,
+        noSetupDialog: record.dialogs.length === 0
+      };
+      await save();
+      if (!Object.values(record.setupReload.checks).every(value => value === true)) throw Error('Clean setup reload/new ready document preflight failed');
+      record.phase = 'setup-selected';
       await selectCommand(page, target.command); await settle(page);
       await page.evaluate(() => {
         window.observerReceipts = [];
