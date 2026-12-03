@@ -26,3 +26,18 @@ Independent design review found two boundaries. A first-use read snapshot can in
 The actual accepted package passed 4/12 groups and 29/59 checks on its first run. Known version, variant via alias, unknown suffix and trailing separator each removed the entire base prompt with exit 0. Its two versions and one variant disappeared. In all three cases with a unique literal command, alias or ID, the same invocation deleted the base record and left the requested literal owner. A missing destination received five seed records after an unsuccessful removal request. Ordinary command, alias and ID removal passed, and the read controls emitted the exact historical and variant bodies with no file changes. [Fixed baseline with raw digest](../evaluations/cli-remove-target-scope-v1/baseline-first.json)
 
 This clears the implementation gate. The fixed process run took 412 ms with owned output and no observer fault. Its result covers the synthetic addresses and fixtures. Natural incidence and cost are unavailable.
+
+## Decision and learning
+
+Accepted in `d9f4f65`. Removal looks up the complete exact address before confirmation and inside its existing write transaction. A known first-use seed supplies a real saved confirmation target. Unmatched addresses return nonzero with whole-prompt guidance before initialization. The entire literal command, alias or ID still works when it is the unique complete owner. Current libraries with ambiguous exact addresses across fields retain the matcher's existing first-record behavior.
+
+| Synthetic comparison | Original | Accepted |
+| --- | --- | --- |
+| Fixed packaged CLI | 4/12 groups, 29/59 checks | 12/12 groups, 59/59 checks |
+| Independent packaged CLI | 1/4 groups, 9/22 checks | 4/4 groups, 22/22 checks |
+
+The fixed suite verifies exact preserved bytes and modification time for rejected removal, and exact surviving histories and preferences on successful removal. Independent checks also cover actual interactive alias reassignment, known and unknown first-use targets, and the literal colon ID's canonical confirmation. The accepted standalone build matches the tested binary byte for byte. 268 unit tests and offline VS Code build and typechecks passed. Eight optional IndexedDB tests were skipped. [Integrated verification](../evaluations/cli-remove-target-scope-v1/integrated-verification.json) · [Independent review](../evaluations/cli-remove-target-scope-v1/independent/independent-review.md)
+
+Original O48 replays passed 7/7 and 4/4. The unchanged O40 check scored 16/17 on the candidate and once on the earlier accepted package. The same Add group failed three assumptions about peers declining together. Both actual pairs produced one first commit, one refusal without a rename and both exact records after retry. The independent review scoped that result to the pre-existing observer and unchanged ownership path. The original failure remains visible. A future measurement can hold children after real successful liveness probes to test the intended ordering. [Regression receipts](../evaluations/cli-remove-target-scope-v1/regression/)
+
+The fixed candidate took 389 ms for this small suite. These runs do not measure task speed or user frequency. Token and monetary usage are unavailable. An expired checkpoint was verified before resumption, and its inactive interval supplies no work measurement.
