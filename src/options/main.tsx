@@ -559,7 +559,7 @@ export function App() {
         expectedPrompts: pendingImport.plan.currentPrompts
       });
       promptsReplaced = true;
-      if (importMode !== "merge-safe") {
+      if (importMode === "replace" || (importMode === "merge-update" && pendingImport.plan.backup.data.settings !== undefined)) {
         await sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_SAVE", settings: result.settings });
       }
       await load();
