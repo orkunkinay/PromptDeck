@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { genuineReentry, boundedReport } from './checks.mjs';
 
 const [bundleArg, revision, expectedSha, output] = process.argv.slice(2);
 if (!output) throw Error('Usage: run.mjs BUNDLE REVISION EXPECTED_SHA256 OUTPUT');
@@ -27,7 +28,7 @@ const maximumBytes = 1024 * 1024;
 const report = {
   revision, bundle, bundleSha256: hash(fs.readFileSync(bundle)), expectedSha,
   node: process.version, evidenceType: 'controlled synthetic actual packaged CLI liveness branch; native signal-zero forwarded first',
-  hashes: Object.fromEntries(['run.mjs', 'observer.cjs', 'fixture.json'].map(name =>
+  hashes: Object.fromEntries(['run.mjs', 'observer.cjs', 'checks.mjs', 'fixture.json'].map(name =>
     [name, hash(fs.readFileSync(path.join(here, name)))]))
 };
 function abortOwned() { for (const child of children) child.kill('SIGKILL'); }
@@ -118,11 +119,13 @@ try {
   const receipts = await Promise.all([a.done, b.done]);
   const traces = ['a', 'b'].map(slot => read(marker(slot, 'trace.json')));
   const beforeRetry = state(library);
+  const genuineReturns = traces.every((trace, i) => genuineReentry(trace, owners[i], owners[1 - i]));
   report.paired = { before, owners, scans, live, receipts, traces, beforeRetry,
     checks: {
       bothPublishedNativeScans: scans.every(scan => owners.every(owner => scan.entries.some(entry => entry.name === path.basename(owner.claim)))),
       bothForwardedNativeChecksSucceeded: live.every(receipt => receipt.result === true && receipt.signal === 0),
-      twoBusyRefusals: receipts.every(receipt => receipt.status === 1 && /busy/i.test(receipt.stderr) && !/Added /.test(receipt.stderr)),
+      bothGenuineProductReentries: genuineReturns,
+      twoBusyRefusals: genuineReturns && receipts.every(receipt => receipt.status === 1 && /busy/i.test(receipt.stderr) && !/Added /.test(receipt.stderr)),
       noReplacement: traces.every(trace => trace.renames.length === 0),
       exactBeforeRetry: before.bytes === beforeRetry.bytes && before.mtimeNs === beforeRetry.mtimeNs,
       claimsRemoved: beforeRetry.claims.length === 0 && traces.every(trace => trace.cleanup.length === 1)
@@ -159,13 +162,10 @@ try {
 }
 report.passed = !report.error && ['paired', 'retries', 'uncontended'].every(key =>
   report[key] && Object.values(report[key].checks).every(Boolean));
-let bytes = Buffer.from(JSON.stringify(report, null, 2) + '\n');
-if (captureBytes > maximumBytes || bytes.length > maximumBytes) {
-  bytes = Buffer.from(JSON.stringify({ revision, error: 'Stopped at 1 MiB capture cap',
-    rawBytes: bytes.length, childrenSettled: report.childrenSettled, ownedRootRemoved: report.ownedRootRemoved }) + '\n');
-}
+const published = boundedReport(report, captureBytes, maximumBytes);
+const bytes = published.bytes;
 fs.writeFileSync(output, bytes, { flag: 'wx' });
-console.log(JSON.stringify({ passed: report.passed, error: report.error,
+console.log(JSON.stringify({ passed: published.value.passed, error: published.value.error,
   paired: report.paired?.checks, retries: report.retries?.checks, uncontended: report.uncontended?.checks,
   elapsedMs: report.elapsedMs, rawBytes: bytes.length,
   childrenSettled: report.childrenSettled, ownedRootRemoved: report.ownedRootRemoved }, null, 2));

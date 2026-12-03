@@ -7,21 +7,41 @@ const namespace = path.join(path.dirname(library), `.${path.basename(library)}.p
 const paired = process.env.PD_LIVE_MODE === 'paired';
 const native = Object.fromEntries(['mkdtempSync', 'readdirSync', 'renameSync', 'rmdirSync'].map(key => [key, fs[key].bind(fs)]));
 const nativeKill = process.kill.bind(process);
-const state = { pid: process.pid, slot, library, namespace, claims: [], scans: [], probes: [], renames: [], cleanup: [] };
+const state = { pid: process.pid, slot, library, namespace, claims: [], scans: [], probes: [], reentries: [], renames: [], cleanup: [], faults: [] };
 let peer;
 const marker = suffix => path.join(control, `${slot}.${suffix}`);
+function recordFault(phase, error, detail = {}) {
+  const fault = { phase, detail, error: { code: error.code, message: error.message } };
+  state.faults.push(fault);
+  // Best effort only: fault storage itself may be the failing filesystem boundary.
+  try {
+    const file = marker('fault.json');
+    const temporary = `${file}.tmp-${process.pid}`;
+    fs.writeFileSync(temporary, JSON.stringify({ pid: process.pid, faults: state.faults }));
+    native.renameSync(temporary, file);
+  } catch { /* Parent still sees the original child error or missing final receipt. */ }
+}
 function write(file, value) {
-  const text = JSON.stringify(value);
-  if (Buffer.byteLength(text) > 1024 * 1024) throw Error('Observer trace exceeds 1 MiB');
-  const temporary = `${file}.tmp-${process.pid}`;
-  fs.writeFileSync(temporary, text);
-  native.renameSync(temporary, file);
+  try {
+    const text = JSON.stringify(value);
+    if (Buffer.byteLength(text) > 1024 * 1024) throw Error('Observer trace exceeds 1 MiB');
+    const temporary = `${file}.tmp-${process.pid}`;
+    fs.writeFileSync(temporary, text);
+    native.renameSync(temporary, file);
+  } catch (error) {
+    recordFault('publish', error, { file });
+    throw error;
+  }
 }
 function save() { write(marker('trace.json'), state); }
 function wait(file) {
   const deadline = Date.now() + 5000;
   while (!fs.existsSync(file)) {
-    if (Date.now() >= deadline) throw Error(`Owned method barrier timed out: ${path.basename(file)}`);
+    if (Date.now() >= deadline) {
+      const error = Error(`Owned method barrier timed out: ${path.basename(file)}`);
+      recordFault('wait', error, { file });
+      throw error;
+    }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
   }
 }
@@ -85,7 +105,11 @@ process.kill = function (pid, signal) {
   state.probes.push(receipt);
   save();
   write(marker('live.json'), receipt);
-  wait(path.join(control, 'release-live'));
+  const release = path.join(control, 'release-live');
+  wait(release);
+  state.reentries.push({ ownPid: process.pid, pid, signal, result, ownClaim,
+    peerClaim: peer.claim, parentReleaseSeen: fs.existsSync(release) });
+  save(); // Final return-boundary receipt; later native own-claim cleanup proves caller resumed.
   return result;
 };
 
@@ -103,7 +127,7 @@ fs.renameSync = function (source, destination) {
 fs.rmdirSync = function (directory, ...args) {
   const own = state.claims.includes(path.resolve(directory));
   const result = native.rmdirSync(directory, ...args);
-  if (own) { state.cleanup.push({ claim: path.resolve(directory), removed: true }); save(); }
+  if (own) { state.cleanup.push({ claim: path.resolve(directory), removed: true, afterReentry: state.reentries.length === 1 }); save(); }
   return result;
 };
 save();
