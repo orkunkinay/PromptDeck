@@ -1,0 +1,80 @@
+{
+  "kind": "prepared-one-paired-two-surface-title-observation",
+  "preregistration": "2bd9f50",
+  "runtimeExecuted": false,
+  "requiresSeparateReleaseAfterO92": true,
+  "fixture": {
+    "settingsOwnProperty": false,
+    "records": [
+      {
+        "id": "p93-a",
+        "title": "Research review reusable workflow NEBULAMNEMONIC",
+        "titleUtf16Length": 48,
+        "defaultVersion": "v2",
+        "versionIds": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "id": "p93-b",
+        "title": "KITEANCHOR brief",
+        "titleUtf16Length": 16,
+        "defaultVersion": "v2",
+        "versionIds": [
+          "v1",
+          "v2"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "id": "p93-a",
+        "word": "NEBULAMNEMONIC"
+      },
+      {
+        "id": "p93-b",
+        "word": "KITEANCHOR"
+      }
+    ]
+  },
+  "entrypointReleaseRequirements": [
+    "browserArchive",
+    "browserSource",
+    "optionsSha256",
+    "optionsHtmlSha256",
+    "cliArchive",
+    "cliSource same as browserSource",
+    "explicit cliEntry inside cliArchive",
+    "cliSha256",
+    "chromiumExecutableSha256",
+    "fixtureSha256"
+  ],
+  "knownPreparationLimitation": "Current accepted O90 browser archive lacks bin/promptdeck.mjs; require a separately released exact packaged CLI from the same accepted source, never fallback to workspace/default CLI.",
+  "caps": {
+    "wallMs": 90000,
+    "rawBytes": 4194304,
+    "pageMs": 5000,
+    "cliMs": 10000,
+    "cleanupMs": 5000
+  },
+  "files": [
+    {
+      "path": "run.mjs",
+      "sha256": "ff14ee2a337a9eff18c13309b9de5cf7f9f9deb470644638ed3256f49eb44d21"
+    },
+    {
+      "path": "preflight.mjs",
+      "sha256": "3a25f52cdce1bb22317355995c1db1f197de74f86db0c4bf54ccfec7a156a6d4"
+    },
+    {
+      "path": "fixture.json",
+      "sha256": "a32e95a7d938d006698cc3a7c95852b197e5e65c823fda368566d5076c8ed712"
+    },
+    {
+      "path": "offline-first.json",
+      "sha256": "8b5affc3dba23aa0d1773013714b9fbc7bcb1545054e3936b0524259f80546d0"
+    }
+  ],
+  "helperSha256": "a6d436afb6e86f0e3e92f499646679f393c964456bbffb0a89a48027b1c0174f"
+}
