@@ -1,0 +1,5 @@
+# Matched manager holdouts for saved-draft protection
+
+Check the unchanged O25 manager draft refresh and own pending Save controls, O29 deleted-draft controls, O33 first-save runtime guards, and O39 pending New focus suite. The comparison uses the currently accepted O76 browser package and the exact O83 candidate, since the later accepted O80 product change has no browser source changes. Keep the historical files, predicates and first runs available. The O33 runtime guards cover durable creation ownership. Its historical browser journey deliberately describing ordinary saved-record departure remains available as an observation of the behavior this experiment changes.
+
+Use the existing read and UI controls only in owned headless profiles. These four observers exercise the manager or its runtime messages. Keep the package verification, full unit/type checks and existing headless smoke checks applicable to the new manager build. Report any observer fault or unrelated pre-existing failure with the actual outcome and pinned comparator. Affected behavior must follow the new frozen product and independent scenarios. No old result is replaced or re-scored.
