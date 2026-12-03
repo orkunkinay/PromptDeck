@@ -1,0 +1,9 @@
+# O102 product and implementation challenge
+
+One bounded warning experiment is justified by the trusted O101 edit that disappeared on reload while the exact saved record stayed intact. The proposed interaction adds a choice at the browser-controlled boundary. It has no persistent draft lifecycle, schema or conflict policy. Session recovery would protect different situations, and there is insufficient evidence to decide its retention and recovery rules.
+
+The manager can reuse an editor instance across saved prompt IDs. Old local fields must never make a newly selected clean record appear dirty to a browser reload. Qualify the existing authored comparison by current prompt identity. Attach and remove one browser listener as that owned state changes. A successful Save should clear the warning only after the existing editor has adopted its acknowledgement and any later edits still require protection. An untouched local New has a clean authored baseline even while it displays New-draft guidance.
+
+A rail action sends a proposal to the editor separately from its sidebar state. Apply the current proposal in the same layout phase as owned dirty-state updates, without keeping a second dirty predicate or a stale proposal listener. Verify an actual rail change, its revert and an authorised switch from dirty to clean. The detached dirty editor is in scope only when the current product deliberately retains its draft after external removal.
+
+The browser owns warning text, activation and navigation. Test actual cancellation and separate deliberate acceptance in the owned headless document. This adds no claim about prompts on browser quit, crashes or other platforms. [Proposed experiment](../../experiments/102-protect-dirty-manager-reload.md) · [Calibrated baseline](../manager-dirty-reload-v1/first/assessment.json)
