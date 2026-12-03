@@ -12,3 +12,9 @@ Hypothesis. A broad query across 5,000 saved rows delays other runnable page tas
 - A reproduced delay requires both valid 5,000-row maximum operation gaps to exceed 100 ms and twice the largest valid 100-row operation gap. A complete contrary observation can support deferral. An incomplete arm supplies no decisive comparison. Keep the original O77–O79 sources, outcomes, cutoffs and fault receipts recoverable.
 
 The callback gap measures an opportunity for page work to run on this device and setup. Browser paint completion, field interaction latency, component-level attribution, user prevalence and a scheduling solution remain separate questions.
+
+## First observation and decision
+
+The 100-row setup passed all 16 recorded setup and closure checks. In the first visible 516.3 ms idle window, the page ran 10 callbacks and its longest gap was 128.4 ms. The runner stopped before the broad query, as registered. No operation reached the timing interval and no large arm started. The wrapper verified the exact one owned profile and full cleanup in 14.371 seconds. The receipt occupied 45,625 bytes. Token use, monetary cost and cause of the idle delay are unknown.
+
+Record an inconclusive result. Preserve the first attempt and defer a scheduling change. Consider an independently qualified idle-reference design only with a new preregistration and an explicit decision about what it would change. Move to the saved-draft reload question in the meantime. [Independent review](../evaluations/manager-task-starvation-v2/independent-review.md) · [Next product question](101-dirty-manager-document-reload.md)
