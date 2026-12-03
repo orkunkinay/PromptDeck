@@ -53,6 +53,7 @@ replace('            record.durableUnchanged = equal(record.before, record.after
             record.afterPreferences = await readPage.evaluate(() => chrome.storage.local.get('promptdeck.settings'));
             record.durableUnchanged = equal(record.before, record.after) && equal(record.beforePreferences,record.afterPreferences);`);
 replace("    preflightHelperSha256: sha(await fs.readFile(new URL('./preflight.mjs', import.meta.url))),", "    preflightHelperSha256: sha(await fs.readFile(new URL('./preflight.mjs', import.meta.url))),\n    settingsObserverSha256: sha(await fs.readFile(new URL('./settings-observer.mjs', import.meta.url))),\n    gatesSha256: sha(await fs.readFile(new URL('./gates.mjs', import.meta.url))),");
+replace('titlesAndCommands: fixtures.every(p => final.rows.some(r => r.title === p.title && r.command === p.command)),', `titlesAndCommands: equal(final.rows.map(({title,command}) => ({title,command})), [...fixtures].sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0,6).map(({title,command}) => ({title,command}))),`);
 replace('            record.fixtureGatesComplete = true;',`            record.fixtureGatesComplete = true;
             record.assessment = assess(record,fixtures,protocol);`);
 files['gates.mjs']=await fs.readFile(new URL('./gates.mjs',import.meta.url),'utf8');
