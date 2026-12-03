@@ -1,0 +1,590 @@
+{
+  "kind": "Separate first matched O94 native-own-shape baseline",
+  "revision": "0a8dc3fb1b34749142d1714923c32752a1af5318",
+  "captures": [
+    {
+      "file": "first.raw.json.gz",
+      "decodedBytes": 316814,
+      "decodedSha256": "2671d05570624b8d614fc15ac410fa5fe9554e4f8924c5369782a97e3f066c3a",
+      "gzipBytes": 15229,
+      "gzipSha256": "59876461f30a8fa25bf5f781270660a350bac84282840bb94bdbc5f309a90e29"
+    },
+    {
+      "file": "first.stdout.gz",
+      "decodedBytes": 1009,
+      "decodedSha256": "aad66c979fb079b0513ae78b4d635983fabb8fccc1b6ca026a62a675e92974f0",
+      "gzipBytes": 372,
+      "gzipSha256": "0bd0fa6e51844fdb40a784fb5cd1a8b2988d9a4d27f8e24d2a4d0862b6945c0a"
+    },
+    {
+      "file": "first.stderr.gz",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzipBytes": 20,
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    }
+  ],
+  "summary": {
+    "passed": false,
+    "cases": [
+      {
+        "id": "restored-metadata-save-export",
+        "passed": false,
+        "checks": {
+          "exactImportedTitles": false,
+          "importedNonTitleFields": true,
+          "actualGuardedMinorSave": true,
+          "noTitleInput": true,
+          "actualMetadataInput": true,
+          "exactSavedTitleAndRecord": false,
+          "metadataAndHistory": true,
+          "exactReloadedTitleAndRecord": false,
+          "exactExportedTitleAndRecord": false,
+          "exactRawStorage": true,
+          "settingsAndMeta": true,
+          "baselineStillSaved": true
+        }
+      },
+      {
+        "id": "guarded-first-save-clamp",
+        "passed": true,
+        "checks": {
+          "actualGuardedRequest": true,
+          "exactClampedRecord": true,
+          "exactAuthoritativeReply": true,
+          "firstSaveEnvelope": true,
+          "allOtherRecordsExact": true,
+          "rawExact": true,
+          "settingsExact": true,
+          "metaExact": true
+        }
+      },
+      {
+        "id": "explicit-rename-clamp",
+        "passed": true,
+        "checks": {
+          "actualGuardedRequest": true,
+          "exactClampedRecord": true,
+          "exactAuthoritativeReply": true,
+          "firstSaveEnvelope": true,
+          "allOtherRecordsExact": true,
+          "rawExact": true,
+          "settingsExact": true,
+          "metaExact": true
+        }
+      }
+    ]
+  },
+  "passedCases": 2,
+  "caseCount": 3,
+  "passedChecks": 24,
+  "checkCount": 28,
+  "observerFailure": null,
+  "nativeOwnShapes": [
+    {
+      "label": "empty-actual-initial-state",
+      "records": []
+    },
+    {
+      "label": "actual-normal-import-complete",
+      "records": [
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "restored-selection-before-metadata",
+      "records": [
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "metadata-minor-save-acknowledged",
+      "records": [
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "metadata-save-reloaded",
+      "records": [
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "before-guarded-first-save",
+      "records": [
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "after-guarded-first-save",
+      "records": [
+        {
+          "id": "o94-guarded-new",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        },
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "true-current-snapshot-before-explicit-rename",
+      "records": [
+        {
+          "id": "o94-guarded-new",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        },
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    },
+    {
+      "label": "explicit-rename-acknowledged",
+      "records": [
+        {
+          "id": "o94-guarded-new",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        },
+        {
+          "id": "o94-independent-long",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "hostUseStats",
+            "id",
+            "lastUsedAt",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": [
+            "hostUseStats",
+            "lastUsedAt"
+          ]
+        },
+        {
+          "id": "o94-independent-short",
+          "ownKeys": [
+            "aliases",
+            "body",
+            "command",
+            "commandTokens",
+            "createdAt",
+            "defaultVersionId",
+            "description",
+            "id",
+            "tags",
+            "title",
+            "updatedAt",
+            "usageCount",
+            "useCount",
+            "variables",
+            "variants",
+            "versions"
+          ],
+          "undefinedKeys": []
+        }
+      ]
+    }
+  ],
+  "original231c6c8Unrescored": true,
+  "retry": false,
+  "candidateRun": false,
+  "cleanup": {
+    "exitStatus": 0,
+    "outerBoundSeconds": 105,
+    "outerBoundExpired": false,
+    "elapsedMs": 3435.883,
+    "rawBytes": 316814,
+    "ownedProfileProcessesRemaining": [],
+    "ownedTemporaryChildrenRemaining": [],
+    "ownedBrowserTempRemoved": true
+  }
+}
