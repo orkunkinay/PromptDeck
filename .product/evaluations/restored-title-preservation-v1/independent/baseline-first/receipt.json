@@ -1,0 +1,96 @@
+{
+  "kind": "Original first independent O94 baseline, unadjusted outcomes",
+  "revision": "0a8dc3fb1b34749142d1714923c32752a1af5318",
+  "captures": [
+    {
+      "file": "first.raw.json.gz",
+      "decodedBytes": 305472,
+      "decodedSha256": "eba80bb45aa8c08c85fdcdc4f9534d171fa6f87700075061140b44cc9418a760",
+      "gzipBytes": 14679,
+      "gzipSha256": "2b282a956ee99d8c1c5adf7f5ea1b18607684ebd0c08eb19ff9e5b378236c419"
+    },
+    {
+      "file": "first.stdout.gz",
+      "decodedBytes": 1014,
+      "decodedSha256": "bcd00761c3f49069eb161641fae1a3755463cf226bcd18fdd691dfa99d67201c",
+      "gzipBytes": 371,
+      "gzipSha256": "0fdc768d0d6d9bbb5f85891157a067c95094f3b2105bed09f96773bb52d0ae79"
+    },
+    {
+      "file": "first.stderr.gz",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzipBytes": 20,
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    }
+  ],
+  "originalSummary": {
+    "passed": false,
+    "cases": [
+      {
+        "id": "restored-metadata-save-export",
+        "passed": false,
+        "checks": {
+          "exactImportedTitles": false,
+          "importedNonTitleFields": true,
+          "actualGuardedMinorSave": true,
+          "noTitleInput": true,
+          "actualMetadataInput": true,
+          "exactSavedTitleAndRecord": false,
+          "metadataAndHistory": true,
+          "exactReloadedTitleAndRecord": false,
+          "exactExportedTitleAndRecord": false,
+          "exactRawStorage": false,
+          "settingsAndMeta": true,
+          "baselineStillSaved": true
+        }
+      },
+      {
+        "id": "guarded-first-save-clamp",
+        "passed": false,
+        "checks": {
+          "actualGuardedRequest": true,
+          "exactClampedRecord": true,
+          "exactAuthoritativeReply": true,
+          "firstSaveEnvelope": true,
+          "allOtherRecordsExact": true,
+          "rawExact": false,
+          "settingsExact": true,
+          "metaExact": true
+        }
+      },
+      {
+        "id": "explicit-rename-clamp",
+        "passed": false,
+        "checks": {
+          "actualGuardedRequest": true,
+          "exactClampedRecord": true,
+          "exactAuthoritativeReply": true,
+          "firstSaveEnvelope": true,
+          "allOtherRecordsExact": true,
+          "rawExact": false,
+          "settingsExact": true,
+          "metaExact": true
+        }
+      }
+    ]
+  },
+  "observerFailure": null,
+  "originalPassedCases": 0,
+  "caseCount": 3,
+  "checksPassed": 21,
+  "checksTotal": 28,
+  "recordedFinding": "Imported long title shortened50to30UTF16; metadata minor Save/reload/export real acknowledgements, non-title history/settings and both guarded authoring clamp controls otherwise passed. Raw deep equality false in all three cases despite exact decoded JSON equality with commandTokens derived as frozen. Own undefined persisted fields are a source-grounded hypothesis, not directly captured own-key proof. No correction, rerun or candidate authorised by this receipt.",
+  "cleanup": {
+    "exitStatus": 0,
+    "outerBoundSeconds": 105,
+    "outerBoundExpired": false,
+    "elapsedMs": 5795.506,
+    "rawBytes": 305472,
+    "ownedProfileProcessesRemaining": [],
+    "ownedTemporaryChildrenRemaining": [],
+    "ownedBrowserTempRemoved": true
+  },
+  "retry": false,
+  "candidateRun": false
+}
