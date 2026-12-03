@@ -11,3 +11,9 @@ Hypothesis. Allow a person to cancel the departure before New starts if the curr
 - After affirmative consent, separately inject a failed New read and hold a successful real read while later editing or selecting another live target. The failed read keeps the old draft with actionable feedback. A superseded reply preserves later work and opens no stage. The consent applies only to the reviewed draft and still-owned transition.
 - Keep clean New immediate and preserve the ordinary runtime command choice, focused title, no stored blank record and acknowledged-save behavior. Rerun the exact O39 held-read and O83 sidebar boundaries, and preserve the staged/deleted draft decisions. Independently challenge version-rail-only dirtiness and local edits added while an actual Save acknowledgement is held.
 - Keep changes in the existing tab-local editor and reuse dirty ownership where practical. The experiment concerns New from a saved prompt. No automatic write, persisted draft store, native test, browser-close policy or user-data operation is needed. Freeze exact synthetic interface acceptance and artifact identity before code changes.
+
+## Design challenge
+
+The manager holds version-rail changes in its local cache before all editor effects settle. Include that live ownership when offering the question. Clear only the reviewed editor's local proposal when an actual stage is installed. A failed read must leave that proposal and the ordinary form intact. Keep the existing input, focus and editor snapshot checks while New awaits its fresh read.
+
+A real prior Save can have committed while its acknowledgement waits. Later local edits still need their own departure decision, even while the visible status says Saving. Cancel New without initiating its list read, then confirm those later edits remain after the original Save advances the durable baseline. The independent rail and held-Save checks complement the fixed held-New and failed-read comparisons.
