@@ -131,26 +131,58 @@ try {
       await manager.evaluate(() => { window.observerReceipts = []; window.observerGestures = []; });
       {
         await worker.evaluate(failNotification => {
-          const nativeSet = chrome.storage.local.set.bind(chrome.storage.local), nativeTx = IDBDatabase.prototype.transaction;
-          const probe = globalThis.lateOutcome = { transactions: [], excludedTransactions: [], triggered: 0 };
-          probe.restore = () => { chrome.storage.local.set = nativeSet; IDBDatabase.prototype.transaction = nativeTx; };
-          IDBDatabase.prototype.transaction = function (...args) {
-            const tx = nativeTx.apply(this, args);
-            if (this.name === 'PromptDeckDB' && tx.mode === 'readwrite' && [...tx.objectStoreNames].includes('prompts')) {
-              const entry = { stores: [...tx.objectStoreNames], startedAt: Date.now() };
-              const authoritative = entry.stores.length === 1 && entry.stores[0] === 'prompts';
-              (authoritative ? probe.transactions : probe.excludedTransactions).push(entry);
-              tx.addEventListener('complete', event => { entry.completedAt = Date.now(); entry.trusted = event.isTrusted; });
-              tx.addEventListener('abort', event => { entry.aborted = true; entry.abortedAt = Date.now(); entry.abortTrusted = event.isTrusted; });
-            }
-            return tx;
+          const nativeSet = chrome.storage.local.set.bind(chrome.storage.local);
+          const probe = globalThis.lateOutcome = { transactions: [], excludedTransactions: [], triggered: 0,
+            observerFaults: [], notifications: [], hookedMethods: [] };
+          const transactions = new WeakMap(), originals = new Map();
+          probe.restore = () => {
+            chrome.storage.local.set = nativeSet;
+            for (const [method, descriptor] of originals) Object.defineProperty(IDBObjectStore.prototype, method, descriptor);
           };
+          function observe(store) {
+            const tx = store.transaction;
+            if (tx.db.name !== 'PromptDeckDB' || tx.mode !== 'readwrite' || ![...tx.objectStoreNames].includes('prompts')) return null;
+            if (transactions.has(tx)) return transactions.get(tx);
+            const entry = { stores: [...tx.objectStoreNames], startedAt: Date.now(), operations: [] };
+            transactions.set(tx, entry);
+            const authoritative = entry.stores.length === 1 && entry.stores[0] === 'prompts';
+            (authoritative ? probe.transactions : probe.excludedTransactions).push(entry);
+            tx.addEventListener('complete', event => { entry.completedAt = Date.now(); entry.trusted = event.isTrusted; }, true);
+            tx.addEventListener('abort', event => { entry.aborted = true; entry.abortedAt = Date.now(); entry.abortTrusted = event.isTrusted; }, true);
+            return entry;
+          }
+          for (const method of ['getAllRecords', 'getAll', 'openCursor', 'get', 'clear', 'put', 'add']) {
+            const descriptor = Object.getOwnPropertyDescriptor(IDBObjectStore.prototype, method);
+            if (typeof descriptor?.value !== 'function') continue;
+            originals.set(method, descriptor); probe.hookedMethods.push(method);
+            Object.defineProperty(IDBObjectStore.prototype, method, { ...descriptor, value: function (...args) {
+              const entry = observe(this);
+              const operation = entry ? { method, store: this.name, at: Date.now(),
+                ...(['put', 'add'].includes(method) ? { id: args[0]?.id } : {}) } : null;
+              if (operation) entry.operations.push(operation);
+              const request = descriptor.value.apply(this, args);
+              if (operation) {
+                operation.returned = true;
+                request.addEventListener('success', event => { operation.successTrusted = event.isTrusted; }, true);
+                request.addEventListener('error', event => { operation.errorTrusted = event.isTrusted; operation.errorName = request.error?.name; }, true);
+              }
+              return request;
+            } });
+          }
           chrome.storage.local.set = (items, ...args) => {
-            if (failNotification && Object.hasOwn(items, 'promptdeck.state')) {
-              probe.triggered++; probe.notificationAt = Date.now();
-              chrome.storage.local.set = nativeSet;
-              if (!probe.transactions.some(tx => tx.completedAt && tx.trusted && !tx.aborted)) throw Error('Observer fault: notification before observed commit');
-              throw Error('Synthetic notification failure after database commit');
+            if (Object.hasOwn(items, 'promptdeck.state')) {
+              const reason = items['promptdeck.state']?.reason;
+              probe.notifications.push({ reason, at: Date.now() });
+              if (failNotification && reason === 'import' && !probe.triggered) {
+                const committed = probe.transactions.length === 1 && probe.transactions[0].trusted === true &&
+                  Boolean(probe.transactions[0].completedAt) && !probe.transactions[0].aborted;
+                if (!committed) {
+                  probe.observerFaults.push('Import notification without one observed authoritative trusted commit');
+                  return nativeSet(items, ...args);
+                }
+                probe.triggered++; probe.notificationAt = Date.now();
+                throw Error('Synthetic notification failure after database commit');
+              }
             }
             return nativeSet(items, ...args);
           };
@@ -211,7 +243,7 @@ try {
       await settle(manager);
       record.after = await snapshot(manager, peer, 'settled-no-replay'); record.afterAt = Date.now(); record.states.push(record.after);
       record.workerTrace = await worker.evaluate(() => {
-        const probe = globalThis.lateOutcome; probe.restore(); return { transactions: probe.transactions, excludedTransactions: probe.excludedTransactions, triggered: probe.triggered, notificationAt: probe.notificationAt };
+        const probe = globalThis.lateOutcome; probe.restore(); return { transactions: probe.transactions, excludedTransactions: probe.excludedTransactions, triggered: probe.triggered, notificationAt: probe.notificationAt, observerFaults: probe.observerFaults, notifications: probe.notifications, hookedMethods: probe.hookedMethods };
       });
       if (arm.id === 'notification-after-commit') record.injection = record.workerTrace;
       if (arm.id === 'lost-successful-reply') record.injection = await manager.evaluate(() => structuredClone(window.lateOutcome));
@@ -227,6 +259,8 @@ try {
       const expectedRecovery = arm.id === 'stale-preview' ? record.concurrent.prompts : record.before.prompts;
       const expectedRecoveryEnvelope = { kind: 'promptdeck.backup', schemaVersion: 1, appVersion: '0.1.0', exportedAt: recovery.exportedAt,
         data: { prompts: expectedRecovery, settings: fixtures.settings } };
+      const authoritativeOperations = record.workerTrace.transactions.flatMap(tx => tx.operations);
+      const mutations = authoritativeOperations.filter(operation => ['clear', 'put', 'add'].includes(operation.method));
       record.checks = {
         oneTrustedApply: after.ui.gestures.filter(item => item.type === 'click' && item.trusted && item.label?.trim() === 'Apply import').length === 1,
         oneReplacementOnly: writes.length === 1,
@@ -235,6 +269,12 @@ try {
         exactDurableRecords: equal(sorted(after.prompts), sorted(expected)) && equal(sorted(after.raw.prompts), sorted(expectedStoredPrompts(expected))),
         exactUnchangedSettings: equal(after.settings, fixtures.settings) && equal(after.storage['promptdeck.settings'], fixtures.settings),
         exactActualImportTransaction: record.workerTrace.transactions.length === 1 && equal(record.workerTrace.transactions[0].stores, ['prompts']) && (arm.id === 'stale-preview' ? record.workerTrace.transactions[0].aborted === true && record.workerTrace.transactions[0].abortTrusted === true && !record.workerTrace.transactions[0].completedAt : record.workerTrace.transactions[0].trusted === true && Boolean(record.workerTrace.transactions[0].completedAt)),
+        actualOperationAuthority: record.workerTrace.observerFaults.length === 0 && authoritativeOperations.length > 0 &&
+          authoritativeOperations.every(operation => operation.store === 'prompts' && operation.returned === true) &&
+          (arm.id === 'stale-preview' ? mutations.length === 0 :
+            mutations.length === 3 && mutations.filter(operation => operation.method === 'clear').length === 1 &&
+            equal(mutations.filter(operation => operation.method === 'put').map(operation => operation.id).sort(), [fixtures.incumbent.id, fixtures.validNew.id].sort()) &&
+            mutations.every(operation => operation.successTrusted === true)),
         noSettingsWrite: !after.ui.receipts.some(item => item.message.type === 'SETTINGS_SAVE'),
         earlierToFreshRecovery: after.storage[safetyKey] !== earlierRecovery && after.storage[safetyKey] === JSON.stringify(expectedRecoveryEnvelope, null, 2) && equal(recovery, expectedRecoveryEnvelope) &&
           Date.parse(recovery.exportedAt) >= record.applyStartedAt && Date.parse(recovery.exportedAt) <= record.afterAt,
