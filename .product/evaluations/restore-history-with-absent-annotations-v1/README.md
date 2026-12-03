@@ -7,3 +7,9 @@ All three accepted baseline groups were valid observations. Only the complete ba
 ```sh
 node .product/evaluations/restore-history-with-absent-annotations-v1/score-fixed.mjs OBSERVATION_RAW
 ```
+
+## First candidate
+
+All three matched journeys passed, compared with one of three on the baseline. Each browser preview received one acknowledged Apply, the exact selected histories survived restoration, and each safety copy held the exact pre-import state. Both version bodies remained directly reusable in the CLI. The actual manager showed successful completion and the incoming prompt in all three cases. The 3.851-second first sequence used fresh owned headless profiles and left no profile or clipboard activity. [Frozen score](fixed-first/score.json) · [First raw](fixed-first/raw.json) · [Manager after Apply](fixed-first/raw-missing-older-createdBy.png) · [Execution receipt](fixed-first/containment.json)
+
+The package had 25 files and differed from the accepted baseline only in the background service worker module. The CLI binary and both extension page modules matched. JSON-backed fixed results establish stored/exportable historical values. The independent case checks native nested own-property inventory and further guarded authoring against an annotation-free historical snapshot. [Release](candidate-release.json)
