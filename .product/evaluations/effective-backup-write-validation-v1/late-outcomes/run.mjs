@@ -134,7 +134,7 @@ try {
           const nativeSet = chrome.storage.local.set.bind(chrome.storage.local);
           const probe = globalThis.lateOutcome = { transactions: [], excludedTransactions: [], triggered: 0,
             observerFaults: [], notifications: [], hookedMethods: [] };
-          const transactions = new WeakMap(), originals = new Map();
+          const transactions = new WeakMap(), completion = new WeakMap(), originals = new Map();
           probe.restore = () => {
             chrome.storage.local.set = nativeSet;
             for (const [method, descriptor] of originals) Object.defineProperty(IDBObjectStore.prototype, method, descriptor);
@@ -147,8 +147,14 @@ try {
             transactions.set(tx, entry);
             const authoritative = entry.stores.length === 1 && entry.stores[0] === 'prompts';
             (authoritative ? probe.transactions : probe.excludedTransactions).push(entry);
-            tx.addEventListener('complete', event => { entry.completedAt = Date.now(); entry.trusted = event.isTrusted; }, true);
-            tx.addEventListener('abort', event => { entry.aborted = true; entry.abortedAt = Date.now(); entry.abortTrusted = event.isTrusted; }, true);
+            completion.set(entry, new Promise(resolve => {
+              tx.addEventListener('complete', event => {
+                entry.completedAt = Date.now(); entry.trusted = event.isTrusted; resolve();
+              }, true);
+              tx.addEventListener('abort', event => {
+                entry.aborted = true; entry.abortedAt = Date.now(); entry.abortTrusted = event.isTrusted; resolve();
+              }, true);
+            }));
             return entry;
           }
           for (const method of ['getAllRecords', 'getAll', 'openCursor', 'get', 'clear', 'put', 'add']) {
@@ -169,19 +175,32 @@ try {
               return request;
             } });
           }
+          async function rejectAfterCompletion(items, args) {
+            const [entry] = probe.transactions;
+            let timer;
+            if (entry) {
+              try {
+                await Promise.race([completion.get(entry), new Promise(resolve => {
+                  timer = setTimeout(resolve, 500);
+                })]);
+              } finally { clearTimeout(timer); }
+            }
+            const committed = probe.transactions.length === 1 && entry?.trusted === true &&
+              Boolean(entry.completedAt) && !entry.aborted;
+            if (!committed) {
+              probe.observerFaults.push('Import notification without one observed authoritative trusted commit');
+              return nativeSet(items, ...args);
+            }
+            probe.triggered++; probe.notificationAt = Date.now();
+            throw Error('Synthetic notification failure after database commit');
+          }
           chrome.storage.local.set = (items, ...args) => {
             if (Object.hasOwn(items, 'promptdeck.state')) {
               const reason = items['promptdeck.state']?.reason;
               probe.notifications.push({ reason, at: Date.now() });
-              if (failNotification && reason === 'import' && !probe.triggered) {
-                const committed = probe.transactions.length === 1 && probe.transactions[0].trusted === true &&
-                  Boolean(probe.transactions[0].completedAt) && !probe.transactions[0].aborted;
-                if (!committed) {
-                  probe.observerFaults.push('Import notification without one observed authoritative trusted commit');
-                  return nativeSet(items, ...args);
-                }
-                probe.triggered++; probe.notificationAt = Date.now();
-                throw Error('Synthetic notification failure after database commit');
+              if (failNotification && reason === 'import' && !probe.injectionRequested) {
+                probe.injectionRequested = true;
+                return rejectAfterCompletion(items, args);
               }
             }
             return nativeSet(items, ...args);
