@@ -1,0 +1,108 @@
+{
+  "kind": "Synthetic actual extension manager document-reload discovery",
+  "resource": {
+    "exactRaw": true,
+    "profileIdentities": true,
+    "quiescence": true,
+    "deadline": true
+  },
+  "resourceVerified": true,
+  "observedArms": {
+    "count": 4,
+    "kinds": [
+      "calibration",
+      "clean",
+      "dirty",
+      "explicit-save"
+    ],
+    "complete": [
+      "calibration",
+      "clean",
+      "dirty",
+      "explicit-save"
+    ],
+    "outcomes": [
+      {
+        "kind": "calibration",
+        "complete": true,
+        "checks": {
+          "calibrated": true,
+          "guarded": true,
+          "noSyntheticSideEffects": true,
+          "noErrors": true,
+          "closed": true
+        }
+      },
+      {
+        "kind": "clean",
+        "complete": true,
+        "observation": "control-completed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "cleanControl": true
+        }
+      },
+      {
+        "kind": "dirty",
+        "complete": true,
+        "observation": "draft-absent-after-reload",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "dirtyBeforeReload": true,
+          "noSaveBeforeReload": true,
+          "originalDurableDraftAbsent": true
+        }
+      },
+      {
+        "kind": "explicit-save",
+        "complete": true,
+        "observation": "control-completed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "explicitSaveControl": true,
+          "exactOneSave": true
+        }
+      }
+    ]
+  },
+  "runnerExitCode": 0,
+  "comparisonComplete": true,
+  "observationDeadlineMet": true,
+  "outcome": "valid-discovery",
+  "hypothesis": "supported-on-this-configuration",
+  "observedDirtyOutcome": "draft-absent-after-reload",
+  "scope": "Synthetic current extension-document reload only; no browser-quit, native window-close, crash, prevalence or other-configuration claim"
+}
