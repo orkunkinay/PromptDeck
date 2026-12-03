@@ -1,0 +1,357 @@
+diff --git a/.product/evaluations/long-backup-feedback-keyboard-v1/browser-observer.mjs b/.product/evaluations/long-backup-feedback-keyboard-v1/browser-observer.mjs
+new file mode 100644
+index 0000000..114ccbd
+--- /dev/null
++++ b/.product/evaluations/long-backup-feedback-keyboard-v1/browser-observer.mjs
+@@ -0,0 +1,59 @@
++// Read-only browser callbacks. Instrumentation assigns identity without changing focus or layout.
++export function installKeyboardObserver() {
++  window.o109Document=crypto.randomUUID();
++  window.o109Reads=[];
++  window.o109Keys=[];
++  window.o109NodeIds=new WeakMap();
++  window.o109NextNode=0;
++  const native=File.prototype.text;
++  File.prototype.text=function(...args){
++    const receipt={name:this.name,bytes:this.size,startedAt:Date.now()};
++    o109Reads.push(receipt);
++    return native.apply(this,args).then(text=>{receipt.text=text;receipt.completedAt=Date.now();return text;});
++  };
++  document.addEventListener('keydown',event=>{
++    o109Keys.push({key:event.key,code:event.code,trusted:event.isTrusted,at:Date.now()});
++  },true);
++}
++export function captureFocus() {
++  const element=document.activeElement;
++  if(!o109NodeIds.has(element)) o109NodeIds.set(element,++o109NextNode);
++  const box=element.getBoundingClientRect();
++  const rect={left:box.left,right:box.right,top:box.top,bottom:box.bottom};
++  const alert=document.querySelector('p[role="alert"]');
++  const overlay=alert?.parentElement;
++  const overlayBox=overlay?.getBoundingClientRect();
++  const overlayRect=overlayBox?{left:overlayBox.left,right:overlayBox.right,top:overlayBox.top,bottom:overlayBox.bottom}:null;
++  const visibleRect={left:Math.max(0,box.left),right:Math.min(innerWidth,box.right),top:Math.max(0,box.top),bottom:Math.min(innerHeight,box.bottom)};
++  const positive=visibleRect.right>visibleRect.left&&visibleRect.bottom>visibleRect.top;
++  const samples=positive?[0.1,0.5,0.9].flatMap(xFraction=>[0.1,0.5,0.9].map(yFraction=>{
++    const x=visibleRect.left+(visibleRect.right-visibleRect.left)*xFraction;
++    const y=visibleRect.top+(visibleRect.bottom-visibleRect.top)*yFraction;
++    const top=document.elementFromPoint(x,y);
++    return {x,y,owns:Boolean(top&&(top===element||element.contains(top))),
++      overlayOwns:Boolean(top&&overlay?.contains(top)&&top!==element&&!element.contains(top)),
++      top:top?{tag:top.tagName,id:top.id,role:top.getAttribute('role')}:null};
++  })):[];
++  const chain=[];
++  for(let node=element;node;node=node.parentElement){
++    if(node.scrollHeight>node.clientHeight||node.scrollWidth>node.clientWidth)
++      chain.push({tag:node.tagName,id:node.id,scrollTop:node.scrollTop,scrollLeft:node.scrollLeft,scrollHeight:node.scrollHeight,clientHeight:node.clientHeight});
++  }
++  const style=overlay?getComputedStyle(overlay):null;
++  return {at:Date.now(),documentId:o109Document,url:location.href,documentHasFocus:document.hasFocus(),nodeId:o109NodeIds.get(element),
++    tag:element.tagName,role:element.getAttribute('role'),label:element.getAttribute('aria-label'),
++    text:element.tagName==='BUTTON'?element.textContent.trim():element.textContent.trim().slice(0,120),
++    type:element.type??null,disabled:element.disabled??false,
++    actualAlert:element===alert,actualDismiss:element.tagName==='BUTTON'&&element.textContent.trim()==='Dismiss'&&overlay?.contains(element),
++    rect,visibleRect,viewport:{width:innerWidth,height:innerHeight},positive,samples,
++    viewportClipped:box.left<0||box.top<0||box.right>innerWidth||box.bottom>innerHeight,
++    overlayRect,overlayStyle:style?{background:style.backgroundColor,opacity:style.opacity,visibility:style.visibility}:null,
++    scroll:{windowX:scrollX,windowY:scrollY,document:document.scrollingElement?.scrollTop,
++      textarea:[...document.querySelectorAll('textarea')].map(node=>({label:node.getAttribute('aria-label'),scrollTop:node.scrollTop,scrollLeft:node.scrollLeft})),chain},
++    paragraph:alert?{scrollTop:alert.scrollTop,scrollHeight:alert.scrollHeight,clientHeight:alert.clientHeight}:null};
++}
++export function editorFields() {
++  return {documentId:o109Document,url:location.href,
++    fields:[...document.querySelectorAll('main input,main textarea,main select')].map(element=>({label:element.getAttribute('aria-label'),value:element.value,checked:element.type==='checkbox'?element.checked:null})),
++    unsaved:document.body.innerText.includes('Unsaved changes')};
++}
+diff --git a/.product/evaluations/long-backup-feedback-keyboard-v1/gates.mjs b/.product/evaluations/long-backup-feedback-keyboard-v1/gates.mjs
+new file mode 100644
+index 0000000..9598eed
+--- /dev/null
++++ b/.product/evaluations/long-backup-feedback-keyboard-v1/gates.mjs
+@@ -0,0 +1,49 @@
++import {isDeepStrictEqual as equal} from 'node:util';
++import {glyphSliceCoverage} from '../pre-preview-backup-feedback-v1/candidate-holdout-calibration-v2/glyph-slice.mjs';
++export const safetyKey='promptdeck:last-pre-import-backup';
++export function whollyCovered(focus) {
++  const r=focus.visibleRect,o=focus.overlayRect;
++  const opaque=focus.overlayStyle?.opacity==='1'&&focus.overlayStyle?.visibility==='visible'&&
++    /^rgb\(/.test(focus.overlayStyle?.background??'');
++  return Boolean(focus.positive&&o&&opaque&&r.left>=o.left&&r.right<=o.right&&r.top>=o.top&&r.bottom<=o.bottom&&
++    focus.samples.length===9&&focus.samples.every(sample=>sample.overlayOwns&&!sample.owns));
++}
++export function sliceVisible(sample) {
++  return glyphSliceCoverage({start:sample.start,end:sample.end,text:sample.text,glyph:sample.glyph})&&
++    sample.glyph.rects.every(rect=>rect.left>=Math.max(0,sample.clip.left)&&
++      rect.right<=Math.min(sample.viewport.width,sample.clip.right)&&rect.top>=Math.max(0,sample.clip.top)&&
++      rect.bottom<=Math.min(sample.viewport.height,sample.clip.bottom)&&rect.hits.every(Boolean));
++}
++const durable=state=>({prompts:state.prompts,settings:state.settings,raw:state.raw,storage:state.storage});
++export function assess(record,protocol) {
++  if(!record.before||!record.after||!record.alert) return {valid:false,incomplete:true};
++  const choice=record.choice,read=record.reads?.[0];
++  const checks={
++    exactPopulated:equal(record.before.prompts,record.expectedPrompts)&&record.before.prompts.length>0,
++    exactRecovery:record.before.storage[safetyKey]===record.recoveryText,
++    authoredDraft:record.before.editor.unsaved&&record.before.editor.fields.some(field=>field.label==='Prompt content'&&field.value===protocol.draftBody)&&
++      record.before.editor.fields.some(field=>field.label==='Changelog'&&field.value===protocol.draftNote),
++    exactRead:record.reads?.length===1&&read.name===record.fixtureName&&read.text===record.fixtureText&&
++      read.bytes===Buffer.byteLength(record.fixtureText)&&read.completedAt>=read.startedAt,
++    actualChooser:Boolean(choice?.input.connected&&choice.input.tag==='INPUT'&&choice.input.type==='file'&&
++      choice.input.accept==='application/json'&&!choice.input.multiple&&choice.input.sameInput&&choice.input.ownerDocumentMatches&&
++      choice.input.ownerFrameIsMain&&choice.input.ownerUrl===record.managerUrl&&
++      equal(choice.beforeIdentity,choice.afterChooserIdentity)&&equal(choice.beforeIdentity,choice.afterReadIdentity)),
++    exactAlert:record.alert.text===record.expectedText&&record.alert.role==='alert'&&record.alert.ax?.some(node=>!node.ignored&&node.role==='alert'&&node.backendDOMNodeId===record.alert.backendDOMNodeId),
++    statePreserved:equal(durable(record.before),durable(record.after))&&equal(record.before.editor,record.after.editor),
++    noWrite:record.receipts.every(receipt=>['PROMPTS_LIST','SETTINGS_GET'].includes(receipt.message.type)),
++    trustedKeys:record.keys.length>0&&record.keys.every(key=>key.trusted),
++    guarded:record.guards.every(guard=>guard.intact&&guard.calls.length===0)&&!record.errors.length&&!record.dialogs.length&&!record.blockedRequests.length
++  };
++  return {valid:Object.values(checks).every(Boolean),checks,
++    outcomes:{routeStop:record.routeStop,paragraphReached:record.route.some(step=>step.focus.actualAlert),
++      dismissReached:record.route.some(step=>step.focus.actualDismiss),dismissed:Boolean(record.dismissed),
++      whollyCovered:record.route.filter(step=>whollyCovered(step.focus)).map(step=>step.index),
++      viewportClipped:record.route.filter(step=>step.focus.viewportClipped).map(step=>step.index),
++      endTextAccessible:record.scroll?.some(step=>sliceVisible(step.end))??false,
++      nextFocus:record.nextFocus??null}};
++}
++export function finalize(record) {
++  return Boolean(record.assessment?.valid&&!record.failure&&!record.cleanupError&&!record.expired&&
++    record.closed&&record.closeEvent&&record.profileRemoved&&record.finalizedAt<record.deadlineAt);
++}
+diff --git a/.product/evaluations/long-backup-feedback-keyboard-v1/run.mjs b/.product/evaluations/long-backup-feedback-keyboard-v1/run.mjs
+new file mode 100644
+index 0000000..8738d20
+--- /dev/null
++++ b/.product/evaluations/long-backup-feedback-keyboard-v1/run.mjs
+@@ -0,0 +1,231 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import {isDeepStrictEqual as equal} from 'node:util';
++import {chromium} from 'playwright-core';
++import {released} from './preflight.mjs';
++import {installKeyboardObserver,captureFocus,editorFields} from './browser-observer.mjs';
++import {assess,finalize,safetyKey,sliceVisible} from './gates.mjs';
++import {sha} from '../popup-library-readiness-discovery-v1/preflight.mjs';
++import {nativeSnapshot} from '../popup-library-readiness-discovery-v1/native-observer.mjs';
++import {assertNativeSetup} from '../popup-library-readiness-discovery-v1/fixture-identity.mjs';
++import {remainingLaunchBudget,registerAndCheckLaunch} from '../popup-library-readiness-discovery-v1/launch-budget.mjs';
++import {installObservers,guardPreflight,send,settle} from '../dirty-saved-new-discovery-v1/helpers.mjs';
++import {sampleGlyphSlice} from '../pre-preview-backup-feedback-v1/candidate-holdout-calibration-v2/glyph-slice.mjs';
++const [releaseFile,output,parent]=process.argv.slice(2);
++if(!output||!parent) throw Error('EXACT_RELEASE NEW_RAW EMPTY_OWNED_PARENT required');
++const protocol=JSON.parse(await fs.readFile(new URL('./protocol.json',import.meta.url)));
++const release=await released(releaseFile,protocol);
++const texts={};
++for(const [name,entry] of Object.entries(protocol.files)){
++  const bytes=await fs.readFile(entry.path);
++  if(sha(bytes)!==entry.sha256||bytes.length!==entry.bytes) throw Error('Exact fixture mismatch '+name);
++  texts[name]=bytes.toString();
++}
++const prompts=JSON.parse(texts.populated).data.prompts;
++const ownedParent=await fs.realpath(parent);
++if((await fs.readdir(ownedParent)).length) throw Error('Fresh owned parent required');
++const report={kind:protocol.kind,release,cases:[]};
++await fs.writeFile(output,JSON.stringify(report)+'\n',{flag:'wx',mode:0o600});
++let context,manager,peer,record;
++const deadline=Date.now()+protocol.limits.overallMs;
++const watchdog=setTimeout(()=>{report.expired=true;void context?.close().catch(()=>{});},protocol.limits.overallMs);
++async function save(){
++  const bytes=JSON.stringify(report,null,2)+'\n';
++  if(Buffer.byteLength(bytes)>protocol.limits.rawBytes) throw Error('Raw cap; prior checkpoint retained');
++  await fs.writeFile(output,bytes);
++}
++async function bounded(promise){
++  let timer;
++  try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned operation cap')),protocol.limits.operationMs);})]);}
++  finally{clearTimeout(timer);}
++}
++async function closeOwned(){
++  if(!context)return;
++  const owned=context;
++  let timer;
++  try{
++    await Promise.race([owned.close(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Owned close cap')),protocol.limits.closureMs);})]);
++    if(owned.pages().length)throw Error('Owned pages remain');
++    record.closed=true;context=undefined;
++  }finally{clearTimeout(timer);}
++}
++async function focus(){return manager.evaluate(captureFocus);}
++async function key(value){
++  const before=await focus();
++  await manager.keyboard.press(value);await settle(manager);
++  return {key:value,before,focus:await focus()};
++}
++function boundary(observed){return observed.tag==='BODY'&&observed.documentHasFocus===false;}
++async function tabTo(predicate,label){
++  const route=[];
++  const seen=new Set();
++  for(let index=0;index<=protocol.navigation.startupTabs;index++){
++    const current=await focus();route.push({index,focus:current});
++    if(predicate(current))return {found:true,label,route};
++    if(index>0&&boundary(current))return {found:false,label,reason:'browser-boundary',route};
++    if(current.tag!=='BODY'&&seen.has(current.nodeId))return {found:false,label,reason:'identified-cycle',route};
++    if(current.tag!=='BODY')seen.add(current.nodeId);
++    if(index<protocol.navigation.startupTabs)await key('Tab');
++  }
++  return {found:false,label,reason:'cap',route};
++}
++async function requiredRoute(predicate,label){
++  const result=await tabTo(predicate,label);record.startup.push(result);
++  if(!result.found){record.incomplete={phase:label,reason:result.reason};throw Error('Incomplete natural keyboard route '+label);}
++}
++async function snapshot(){
++  return {prompts:await bounded(send(peer,{type:'PROMPTS_LIST'})),settings:await bounded(send(peer,{type:'SETTINGS_GET'})),
++    raw:await bounded(nativeSnapshot(peer)),storage:await peer.evaluate(()=>chrome.storage.local.get(null)),editor:await manager.evaluate(editorFields)};
++}
++async function slice(end){
++  const alert=manager.locator('p[role="alert"]');
++  const base=await alert.evaluate((element,{end,length})=>{
++    const text=element.textContent,start=end?Math.max(0,text.length-length):0;
++    const box=element.getBoundingClientRect();
++    return {start,end:Math.min(text.length,start+length),text:text.slice(start,start+length),
++      viewport:{width:innerWidth,height:innerHeight},clip:{left:box.left+element.clientLeft,top:box.top+element.clientTop,
++        right:box.left+element.clientLeft+element.clientWidth,bottom:box.top+element.clientTop+element.clientHeight},
++      scrollTop:element.scrollTop,scrollHeight:element.scrollHeight,clientHeight:element.clientHeight};
++  },{end,length:96});
++  base.glyph=await alert.evaluate(sampleGlyphSlice,{start:base.start,end:base.end});return base;
++}
++async function alertReceipt(){
++  const alert=manager.locator('p[role="alert"]');
++  if(await alert.count()!==1)throw Error('Expected one actual alert');
++  const result=await alert.evaluate(element=>({text:element.textContent,role:element.getAttribute('role')}));
++  const session=await context.newCDPSession(manager);
++  try{
++    const {root}=await session.send('DOM.getDocument');
++    const {nodeId}=await session.send('DOM.querySelector',{nodeId:root.nodeId,selector:'p[role="alert"]'});
++    const {node}=await session.send('DOM.describeNode',{nodeId});
++    result.backendDOMNodeId=node.backendNodeId;
++    const {nodes}=await session.send('Accessibility.getPartialAXTree',{backendNodeId:node.backendNodeId,fetchRelatives:false});
++    result.ax=nodes.filter(item=>item.backendDOMNodeId===node.backendNodeId).map(item=>({backendDOMNodeId:item.backendDOMNodeId,ignored:item.ignored,role:item.role?.value}));
++  }finally{await session.detach();}
++  return result;
++}
++async function screenshot(suffix){
++  const file=path.join(path.dirname(output),record.id+'-'+suffix+'.png');
++  const bytes=await manager.screenshot({path:file,timeout:protocol.limits.operationMs});
++  record.screenshots.push({file,sha256:sha(bytes),width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)});
++}
++try{
++  for(const spec of protocol.cases){
++    record={id:spec.id,profilePath:path.join(ownedParent,spec.id),spec,expectedPrompts:prompts,recoveryText:texts.recovery,
++      fixtureText:texts[spec.fixture],fixtureName:spec.id+'.json',expectedText:protocol.expected[spec.fixture],
++      startup:[],route:[],scroll:[],screenshots:[],errors:[],dialogs:[],blockedRequests:[],guards:[]};
++    report.cases.push(record);record.deadlineAt=Math.min(deadline,Date.now()+protocol.limits.caseMs);await save();
++    const timer=setTimeout(()=>{record.expired=true;void context?.close().catch(()=>{});},Math.max(1,record.deadlineAt-Date.now()));
++    try{
++      const budget=remainingLaunchBudget({now:Date.now(),caseDeadlineAt:record.deadlineAt,overallDeadlineAt:deadline});
++      if(budget<=0)throw Error('No launch budget');
++      context=await chromium.launchPersistentContext(record.profilePath,{headless:true,executablePath:release.executable,timeout:budget,
++        viewport:spec.viewport,permissions:[],args:[`--disable-extensions-except=${release.dist}`,`--load-extension=${release.dist}`]});
++      await registerAndCheckLaunch(context,record,{now:Date.now,caseDeadlineAt:record.deadlineAt,overallDeadlineAt:deadline,
++        caseExpired:()=>Boolean(record.expired),overallExpired:()=>Boolean(report.expired)},closeOwned);
++      record.chromiumVersion=context.browser()?.version()??null;
++      await installObservers(context);await context.addInitScript(installKeyboardObserver);
++      const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker',{timeout:protocol.limits.operationMs});
++      const origin='chrome-extension://'+new URL(worker.url()).host;record.managerUrl=origin+'/'+release.optionsPage;
++      await context.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();record.blockedRequests.push(route.request().url());return route.abort();});
++      async function page(name){
++        const tab=await context.newPage();tab.setDefaultTimeout(protocol.limits.operationMs);
++        tab.on('pageerror',error=>record.errors.push({name,error:String(error)}));
++        tab.on('dialog',dialog=>{record.dialogs.push({name,type:dialog.type(),message:dialog.message()});void dialog.dismiss();});
++        return tab;
++      }
++      peer=await page('peer');await peer.goto(record.managerUrl);await peer.getByLabel('Prompt title',{exact:true}).waitFor();await guardPreflight(peer);
++      const existing=await bounded(send(peer,{type:'PROMPTS_LIST'}));
++      record.setupReceipt=await bounded(send(peer,{type:'PROMPTS_REPLACE_ALL',prompts,expectedPrompts:existing}));
++      await bounded(send(peer,{type:'SETTINGS_SAVE',settings:JSON.parse(texts.populated).data.settings}));
++      await peer.evaluate(({key,text})=>chrome.storage.local.set({[key]:text}),{key:safetyKey,text:texts.recovery});
++      manager=await page('manager');
++      const choosers=[];
++      let chooserResolve;
++      // Persistent listener precedes navigation, so Enter cannot outrun interception setup.
++      manager.on('filechooser',chooser=>{choosers.push({chooser,at:Date.now()});chooserResolve?.();});
++      await manager.goto(record.managerUrl);
++      await manager.waitForFunction(id=>document.querySelector('[aria-label="Command"]')?.value===id,protocol.targetCommand);
++      await guardPreflight(manager);
++      await requiredRoute(current=>current.label==='Prompt content','author-body');
++      const selectAll=(await manager.evaluate(()=>navigator.platform)).includes('Mac')?'Meta+A':'Control+A';
++      await manager.keyboard.press(selectAll);await manager.keyboard.insertText(protocol.draftBody);
++      await requiredRoute(current=>current.label==='Changelog','author-note');
++      await manager.keyboard.press(selectAll);await manager.keyboard.insertText(protocol.draftNote);await settle(manager);
++      record.initialAnchor=await focus();record.before=await snapshot();assertNativeSetup(record.before.raw,prompts);
++      await manager.evaluate(()=>{window.observerReceipts=[];window.observerGestures=[];});
++      // Narrow disclosure is activated only when sequential focus actually reaches it.
++      await requiredRoute(current=>current.tag==='BUTTON'&&(current.text==='Import backup'||current.text==='Workspace & backups'),'find-import-or-disclosure');
++      if((await focus()).text==='Workspace & backups'){
++        record.workspaceActivation=await key('Enter');
++        await requiredRoute(current=>current.tag==='BUTTON'&&current.text==='Import backup','find-import');
++      }
++      record.beforeChooser=await focus();
++      if(record.beforeChooser.tag!=='BUTTON'||record.beforeChooser.text!=='Import backup')throw Error('Import does not own focus');
++      const beforeIdentity=await manager.evaluate(()=>({documentId:o109Document,url:location.href}));
++      let chooserTimer;
++      const arrived=new Promise((resolve,reject)=>{chooserResolve=resolve;chooserTimer=setTimeout(()=>reject(Error('Chooser event cap')),protocol.limits.operationMs);});
++      try{record.importActivation=await key('Enter');await arrived;}finally{clearTimeout(chooserTimer);chooserResolve=undefined;}
++      if(choosers.length!==1)throw Error('Expected exactly one actual chooser');
++      const {chooser,at}=choosers[0],element=chooser.element();
++      const input=await element.evaluate(element=>({tag:element.tagName,type:element.type,accept:element.accept,multiple:element.multiple,
++        connected:element.isConnected,sameInput:element===document.querySelector('input[type="file"]'),ownerDocumentMatches:element.ownerDocument===document,ownerUrl:element.ownerDocument.URL}));
++      input.ownerFrameIsMain=await element.ownerFrame()===manager.mainFrame();
++      record.choice={input,at,beforeIdentity,afterChooserIdentity:await manager.evaluate(()=>({documentId:o109Document,url:location.href}))};
++      const file=path.join(path.dirname(output),record.fixtureName);
++      await fs.writeFile(file,record.fixtureText,{flag:'wx',mode:0o400});
++      record.choice.sha256=sha(await fs.readFile(file));
++      await chooser.setFiles(file);
++      await manager.waitForFunction(()=>o109Reads.length===1&&o109Reads[0].completedAt);
++      record.choice.afterReadIdentity=await manager.evaluate(()=>({documentId:o109Document,url:location.href}));
++      await manager.waitForFunction(expected=>document.querySelector('p[role="alert"]')?.textContent===expected,record.expectedText);await settle(manager);
++      record.afterAlertFocus=await focus();record.alert=await alertReceipt();record.initialStart=await slice(false);record.initialEnd=await slice(true);
++      await screenshot('initial');await save();
++      const seen=new Set();
++      for(let index=0;index<=protocol.navigation.postAlertTabs;index++){
++        const current=await focus();record.route.push({index,focus:current});
++        if(current.actualAlert&&!record.scrollAttempted){
++          record.scrollAttempted=true;
++          for(const scrollKey of ['End','Home',selectAll.startsWith('Meta')?'Meta+End':'Control+End','PageDown','PageDown','PageDown','PageDown','PageDown'].slice(0,protocol.navigation.scrollKeys)){
++            const owner=await focus();if(!owner.actualAlert)break;
++            const step=await key(scrollKey);step.end=await slice(true);record.scroll.push(step);
++            if(sliceVisible(step.end))break;
++          }
++        }
++        if(current.actualDismiss){
++          record.dismissActivation=await key('Enter');
++          await manager.locator('p[role="alert"]').waitFor({state:'detached'});
++          record.dismissed=true;record.afterDismissFocus=await focus();record.nextTab=await key('Tab');record.nextFocus=record.nextTab.focus;record.routeStop='dismissed';break;
++        }
++        if(index>0&&boundary(current)){record.routeStop='browser-boundary';break;}
++        if(current.tag!=='BODY'&&seen.has(current.nodeId)){record.routeStop='identified-cycle';break;}
++        if(current.tag!=='BODY')seen.add(current.nodeId);
++        if(index===protocol.navigation.postAlertTabs){record.routeStop='cap';break;}
++        await key('Tab');
++      }
++      await screenshot('final');
++      record.after=await snapshot();
++      record.reads=await manager.evaluate(()=>structuredClone(o109Reads));
++      record.receipts=await manager.evaluate(()=>structuredClone(observerReceipts));
++      record.keys=await manager.evaluate(()=>structuredClone(o109Keys));
++      record.guards=await Promise.all([manager,peer].map(tab=>tab.evaluate(()=>({intact:observerGuard.intact(),calls:[...observerGuard.calls]}))));
++      record.assessment=assess(record,protocol);
++    }catch(error){record.failure=String(error.stack??error);}
++    finally{
++      clearTimeout(timer);
++      try{await closeOwned();}catch(error){record.cleanupError=String(error);}
++      if(!context&&record.closed&&record.closeEvent){try{await fs.rm(record.profilePath,{recursive:true,force:true});record.profileRemoved=true;}catch(error){record.cleanupError=String(error);}}
++      record.finalizedAt=Date.now();record.expired||=record.finalizedAt>=record.deadlineAt;
++      record.valid=finalize(record);await save();
++    }
++    if(record.failure)break;
++  }
++}catch(error){report.failure=String(error.stack??error);}
++finally{
++  clearTimeout(watchdog);
++  if(context)try{await closeOwned();}catch(error){report.cleanupError=String(error);}
++  report.finalizedAt=Date.now();report.expired||=report.finalizedAt>=deadline;
++  report.valid=report.cases.length===protocol.cases.length&&report.cases.every(record=>record.valid)&&!report.failure&&!report.cleanupError&&!report.expired;
++  report.passed=report.valid;await save();
++}
++console.log(JSON.stringify({valid:report.valid,cases:report.cases.map(record=>({id:record.id,valid:record.valid,assessment:record.assessment,incomplete:record.incomplete,failure:record.failure}))}));
