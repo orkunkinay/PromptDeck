@@ -1,3 +1,4 @@
+import { pendingCancelPass } from './pending-state.mjs';
 import { navigationFixtures } from '../../manager-fixture-preflight-v1/fixtures.mjs';
 import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
@@ -37,6 +38,8 @@ const report = {
   runnerSha256: sha(await fs.readFile(new URL(import.meta.url))),
   baseDiscoveryRunnerSha256: '555c5566bb61fe0b6443a4ef2c82d0afcdec322e917fe9c1fe4425c4d4a9dabc',
   fixtureMethodRevision: 'O83-independent-required-version-metadata-v1',
+  observerRevision: 'O83-independent-pending-status-v2',
+  pendingStatusHelperSha256: sha(await fs.readFile(new URL('./pending-state.mjs', import.meta.url))),
   fixtureGeneratorSha256: sha(await fs.readFile(new URL('../../manager-fixture-preflight-v1/fixtures.mjs', import.meta.url))),
   fixtureSha256: sha(Buffer.from(JSON.stringify(fixtures))),
   caps: {
@@ -435,7 +438,7 @@ try {
         singleRealEarlierSave: mutations(acknowledged).length === 1 && mutations(acknowledged)[0].message.type === 'PROMPTS_SAVE' && mutations(acknowledged)[0].reply?.ok === true,
         backendBeforeLaterTyping: backend.ui.extra.saveGate.held && !backend.ui.extra.saveGate.released,
         oneCancelQuestion: current.dialogs.length === 1 && current.dialogs[0].policy === 'dismiss',
-        cancelKeepsLaterInput: equal(cancel.ui.selectedCommands, [spec.fixture.a.command]) && cancel.ui.extra.description === change.laterDescription && cancel.ui.extra.tags === change.laterTags && cancel.ui.unsavedChangesVisible,
+        cancelKeepsLaterInput: pendingCancelPass(cancel, spec.fixture.a.command, change),
         acknowledgedKeepsLaterDirtyInput: equal(acknowledged.ui.selectedCommands, [spec.fixture.a.command]) && acknowledged.ui.extra.description === change.laterDescription && acknowledged.ui.extra.tags === change.laterTags && acknowledged.ui.unsavedChangesVisible,
         exactEarlierDurableVersion: storeExact(backend, acknowledged),
         noAutoRelease: !acknowledged.ui.extra.saveGate.autoReleased
