@@ -1,0 +1,33 @@
+{
+  "kind": "Archive source verification repeat comparison",
+  "revision": "edd13c713eefc8b945af5a257360b193dc051db9",
+  "inputs": 136,
+  "gitBlobListSha256": "e564a255f78a295e42961a466b83fd46700d6792f27a7564005ea7e7942751bb",
+  "samplesMs": [
+    {
+      "baseline": 2684.659,
+      "batch": 33.819
+    },
+    {
+      "batch": 30.116,
+      "baseline": 624.999
+    },
+    {
+      "baseline": 598.31,
+      "batch": 30.594
+    }
+  ],
+  "medianMs": {
+    "oneGitBlobPerInput": 624.999,
+    "batchedExactBytes": 30.594
+  },
+  "medianReductionPercent": 95.1,
+  "previousPrototypeControls": {
+    "sameLengthChangedByteRejected": true,
+    "missingBlobRejected": true
+  },
+  "actualUtilityControlledLocalMismatchRejected": true,
+  "oneObservedBatchWireBytes": 5910781,
+  "outputCapBytes": 16777216,
+  "scope": "Exact bytes of selected regular Git blobs. Artifact files and executable digests stay in separate proofs. Synthetic local timing on one machine."
+}

@@ -564,3 +564,9 @@ the lexical predicate against captured text before attributing a mismatch
 to the interface. A DOM string can pass a semantic check while a narrow
 layout clips it. Record client width and text run width for the title and
 recovery hint, and verify the next real Tab. [Single-line insertion](../experiments/070-single-line-prompt-compatibility.md)
+
+## Batch exact archive source comparisons
+
+Repeated product release verification was starting one Git process per selected source file. A bounded trial paired that method with a single Git blob batch over the same 136 inputs from the accepted O106 archive. All six timed comparisons returned the same byte-equality result and manifest fingerprint. Median wall time changed from 625.0 ms to 30.6 ms, a 95.10% reduction in this paired run. A changed byte at the same length and a missing object failed the negative controls. [Paired timings](archive-input-batch-v1.json)
+
+The reusable checker requires the exact commit, filters regular selected Git blobs, checks each returned header and byte boundary, and compares the actual files byte for byte. It caps Git output at 16 MiB in one batch. Larger selections need a separately bounded grouping or the existing per-file comparison. Keep release package membership, executable identity and built output checks alongside this source proof. [Source verification utility](../evaluations/v1/verify-archive-inputs.mjs)
