@@ -8,12 +8,22 @@ import { defaultSettings } from "../shared/settings/defaultSettings";
 import { settingsService } from "../shared/settings/settingsService";
 
 function App() {
-  const [prompts, setPrompts] = useState<Prompt[]>([]);
+  const [library, setLibrary] = useState<
+    { state: "loading" } | { state: "ready"; prompts: Prompt[] } | { state: "failed" }
+  >({ state: "loading" });
+  const prompts = library.state === "ready" ? library.prompts : [];
+  const populated = prompts.length > 0;
+  const listStatus = library.state === "loading" ? "Loading recent prompts…"
+    : library.state === "failed" ? "Couldn’t load recent prompts. Open manager to check your library."
+    : !populated ? "No saved prompts yet. Open manager to create one."
+    : `${prompts.length} recent prompt${prompts.length === 1 ? "" : "s"} available.`;
   const [trigger, setTrigger] = useState<string>();
   const [settingsFailed, setSettingsFailed] = useState(false);
 
   useEffect(() => {
-    void promptRepository.list().then((items) => setPrompts(items.slice(0, 6)));
+    void promptRepository.list()
+      .then((items) => setLibrary({ state: "ready", prompts: items.slice(0, 6) }))
+      .catch(() => setLibrary({ state: "failed" }));
     void settingsService.get()
       .then((settings) => setTrigger(settings.trigger || defaultSettings.trigger))
       .catch(() => setSettingsFailed(true));
@@ -41,13 +51,16 @@ function App() {
           <ExternalLink size={16} />
         </button>
       </div>
-      <div className="mt-4 space-y-2">
-        {prompts.map((prompt) => (
-          <div className="rounded-md border p-2 text-sm" key={prompt.id}>
-            <strong>{prompt.title}</strong>
-            <span className="block text-slate-500">{prompt.command}</span>
-          </div>
-        ))}
+      <div className="mt-4">
+        <p role="status" className={populated ? "sr-only" : "text-sm text-slate-500"}>{listStatus}</p>
+        <div className="space-y-2">
+          {prompts.map((prompt) => (
+            <div className="rounded-md border p-2 text-sm" key={prompt.id}>
+              <strong>{prompt.title}</strong>
+              <span className="block text-slate-500">{prompt.command}</span>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-2 text-sm text-emerald-900">
         <ShieldCheck size={16} aria-hidden /> Local-first. No prompt telemetry.
