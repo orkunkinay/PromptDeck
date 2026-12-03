@@ -96,6 +96,16 @@ export function PromptEditor({
   });
 
   useLayoutEffect(() => {
+    if (!dirty || draft.id !== prompt.id) return;
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [dirty, draft.id, prompt.id]);
+
+  useLayoutEffect(() => {
     if (!titleFocusRequested.current) return;
     titleFocusRequested.current = false;
     titleInput.current?.focus();
@@ -148,7 +158,7 @@ export function PromptEditor({
     return () => { scroller.style.scrollPaddingTop = previousPadding; };
   }, [conflict, missing, creationUnconfirmed]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!railProposal || railProposal.prompt.id !== local.current.draft.id) return;
     const proposed = railProposal.prompt;
     setDraft((current) => ({ ...current, versions: proposed.versions, defaultVersionId: proposed.defaultVersionId }));
