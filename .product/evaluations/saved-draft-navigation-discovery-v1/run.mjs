@@ -1,3 +1,4 @@
+import { navigationFixtures } from '../manager-fixture-preflight-v1/fixtures.mjs';
 import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import os from 'node:os';
@@ -28,20 +29,7 @@ await reservation.close();
 
 const specBytes = await fs.readFile(new URL('./scenarios.json', import.meta.url));
 const spec = JSON.parse(specBytes);
-const date = '2026-01-01T00:00:00.000Z';
-const fixtures = Object.values(spec.fixture).map(({ content, ...fixture }) => ({
-  ...fixture,
-  body: content,
-  tags: [],
-  description: '',
-  defaultVersionId: 'v1',
-  versions: [{ id: 'v1', promptId: fixture.id, label: 'Original', content, createdAt: date, isDefault: true }],
-  variables: {},
-  variants: [],
-  createdAt: date,
-  updatedAt: date,
-  usageCount: 0
-}));
+const fixtures = navigationFixtures(spec);
 const report = {
   kind: 'synthetic-actual-mv3-saved-draft-navigation-discovery',
   revision,
@@ -49,6 +37,10 @@ const report = {
   executableSha256: executableSha,
   scenarioSha256: sha(specBytes),
   runnerSha256: sha(await fs.readFile(new URL(import.meta.url))),
+  legacyRunnerSha256: '555c5566bb61fe0b6443a4ef2c82d0afcdec322e917fe9c1fe4425c4d4a9dabc',
+  fixtureMethodRevision: 'O82-required-version-metadata-v1',
+  fixtureGeneratorSha256: sha(await fs.readFile(new URL('../manager-fixture-preflight-v1/fixtures.mjs', import.meta.url))),
+  fixtureSha256: sha(Buffer.from(JSON.stringify(fixtures))),
   caps: { wallMs: MAX_WALL_MS, outputBytes: MAX_OUTPUT_BYTES },
   cases: []
 };
