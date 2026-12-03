@@ -1,0 +1,8 @@
+{
+  "kind": "offline-only formatter verification setup fault",
+  "error": "Formatting AST changed run.mjs",
+  "cause": "The structural check incorrectly included the SourceFile.text field containing the entire unformatted source. No formatted file was written before this first-file rejection.",
+  "correction": "Compare syntax-node structure and literal/identifier text, excluding SourceFile.text, then reparse and syntax-check the result.",
+  "browserLaunches": 0,
+  "productRuntimeExecutions": 0
+}
