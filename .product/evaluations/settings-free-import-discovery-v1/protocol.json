@@ -25,7 +25,7 @@
   "files": [
     {
       "path": "run.mjs",
-      "sha256": "c366a753a1f5d36bd61575e901f6b5922c57e307dafccc0e39b76caa3107a705"
+      "sha256": "25bf86ed8f3ef72e72703e7ea2bd5aac1dff2f00b5a952f683fb000f357158b0"
     },
     {
       "path": "fixture.json",
@@ -36,8 +36,16 @@
       "sha256": "96c1880afee992fb57493569d0c02055ab96fdac6f06b0b49591c04723fb8795"
     },
     {
-      "path": "offline-final.json",
-      "sha256": "712f71b9221b6ac7a42d179d6e4990b8bb2346de3b72e05e1e349b981b8c9816"
+      "path": "gates.mjs",
+      "sha256": "aa78b350d4a43522f2f10b4824dd2a066716ec55743703a9bd6d63ed322e772a"
+    },
+    {
+      "path": "check-gates.mjs",
+      "sha256": "ddf34b3e581546cc514bd536e566be719279e5468a4831bd9f62b4928b512169"
+    },
+    {
+      "path": "offline-gates-final.json",
+      "sha256": "d65e8f4f5bf565238f4008f11243e95a44ded4b255b017fbab944c071c6c8204"
     }
   ],
   "runtimeReleaseRequired": true,
@@ -46,5 +54,57 @@
     "rawBytes": 4194304,
     "operationMs": 5000,
     "cleanupMs": 5000
+  },
+  "prospectiveGateAmendment": {
+    "beforeBrowserLaunch": true,
+    "validitySettingsWriteLimits": {
+      "merge-update": {
+        "minimum": 0,
+        "maximum": 1,
+        "acknowledged": true
+      },
+      "merge-safe": {
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    "supportRequires": "Exact original complete settings payload, exact old durable preferences, genuine newer preApply preference difference, and all independent validity gates",
+    "specificTrustedControls": [
+      "actual selected mode",
+      "Apply import",
+      "peer PromptDeck trigger input",
+      "peer Theme select"
+    ],
+    "rawAndPublicSettingsExactEveryCheckpoint": true,
+    "actualPreviewReadBoundaries": true,
+    "offlineGateCases": 13,
+    "parserEvidenceUnchanged": "fd3cafa",
+    "remainingLaunchDeadline": true,
+    "themeMethod": {
+      "initial": "verified Light",
+      "order": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "action": "browser-local locator.press ArrowDown",
+      "requiresTrustedExactKeyAndChange": true,
+      "installedSelectOptionsSyntheticEvents": true
+    },
+    "allThreeValidAndBothControlsRequired": true,
+    "rawPublicPromptComparison": "Remove only internal commandTokens; preserve all other complete fields"
+  },
+  "observerHistory": {
+    "runner": "observer-history/pre-review-run.mjs",
+    "protocol": "observer-history/pre-review-protocol.json",
+    "preKeyboardRunner": "observer-history/pre-keyboard-run.mjs",
+    "installedSelectSemantics": "observer-history/select-options-source-review.json"
+  },
+  "acceptedParserEvidence": {
+    "commit": "fd3cafa",
+    "path": "offline-accepted-first.json",
+    "revision": "05b73b5e5ff4ab7baf182aad9af7d59fd2ae38ad",
+    "optionsSha256": "da1d1d49af815ef342ac62a15cd5a105b363387d4ec6156ac97bebefe9f865c6",
+    "sha256": "453a9a88e2b287d2733cc37753a569aeeeabc013bd952de8025ae26c44d508a6"
   }
 }

@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { chromium } from 'playwright-core';
+import { assessArm, summarizeArms } from './gates.mjs';
 import { installObservers, guardPreflight, settle, send } from '../dirty-saved-new-discovery-v1/helpers.mjs';
 
 const [source, revision, optionsHash, executableHash, output] = process.argv.slice(2);
@@ -36,6 +37,7 @@ const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'pd-no-settings-import
 const safetyKey = 'promptdeck:last-pre-import-backup';
 const canonical = records => [...records].sort((a, b) => a.id.localeCompare(b.id));
 let context, manager, external, current, deadlineHit = false;
+const deadline = Date.now() + 90_000;
 const watchdog = setTimeout(() => { deadlineHit = true; void context?.close().catch(() => {}); }, 90_000);
 async function save() {
   const bytes = Buffer.from(JSON.stringify(report, null, 2) + '\n');
@@ -79,12 +81,14 @@ async function snapshot(label) {
       dialogOpen: Boolean(dialog), dialogText: dialog?.innerText || '', bodyText: document.body.innerText,
       settingsIncludedText: settingsTerm?.nextElementSibling?.textContent.trim(),
       settingsChangeCount: impact?.previousElementSibling?.textContent.trim(),
+      selectedModeTitles: [...(dialog?.querySelectorAll('button') || [])].filter(button => button.classList.contains('ring-4') || button.getAttribute('aria-pressed') === 'true').map(button => button.querySelector('strong')?.textContent.trim()).filter(Boolean),
+      specific: structuredClone(window.importSpecific),
       trigger: document.querySelector('[aria-label="PromptDeck trigger"]')?.value,
       receipts: structuredClone(window.observerReceipts), gestures: structuredClone(window.observerGestures),
       guard: { intact: window.observerGuard.intact(), calls: [...window.observerGuard.calls] }
     };
   });
-  const peer = await external.evaluate(() => ({ receipts: structuredClone(window.observerReceipts),
+  const peer = await external.evaluate(() => ({ specific: structuredClone(window.importSpecific), receipts: structuredClone(window.observerReceipts),
     gestures: structuredClone(window.observerGestures), guard: { intact: window.observerGuard.intact(), calls: [...window.observerGuard.calls] } }));
   return { label, prompts, settings, storage, ui, peer };
 }
@@ -95,11 +99,26 @@ try {
     report.active = current;
     const profile = path.join(temporary, arm.id);
     context = await chromium.launchPersistentContext(profile, { headless: true, executablePath: chromium.executablePath(),
-      timeout: 15000, permissions: [], viewport: { width: 1280, height: 900 },
+      timeout: Math.max(1, Math.min(15000, deadline - Date.now())), permissions: [], viewport: { width: 1280, height: 900 },
       args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`] });
     const armReceipt = current;
     context.on('close', () => { armReceipt.closeEvent = true; });
+    if (deadlineHit || Date.now() >= deadline) { await closeOwned(); throw new Error('Overall deadline reached during owned context launch'); }
     await installObservers(context);
+    await context.addInitScript(() => {
+      window.importSpecific = [];
+      for (const type of ['click', 'input', 'change', 'keydown']) document.addEventListener(type, event => {
+        const target = event.target;
+        const button = target.closest?.('dialog[open] button');
+        const title = button?.querySelector('strong')?.textContent.trim();
+        let control;
+        if (type === 'click' && ['Merge and update', 'Merge safely'].includes(title)) control = 'mode';
+        else if (type === 'click' && button?.textContent.trim() === 'Apply import') control = 'apply';
+        else if (target.getAttribute?.('aria-label') === 'PromptDeck trigger') control = 'trigger';
+        else if (target.tagName === 'SELECT' && [...target.options].some(o => o.value === 'dark') && [...target.options].some(o => o.value === 'system')) control = 'theme';
+        if (control) window.importSpecific.push({ control, title, type, trusted: event.isTrusted, value: target.value, key: event.key });
+      }, true);
+    });
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker', { timeout: 10000 });
     const origin = 'chrome-extension://' + new URL(worker.url()).host;
     await context.route('**/*', route => {
@@ -126,12 +145,13 @@ try {
     manager = await createPage('importer');
     await manager.waitForFunction(() => document.querySelector('[aria-label="PromptDeck trigger"]')?.value === '::');
     current.importerGuard = await guardPreflight(manager);
-    await manager.evaluate(() => { window.observerReceipts = []; window.observerGestures = []; });
-    await external.evaluate(() => { window.observerReceipts = []; window.observerGestures = []; });
+    await manager.evaluate(() => { window.observerReceipts = []; window.observerGestures = []; window.importSpecific = []; });
+    await external.evaluate(() => { window.observerReceipts = []; window.observerGestures = []; window.importSpecific = []; });
     const before = await snapshot('exact-before-preview');
     current.states.push(before);
     if (!equal(canonical(before.prompts), canonical(fixture.beforePrompts)) || !equal(before.settings, fixture.beforeSettings)) throw new Error('Actual persisted fixture mismatch; exact snapshot retained');
     current.phase = 'preview';
+    current.previewStartReceipt = await manager.evaluate(() => window.observerReceipts.length);
     await manager.locator('input[type="file"]').setInputFiles({ name: 'synthetic-prompt-only.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture.backup)) });
     await manager.locator('dialog[open]').waitFor();
     const choice = arm.mode === 'merge-update' ? 'Merge and update' : 'Merge safely';
@@ -145,7 +165,14 @@ try {
       await external.getByLabel('PromptDeck trigger', { exact: true }).fill(fixture.externalChanges.trigger);
       await external.waitForFunction(() => window.observerReceipts.some(r => r.message.type === 'SETTINGS_SAVE' && r.reply?.ok));
       const count = await external.evaluate(() => window.observerReceipts.filter(r => r.message.type === 'SETTINGS_SAVE').length);
-      await external.locator('select').filter({ has: external.locator('option[value="dark"]') }).selectOption('dark');
+      const theme = external.locator('select').filter({ has: external.locator('option[value="dark"]') });
+      current.themeBefore = await theme.evaluate(element => ({ value: element.value, options: [...element.options].map(option => option.value) }));
+      if (current.themeBefore.value !== 'light' || !equal(current.themeBefore.options, ['system', 'light', 'dark'])) {
+        throw new Error('Actual Theme starting value/order differs; no keyboard action sent');
+      }
+      await theme.press('ArrowDown');
+      current.themeAfter = await theme.inputValue();
+      if (current.themeAfter !== 'dark') throw new Error('Browser-local Theme key did not select Dark');
       await external.waitForFunction(n => window.observerReceipts.filter(r => r.message.type === 'SETTINGS_SAVE' && r.reply?.ok).length > n, count);
     }
     const beforeApply = await snapshot('real-peer-change-confirmed-before-Apply');
@@ -175,16 +202,7 @@ try {
       trustedApplyAndChoiceClicks: after.ui.gestures.filter(g => g.type === 'click' && g.trusted).length,
       ownGuards: after.ui.guard.intact && after.peer.guard.intact && after.ui.guard.calls.length === 0 && after.peer.guard.calls.length === 0
     };
-    const applyReplacements = current.observation.actualApplyMutations.filter(r => r.message.type === 'PROMPTS_REPLACE_ALL');
-    const applySettings = current.observation.actualApplyMutations.filter(r => r.message.type === 'SETTINGS_SAVE');
-    current.observation.validity = {
-      completeImportedAndExistingRecords: current.observation.exactIncomingRecord && current.observation.existingRecordsExact && current.observation.actualCount === 3,
-      exactRecoveryCopy: current.observation.recoveryPromptsExact && current.observation.recoverySettingsExact,
-      actualAcknowledgedReplacement: applyReplacements.length === 1 && applyReplacements[0].reply?.ok === true,
-      modeWriteAccounting: applySettings.length === (arm.mode === 'merge-update' ? 1 : 0) && applySettings.every(r => r.reply?.ok === true),
-      guardedTrustedObservedUI: current.observation.ownGuards && current.observation.trustedApplyAndChoiceClicks >= 2 &&
-        current.errors.length === 0 && current.blockedRequests.length === 0 && current.dialogs.length === 0
-    };
+    current.assessment = assessArm(current, fixture);
     await closeOwned();
     current.closeCompleted = true;
     await fs.rm(profile, { recursive: true, force: true });
@@ -203,7 +221,8 @@ try {
   try { await closeOwned(); report.closeCompleted = true; } catch (error) { report.closeFailure = String(error); }
   clearTimeout(watchdog);
   await fs.rm(temporary, { recursive: true, force: true });
+  report.summary = summarizeArms(report.arms, fixture);
   report.cleanup = { closeCompleted: report.closeCompleted === true, profilesRemoved: true, deadlineHit };
   try { await save(); } catch (error) { console.error(JSON.stringify({ outputFailure: String(error), cleanup: report.cleanup })); }
 }
-console.log(JSON.stringify({ observerFailure: report.observerFailure, arms: report.arms.map(a => ({ id: a.id, observation: a.observation })), cleanup: report.cleanup }));
+console.log(JSON.stringify({ observerFailure: report.observerFailure, arms: report.arms.map(a => ({ id: a.id, assessment: a.assessment, observation: a.observation })), summary: report.summary, cleanup: report.cleanup }));

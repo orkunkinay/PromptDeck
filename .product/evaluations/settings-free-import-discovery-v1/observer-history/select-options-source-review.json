@@ -1,0 +1,14 @@
+{
+  "kind": "read-only-installed-automation-semantics",
+  "playwrightVersion": "1.61.0",
+  "source": "node_modules/playwright-core/lib/coreBundle.js",
+  "sourceSha256": "6bc8db3d485266f1e0b62d18494849dce89c03479220b1784d96625ab8eb9cc0",
+  "excerpt": "select.dispatchEvent(new Event(\"input\", { bubbles: true, composed: true }));\\n    select.dispatchEvent(new Event(\"change\", { bubbles: true }));\\n    return selectedOptions.map((option) => option.value);\\n  }\\n  fill(node, value) {",
+  "finding": "Injected selectOptions dispatches new Event input/change; use a browser-local keyboard default action for the exact trusted Theme gate",
+  "themeOptionOrder": [
+    "system",
+    "light",
+    "dark"
+  ],
+  "browserLaunches": 0
+}
