@@ -1,0 +1,9 @@
+# Exact CLI edit target review
+
+The released candidate passed all five fixed CLI comparisons. The three qualified addresses without a whole owner refused the edit and retained the exact file, modification time, history and settings. The unique complete literal command edited its own record, and the ordinary base command retained its expected minor-update behavior. The known qualified reads printed the same original bytes.
+
+Independent raw review reproduced all 16 held outcomes from the frozen rules. It checked literal alias and ID edits, case-insensitive ownership, ambiguity across fields, first-use initialization, no-input and the actual scripted editor. Refused targets left the editor uninvoked. A held editor saw the original draft, a second CLI edit committed, and the first edit was refused with the concurrent file intact and the exact new draft available through its private recovery path. The raw record preserved an existing Node shell-invocation deprecation warning. No causal change to that warning was established.
+
+All 25 historical cases passed all 150 checks under the original methods. The independent raw record contains 884,076 bytes, with SHA-256 `14bfb60d1349046637ea65043529a8e944643564934d97ae3b13356ad7d81f72`. Its supervisor completed in 3.658 seconds and verified the owned process group and all 29 recorded PIDs were quiescent before removing the owned directory. The historical runs independently verified their own process groups. No scope or decision blocker was found. Acceptance is limited to the exact packaged CLI, synthetic files and scripted editor. Native editor behavior and incidence among real users remain unmeasured.
+
+[Fixed assessment](fixed/first/assessment.json) · [Independent assessment](independent/first/assessment.json) · [Containment](independent/first/containment.json) · [Historical releases and inputs](regression-release.json)
