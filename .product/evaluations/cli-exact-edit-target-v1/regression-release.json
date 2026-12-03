@@ -1,0 +1,66 @@
+{
+  "kind": "First O104 unchanged historical CLI replays",
+  "runtimeAuthorized": true,
+  "freezeRevision": "40dfe0cda63ea74afe1103fb21140dc9d47cd583",
+  "candidateVerificationPath": ".product/evaluations/cli-exact-edit-target-v1/candidate-verification.json",
+  "candidateVerificationSha256": "ff8c7f535caacdaddc4b9276d0afb75577b8a018820e446a2e42b8e541af7970",
+  "revision": "2bf8abe142e543050001d46e7485cdf55fee71ba",
+  "source": "/tmp/promptdeck-o104-candidate.gDhSba",
+  "nodeExecutable": "/Users/orkunkinay/.nvm/versions/node/v24.18.0/bin/node",
+  "nodeSha256": "ee6fb0e015284d83a91e8ec5213f43a157f8a392b58555301682892ba928c04a",
+  "bundleSha256": "b55bd634c6bd1ead2b8ab2e5dedebd12cecc8ad6041c00b45b8ae8590d3d3130",
+  "suites": [
+    {
+      "id": "stale-editor",
+      "runner": ".product/evaluations/stale-cli-editor-save-v1/independent/run.mjs",
+      "argumentKind": "source",
+      "cases": 4,
+      "checks": 35,
+      "outerSeconds": 65,
+      "hashes": {
+        ".product/evaluations/stale-cli-editor-save-v1/independent/run.mjs": "ef8e0ce9c457bf0fa1ce4653ff2f5d8e749e618f6aeed9f3d53bd49b4c34fa4f",
+        ".product/evaluations/stale-cli-editor-save-v1/independent/scenarios.json": "655e59814031724ee8d18829f0b37695949f1cbc5dcd9a5d8b4ff876ce731d00",
+        ".product/evaluations/stale-cli-editor-save-v1/independent/editor.cjs": "bec475e414ef7c771fbbb99b725c638d7a81a7be302b4567503b779a71bb969e",
+        ".product/evaluations/stale-cli-editor-save-v1/independent/write-observer.cjs": "f8a11c4a59517c149c84311e80519b6424cc0839ee9bfb3948cdc0cb9dbe0145"
+      }
+    },
+    {
+      "id": "no-input",
+      "runner": ".product/evaluations/cli-edit-without-changes-v1/independent/run.mjs",
+      "argumentKind": "source",
+      "cases": 5,
+      "checks": 24,
+      "outerSeconds": 65,
+      "hashes": {
+        ".product/evaluations/cli-edit-without-changes-v1/independent/run.mjs": "7fbf36f4ef1df4b688824a55c7e75e36575f125c1595eb2198b22efe12ea17cc",
+        ".product/evaluations/cli-edit-without-changes-v1/independent/scenarios.json": "df90760453136ba6bfd1a99ab2ab9d53225167cc4bcd25cfb37e5412d6eb9dd9"
+      }
+    },
+    {
+      "id": "complete-removal",
+      "runner": ".product/evaluations/cli-remove-target-scope-v1/run.mjs",
+      "argumentKind": "bundle",
+      "cases": 12,
+      "checks": 59,
+      "outerSeconds": 65,
+      "hashes": {
+        ".product/evaluations/cli-remove-target-scope-v1/run.mjs": "d4f256fffbe0e14fe1012ede8d54e170405efe758cf3af98a53346f11b0892d8",
+        ".product/evaluations/cli-remove-target-scope-v1/scenarios.json": "4471144e81426dc39c6c270c25d56c9a5a2f49f84745afb653ef7bdd38cc1941",
+        ".product/evaluations/cli-remove-target-scope-v1/fixture.json": "91f303d1b3c47a72710b60a6c0a88c6ae53d924efeeb73aba4211f8e533593b1"
+      }
+    },
+    {
+      "id": "ambiguous-removal",
+      "runner": ".product/evaluations/cli-ambiguous-removal-v1/run.mjs",
+      "argumentKind": "bundle",
+      "cases": 4,
+      "checks": 32,
+      "outerSeconds": 65,
+      "hashes": {
+        ".product/evaluations/cli-ambiguous-removal-v1/run.mjs": "d373521245ee47207954b6778315ec382cd283205a7d8680847b3b27892cdc15",
+        ".product/evaluations/cli-ambiguous-removal-v1/scenarios.json": "2563645fdb90f01b67d5188405e73e81345cc2aa60fdf01adf652da07e96d9e8",
+        ".product/evaluations/cli-ambiguous-removal-v1/fixture.json": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+      }
+    }
+  ]
+}
