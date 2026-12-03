@@ -1,0 +1,42 @@
+{
+  "kind": "Read-only first launch diagnostics and exact residual cleanup",
+  "independentWrapper": {
+    "actualPopen": "subprocess.Popen(cmd, stdout=stdout, stderr=stderr, start_new_session=True)",
+    "stdin": "inherited (not explicitly set)",
+    "cwd": "inherited workspace",
+    "environment": "inherited; no env argument or TMPDIR override",
+    "outerMs": 105000,
+    "timeoutActions": "SIGTERM only owned process group; SIGKILL after5s if necessary; neither used",
+    "browserLaunchMs": 15000
+  },
+  "successfulFixedWrapper": {
+    "actualPopen": "subprocess.Popen(cmd, stdout=out, stderr=err, start_new_session=True)",
+    "stdin": "inherited (not explicitly set)",
+    "cwd": "inherited workspace",
+    "environment": "inherited; no env argument or TMPDIR override",
+    "outerMs": 135000,
+    "wallMs": 3851,
+    "browserLaunchMs": "remaining budget maximum15000"
+  },
+  "processSetupConclusion": "Both actual O96 wrappers used start_new_session=True; no evidenced difference in env/cwd/stdin setup. No parent/process-group snapshot was captured at launch, so none is inferred.",
+  "browserOptions": {
+    "both": "headless true, same pinned executable, permissions[],1280x900, only disable-extensions-except/load-extension explicit args",
+    "independentOnlyExplicit": "acceptDownloads:true; different synthetic profile and accepted baseline archive",
+    "O64SourceOnly": "run-v2 headless true, executablePath chromium.executablePath(),permissions[],960x800, same2extension args, no explicit launch timeout in source; no saved wrapper source found to establish historical Popen/env/session flags"
+  },
+  "profileLengths": {
+    "actualIndependent": 81,
+    "fixedSourceDerivedCompletePattern": 86,
+    "O64SourceDerivedPattern": 81,
+    "qualification": "Only independent pathname is an actual retained launch argument; other lengths are six-character mkdtemp source patterns, not observed historical paths."
+  },
+  "lateFilesystemEvidence": {
+    "residualEntries": 198,
+    "entriesModifiedAfterRaw": 198,
+    "earliestEntryAfterRawSeconds": 0.071934063,
+    "latestEntryAfterRawSeconds": 8.418881646,
+    "interpretation": "All residual entries postdate final raw, supporting delayed profile creation/writes after observer removal. It does not identify the launch stall cause."
+  },
+  "closure": "recorded child PID/group absent and zero exact-profile processes before removal; owner/raw launch identity verified; exact residual root removed; original raw unchanged",
+  "cause": "Unresolved.15s startup deadline elapsed before a BrowserContext was returned. No evidence supports blaming session detachment, path length, extension logic or file chooser."
+}

@@ -1,5 +1,4 @@
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual as equal } from "node:util";
@@ -8,13 +7,13 @@ import { verifyRelease, sha } from "../../popup-library-readiness-discovery-v1/p
 import { remainingLaunchBudget, registerAndCheckLaunch } from "../../popup-library-readiness-discovery-v1/launch-budget.mjs";
 import { installObservers, guardPreflight, send as nativeSend, settle, selectCommand } from "../../dirty-saved-new-discovery-v1/helpers.mjs";
 import { assessImport, assessEdit, assessNegative, negativeCases, exactState, finalizeRun } from "./gates.mjs";
-const [releaseFile, output] = process.argv.slice(2);
-if (!output)
-  throw Error("EXACT_RELEASE NEW_RAW_JSON required");
+const [releaseFile, output, profileParent] = process.argv.slice(2);
+if (!output || !profileParent)
+  throw Error("EXACT_RELEASE NEW_RAW_JSON OWNED_PROFILE_PARENT required");
 const supplied = JSON.parse(await fs.readFile(releaseFile));
 if (supplied.runtimeAuthorized !== true)
   throw Error("Separate explicit runtime release required");
-const frozen = JSON.parse(await fs.readFile(new URL("./freeze.json", import.meta.url)));
+const frozen = JSON.parse(await fs.readFile(new URL("./containment-freeze.json", import.meta.url)));
 if (!equal(supplied.observerHashes, frozen.fileHashes))
   throw Error("Exact full frozen observer map required");
 const release = await verifyRelease(supplied), f = JSON.parse(await fs.readFile(new URL("./fixture.json", import.meta.url)));
@@ -39,9 +38,13 @@ if (!/^[a-f0-9]{64}$/.test(supplied.manifestSha256 || "") || !/^[a-f0-9]{64}$/.t
 const workerPath = path.resolve(release.dist, workerRelative);
 if (!workerPath.startsWith(release.dist + path.sep) || sha(manifestBytes) !== supplied.manifestSha256 || sha(await fs.readFile(workerPath)) !== supplied.backgroundSha256) throw Error("Packaged background identity mismatch");
 const packagedWorker = { manifestSha256: supplied.manifestSha256, path: workerRelative, backgroundSha256: supplied.backgroundSha256 };
+const ownedParent = await fs.realpath(profileParent);
+if ((await fs.readdir(ownedParent)).length)
+  throw Error("Owned profile parent must be empty");
 const reservation = await fs.open(output, "wx", 384);
 await reservation.close();
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "pd096-independent-"));
+const temporary = await fs.mkdtemp(path.join(ownedParent, "pd096-independent-"));
+const ownedProfile = path.join(temporary, "profile");
 const report = {
   kind: "synthetic-independent-absent-ancestor-annotation-restore",
   release,
@@ -52,7 +55,8 @@ const report = {
   dialogs: [],
   blockedRequests: [],
   cleanup: {},
-  packagedWorker
+  packagedWorker,
+  ownedProfile
 };
 let context, page, peer;
 const deadline = Date.now() + f.limits.overallMs;
@@ -197,12 +201,13 @@ async function snapshot(label, keep = true) {
   return s;
 }
 try {
+  await save();
   const launchBudget = remainingLaunchBudget({
     now: Date.now(),
     caseDeadlineAt: deadline,
     overallDeadlineAt: deadline
   });
-  context = await chromium.launchPersistentContext(path.join(temporary, "profile"), {
+  context = await chromium.launchPersistentContext(ownedProfile, {
     headless: true,
     executablePath: release.executable,
     timeout: launchBudget,
@@ -432,7 +437,7 @@ try {
   } catch (error) {
     report.cleanup.error = String(error);
   }
-  if (!context) {
+  if (report.cleanup.closed) {
     try {
       await fs.rm(temporary, { recursive: true, force: true });
       report.cleanup.profilesRemoved = true;
