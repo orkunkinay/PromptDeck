@@ -13,3 +13,9 @@ The preflight review caught a canonical slash string being compared with the edi
 ## Possible next experiment
 
 If the discovery reproduces loss, prefer the existing explicit leave-or-stay pattern as a reversible candidate. A separate fixed and independent comparison should establish that Cancel preserves the current record, exact fields, focus and write boundary, while explicit discard reaches only the selected next record. Reopening the first record should reveal its exact persisted state. Clean or acknowledged-save navigation must remain immediate. Assess a click on the already selected row, confirmed local version-rail edits and any save or selection completion that races with the decision. Keep whole-tab close and reload, New's asynchronous ownership and any persistent draft recovery under their own evidence. Avoid a multi-draft store or autosave for this hypothesis.
+
+## First run and decision
+
+Closed as observation. The headless manager opened and read its five seed records. The actual background rejected the test's replacement request, so no draft field was edited, no navigation was attempted and neither control ran. Both synthetic versions omit the required changelog and creator fields. One owned context opened and closed, and the unscored 37,314-byte receipt remains intact. Elapsed product task time, token use and monetary cost are unavailable.
+
+The next separate method trial will test the actual runtime's acceptance of a complete fixture before launch. Both source-level input validation and the post-seed saved fixture checks matter. The design of a product change remains contingent on observing what becomes of the verified draft when the author returns to the original prompt. [First receipt](../evaluations/saved-draft-navigation-discovery-v1/first-receipt.json) · [Independent review](../evaluations/saved-draft-navigation-discovery-v1/independent-first-review.md) · [Preflight experiment](082-manager-fixture-preflight.md)
