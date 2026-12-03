@@ -1,0 +1,4699 @@
+{
+  "kind": "synthetic-independent-mv3-rail-New-and-held-save",
+  "revision": "c7fa8bfff794ef2e7ba80554b98c74e8c2ee9dda",
+  "optionsSha256": "b91434b35e0021da678e194d74db61f98b439959e7de7cd1e66a4d740aeb2bc4",
+  "executableSha256": "b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7",
+  "scenarioSha256": "1ab5ab01f8853ccfb0b080dbbcf9586c66ab75306e7151f4dc363b3a650ca8ac",
+  "runnerSha256": "187c80ebc68ad2ef7dc96963b3b7f7d44288fb5ab2e7a8fbbdcc9dfca835f27d",
+  "baseDiscoveryRunnerSha256": "555c5566bb61fe0b6443a4ef2c82d0afcdec322e917fe9c1fe4425c4d4a9dabc",
+  "actualGitObjectVerified": true,
+  "mainSourceSha256": "da68e5ea4fa20579573f4059f28a62e564f69b807c32d5fd7ce7cd03d60a4d32",
+  "sharedNewHelperSha256": "a6d436afb6e86f0e3e92f499646679f393c964456bbffb0a89a48027b1c0174f",
+  "fixtureMethodRevision": "O86-shared-required-version-metadata-v1",
+  "observerRevision": "O86-independent-v1",
+  "pendingStatusHelperSha256": "741b773dc894ac9e7a4ad1bfd12c4d9e3b33a1432f9aaf3fdb5adea1342b81ab",
+  "fixtureGeneratorSha256": "8a5dc54a23f9793e806068bbd4b08880005f95cae2058ae4fe488e4872aeb26c",
+  "fixtureSha256": "242ada0e70f27e6be28b789560718ad9a57bf3f56b3b7a80054c1e9fdb9cbb16",
+  "caps": {
+    "wallMs": 90000,
+    "outputBytes": 4194304
+  },
+  "cases": [
+    {
+      "kind": "rail-only-New-decisions",
+      "states": [
+        {
+          "label": "persisted-preflight-before-edit",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  15,
+                  15,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "Original",
+                  "default": true
+                }
+              ],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "focusedCommand": "/o81-a",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "BUTTON",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": false,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  PERSISTED ALPHA",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 24.5,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 30.100000023841858,
+                "deliveredAt": 30.100000023841858
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 24.5,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 30.200000047683716,
+                "deliveredAt": 30.200000047683716
+              }
+            ],
+            "gestures": [
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "O81 Alpha/o81-a"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "rail-only-local-edit",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  15,
+                  15,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "LOCAL RAIL LABEL 86",
+                  "default": true
+                }
+              ],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "v1 label",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  PERSISTED ALPHA",
+            "receipts": [],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "v1 label"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "New-Cancel-rail-retained",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "New Prompt",
+                "selection": [
+                  0,
+                  10,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "new-prompt",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": true,
+              "stageVisible": true,
+              "rail": [],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "Prompt title",
+            "selectedCommands": [],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 157.80000001192093,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 158.60000002384186,
+                "deliveredAt": 158.60000002384186
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 191.5,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 194,
+                "deliveredAt": 194
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "authorized-New-stage-title-focus",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "New Prompt",
+                "selection": [
+                  0,
+                  10,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "new-prompt",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": true,
+              "stageVisible": true,
+              "rail": [],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "Prompt title",
+            "selectedCommands": [],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 157.80000001192093,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 158.60000002384186,
+                "deliveredAt": 158.60000002384186
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 191.5,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 194,
+                "deliveredAt": 194
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 217.9000000357628,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 219.20000004768372,
+                "deliveredAt": 219.20000004768372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 240.4000000357628,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 243.10000002384186,
+                "deliveredAt": 243.10000002384186
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "return-A-committed-rail",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "LOCAL RAIL LABEL 86",
+                  "default": true
+                }
+              ],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "focusedCommand": "/o81-a",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "BUTTON",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nUnsaved changes\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  PERSISTED ALPHA",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 157.80000001192093,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 158.60000002384186,
+                "deliveredAt": 158.60000002384186
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 191.5,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 194,
+                "deliveredAt": 194
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 217.9000000357628,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 219.20000004768372,
+                "deliveredAt": 219.20000004768372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 240.4000000357628,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 243.10000002384186,
+                "deliveredAt": 243.10000002384186
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 266.80000001192093,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 268.2000000476837,
+                "deliveredAt": 268.2000000476837
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "v1 label"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "O81 Alpha/o81-a"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        }
+      ],
+      "dialogs": [],
+      "errors": [],
+      "blockedRequests": [],
+      "browser": "149.0.7827.55",
+      "guardPreflight": {
+        "denials": 4,
+        "execResults": [
+          false,
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut",
+          "execCommand:paste"
+        ],
+        "intact": true
+      },
+      "guardAfterReload": {
+        "denials": 4,
+        "execResults": [
+          false,
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut",
+          "execCommand:paste"
+        ],
+        "intact": true
+      },
+      "fixtureVerified": true,
+      "cancelWindow": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "startedAt": 191.5,
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "o81-b",
+                "title": "O81 Beta",
+                "command": "/o81-b",
+                "aliases": [
+                  "/beta81"
+                ],
+                "body": "PERSISTED BETA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-b",
+                    "label": "Original",
+                    "content": "PERSISTED BETA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              },
+              {
+                "id": "o81-a",
+                "title": "O81 Alpha",
+                "command": "/o81-a",
+                "aliases": [
+                  "/alpha81"
+                ],
+                "body": "PERSISTED ALPHA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-a",
+                    "label": "Original",
+                    "content": "PERSISTED ALPHA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              }
+            ]
+          },
+          "receivedAt": 194,
+          "deliveredAt": 194
+        }
+      ],
+      "nextDialogPolicy": "dismiss",
+      "affirmativeWindow": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "startedAt": 240.4000000357628,
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "o81-b",
+                "title": "O81 Beta",
+                "command": "/o81-b",
+                "aliases": [
+                  "/beta81"
+                ],
+                "body": "PERSISTED BETA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-b",
+                    "label": "Original",
+                    "content": "PERSISTED BETA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              },
+              {
+                "id": "o81-a",
+                "title": "O81 Alpha",
+                "command": "/o81-a",
+                "aliases": [
+                  "/alpha81"
+                ],
+                "body": "PERSISTED ALPHA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-a",
+                    "label": "Original",
+                    "content": "PERSISTED ALPHA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              }
+            ]
+          },
+          "receivedAt": 243.10000002384186,
+          "deliveredAt": 243.10000002384186
+        }
+      ],
+      "checks": {
+        "cancelOneQuestion": false,
+        "cancelExactRailAndOwner": false,
+        "cancelNoNewReadOrWrite": false,
+        "cancelFocusNew": false,
+        "cancelUnsavedIndicator": true,
+        "affirmativeOneQuestion": false,
+        "genuineFreshRead": true,
+        "actualFocusedUntouchedStage": true,
+        "reopenedCommittedA": false,
+        "fullStoreExactZeroWrites": true,
+        "queryRetained": true,
+        "guardsAndNetwork": true,
+        "trustedObservedGestures": true
+      },
+      "passed": false,
+      "contextCloseEventObserved": true,
+      "browserClosed": true,
+      "profileRemoved": true
+    },
+    {
+      "kind": "held-save-later-New-cancel",
+      "states": [
+        {
+          "label": "persisted-preflight-before-edit",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  15,
+                  15,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "Original",
+                  "default": true
+                }
+              ],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "focusedCommand": "/o81-a",
+              "saveGate": {
+                "enabled": false,
+                "held": false,
+                "released": false,
+                "autoReleased": false,
+                "reply": null
+              }
+            },
+            "active": "BUTTON",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": false,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaved\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  PERSISTED ALPHA",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 24.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 31.30000001192093,
+                "deliveredAt": 31.30000001192093
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 24.80000001192093,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 28.599999964237213,
+                "deliveredAt": 28.599999964237213
+              }
+            ],
+            "gestures": [
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "O81 Alpha/o81-a"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "backend-earlier-Save-complete-ack-held",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  15,
+                  15,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Earlier version note86",
+                "selection": [
+                  22,
+                  22,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "Original",
+                  "default": true
+                }
+              ],
+              "description": "EARLIER SAVED DESCRIPTION 86",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": true,
+                "held": true,
+                "released": false,
+                "autoReleased": false,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                }
+              }
+            },
+            "active": "BODY",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": false,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\n\nSaving...\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaving...\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n1\nv1\ndefault\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nCompare\nv1\nv1\n  PERSISTED ALPHA",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_SAVE",
+                  "prompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.886Z",
+                    "usageCount": 0
+                  },
+                  "content": "PERSISTED ALPHA",
+                  "minorEdit": false,
+                  "changelog": "Earlier version note86",
+                  "expectedPrompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                },
+                "startedAt": 131,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                },
+                "receivedAt": 133.89999997615814
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": " Save"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "EARLIER SAVED DESCRIPTION 86",
+              "defaultVersionId": "v2",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": false
+                },
+                {
+                  "id": "v2",
+                  "promptId": "o81-a",
+                  "label": "Current default",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Earlier version note86",
+                  "createdAt": "2026-12-03T02:02:20.887Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-12-03T02:02:20.887Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "later-local-fields-ack-still-held",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "O81 Alpha",
+                "selection": [
+                  9,
+                  9,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "o81-a",
+                "selection": [
+                  5,
+                  5,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "/alpha81",
+                "selection": [
+                  8,
+                  8,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "PERSISTED ALPHA",
+                "selection": [
+                  15,
+                  15,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Earlier version note86",
+                "selection": [
+                  22,
+                  22,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": false,
+              "stageVisible": false,
+              "rail": [
+                {
+                  "id": "v1",
+                  "label": "Original",
+                  "default": false
+                },
+                {
+                  "id": "v2",
+                  "label": "Current default",
+                  "default": true
+                }
+              ],
+              "description": "LATER UNSAVED DESCRIPTION 86",
+              "tags": "late86, retained86",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": true,
+                "held": true,
+                "released": false,
+                "autoReleased": false,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                }
+              }
+            },
+            "active": "INPUT",
+            "selectedCommands": [
+              "/o81-a"
+            ],
+            "unsavedChangesVisible": false,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\nExport selected Markdown\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\n\nSaving...\n\nLocal-first\n1 version\n0 uses\n\nEdit the reusable prompt that appears in the browser autocomplete. Saves create a new immutable version unless you mark the change as minor.\n\nSaving...\nDelete\nSave\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nType ;;o81-a in an editor to reuse the saved prompt.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nMinor edit without version\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.\nVersions\n2\nv1\n01/01/2026\n\nFixture setup\n\nDefault\nRestore\nDelete\nv2\ndefault\n03/12/2026\n\nEarlier version note86\n\nDefault\nRestore\nDelete\nCompare\nv1\nv2\nv1\nv2\n  PERSISTED ALPHA",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_SAVE",
+                  "prompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.886Z",
+                    "usageCount": 0
+                  },
+                  "content": "PERSISTED ALPHA",
+                  "minorEdit": false,
+                  "changelog": "Earlier version note86",
+                  "expectedPrompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                },
+                "startedAt": 131,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                },
+                "receivedAt": 133.89999997615814
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 140,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 141.0999999642372,
+                "deliveredAt": 141.0999999642372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 236.39999997615814,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 236.5,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": " Save"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "EARLIER SAVED DESCRIPTION 86",
+              "defaultVersionId": "v2",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": false
+                },
+                {
+                  "id": "v2",
+                  "promptId": "o81-a",
+                  "label": "Current default",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Earlier version note86",
+                  "createdAt": "2026-12-03T02:02:20.887Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-12-03T02:02:20.887Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "pending-Save-New-Cancel",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "New Prompt",
+                "selection": [
+                  0,
+                  10,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "new-prompt",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": true,
+              "stageVisible": true,
+              "rail": [],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": true,
+                "held": true,
+                "released": false,
+                "autoReleased": false,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                }
+              }
+            },
+            "active": "Prompt title",
+            "selectedCommands": [],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_SAVE",
+                  "prompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.886Z",
+                    "usageCount": 0
+                  },
+                  "content": "PERSISTED ALPHA",
+                  "minorEdit": false,
+                  "changelog": "Earlier version note86",
+                  "expectedPrompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                },
+                "startedAt": 131,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                },
+                "receivedAt": 133.89999997615814
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 140,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 141.0999999642372,
+                "deliveredAt": 141.0999999642372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 236.39999997615814,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 236.5,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 281.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 282.89999997615814,
+                "deliveredAt": 282.89999997615814
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 305.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 306.69999998807907,
+                "deliveredAt": 306.69999998807907
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": " Save"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "EARLIER SAVED DESCRIPTION 86",
+              "defaultVersionId": "v2",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": false
+                },
+                {
+                  "id": "v2",
+                  "promptId": "o81-a",
+                  "label": "Current default",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Earlier version note86",
+                  "createdAt": "2026-12-03T02:02:20.887Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-12-03T02:02:20.887Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        },
+        {
+          "label": "acknowledged-earlier-Save-later-draft-retained",
+          "ui": {
+            "fields": {
+              "Prompt title": {
+                "value": "New Prompt",
+                "selection": [
+                  0,
+                  10,
+                  "none"
+                ]
+              },
+              "Command": {
+                "value": "new-prompt",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              },
+              "Aliases": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Prompt content": {
+                "value": "",
+                "selection": [
+                  0,
+                  0,
+                  "none"
+                ]
+              },
+              "Changelog": {
+                "value": "Saved edit",
+                "selection": [
+                  10,
+                  10,
+                  "none"
+                ]
+              }
+            },
+            "extra": {
+              "stagePresent": true,
+              "stageVisible": true,
+              "rail": [],
+              "description": "",
+              "tags": "",
+              "variants": [],
+              "query": "",
+              "saveGate": {
+                "enabled": true,
+                "held": true,
+                "released": true,
+                "autoReleased": false,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                },
+                "releasedAt": 336.30000001192093
+              }
+            },
+            "active": "Prompt title",
+            "selectedCommands": [],
+            "unsavedChangesVisible": true,
+            "status": "PromptDeck\n\nLocal prompt command center\n\nPROMPTS\n2\nO81 Alpha\n/o81-a\nO81 Beta\n/o81-b\nWorkspace\nTRIGGER\nINSERTION\nPrefer direct insertion\nAlways copy\nAsk every time\nTHEME\nSystem\nLight\nDark\nBackup & migration\n\nExport your local library as a JSON backup. Import it on another browser or device to continue where you left off.\n\nExport backup\nImport backup\n\nBackup files contain saved prompt text and settings. Store them somewhere safe.\n\nLocal-first\nPrompt content stays in this browser. No account, sync, or telemetry.\nDelete all library prompts\nLocal-first\n\nSave this draft to add it to your local library.\n\nUnsaved changes\nDiscard unsaved draft\nSave\n\nThis new prompt is not saved yet. Your draft is only in this tab until you Save. Copy what you want to keep before reloading or closing this tab.\n\nPrompt details\n\nKeep commands short and memorable. Aliases and tags improve autocomplete ranking.\n\nCOMMAND\n/\nThe leading / is fixed. Use letters, numbers, hyphens, or underscores. Other characters are removed as you type.\nALIASES\nComma-separated shortcuts, for example /paper,/read-paper. Each one follows the same grammar as Command: letters, numbers, hyphens, and underscores after an optional leading /.\nTAGS\nDESCRIPTION\nPrompt content\n\nThis text is inserted exactly as saved. Placeholder tokens like {{paper_text}} are preserved.\n\nVERSION NOTE\nPlaceholders\n\nDetected from double-brace tokens. They are not prompted for during insertion; they remain in the prompt text.\n\n0 detected\nNo placeholders detected in this prompt.\nVariants\n\nIntentional alternatives such as short, latex, academic, or prod.\n\nAdd variant\nNo variants yet.",
+            "receipts": [
+              {
+                "message": {
+                  "type": "PROMPTS_SAVE",
+                  "prompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.886Z",
+                    "usageCount": 0
+                  },
+                  "content": "PERSISTED ALPHA",
+                  "minorEdit": false,
+                  "changelog": "Earlier version note86",
+                  "expectedPrompt": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "",
+                    "defaultVersionId": "v1",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-01-01T00:00:00.000Z",
+                    "usageCount": 0
+                  }
+                },
+                "startedAt": 131,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "id": "o81-a",
+                    "title": "O81 Alpha",
+                    "command": "/o81-a",
+                    "aliases": [
+                      "/alpha81"
+                    ],
+                    "body": "PERSISTED ALPHA",
+                    "tags": [],
+                    "description": "EARLIER SAVED DESCRIPTION 86",
+                    "defaultVersionId": "v2",
+                    "versions": [
+                      {
+                        "id": "v1",
+                        "promptId": "o81-a",
+                        "label": "Original",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Fixture setup",
+                        "createdBy": "local user",
+                        "createdAt": "2026-01-01T00:00:00.000Z",
+                        "isDefault": false
+                      },
+                      {
+                        "id": "v2",
+                        "promptId": "o81-a",
+                        "label": "Current default",
+                        "content": "PERSISTED ALPHA",
+                        "changelog": "Earlier version note86",
+                        "createdAt": "2026-12-03T02:02:20.887Z",
+                        "createdBy": "local user",
+                        "isDefault": true
+                      }
+                    ],
+                    "variables": {},
+                    "variants": [],
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "updatedAt": "2026-12-03T02:02:20.887Z",
+                    "usageCount": 0
+                  }
+                },
+                "receivedAt": 133.89999997615814,
+                "deliveredAt": 336.30000001192093
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 140,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 141.0999999642372,
+                "deliveredAt": 141.0999999642372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 236.39999997615814,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 236.5,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 237.30000001192093,
+                "deliveredAt": 237.30000001192093
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 281.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 282.89999997615814,
+                "deliveredAt": 282.89999997615814
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 305.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 306.69999998807907,
+                "deliveredAt": 306.69999998807907
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 334.69999998807907,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 335.5999999642372,
+                "deliveredAt": 335.5999999642372
+              },
+              {
+                "message": {
+                  "type": "PROMPTS_LIST"
+                },
+                "startedAt": 336.39999997615814,
+                "reply": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "o81-a",
+                      "title": "O81 Alpha",
+                      "command": "/o81-a",
+                      "aliases": [
+                        "/alpha81"
+                      ],
+                      "body": "PERSISTED ALPHA",
+                      "tags": [],
+                      "description": "EARLIER SAVED DESCRIPTION 86",
+                      "defaultVersionId": "v2",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-a",
+                          "label": "Original",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": false
+                        },
+                        {
+                          "id": "v2",
+                          "promptId": "o81-a",
+                          "label": "Current default",
+                          "content": "PERSISTED ALPHA",
+                          "changelog": "Earlier version note86",
+                          "createdAt": "2026-12-03T02:02:20.887Z",
+                          "createdBy": "local user",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-12-03T02:02:20.887Z",
+                      "usageCount": 0
+                    },
+                    {
+                      "id": "o81-b",
+                      "title": "O81 Beta",
+                      "command": "/o81-b",
+                      "aliases": [
+                        "/beta81"
+                      ],
+                      "body": "PERSISTED BETA",
+                      "tags": [],
+                      "description": "",
+                      "defaultVersionId": "v1",
+                      "versions": [
+                        {
+                          "id": "v1",
+                          "promptId": "o81-b",
+                          "label": "Original",
+                          "content": "PERSISTED BETA",
+                          "changelog": "Fixture setup",
+                          "createdBy": "local user",
+                          "createdAt": "2026-01-01T00:00:00.000Z",
+                          "isDefault": true
+                        }
+                      ],
+                      "variables": {},
+                      "variants": [],
+                      "createdAt": "2026-01-01T00:00:00.000Z",
+                      "updatedAt": "2026-01-01T00:00:00.000Z",
+                      "usageCount": 0
+                    }
+                  ]
+                },
+                "receivedAt": 337.30000001192093,
+                "deliveredAt": 337.30000001192093
+              },
+              {
+                "message": {
+                  "type": "SETTINGS_GET"
+                },
+                "startedAt": 336.39999997615814,
+                "reply": {
+                  "ok": true,
+                  "data": {
+                    "schemaVersion": 1,
+                    "theme": "system",
+                    "trigger": ";;",
+                    "insertionMode": "prefer-direct",
+                    "disabledHosts": [],
+                    "favoritePromptIdsByHost": {},
+                    "rememberVariableValues": true,
+                    "telemetryEnabled": false
+                  }
+                },
+                "receivedAt": 336.89999997615814,
+                "deliveredAt": 336.89999997615814
+              }
+            ],
+            "gestures": [
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "Changelog"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": " Save"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "label": "INPUT"
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "label": "path"
+              }
+            ],
+            "guard": {
+              "intact": true,
+              "calls": []
+            }
+          },
+          "saved": [
+            {
+              "id": "o81-a",
+              "title": "O81 Alpha",
+              "command": "/o81-a",
+              "aliases": [
+                "/alpha81"
+              ],
+              "body": "PERSISTED ALPHA",
+              "tags": [],
+              "description": "EARLIER SAVED DESCRIPTION 86",
+              "defaultVersionId": "v2",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-a",
+                  "label": "Original",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": false
+                },
+                {
+                  "id": "v2",
+                  "promptId": "o81-a",
+                  "label": "Current default",
+                  "content": "PERSISTED ALPHA",
+                  "changelog": "Earlier version note86",
+                  "createdAt": "2026-12-03T02:02:20.887Z",
+                  "createdBy": "local user",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-12-03T02:02:20.887Z",
+              "usageCount": 0
+            },
+            {
+              "id": "o81-b",
+              "title": "O81 Beta",
+              "command": "/o81-b",
+              "aliases": [
+                "/beta81"
+              ],
+              "body": "PERSISTED BETA",
+              "tags": [],
+              "description": "",
+              "defaultVersionId": "v1",
+              "versions": [
+                {
+                  "id": "v1",
+                  "promptId": "o81-b",
+                  "label": "Original",
+                  "content": "PERSISTED BETA",
+                  "changelog": "Fixture setup",
+                  "createdBy": "local user",
+                  "createdAt": "2026-01-01T00:00:00.000Z",
+                  "isDefault": true
+                }
+              ],
+              "variables": {},
+              "variants": [],
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "usageCount": 0
+            }
+          ]
+        }
+      ],
+      "dialogs": [],
+      "errors": [],
+      "blockedRequests": [],
+      "browser": "149.0.7827.55",
+      "guardPreflight": {
+        "denials": 4,
+        "execResults": [
+          false,
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut",
+          "execCommand:paste"
+        ],
+        "intact": true
+      },
+      "guardAfterReload": {
+        "denials": 4,
+        "execResults": [
+          false,
+          false,
+          false
+        ],
+        "calls": [
+          "read",
+          "readText",
+          "write",
+          "writeText",
+          "execCommand:copy",
+          "execCommand:cut",
+          "execCommand:paste"
+        ],
+        "intact": true
+      },
+      "fixtureVerified": true,
+      "cancelWindow": [
+        {
+          "message": {
+            "type": "PROMPTS_LIST"
+          },
+          "startedAt": 305.69999998807907,
+          "reply": {
+            "ok": true,
+            "data": [
+              {
+                "id": "o81-a",
+                "title": "O81 Alpha",
+                "command": "/o81-a",
+                "aliases": [
+                  "/alpha81"
+                ],
+                "body": "PERSISTED ALPHA",
+                "tags": [],
+                "description": "EARLIER SAVED DESCRIPTION 86",
+                "defaultVersionId": "v2",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-a",
+                    "label": "Original",
+                    "content": "PERSISTED ALPHA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": false
+                  },
+                  {
+                    "id": "v2",
+                    "promptId": "o81-a",
+                    "label": "Current default",
+                    "content": "PERSISTED ALPHA",
+                    "changelog": "Earlier version note86",
+                    "createdAt": "2026-12-03T02:02:20.887Z",
+                    "createdBy": "local user",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-12-03T02:02:20.887Z",
+                "usageCount": 0
+              },
+              {
+                "id": "o81-b",
+                "title": "O81 Beta",
+                "command": "/o81-b",
+                "aliases": [
+                  "/beta81"
+                ],
+                "body": "PERSISTED BETA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-b",
+                    "label": "Original",
+                    "content": "PERSISTED BETA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              }
+            ]
+          },
+          "receivedAt": 306.69999998807907,
+          "deliveredAt": 306.69999998807907
+        }
+      ],
+      "checks": {
+        "realEarlierSaveBeforeLaterInput": true,
+        "oneCancelQuestion": false,
+        "exactLaterDraftWhileHeld": false,
+        "cancelNoNewReadOrWrite": false,
+        "cancelFocusNew": false,
+        "ackPreservesLaterDirtyDraft": false,
+        "exactEarlierDurableHistory": true,
+        "singleSaveZeroExtraWrites": true,
+        "noAutoRelease": true,
+        "guardsAndNetwork": true,
+        "trustedObservedGestures": true
+      },
+      "passed": false,
+      "contextCloseEventObserved": true,
+      "browserClosed": true,
+      "profileRemoved": true
+    }
+  ],
+  "ownedContextCloseCompleted": true,
+  "cleanup": {
+    "ownedContextCloseCompleted": true,
+    "ownedProfilesRemoved": true,
+    "deadlineHit": false
+  }
+}
