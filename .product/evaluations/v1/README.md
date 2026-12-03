@@ -79,3 +79,9 @@ The v1 runner produces the production browser files that package validation
 and Chromium smoke consume. This sequence saves the duplicate browser build
 while retaining the explicit TypeScript gate. Choose native host and targeted
 behavior probes independently for the product change. [Workflow equivalence experiment](../../experiments/026-validation-workflow-reuse.md)
+
+## Owned Chromium interface checks
+
+Run `python3 .product/evaluations/v1/run-owned-chromium.py EXACT_RELEASE NEW_OUTPUT_DIRECTORY` for a released headless observer. The release pins the supervisor and runner bytes and supplies the outer deadline. The runner receives the release, a new raw output path and a fresh owned profile parent. Publish the profile path before launch in `ownedProfile` or `cases[].profilePath`.
+
+Require the external containment receipt alongside the runner's product score. The supervisor matches each exact profile to a browser process and start time, checks the launcher and browser groups after execution, inspects its own profile parent for residue, and verifies final removal before accepting containment. A failed product prediction can remain a valid observation when the observer and external containment complete. [First containment calibration](../restore-history-with-absent-annotations-v1/independent/containment-calibration.md)
