@@ -1,0 +1,63 @@
+{
+  "kind": "Prospective generated O108 slice and prefix calibration",
+  "originalRevision": "ed822bf77727370653dd9882c266ad0235528c7d",
+  "candidateRevision": "eaf09d8ea1f310df31267b8a2e91c94ac284e447",
+  "originalEvidence": "d0726bd, original 20/22 unchanged",
+  "originals": {
+    "protocol.json": "b57d21515805e4db4d2f101885418804da24ac027515f7f445217c2245691f8e",
+    "populated-o105.json": "325935c48cd176746c9be421a4fffd8d8bd2faef23486c60a8fda1e3dc816082",
+    "malformed.json": "af931f87e464089f92166936c8bd04fe09ff5edc64f22ef1d1f7ef1b8112f438",
+    "earlier-recovery.json": "4aa59a2400917bb66b789a8f3921c3add50fe0849f33bb9434b14c4e1353044f",
+    "multi-detail.json": "588c34c8ace606d378bc023cf599ca6fc2f6b0af3a4ebd1fdd9bcfd938a976f8",
+    "run.mjs": "0b91b7d479255bdf98f4f300445428b67c1772aa78676718d40b586b34d7dc88",
+    "preflight.mjs": "eeb516a580561c416a5b51c1769ed45b12e32d8d043017a2cfd545089ae14ebb"
+  },
+  "replacements": [
+    {
+      "reason": "versioned glyph projection import",
+      "before": "import fs from 'node:fs/promises';",
+      "after": "import fs from 'node:fs/promises';\nimport { sampleGlyphSlice, glyphSliceCoverage } from './glyph-slice.mjs';"
+    },
+    {
+      "reason": "reuse exact original fixture files",
+      "before": "new URL(name, import.meta.url)",
+      "after": "new URL('../candidate-holdout/' + name, import.meta.url)"
+    },
+    {
+      "reason": "retain original slice sampler unchanged",
+      "before": "  return locator.evaluate((element, { end, length }) => {",
+      "after": "  const original = await locator.evaluate((element, { end, length }) => {"
+    },
+    {
+      "reason": "attach separate glyph evidence without replacing original rects",
+      "before": "  }, { end, length: protocol.longDiagnostic.sliceLength });\n}",
+      "after": "  }, { end, length: protocol.longDiagnostic.sliceLength });\n  const glyph = await locator.evaluate(sampleGlyphSlice, { start: original.start, end: original.end });\n  return { ...original, glyph };\n}"
+    },
+    {
+      "reason": "same clipping and hit predicate on verified non-whitespace fragments",
+      "before": "  return sample.rects.length > 0 && sample.rects.every(r =>",
+      "after": "  return glyphSliceCoverage(sample) && sample.glyph.rects.length > 0 && sample.glyph.rects.every(r =>"
+    },
+    {
+      "reason": "separate explicit release kind",
+      "before": "One O108 populated dirty-editor feedback holdout",
+      "after": "One O108 calibrated populated dirty-editor feedback holdout"
+    },
+    {
+      "reason": "versioned supervisor runner identity",
+      "before": ".product/evaluations/pre-preview-backup-feedback-v1/candidate-holdout/run.mjs",
+      "after": ".product/evaluations/pre-preview-backup-feedback-v1/candidate-holdout-calibration-v2/run.mjs"
+    }
+  ],
+  "prefix": "Import failed because this backup contains conflicting records. Keep the original backup and resolve the conflicts in a separate copy. ",
+  "prefixSourceSha256": "8af46691abf6d5c2d205b70b1934fa6cd79c75740b1bb422bd48eb08ee4398c2",
+  "originalDetailsSha256": "b4c80ef97e9bbfd0987996008278ac9aaee81b6af3e01cc6a6cd2f6ef586d4bd",
+  "correctedFullTextSha256": "3d099c124d24c1121cbaba686c504eb4838b748e3714f5c0ba16005b284bdff7",
+  "generated": {
+    "run.mjs": "ef2afc3bacb0b2012eab22fb57c0965e495754da7d964dac3c5e8fecbf22f27d",
+    "preflight.mjs": "c269296460513dd97d2cc13627d5ab592665a50648e4101bfb1e7c1cd42a54a1",
+    "protocol.json": "924f97516d616621f666563d81a73c78ca950f76a32e18d438fa146c8ff1097b"
+  },
+  "browserLaunches": 0,
+  "productRuntimeExecutions": 0
+}
