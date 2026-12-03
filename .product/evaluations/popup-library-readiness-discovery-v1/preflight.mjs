@@ -18,5 +18,5 @@ export async function verifyRelease(release) {
   for(const [fileName,expected] of [[popupModule,release.popupSha256],[optionsModule,release.optionsSha256]])if(sha(await fs.readFile(fileName))!==expected)throw Error('Released module mismatch '+fileName);
   const gitSources={};for(const relative of ['src/popup/main.tsx','src/shared/storage/db.ts','src/shared/storage/promptRepository.ts']){const git=execFileSync('git',['show',revision+':'+relative]);if(!git.equals(await fs.readFile(path.join(source,relative))))throw Error('Archive/Git source mismatch '+relative);gitSources[relative]=sha(git)}
   const executable=chromium.executablePath(),digest=createHash('sha256');for await(const chunk of createReadStream(executable))digest.update(chunk);if(digest.digest('hex')!==release.executableSha256)throw Error('Released Chromium executable mismatch');
-  return {revision,source,dist,popupPage,optionsPage,popupModule,optionsModule,executable,gitSources,...release};
+  return {...release,revision,source,dist,popupPage,optionsPage,popupModule,optionsModule,executable,gitSources};
 }

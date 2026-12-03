@@ -1,0 +1,19 @@
+# Popup direct-library readiness discovery preparation
+
+Four exact native cases are frozen in protocol.json and the observer. No product experiment, Chromium launch or PromptDeck runtime has occurred during preparation. A separate coordinator release with exact accepted source, popup/options module and Chromium executable digests is required before run.mjs can launch.
+
+The populated control uses two complete calibrated fixture records. The empty control first completes genuine seeding and then clears through the real repository handler, retaining the actual seeded=true marker. Prompt completion is established by a real native prompt-store cursor terminal/getAll result and its transaction completion, not merely a blank React area.
+
+The pending case starts an earlier real readwrite transaction over prompts+meta that issues only native get requests. It alternates two stores, enqueues no writes, and is bounded by4096 requests or2 seconds. Observer release stops enqueuing and awaits actual native completion. A pending conclusion requires the actual popup request/transaction to be queued while that blocker is active and requires a genuine observer release before exact rows arrive. If the cap expires too soon, record a stopped/inconclusive setup, not a pending score. Do not tune or rerun until a favorable delay appears.
+
+The failure case reads the actual native DB version first. Only the popup realm forwards opens for that DB to actualVersion−1 and records the genuine IDBOpenDBRequest VersionError, trusted native event and exact versions. It never fabricates an error or successful result. The prep options tab closes before the popup failure. Actual Open manager must create an untouched options tab and load the exact synthetic records; that tab has no lower-version patch.
+
+Every before/after comparison uses the same complete actual native durable prompts+meta snapshot, including commandTokens. The public API/fixture record is never directly equated with the raw stored object. Populated titles/commands and manager recovery are separate task observations from missing pending/empty/failure text. No product acceptance score is defined by this discovery.
+
+Popup snapshots use320×640, include geometry, text, status/live roles, exposed AX names and manager button hit ownership. Manager recovery may use1280×900 and is labelled separately. The manifest document is not the native toolbar-popup lifecycle, and AX names do not establish AT speech or human interpretation.
+
+The strict O85 fixture generator and observer guards are reused: explicit headless executable, empty permissions, extension-only page requests, rejected clipboard APIs, every execCommand blocked, seven-call preflight, unexpected dialogs dismissed, bounded case/overall/output/closure limits. Full release preflight compares Git/archive popup/storage sources, actual modules and actual executable. Only owned fresh profiles and synthetic records are used; no native/OS input, windows, user browser profile, real clipboard or product/ledger modification is included.
+
+Offline preparation checks were committed separately from the observer/protocol. offline-protocol.json records valid complete fixture shape, exact finite limits, syntax and hashes with browserLaunches=0 and productRuntimeExecutions=0. Actual IndexedDB authority gates remain unattempted. NativeVersion and pending behavior cannot be claimed from these offline checks.
+
+After explicit release, create a release JSON containing source, full revision, popupSha256, optionsSha256 and executableSha256. Run offline.mjs RELEASE_JSON NEW_PREFLIGHT.json, then run.mjs RELEASE_JSON NEW_RECEIPT.json only if authorized. Preserve first errors/stopped gates and every owned closure receipt. No cap tuning, speculative success or hidden API success mocks are permitted.
