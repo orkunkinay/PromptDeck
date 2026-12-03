@@ -17,3 +17,11 @@ Hypothesis. Allow a person to cancel the departure before New starts if the curr
 The manager holds version-rail changes in its local cache before all editor effects settle. Include that live ownership when offering the question. Clear only the reviewed editor's local proposal when an actual stage is installed. A failed read must leave that proposal and the ordinary form intact. Keep the existing input, focus and editor snapshot checks while New awaits its fresh read.
 
 A real prior Save can have committed while its acknowledgement waits. Later local edits still need their own departure decision, even while the visible status says Saving. Cancel New without initiating its list read, then confirm those later edits remain after the original Save advances the durable baseline. The independent rail and held-Save checks complement the fixed held-New and failed-read comparisons.
+
+## Fixed baseline and prospective status calibration
+
+The first fixed baseline completed all six cases with 1/6 groups and 54/65 checks. The dirty Cancel path opened a stage without asking and lost the earlier fields. The real held read controls kept later work, and clean New succeeded. The injected failed delivery retained the exact current fields and rail, while the existing header displayed the error in place of the usual dirty badge.
+
+Before any candidate trial, the failed-read comparator moved the check to the relevant phase. It requires the exact fields, rail, query and selected saved record while the error is visible. The dirty precondition and existing error check stay intact. The original first raw and score remain. A matched offline pass on that same raw changes exactly one predicate, giving 1/6 groups and 55/65 checks. [First run and calibration](../evaluations/dirty-saved-new-protection-v1/fixed/)
+
+The independent original run also completed, at 0/2. New without a decision let a rail-only edit reappear as a stale local label on return. A later draft written while an earlier actual Save reply waited disappeared when New opened the stage. The actual prior durable version and its one successful Save remained. [Independent comparison](../evaluations/dirty-saved-new-v1/independent/)
