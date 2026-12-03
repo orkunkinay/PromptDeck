@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic CLI product and regression verification",
+  "acceptedSource": "d9f4f65f151ffee316f0539eb75c65b3c2ee2c6f",
+  "evaluatedSource": "d14d20135525d944ce8aafe48f2fc9e2443b80de",
+  "cliSha256": "df1ffb90850d3b1a12fe86feb96abd3e28337f7cca697413002371d3e5db635e",
+  "acceptedStandaloneBuildMatchesEvaluatedBytes": true,
+  "changedProductPaths": ["src/cli/run.ts", "src/core/library.ts"],
+  "fixed": {
+    "baseline": { "groups": [4, 12], "checks": [29, 59], "elapsedMs": 412 },
+    "candidate": { "groups": [12, 12], "checks": [59, 59], "elapsedMs": 389 }
+  },
+  "independent": {
+    "baseline": { "groups": [1, 4], "checks": [9, 22] },
+    "candidate": { "groups": [4, 4], "checks": [22, 22] }
+  },
+  "unchangedO48Fixed": { "groups": [7, 7], "checks": [70, 70] },
+  "unchangedO48Independent": { "groups": [4, 4], "checks": [31, 31] },
+  "unchangedO40": {
+    "candidate": { "groups": [16, 17], "checks": [82, 85] },
+    "earlierAcceptedComparator": { "groups": [16, 17], "checks": [82, 85] },
+    "failedGroup": "simultaneous-published-claims",
+    "observedBoth": "One first commit, one busy refusal without rename, retry collision for the existing record, and both exact records after retry",
+    "assessment": "Matching pre-existing observation in the unchanged Add and ownership code. PID liveness order was not recorded. No rescore."
+  },
+  "rootTypecheck": "passed",
+  "unitTests": { "passed": 268, "optionalIndexedDBSkipped": 8 },
+  "vsCode": {
+    "typecheck": "passed",
+    "offlineBuild": "passed",
+    "hostBundleSha256": "b82e0d4bcc68a5753781325869db9d8f89f63c2725a84ad5c6c0944fd32b7b0a",
+    "nativeHostLaunched": false
+  },
+  "browserSourceChanged": false,
+  "actualOSClipboardUsed": false,
+  "tokens": null,
+  "usd": null
+}
