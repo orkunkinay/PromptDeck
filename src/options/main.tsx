@@ -49,6 +49,7 @@ export function App() {
   const [prompts, setPrompts] = useState<Prompt[]>([]);
   const [libraryReadState, setLibraryReadState] = useState<"loading" | "retrying" | "failed" | "ready">("loading");
   const [persistedPrompts, setPersistedPrompts] = useState<Prompt[]>([]);
+  const persistedPromptsRef = useRef<Prompt[]>([]);
   const [editorSaving, setEditorSaving] = useState(false);
   const railDrafts = useRef(new Map<string, Prompt>());
   const [railProposal, setRailProposal] = useState<{ prompt: Prompt; replaceContent: boolean }>();
@@ -150,6 +151,7 @@ export function App() {
           setEditorSelection(next);
         }
       }
+      persistedPromptsRef.current = nextPrompts;
       setPersistedPrompts(nextPrompts);
       setPrompts(nextPrompts.map((item) => {
         const local = railDrafts.current.get(item.id);
@@ -233,6 +235,7 @@ export function App() {
       railDrafts.current.delete(saved.id);
       if (firstSave) {
         latestLoadRequest.current += 1;
+        persistedPromptsRef.current = [saved, ...persistedPromptsRef.current.filter((item) => item.id !== saved.id)];
         setPersistedPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
         setPrompts((items) => [saved, ...items.filter((item) => item.id !== saved.id)]);
         if (stagedPromptRef.current?.id === saved.id) {
@@ -358,6 +361,38 @@ export function App() {
   };
 
   const selectPrompt = (id: string) => {
+    if (id === selectedId) {
+      cancelPendingNew.current();
+      return;
+    }
+    const editing = editorSelectionRef.current;
+    const saved = persistedPromptsRef.current.find((item) => item.id === editing?.prompt.id);
+    const rail = editing && railDrafts.current.get(editing.prompt.id);
+    const railChanged = saved && rail && (rail.defaultVersionId !== saved.defaultVersionId ||
+      JSON.stringify(rail.versions) !== JSON.stringify(saved.versions));
+    if (editing && editing.prompt.id === selectedId && saved && stagedPromptRef.current?.id !== saved.id &&
+      persistedPromptsRef.current.some((item) => item.id === id) && (editing.dirty || railChanged)) {
+      const snapshot = editing.snapshotDraft();
+      const proposal = railProposal;
+      if (!confirm("Discard unsaved changes and switch prompts?")) return;
+      const current = editorSelectionRef.current;
+      if (current?.prompt.id !== saved.id || current.snapshotDraft !== editing.snapshotDraft ||
+        current.snapshotDraft() !== snapshot) return;
+      if (rail && railDrafts.current.get(saved.id) === rail) railDrafts.current.delete(saved.id);
+      setRailProposal((current) => current === proposal && current?.prompt.id === saved.id ? undefined : current);
+      if (rail) setPrompts((items) => {
+        const latest = persistedPromptsRef.current.find((item) => item.id === saved.id);
+        if (!latest) return items;
+        return items.map((item) => item.id === saved.id && item.versions === rail.versions &&
+          item.defaultVersionId === rail.defaultVersionId
+          ? { ...item, versions: latest.versions, defaultVersionId: latest.defaultVersionId }
+          : item);
+      });
+      editorSelectionRef.current = undefined;
+      setEditorSelection((current) => current?.prompt.id === saved.id &&
+        current.snapshotDraft === editing.snapshotDraft ? undefined : current);
+      setStatus("");
+    }
     if (!leaveDraft()) return;
     cancelPendingNew.current();
     if (id !== selectedId && pendingCreations.current.has(selectedId)) setStatus("");
