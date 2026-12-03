@@ -1,0 +1,9 @@
+# Independent review of the calibrated navigation run
+
+The exact first raw is 207,743 bytes with SHA-256 `116879a7775c7b81a3be45dad662148897f25c06bfef4add2556a581320f113b`. Source revision, options, executable, scenarios, fixture and runner match the offline release. Three real manager profiles reached exact seeded and selected state, completed their scenarios and closed. Their preflight denials, guard identity, zero clipboard calls, zero page and blocked request counts, context close events and removed-profile receipts all remain present. [First browser receipt](headless-first-receipt.json) · [Offline gate](offline-review.md)
+
+In the dirty run the title, aliases, body and note were all visibly edited, with Unsaved changes present. The trusted sidebar clicks selected B and then A. All four values returned to the persisted or default form values, with no explicit save, discard or cancel decision. Both durable records stayed deeply equal. The observed runtime traffic after the edit contained reads, with zero mutation attempts. The clean control retained the expected records and fields after two clicks.
+
+The Save control contains an actual successful `PROMPTS_SAVE` and checked persisted v2 title, aliases, body and note before switching. Returning to A kept the saved values. The editor's note field resets to Saved edit after saving, while the authored note remains in v2 history. Count that as successful persistence. [Complete first raw](headless-first-dec03.json)
+
+Accept the fixture validation method and record the draft-loss observation separately. No product code was changed. Freeze a fresh product experiment for a deliberate recovery choice with clean and acknowledged-save controls. Challenge version-rail state and held-save ownership before product acceptance. Real-user frequency and comprehension remain unmeasured. [Product experiment](../../experiments/083-saved-draft-sidebar-protection.md)
