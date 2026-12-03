@@ -32,3 +32,21 @@ node .product/evaluations/saved-draft-navigation-discovery-v1/run.mjs SOURCE REV
 ```
 
 Use the same pinned package and executable as O81, and verify the observer/generator/fixture hashes match the successful offline receipt before release. The observer retains its original 90-second, 4 MiB, explicit headless, fresh-profile, guarded-device/network and cleanup conditions. One corrected journey is authorized by that release; a first setup mismatch stops it. Offline acceptance establishes fixture validity only. Actual persistence and navigation conclusions require the real browser receipt.
+
+## Single calibrated headless discovery
+
+Released corrected observer4a567eb ran once against accepted source8e145e9f0dad71d3bc6882f2d78aa9e435d81a50, options SHA16c3aa166a7d48a010d8a5f93778a52ea6fd74bc1a6d0c84237f376a81ad5c55 and executable SHAb1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7. [Exact raw](headless-first-dec03.json) and [compact receipt](headless-first-receipt.json) preserve all three cases, complete libraries and trusted DOM gesture evidence. Runtime fixture preflights pass in every case. The earlier O81 rejected setup remains separate and inconclusive; it is not replaced by this calibrated result.
+
+| Synthetic case | Actual navigation | Dialogs | Mutation attempts after setup | Outcome |
+| --- | --- | ---: | --- | --- |
+| Dirty saved A | A→B→A,12 trusted events including2 clicks | 0 | None | All four authored fields disappear; original persisted title/body/aliases and default editor note return |
+| Clean saved A | A→B→A,2 trusted clicks | 0 | None | Exact original values remain |
+| Own completed Save | A→Save→B→A,13 trusted events including3 clicks | 0 | One PROMPTS_SAVE | Saved edited title/body/aliases survive; authored note is preserved in version history |
+
+Dirty setup confirms visible Unsaved changes plus exact title O81 Alpha edited, body UNSAVED ALPHA TEXT followed by second line, aliases /alpha81,/edited81 and note Unsaved note81. The B snapshot proves active bare command o81-b and the selected B row. Returning A proves o81-a and the original O81 Alpha/PERSISTED ALPHA,/alpha81,Saved edit fields. The complete saved library is byte-structurally unchanged; no implicit save or mutation explains the loss. No discard dialog or recovery route is offered during these gestures.
+
+The completed-Save control first verifies the real acknowledged saved title/body/aliases and authored changelog in version history. Its note editor resets to Saved edit after saving; that expected reset is not classified as lost history. All cases retain exactly two saved prompt IDs. All observed click/input/change events are trusted browser-local events and nonzero; no OS/global input method was used.
+
+Each case records its context close event, successful close completion, zero remaining owned pages and removed fresh profile; final cleanup is complete and the90-second watchdog did not fire. Page errors, blocked requests and measured guarded clipboard calls are empty. The207,743-byte first raw is below the4MiB cap. No repeat, observer repair, product source change or main-ledger edit occurred in this run.
+
+This supports a specific synthetic capture-loss opportunity in ordinary saved-record navigation, distinct from O25 same-record remote refresh, O29 deleted drafts and O33 unsaved new stages. It does not establish real-user frequency, satisfaction, retention or a preferred solution. A future product experiment should independently freeze dirty navigation intent, explicit cancellation/discard or preservation outcomes, clean navigation and acknowledged-Save controls before implementing any confirmation or draft-storage behavior.
