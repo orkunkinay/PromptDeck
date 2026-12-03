@@ -41,6 +41,9 @@ def inputs():
         result[name] = data
     return result
 
+def settings_receipt(out, err):
+    return out == b'' and err == b'Settings restored. Current prompts and history were kept.\n'
+
 def exact(a, b):
     return json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False)
 
@@ -209,7 +212,7 @@ def observe(release, report):
                 clock_valid = record['process']['startedAt'] <= timestamp <= record['process']['finishedAt']
             except (ValueError, TypeError, KeyError):
                 pass
-            checks.update(success=record['process']['exit'] == 0 and not out and b'Imported' in err,
+            checks.update(success=record['process']['exit'] == 0 and settings_receipt(out, err),
                           exactSettingsAndAllPromptHistory=exact(actual, predicted),
                           validCommitClock=clock_valid)
         record['checks'] = checks

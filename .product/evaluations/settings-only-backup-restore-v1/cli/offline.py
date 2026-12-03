@@ -35,4 +35,8 @@ fixture = json.loads(module['FIXTURE'].read_bytes())['library']
 changed = copy.deepcopy(fixture)
 changed['prompts'][0]['versions'][0]['content'] += 'changed history'
 assert not strict(fixture, changed)
-print('13 pure source/input/exactness controls passed; no product execution')
+receipt = module['settings_receipt']
+assert receipt(b'', b'Settings restored. Current prompts and history were kept.\n')
+assert not receipt(b'', b'Imported (merge-update): 0 added, 0 merged.\n')
+assert not receipt(b'unexpected stdout', b'Settings restored. Current prompts and history were kept.\n')
+print('16 pure source/input/exactness/receipt controls passed; no product execution')

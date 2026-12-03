@@ -7,7 +7,7 @@ Prepared against O106 preregistration `11b329b`; no runtime authorization is sup
 One first sequence uses fourteen fresh destination scopes:
 
 1. Exact empty download, explicit merge-update dry-run: valid zero-prompt settings-bearing preview, changed-settings count positive, no bytes/mtime/tree changes.
-2. Same exact download, explicit merge-update apply: complete imported settings, all destination prompts/history and other fields exact; only top-level commit clock may change, within the actual child invocation.
+2. Same exact download, explicit merge-update apply: zero stdout and exact truthful `Settings restored. Current prompts and history were kept.` stderr receipt, complete imported settings, all destination prompts/history and other fields exact; only top-level commit clock may change, within the actual child invocation.
 3. Default merge-safe and explicit Replace, each on populated and absent first-use destinations: nonzero, no stdout or false success, merge-update guidance, exact bytes/mtime/tree or continued parent absence.
 4. Seven separately labeled transformed negatives: missing/malformed prompt list; missing/null/incomplete settings; invalid remember toggle; legacy object with settings and missing list. Explicit merge-update apply must refuse without any filesystem change.
 5. Exact populated download, ordinary explicit merge-update dry-run remains a successful, nonmutating settings-bearing preview.
@@ -35,3 +35,5 @@ Required `sourceHashes` keys (each archive byte-equal to the named Git object):
 - `src/shared/settings/defaultSettings.ts`
 
 The parent may additionally publish full source-evidence manifest/count hashes; this observer does not claim those larger proofs from this targeted eleven-file comparison.
+
+Prospective pre-runtime oracle correction: generic `Imported` output does not establish settings-only completion. The apply gate requires the exact dedicated receipt, and pure controls reject generic import success and nonempty stdout. All fourteen lanes and other predicates remain unchanged.
