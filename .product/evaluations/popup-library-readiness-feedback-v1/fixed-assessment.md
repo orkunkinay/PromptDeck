@@ -1,0 +1,11 @@
+# Matched fixed popup readiness evaluation
+
+Exact candidate `0e613398c2f058efcd94084faf93d99ffb2bc49a`, unchanged O91 observer freeze `47e3f86`, one released sequence. Immediate source/Git/module/executable and popup/options HTML checks passed, as did every frozen observer/scorer hash. The process completed in 6.135 seconds with exit 0 and no outer timeout. No retry or cap change occurred.
+
+The frozen four-group score changes from baseline 0/4 to candidate 4/4. Visible degraded-state distinctions improve from 0/3 to 3/3: real queued pending read says “Loading recent prompts…”, confirmed seeded-empty says “No saved prompts yet. Open manager to create one.” and genuine native VersionError says “Couldn’t load recent prompts. Open manager to check your library.” Each is one exposed status role and fits the 320px viewport. Native completion replaces loading with exact rows and a visually hidden ready status. Ready row and manager-button geometry exactly match baseline. This is DOM/AX evidence, not an actual assistive-technology speech test.
+
+Unhandled popup errors improve from baseline 3/4 error-free cases to 4/4. The candidate still records the genuine native VersionError; it catches the application failure and renders guidance. The failure screenshot was visually inspected and the complete guidance is visible. The ordinary Open manager action remains usable throughout; its actual click recovers exact records in an untouched manager tab.
+
+All four native setup and completion gates passed, including actual queued/active blocker proof followed by deliberate release. Complete durable prompts+meta snapshots remained identical; all guards remained intact with zero post-preflight clipboard/execCommand calls. Every owned context emitted close and closed; fresh profiles were removed. Exact first raw, stdout/stderr, containment, immediate preflight and four screenshots are preserved. Pending retains mandatory DOM/AX/status/native proof with PNG intentionally omitted as frozen.
+
+Bounded fixed-scope acceptance is supported. No human adoption, satisfaction, actual toolbar-popup lifecycle, screen-reader speech or general failure-mode coverage is established. Independent holdouts and source review remain separate acceptance responsibilities. No product or ledger changes were made by this evaluation.

@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "populated",
+      "fixtureGatesComplete": true,
+      "popupTask": {
+        "titlesAndCommands": true,
+        "openManagerUsable": true,
+        "explicitStatusTexts": [
+          "2 recent prompts available."
+        ]
+      },
+      "durableUnchanged": true,
+      "closed": true
+    },
+    {
+      "id": "completed-empty-seeded",
+      "fixtureGatesComplete": true,
+      "popupTask": {
+        "titlesAndCommands": false,
+        "openManagerUsable": true,
+        "explicitStatusTexts": [
+          "No saved prompts yet. Open manager to create one."
+        ]
+      },
+      "durableUnchanged": true,
+      "closed": true
+    },
+    {
+      "id": "bounded-native-pending",
+      "pendingGateProved": true,
+      "fixtureGatesComplete": true,
+      "popupTask": {
+        "titlesAndCommands": true,
+        "openManagerUsable": true,
+        "explicitStatusTexts": [
+          "2 recent prompts available."
+        ]
+      },
+      "durableUnchanged": true,
+      "closed": true
+    },
+    {
+      "id": "popup-only-native-version-error",
+      "fixtureGatesComplete": true,
+      "popupTask": {
+        "titlesAndCommands": false,
+        "openManagerUsable": true,
+        "explicitStatusTexts": [
+          "Couldn’t load recent prompts. Open manager to check your library."
+        ]
+      },
+      "managerRecovered": true,
+      "durableUnchanged": true,
+      "closed": true
+    }
+  ],
+  "cleanup": {
+    "ownedProfilesRemoved": true
+  }
+}
