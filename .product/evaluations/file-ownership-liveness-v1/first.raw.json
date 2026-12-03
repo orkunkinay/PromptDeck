@@ -1,0 +1,658 @@
+{
+  "revision": "f3c400a16a7a882778e9a8fef241b5985fa55b42",
+  "bundle": "/tmp/promptdeck-084-accepted-yvEMT8/bin/promptdeck.mjs",
+  "bundleSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "expectedSha": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "node": "v24.18.0",
+  "evidenceType": "controlled synthetic actual packaged CLI liveness branch; native signal-zero forwarded first",
+  "hashes": {
+    "run.mjs": "84481e9d0649ccb9222bfffcd4449add3fd280685b5c46e50826fb06cafbd5d3",
+    "observer.cjs": "c7d8f02a3666b7b1b0db7b3e869b06b5c98564a3e6ecc3db747100539507c3c4",
+    "checks.mjs": "6a86942cd46cd9aa8d8b39a357a43dc8281b65a207932226fe2acf1b5fc5c56c",
+    "fixture.json": "1995c629ed55ea83b9e7483f15f245c0b3e980b53ad0cd0d771fe3cc4efe4bd2"
+  },
+  "paired": {
+    "before": {
+      "bytes": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+      "mtimeNs": "1796264439292960724"
+    },
+    "owners": [
+      {
+        "slot": "a",
+        "pid": 4138,
+        "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR"
+      },
+      {
+        "slot": "b",
+        "pid": 4139,
+        "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3"
+      }
+    ],
+    "scans": [
+      {
+        "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+        "entries": [
+          {
+            "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "directory": true
+          },
+          {
+            "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "directory": true
+          }
+        ]
+      },
+      {
+        "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+        "entries": [
+          {
+            "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "directory": true
+          },
+          {
+            "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "directory": true
+          }
+        ]
+      }
+    ],
+    "live": [
+      {
+        "ownPid": 4138,
+        "pid": 4139,
+        "signal": 0,
+        "result": true,
+        "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+        "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+        "ownClaimExists": true,
+        "peerClaimExists": true
+      },
+      {
+        "ownPid": 4139,
+        "pid": 4138,
+        "signal": 0,
+        "result": true,
+        "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+        "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+        "ownClaimExists": true,
+        "peerClaimExists": true
+      }
+    ],
+    "receipts": [
+      {
+        "args": [
+          "add",
+          "/live-a",
+          "--content",
+          "A exact α\n",
+          "--library",
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+        ],
+        "pid": 4138,
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "The library at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+      },
+      {
+        "args": [
+          "add",
+          "/live-b",
+          "--content",
+          "B exact β\n",
+          "--library",
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+        ],
+        "pid": 4139,
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "The library at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+      }
+    ],
+    "traces": [
+      {
+        "pid": 4138,
+        "slot": "a",
+        "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json",
+        "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+        "claims": [
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR"
+        ],
+        "scans": [
+          {
+            "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+            "entries": [
+              {
+                "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+                "directory": true
+              },
+              {
+                "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+                "directory": true
+              }
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "ownPid": 4138,
+            "pid": 4139,
+            "signal": 0,
+            "result": true,
+            "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "ownClaimExists": true,
+            "peerClaimExists": true
+          }
+        ],
+        "reentries": [
+          {
+            "ownPid": 4138,
+            "pid": 4139,
+            "signal": 0,
+            "result": true,
+            "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "parentReleaseSeen": true
+          }
+        ],
+        "renames": [],
+        "cleanup": [
+          {
+            "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "removed": true,
+            "afterReentry": true
+          }
+        ],
+        "faults": []
+      },
+      {
+        "pid": 4139,
+        "slot": "b",
+        "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json",
+        "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+        "claims": [
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3"
+        ],
+        "scans": [
+          {
+            "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+            "entries": [
+              {
+                "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+                "directory": true
+              },
+              {
+                "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+                "directory": true
+              }
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "ownPid": 4139,
+            "pid": 4138,
+            "signal": 0,
+            "result": true,
+            "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "ownClaimExists": true,
+            "peerClaimExists": true
+          }
+        ],
+        "reentries": [
+          {
+            "ownPid": 4139,
+            "pid": 4138,
+            "signal": 0,
+            "result": true,
+            "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+            "parentReleaseSeen": true
+          }
+        ],
+        "renames": [],
+        "cleanup": [
+          {
+            "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+            "removed": true,
+            "afterReentry": true
+          }
+        ],
+        "faults": []
+      }
+    ],
+    "beforeRetry": {
+      "bytes": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+      "mtimeNs": "1796264439292960724",
+      "claims": []
+    },
+    "checks": {
+      "bothPublishedNativeScans": true,
+      "bothForwardedNativeChecksSucceeded": true,
+      "bothGenuineProductReentries": true,
+      "twoBusyRefusals": true,
+      "noReplacement": true,
+      "exactBeforeRetry": true,
+      "claimsRemoved": true
+    }
+  },
+  "retries": {
+    "receipts": [
+      {
+        "args": [
+          "add",
+          "/live-a",
+          "--content",
+          "A exact α\n",
+          "--library",
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+        ],
+        "pid": 4141,
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /live-a (live-a).\n"
+      },
+      {
+        "args": [
+          "add",
+          "/live-b",
+          "--content",
+          "B exact β\n",
+          "--library",
+          "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+        ],
+        "pid": 4142,
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Added /live-b (live-b).\n"
+      }
+    ],
+    "after": {
+      "bytes": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-12-03T02:20:39.573Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    },\n    {\n      \"id\": \"live-a\",\n      \"title\": \"Live A\",\n      \"command\": \"/live-a\",\n      \"aliases\": [],\n      \"tags\": [],\n      \"description\": \"\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"live-a\",\n          \"label\": \"Original\",\n          \"content\": \"A exact α\\n\",\n          \"changelog\": \"Created prompt\",\n          \"createdAt\": \"2026-12-03T02:20:39.537Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"createdAt\": \"2026-12-03T02:20:39.537Z\",\n      \"updatedAt\": \"2026-12-03T02:20:39.537Z\",\n      \"usageCount\": 0,\n      \"body\": \"A exact α\\n\"\n    },\n    {\n      \"id\": \"live-b\",\n      \"title\": \"Live B\",\n      \"command\": \"/live-b\",\n      \"aliases\": [],\n      \"tags\": [],\n      \"description\": \"\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"live-b\",\n          \"label\": \"Original\",\n          \"content\": \"B exact β\\n\",\n          \"changelog\": \"Created prompt\",\n          \"createdAt\": \"2026-12-03T02:20:39.573Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"createdAt\": \"2026-12-03T02:20:39.573Z\",\n      \"updatedAt\": \"2026-12-03T02:20:39.573Z\",\n      \"usageCount\": 0,\n      \"body\": \"B exact β\\n\"\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+      "mtimeNs": "1796264439573663984",
+      "claims": []
+    },
+    "checks": {
+      "explicitBothSuccess": true,
+      "exactBothRecordsAndOriginal": true
+    }
+  },
+  "uncontended": {
+    "receipt": {
+      "args": [
+        "add",
+        "/live-single",
+        "--content",
+        "SINGLE exact\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json"
+      ],
+      "pid": 4143,
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /live-single (live-single).\n"
+    },
+    "trace": {
+      "pid": 4143,
+      "slot": "single",
+      "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json",
+      "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers",
+      "claims": [
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC"
+      ],
+      "scans": [
+        {
+          "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers",
+          "entries": [
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC",
+              "directory": true
+            }
+          ]
+        }
+      ],
+      "probes": [],
+      "reentries": [],
+      "renames": [
+        {
+          "source": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.4143.be2081ff-011a-4adb-ba82-2c06d8b0a7d0.tmp",
+          "destination": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json",
+          "payload": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-12-03T02:20:39.610Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    },\n    {\n      \"id\": \"live-single\",\n      \"title\": \"Live Single\",\n      \"command\": \"/live-single\",\n      \"aliases\": [],\n      \"tags\": [],\n      \"description\": \"\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"live-single\",\n          \"label\": \"Original\",\n          \"content\": \"SINGLE exact\\n\",\n          \"changelog\": \"Created prompt\",\n          \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n      \"updatedAt\": \"2026-12-03T02:20:39.609Z\",\n      \"usageCount\": 0,\n      \"body\": \"SINGLE exact\\n\"\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+          "committed": true
+        }
+      ],
+      "cleanup": [
+        {
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC",
+          "removed": true,
+          "afterReentry": false
+        }
+      ],
+      "faults": []
+    },
+    "after": {
+      "bytes": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-12-03T02:20:39.610Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    },\n    {\n      \"id\": \"live-single\",\n      \"title\": \"Live Single\",\n      \"command\": \"/live-single\",\n      \"aliases\": [],\n      \"tags\": [],\n      \"description\": \"\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"live-single\",\n          \"label\": \"Original\",\n          \"content\": \"SINGLE exact\\n\",\n          \"changelog\": \"Created prompt\",\n          \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n      \"updatedAt\": \"2026-12-03T02:20:39.609Z\",\n      \"usageCount\": 0,\n      \"body\": \"SINGLE exact\\n\"\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+      "mtimeNs": "1796264439610183435",
+      "claims": []
+    },
+    "checks": {
+      "successfulAdd": true,
+      "oneNativeCommit": true,
+      "noPeerMarker": true,
+      "exactRecordAndOriginal": true
+    }
+  },
+  "allChildReceipts": [
+    {
+      "args": [
+        "add",
+        "/live-a",
+        "--content",
+        "A exact α\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+      ],
+      "pid": 4138,
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "The library at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+    },
+    {
+      "args": [
+        "add",
+        "/live-b",
+        "--content",
+        "B exact β\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+      ],
+      "pid": 4139,
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "The library at /private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json is busy or needs ownership recovery. Try again after the other writer finishes.\n"
+    },
+    {
+      "args": [
+        "add",
+        "/live-a",
+        "--content",
+        "A exact α\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+      ],
+      "pid": 4141,
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /live-a (live-a).\n"
+    },
+    {
+      "args": [
+        "add",
+        "/live-b",
+        "--content",
+        "B exact β\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json"
+      ],
+      "pid": 4142,
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /live-b (live-b).\n"
+    },
+    {
+      "args": [
+        "add",
+        "/live-single",
+        "--content",
+        "SINGLE exact\n",
+        "--library",
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json"
+      ],
+      "pid": 4143,
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Added /live-single (live-single).\n"
+    }
+  ],
+  "childrenSettled": true,
+  "elapsedMs": 322,
+  "controlArtifacts": {
+    "a.claim.json": {
+      "pid": 4138,
+      "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR"
+    },
+    "a.live.json": {
+      "ownPid": 4138,
+      "pid": 4139,
+      "signal": 0,
+      "result": true,
+      "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+      "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+      "ownClaimExists": true,
+      "peerClaimExists": true
+    },
+    "a.scan.json": {
+      "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+      "entries": [
+        {
+          "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "directory": true
+        },
+        {
+          "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "directory": true
+        }
+      ]
+    },
+    "a.trace.json": {
+      "pid": 4138,
+      "slot": "a",
+      "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json",
+      "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+      "claims": [
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR"
+      ],
+      "scans": [
+        {
+          "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+          "entries": [
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+              "directory": true
+            },
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+              "directory": true
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "ownPid": 4138,
+          "pid": 4139,
+          "signal": 0,
+          "result": true,
+          "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "ownClaimExists": true,
+          "peerClaimExists": true
+        }
+      ],
+      "reentries": [
+        {
+          "ownPid": 4138,
+          "pid": 4139,
+          "signal": 0,
+          "result": true,
+          "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "parentReleaseSeen": true
+        }
+      ],
+      "renames": [],
+      "cleanup": [
+        {
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "removed": true,
+          "afterReentry": true
+        }
+      ],
+      "faults": []
+    },
+    "b.claim.json": {
+      "pid": 4139,
+      "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3"
+    },
+    "b.live.json": {
+      "ownPid": 4139,
+      "pid": 4138,
+      "signal": 0,
+      "result": true,
+      "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+      "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+      "ownClaimExists": true,
+      "peerClaimExists": true
+    },
+    "b.scan.json": {
+      "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+      "entries": [
+        {
+          "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "directory": true
+        },
+        {
+          "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "directory": true
+        }
+      ]
+    },
+    "b.trace.json": {
+      "pid": 4139,
+      "slot": "b",
+      "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json",
+      "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+      "claims": [
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3"
+      ],
+      "scans": [
+        {
+          "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+          "entries": [
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+              "directory": true
+            },
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+              "directory": true
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "ownPid": 4139,
+          "pid": 4138,
+          "signal": 0,
+          "result": true,
+          "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "ownClaimExists": true,
+          "peerClaimExists": true
+        }
+      ],
+      "reentries": [
+        {
+          "ownPid": 4139,
+          "pid": 4138,
+          "signal": 0,
+          "result": true,
+          "ownClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "peerClaim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR",
+          "parentReleaseSeen": true
+        }
+      ],
+      "renames": [],
+      "cleanup": [
+        {
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3",
+          "removed": true,
+          "afterReentry": true
+        }
+      ],
+      "faults": []
+    },
+    "peers.json": {
+      "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/paired.json",
+      "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers",
+      "owners": [
+        {
+          "slot": "a",
+          "pid": 4138,
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4138-fe9fe7b0-e58e-433f-8467-352a66329340-iN7ZiR"
+        },
+        {
+          "slot": "b",
+          "pid": 4139,
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.paired.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4139-b9b68e8d-5822-42ae-bf52-a1c3d51e93fc-DdWSf3"
+        }
+      ]
+    },
+    "single.claim.json": {
+      "pid": 4143,
+      "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC"
+    },
+    "single.trace.json": {
+      "pid": 4143,
+      "slot": "single",
+      "library": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json",
+      "namespace": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers",
+      "claims": [
+        "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC"
+      ],
+      "scans": [
+        {
+          "directory": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers",
+          "entries": [
+            {
+              "name": "v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC",
+              "directory": true
+            }
+          ]
+        }
+      ],
+      "probes": [],
+      "reentries": [],
+      "renames": [
+        {
+          "source": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.4143.be2081ff-011a-4adb-ba82-2c06d8b0a7d0.tmp",
+          "destination": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/uncontended.json",
+          "payload": "{\n  \"kind\": \"promptdeck.library\",\n  \"schemaVersion\": 1,\n  \"updatedAt\": \"2026-12-03T02:20:39.610Z\",\n  \"prompts\": [\n    {\n      \"id\": \"unrelated-owner\",\n      \"command\": \"/unrelated\",\n      \"title\": \"Synthetic unrelated-owner\",\n      \"aliases\": [\n        \"/untouched\"\n      ],\n      \"tags\": [\n        \"owned-fixture\"\n      ],\n      \"description\": \"Synthetic target scope\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"unrelated-owner\",\n          \"label\": \"Original\",\n          \"content\": \"UNRELATED exact\\n\",\n          \"changelog\": \"Owned fixture\",\n          \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"body\": \"UNRELATED exact\\n\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"usageCount\": 3,\n      \"useCount\": 3\n    },\n    {\n      \"id\": \"live-single\",\n      \"title\": \"Live Single\",\n      \"command\": \"/live-single\",\n      \"aliases\": [],\n      \"tags\": [],\n      \"description\": \"\",\n      \"defaultVersionId\": \"v1\",\n      \"versions\": [\n        {\n          \"id\": \"v1\",\n          \"promptId\": \"live-single\",\n          \"label\": \"Original\",\n          \"content\": \"SINGLE exact\\n\",\n          \"changelog\": \"Created prompt\",\n          \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n          \"createdBy\": \"local user\",\n          \"isDefault\": true\n        }\n      ],\n      \"variants\": [],\n      \"variables\": {},\n      \"createdAt\": \"2026-12-03T02:20:39.609Z\",\n      \"updatedAt\": \"2026-12-03T02:20:39.609Z\",\n      \"usageCount\": 0,\n      \"body\": \"SINGLE exact\\n\"\n    }\n  ],\n  \"settings\": {\n    \"schemaVersion\": 1,\n    \"theme\": \"dark\",\n    \"trigger\": \"::\",\n    \"insertionMode\": \"ask\",\n    \"disabledHosts\": [\n      \"example.invalid\"\n    ],\n    \"favoritePromptIdsByHost\": {\n      \"example.invalid\": [\n        \"unrelated-owner\"\n      ]\n    },\n    \"rememberVariableValues\": false,\n    \"telemetryEnabled\": false\n  }\n}\n",
+          "committed": true
+        }
+      ],
+      "cleanup": [
+        {
+          "claim": "/private/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-live-method-YUOIBX/.uncontended.json.promptdeck-writers/v1-23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1-4143-0e29a942-09de-49b1-90ed-3885ddef2aa0-JTRoWC",
+          "removed": true,
+          "afterReentry": false
+        }
+      ],
+      "faults": []
+    }
+  },
+  "ownedRootRemoved": true,
+  "passed": true
+}
