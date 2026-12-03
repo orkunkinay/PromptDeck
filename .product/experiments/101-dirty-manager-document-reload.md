@@ -13,3 +13,9 @@ The manager now asks before choosing another saved prompt or starting New when t
 - Bound one four-context sequence to 75 seconds inside the runner, 90 seconds with the supervisor, 15 seconds per launch, 5 seconds for each reload or owned close and a 512 KiB receipt. Close and independently confirm only the owned profiles. Keep the first completed or partial raw result. Stop on the first setup, observer, identity or cleanup failure. Preserve actual field values, receipts and reload events before scoring the prediction.
 
 This discovery concerns a replaced Chrome extension document in a controlled environment. Browser quit, native window close, crashes and the availability of a warning on other configurations need separate evidence. A later recovery or warning proposal requires its own product decision. [HTML unload algorithm](https://html.spec.whatwg.org/multipage/browsing-the-web.html#checking-if-unloading-is-canceled) · [Playwright dialog behaviour](https://playwright.dev/docs/dialogs)
+
+## Observation and decision
+
+All four arms and 47 checks passed. Calibration proved the warning and reload path. The dirty edit was absent after the normal reload and deliberate reselection, with its two saved versions unchanged. The clean control retained the original and the acknowledged Save control retained the exact new v3. The four owned profiles settled in 7.317 seconds. The raw receipt occupied 316,025 bytes. Token and monetary accounting are unavailable.
+
+Record a supported synthetic observation for this package and browser configuration. Test a separate conditional warning with clean, owned draft and Save-timing holdouts. [Independent review](../evaluations/manager-dirty-reload-v1/independent-review.md) · [Next preregistration](102-protect-dirty-manager-reload.md)

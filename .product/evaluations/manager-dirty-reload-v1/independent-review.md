@@ -1,0 +1,10 @@
+# Independent review of the first O101 observation
+
+The raw receipt contains four qualified profiles and 47 passing setup and product checks. Its 316,025 bytes match SHA-256 `fae9b950e518755f386895fd1a64fc46c92cd65251245b42cf13ff9b0dc2affb`. The supervisor independently found all four issued process identities, verified no live process or residual directory and closed its owned parent within 7.317 seconds of wall time.
+
+- Calibration observed an actual typed `beforeunload` warning after a trusted click and recorded sticky activation. Its acceptance led to a new document with browser navigation type `reload` at the same manager URL. The calibration listener existed only in this profile.
+- Clean reload showed no dialog and preserved the exact selected saved record with two versions. The scored editor was deliberately reopened with the target's visible command.
+- The dirty profile recorded a trusted unsaved edit, exact edited body and saved library with no mutation messages before reloading. No dialog occurred. A different document loaded at the same manager URL. Deliberate reselection returned the original body and v2, with both records, complete stored histories, native indexes and settings unchanged. The synthetic changed body was absent from the reopened editor and saved store.
+- Explicit Save produced a trusted click and one matching successful message before reload. The exact v3 and the two older versions persisted. The reloaded editor showed the changed body, with no additional Save and no leave dialog. The other saved record and settings were preserved.
+
+**Decision.** The registered hypothesis is supported for this exact Chromium extension document. A conditional leave warning is a small candidate for protecting the authored state. The trial supplies no estimate of incidence and no evidence about actual desktop close, quit, browser crashes, other browsers or assistive-technology speech. [First raw observation](first/raw.json) · [Ownership receipt](first/containment.json) · [Frozen assessment](first/assessment.json)
