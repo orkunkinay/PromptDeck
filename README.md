@@ -184,8 +184,10 @@ promptdeck --library ./source-library.json export - | promptdeck --library ./des
 - `add` reads piped text when no other content source is given. Both `add` and
   `edit` accept `--content <text>`, `--file <path>`, and explicit stdin with
   `--file -`. Both reject command and alias collisions. `edit` creates a new
-  version unless `--minor` is passed. `rm` and `edit` use exact commands, IDs,
-  and aliases.
+  version unless `--minor` is passed. `rm` and `edit` require a unique whole
+  prompt's exact command, ID, or alias. Reuse tokens accept version and variant
+  suffixes. `edit --minor` updates that whole owner's default version.
+  A complete literal address may contain a colon.
 - `import --stdin` reads a complete backup from a pipe. Choose either a file
   or `--stdin`. A literal `-` or `./-` remains a file path. Add `--dry-run`
   to preview the transfer before writing.

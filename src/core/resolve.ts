@@ -41,17 +41,26 @@ export function findPromptExact(prompts: Prompt[], name: string): Prompt | undef
   return prompts.find((prompt) => matchesExactAddress(prompt, needle));
 }
 
-/** Resolve a whole removal address only when exactly one record owns it. */
-export function findPromptForRemoval(prompts: Prompt[], token: string): Prompt | undefined {
+function findWholePromptOwner(prompts: Prompt[], token: string, action: "remove" | "edit"): Prompt | undefined {
   const needle = normalizeCommand(token.trim());
   if (!needle) return undefined;
   let owner: Prompt | undefined;
   for (const prompt of prompts) {
     if (!matchesExactAddress(prompt, needle)) continue;
-    if (owner) throw new Error(`Ambiguous prompt target "${token}". Use a unique command, alias or ID for the prompt you want to remove.`);
+    if (owner) throw new Error(`Ambiguous prompt target "${token}". Use a unique command, alias or ID for the prompt you want to ${action}.`);
     owner = prompt;
   }
   return owner;
+}
+
+/** Resolve a whole removal address only when exactly one record owns it. */
+export function findPromptForRemoval(prompts: Prompt[], token: string): Prompt | undefined {
+  return findWholePromptOwner(prompts, token, "remove");
+}
+
+/** Resolve a whole edit address without interpreting reuse suffixes. */
+export function findPromptForEdit(prompts: Prompt[], token: string): Prompt | undefined {
+  return findWholePromptOwner(prompts, token, "edit");
 }
 
 /**

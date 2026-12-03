@@ -10,7 +10,7 @@ import { clipboardAvailable as defaultClipboardAvailable, copyToClipboard, type 
 import { parsePromptDocument, promptTemplate, serializePromptDocument } from "../core/promptDocument";
 import { compilePrompt } from "../shared/promptCompiler/compiler";
 import { commandToId } from "../shared/utils/id";
-import { findPromptExact, findPromptForRemoval, parseToken, type TokenResolution } from "../core/resolve";
+import { findPromptForRemoval, type TokenResolution } from "../core/resolve";
 import { flagBool, flagString, parseArgs } from "./args";
 
 export const VERSION = "0.1.0";
@@ -59,7 +59,7 @@ Commands:
   copy <token>                  Copy resolved prompt content to the clipboard.
   print <token>                 Print resolved prompt content to stdout (pipe-friendly).
   add <command>                 Create a new prompt (content via --content/--file/stdin).
-  edit <token>                  Update a prompt's metadata and/or content.
+  edit <command-or-id>          Update a prompt's metadata and/or content.
   rm <command-or-id>            Delete a prompt.
   import <backup.json> | --stdin  Import a backup file or a complete backup from stdin.
   export [output.json]          Export the local library as a PromptDeck backup ("-" for stdout).
@@ -67,8 +67,11 @@ Commands:
   doctor                        Report storage path, prompt count, schema, clipboard status.
 
 Tokens:
-  A token is "command[:suffix]" where suffix selects a variant or version,
+  Reuse tokens are "command[:suffix]" where suffix selects a variant or version,
   e.g. "paper", "/paper-reading:short", "commit-message:v2".
+  edit and rm require a unique whole prompt's exact command, alias or ID.
+  A complete literal address may contain a colon.
+  With edit, --minor updates that whole owner's default version.
 
 Options:
   --json                        Machine-readable JSON output (list, search, show, doctor).
@@ -351,12 +354,8 @@ async function cmdEdit(
     let changed: { text: string; draft?: EditorDraft } | undefined;
     try {
       const library = libraryFrom(io, flags);
-      const resolution = library.resolve(token);
-      if (!resolution) {
-        io.stderr(`No prompt found for "${token}".`);
-        return EXIT_NOT_FOUND;
-      }
-      const initial = serializePromptDocument(resolution.prompt);
+      const existing = library.preparePromptForEdit(token);
+      const initial = serializePromptDocument(existing);
       const edited = await readEditedDocument(io, initial);
       if (edited.error) {
         io.stderr(edited.error);
@@ -368,7 +367,7 @@ async function cmdEdit(
       }
       changed = { text: edited.text, draft: edited.draft };
       const parsed = parsePromptDocument(edited.text);
-      if (parsed.command !== resolution.prompt.command) {
+      if (parsed.command !== existing.command) {
         throw new Error("Changing a prompt command is not supported when editing. Create a new prompt instead.");
       }
       const prompt = library.updatePrompt(token, {
@@ -378,7 +377,7 @@ async function cmdEdit(
         aliases: parsed.aliases,
         content: parsed.content,
         minor: !flagBool(flags, "new-version")
-      }, { expectedPrompt: resolution.prompt });
+      }, { expectedPrompt: existing });
       releaseEditorDraft(io, edited.draft);
       changed = undefined;
       io.stderr(`Updated ${prompt.command} (${prompt.id}).`);
@@ -405,8 +404,7 @@ async function cmdEdit(
       content
     };
     if (Object.values(changes).every((value) => value === undefined)) {
-      const prompt = findPromptExact(library.store.readSnapshot().prompts, parseToken(token).name);
-      if (!prompt) throw new Error(`No prompt found for "${token}".`);
+      const prompt = library.readPromptForEdit(token);
       io.stderr(`No changes submitted for ${prompt.command}. Use --content, --file, --title, --tags, --alias, --desc, or --edit to edit the prompt.`);
       return EXIT_OK;
     }

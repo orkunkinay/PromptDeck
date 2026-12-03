@@ -17,7 +17,7 @@ import { ensureVariableDefinitions } from "../shared/promptCompiler/compiler";
 import { createVersion } from "../shared/versioning/versionService";
 import { commandToId, limitPromptTitle, nowIso, titleFromCommand } from "../shared/utils/id";
 import { FileStore, LibraryBusyError, LIBRARY_SCHEMA_VERSION, normalizePrompt, type FileStoreOptions } from "./fileStore";
-import { findPromptExact, findPromptForRemoval, parseToken, resolveToken, type TokenResolution } from "./resolve";
+import { findPromptForEdit, findPromptForRemoval, resolveToken, type TokenResolution } from "./resolve";
 
 export interface ImportSummary extends ImportResult {
   warnings: string[];
@@ -73,6 +73,10 @@ function promptAuthoringState(prompt: Prompt): unknown {
 function matchesExpectedPrompt(existing: Prompt | undefined, expected: Prompt): boolean {
   return Boolean(existing && existing.id === expected.id &&
     isDeepStrictEqual(promptAuthoringState(existing), promptAuthoringState(expected)));
+}
+
+function missingEditTarget(token: string): Error {
+  return new Error(`No prompt found for "${token}". Use the whole prompt's exact command, alias or ID.`);
 }
 
 function withSlash(value: string): string {
@@ -131,6 +135,28 @@ export class PromptLibrary {
 
   resolve(token: string): TokenResolution | undefined {
     return resolveToken(this.list(), token);
+  }
+
+  /** Inspect a complete edit target without initializing a first-use library. */
+  readPromptForEdit(token: string): Prompt {
+    const prompt = findPromptForEdit(this.store.readSnapshot().prompts, token);
+    if (!prompt) throw missingEditTarget(token);
+    return prompt;
+  }
+
+  /** Give an external editor a real saved baseline, including an eligible first-use seed. */
+  preparePromptForEdit(token: string): Prompt {
+    const existed = this.store.exists();
+    const prompt = this.readPromptForEdit(token);
+    if (existed && this.store.exists()) return prompt;
+    return this.store.transaction((transaction) => {
+      const saved = transaction.readExisting();
+      const library = saved ?? this.store.readSnapshot();
+      const target = findPromptForEdit(library.prompts, token);
+      if (!target) throw missingEditTarget(token);
+      if (!saved) transaction.write(library);
+      return target;
+    });
   }
 
   /** Create a new prompt from a command, enforcing command/alias uniqueness. */
@@ -219,13 +245,14 @@ export class PromptLibrary {
 
   /** Update a prompt's metadata and/or content, addressed by command/id/alias. */
   updatePrompt(token: string, changes: UpdatePromptInput, options: UpdatePromptOptions = {}): Prompt {
+    if (!options.expectedPrompt) this.readPromptForEdit(token);
     return this.store.transaction((transaction) => {
-      const library = options.expectedPrompt ? transaction.readExisting() : transaction.load();
-      const existing = library && findPromptExact(library.prompts, parseToken(token).name);
+      const library = transaction.readExisting() ?? (options.expectedPrompt ? undefined : this.store.readSnapshot());
+      const existing = library && findPromptForEdit(library.prompts, token);
       if (options.expectedPrompt && !matchesExpectedPrompt(existing, options.expectedPrompt)) {
         throw new Error("This prompt changed since the editor opened. The saved prompt was not changed. Review the current prompt before retrying.");
       }
-      if (!library || !existing) throw new Error(`No prompt found for "${token}".`);
+      if (!library || !existing) throw missingEditTarget(token);
 
       let next: Prompt = { ...existing };
       if (changes.title !== undefined) next.title = limitPromptTitle(changes.title);
