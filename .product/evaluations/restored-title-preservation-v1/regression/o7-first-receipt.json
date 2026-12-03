@@ -1,0 +1,55 @@
+{
+  "kind": "Unchanged historical native IndexedDB guard first paired compatibility",
+  "observerSha256": "a328395d32c569e7162ccb3488d39104c3957cf094476d094c4f4df137309795",
+  "results": [
+    {
+      "arm": "baseline",
+      "passed": 11,
+      "total": 11,
+      "exitCode": 0,
+      "expired": false,
+      "seconds": 10.444,
+      "newProfilesRemaining": []
+    },
+    {
+      "arm": "candidate",
+      "passed": 11,
+      "total": 11,
+      "exitCode": 0,
+      "expired": false,
+      "seconds": 6.583,
+      "newProfilesRemaining": []
+    }
+  ],
+  "artifacts": {
+    "o7-baseline.json.gz": {
+      "rawBytes": 2207,
+      "rawSha256": "3fc683c5921ac4c07e444897939da4a9e487a950884705dc6f481bab3ff6c5b2",
+      "gzipSha256": "60d149bedb07c66b7cda069439b678b5c8b549ea0aae5ea10fc4343ebd595bab"
+    },
+    "o7-baseline.stderr.gz": {
+      "rawBytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "o7-candidate.json.gz": {
+      "rawBytes": 2196,
+      "rawSha256": "a156c39b434d125c6217c0d84d0bdd9cb66733f76a36b3319af8521ec4367ef4",
+      "gzipSha256": "f5ce9263c836ab4f54bf6bbf6af79ab34e3a4e6dfe6b8ca0a469bce73bcb4717"
+    },
+    "o7-candidate.stderr.gz": {
+      "rawBytes": 0,
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzipSha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "o7-receipt.json.gz": {
+      "rawBytes": 26264,
+      "rawSha256": "887fed94de9bff219e0bf777f060ac3c9b3a91a3738d5c6cc9db1f7a5644c323",
+      "gzipSha256": "7022b31e9ad0a941271bde27dc83ebf8969e4e3bc167f1de810d8fc6fb83bd04"
+    }
+  },
+  "preflight": "Exact Git objects and complete source trees plus package/package-lock/tsconfig bytes verified, native Chromium pinned digest verified; full per-file hashes in o7-receipt.json.gz.",
+  "postprocessingFault": "Initial global profile-name census assertion also matched unrelated headless_shell1255 processes. No termination or replay. Owned first runs used pinned Chrome1228 and both recorded empty new-profile delta. Global zero-browser claim is not made. Raw outputs had already been retained before assertion.",
+  "scope": "Native IndexedDB source-bundle on intercepted local synthetic document. Notification set is in-page stub, not actual extension transport. No clipboard/input/focus/native devices or user store paths called; no clipboard denial counters claimed. 5k descriptive elapsed values include serialization/write and support no speed inference.",
+  "decision": "11/11 both; historical repository contract compatible within these predicates."
+}
