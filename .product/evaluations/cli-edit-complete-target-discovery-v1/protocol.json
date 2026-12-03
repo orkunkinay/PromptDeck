@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "kind": "Synthetic packaged CLI complete edit target discovery",
+  "runtimeReleaseRequired": true,
+  "source": "/tmp/promptdeck-o102-accepted.oRrhhq",
+  "revision": "57b03d400ec381f9f45c70cd12dfc98e187fe665",
+  "bundle": "bin/promptdeck.mjs",
+  "bundleSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "sourceHashes": {
+    "src/cli/run.ts": "30153a213cb2391ba41ab231e77659688b1737bbc59448417aed39586a8990cf",
+    "src/cli/args.ts": "512929bd24ed6f581b21aa21be24b927e977f709ad78ae87fc43c1fa5163b249",
+    "src/core/library.ts": "6e7460e2ca0b2844c8e5999cb777af8ff98d75401418c1ddee8949a3296b58b8",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6",
+    "src/core/resolve.ts": "74a392c68af14261626cbd2a6ffc09c260bf58398ac5c888f6e60b7cc188a0ca"
+  },
+  "fixturePath": "../cli-remove-target-scope-v1/fixture.json",
+  "fixtureSha256": "91f303d1b3c47a72710b60a6c0a88c6ae53d924efeeb73aba4211f8e533593b1",
+  "integrationPath": "../manager-reload-protection-v2/integrated-verification.json",
+  "integrationSha256": "42ef581517fd34c5ef78a196debfcf796ba164f737a3691034affd4a5972cea3",
+  "marker": "O103 DISTINCT DIRECT MINOR BODY \u03b1\nsecond line",
+  "limits": {
+    "processMs": 3000,
+    "overallMs": 30000,
+    "streamBytes": 16384,
+    "rawBytes": 524288
+  },
+  "cases": [
+    {
+      "id": "historical-qualified",
+      "token": "/incident:v1",
+      "readToken": "/incident:v1",
+      "readBody": "HISTORICAL v1 \u03b1\r\nExact ending"
+    },
+    {
+      "id": "alias-variant",
+      "token": "/emergency:brief",
+      "readToken": "/emergency:brief",
+      "readBody": "VARIANT brief \u03b2\n"
+    },
+    {
+      "id": "unknown-suffix",
+      "token": "/incident:unknown",
+      "readToken": "/incident",
+      "readBody": "CURRENT v2 \u03a9\n"
+    },
+    {
+      "id": "literal-command-collision",
+      "token": "/incident:v1",
+      "literalId": "literal-command",
+      "readToken": "literal-command",
+      "readBody": "LITERAL COMMAND only\n"
+    },
+    {
+      "id": "ordinary-whole-target-control",
+      "token": "/incident",
+      "readToken": "/incident",
+      "readBody": "CURRENT v2 \u03a9\n"
+    }
+  ]
+}
