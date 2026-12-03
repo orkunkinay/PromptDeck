@@ -1,0 +1,46 @@
+{
+  "kind": "Source and fixture authoring checks only",
+  "revision": "0a8dc3fb1b34749142d1714923c32752a1af5318",
+  "sourceFiles": {
+    "src/options/main.tsx": "fbaa40f4494f8c6a2f79ba138346524bb233fc76b288bc842550a3a59436ff76",
+    "src/background/index.ts": "a11ae48e8e6d15eb60a6ff552eaca21c49dc1d4615fcb2e52aac5816c9f345ae",
+    "src/shared/backup/validateBackup.ts": "6583f734bf823f3fdbfbc960ab5d77da19006edd3844b2a8aa007b5b8619e884",
+    "src/shared/backup/parseBackup.ts": "d93175f926aae09c961b114c7403be3320645718f674cbc96c93257620a62681",
+    "src/shared/storage/promptRepository.ts": "fead275b48f1aa357c614109f228684b6f95f9f3a2ed8d97d76d4fcab317075c",
+    "src/cli/run.ts": "30153a213cb2391ba41ab231e77659688b1737bbc59448417aed39586a8990cf"
+  },
+  "cases": [
+    {
+      "id": "complete",
+      "exactSingleOmission": true,
+      "sha256": "f9e8672574f1d75f8801a10f76ba583c0c10e3f1c0d795d13e6dc8c345e4580c"
+    },
+    {
+      "id": "missing-older-changelog",
+      "exactSingleOmission": true,
+      "sha256": "b7eaff78b43936fb94d14940c7f8dadb11e06bbb3c55196d4c5afcc63e02c6ba"
+    },
+    {
+      "id": "missing-older-createdBy",
+      "exactSingleOmission": true,
+      "sha256": "f138330eb2bf050d675a1f960de2051369a5c7deaa214711c5734711b338c5bb"
+    }
+  ],
+  "files": {
+    "complete.json": "f9e8672574f1d75f8801a10f76ba583c0c10e3f1c0d795d13e6dc8c345e4580c",
+    "fixtures.json": "d99e00a4707ea35039a5648c5a2f3cf33b698ae209dc78194e4ccccdffae6db4",
+    "missing-older-changelog.json": "b7eaff78b43936fb94d14940c7f8dadb11e06bbb3c55196d4c5afcc63e02c6ba",
+    "missing-older-createdBy.json": "f138330eb2bf050d675a1f960de2051369a5c7deaa214711c5734711b338c5bb",
+    "preflight.mjs": "d5b8ca5824152aaf4d85e5f4120da3d4c77996d6107d53195d43ea84b7592b82",
+    "protocol.json": "56f5ecc68e5441874cd992117ba4ee32553f23ebb4b4c6e3bb4a890ba422be5d",
+    "run.mjs": "362e15e26808b0916cca366dfc1272d1139ec27abfdd84fd1c0a701952cc3ea7"
+  },
+  "syntaxChecks": [
+    "node --check preflight.mjs",
+    "node --check run.mjs"
+  ],
+  "browserLaunches": 0,
+  "cliExecutions": 0,
+  "productCodeExecutions": 0,
+  "limitations": "Actual parser/handler preflight authored but not executed; no runtime release, no comparison outcomes."
+}
