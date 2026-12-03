@@ -1,0 +1,5 @@
+# Fixed popup library feedback comparison
+
+The observer, native gates, fixture and scored browser width come from the frozen O91 discovery. The scorer uses the actual initial baseline for the unchanged populated row and manager-button geometry and uses the same exact outcomes on both builds. All four observations must remain valid. Require visible exact loading, empty and failed status, hidden accessible completion text for two rows, unchanged trigger and accessible manager action, genuine failure recovery, and no unhandled popup error. No new product behavior may be inferred from an invalid or stopped native boundary.
+
+The accepted baseline has four valid observations, no explicit status in any group, and three groups without a page error. Populated and recovered tasks already work. The configured trigger and manager hit target work in all four groups. [First baseline](../popup-library-readiness-discovery-v1/first-native-raw.json) · [Product preregistration](../../experiments/092-popup-library-readiness-feedback.md)
