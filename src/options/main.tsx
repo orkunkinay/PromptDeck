@@ -75,6 +75,7 @@ export function App() {
   const [editorSession, setEditorSession] = useState(0);
   const latestSaveRequest = useRef(0);
   const latestLoadRequest = useRef(0);
+  const latestImportPreview = useRef(0);
   const libraryRetryRequest = useRef<number>();
   const pendingCreations = useRef(new Set<string>());
   const [editorSelection, setEditorSelection] = useState<{ prompt: Prompt; dirty: boolean; detached?: boolean; snapshotDraft: () => string }>();
@@ -521,22 +522,27 @@ export function App() {
 
   const previewBackupImport = async (file: File) => {
     if (applyingImportRef.current) return;
+    const request = ++latestImportPreview.current;
+    setFeedback(undefined);
     try {
       const raw = await parseBackupFile(file);
+      if (request !== latestImportPreview.current || applyingImportRef.current) return;
       const validation = validateBackup(raw);
       if (!validation.ok) {
-        setStatus(validation.errors.join(" "));
+        setFeedback({ message: validation.errors.join(" "), error: true });
         return;
       }
       const [currentPrompts, currentSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
       ]);
+      if (request !== latestImportPreview.current || applyingImportRef.current) return;
       setPendingImport({ fileName: file.name, plan: createImportPlan(currentPrompts, currentSettings, validation.backup) });
       setImportMode(isSettingsOnlyBackup(validation.backup) ? "merge-update" : "merge-safe");
       setReplaceConfirmation("");
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Import failed");
+      if (request !== latestImportPreview.current || applyingImportRef.current) return;
+      setFeedback({ message: error instanceof Error ? error.message : "Import failed", error: true });
     }
   };
 
@@ -832,8 +838,8 @@ export function App() {
             ? "border-red-300 bg-red-50 text-red-950 dark:bg-red-950 dark:text-red-100"
             : "border-[var(--pd-border)] bg-[var(--pd-surface)] text-[var(--pd-text)]"
         )}>
-          <p role={feedback.error ? "alert" : "status"}>{feedback.message}</p>
-          {feedback.error ? <Button variant="ghost" onClick={() => setFeedback(undefined)}>Dismiss</Button> : null}
+          <p role={feedback.error ? "alert" : "status"} className="min-w-0 max-h-[calc(100dvh-8rem)] overflow-y-auto whitespace-pre-wrap [overflow-wrap:anywhere]">{feedback.message}</p>
+          {feedback.error ? <Button variant="ghost" className="shrink-0 self-start" onClick={() => setFeedback(undefined)}>Dismiss</Button> : null}
         </div>
       ) : null}
       {pendingImport ? (
