@@ -1,0 +1,19 @@
+# Prospective own-file discovery observer
+
+No browser, product CLI, native UI/input or clipboard execution occurred during preparation. The coordinator owns the experiment, exact release, final freeze, external assessor and reviews. This observer makes no product-result claim.
+
+The accepted source is `e5f6027d91e6a2cfa04d07992301eb4b6aaaee13`. Preflight checks all 25 integrated Chrome files and their membership, named committed observer hashes, source/archive identity, modules, HTML and executable. It requires the coordinator's final `freeze.json` and separately authorised release. The existing owned Chromium supervisor supplies actual process/profile containment.
+
+One fresh private profile follows normal manager startup. Actual Trigger input saves `%%` with an exact real settings acknowledgement. Export backup downloads a populated control. Full bytes, parsed envelope, dated suggested filename, SHA and export time window are retained. Separate owned subdirectories preserve the original names. Each artifact becomes read-only 0400 and is rechecked before selection.
+
+Import backup opens a real FileChooser. The actual input tag/type/accept, connection, identity and owner document are recorded. FileChooser.setFiles selects the exact captured path, and native File.text proves its bytes. The populated preview must appear with included settings. The observer verifies both Cancel buttons and deliberately clicks the first header Cancel. No Apply is authorised.
+
+Delete all library prompts uses a native confirm, not a typed-text field. Only one manager confirm with the exact question `Delete every prompt and version in the current library?` in the deletion phase is accepted. Unknown dialogs are dismissed and invalidate the run. The whole observed mutation set must be one acknowledged empty replacement with the reviewed prompts. A genuine reload must retain the empty native library and seed marker without reseeding. Its own empty export retains `%%`; a later real settings save changes the current trigger to `!?` before importing that exact empty artifact.
+
+The empty input waits boundedly for terminal evidence: fresh exact source copy `This backup is empty.` independent of viewport, or the actual named-file preview. File reading plus animation frames alone cannot establish an outcome. Missing terminal evidence preserves a partial snapshot and marks the run incomplete. Full local storage, native histories/settings, recovery and every mutation are compared. Native read receipts survive the document reload.
+
+A rejection is called visibly sourced only when the fresh exact match is visible, including text Range and scroll-ancestor clipping. Match count, geometry and AX context are retained without requiring a live alert. Offscreen text has a separate visibility-unconfirmed classification. A contrary empty preview requires zero prompts, included settings and a trusted Import click. Wrong preview metadata is a separate captured mismatch. Any preview is cancelled, never applied.
+
+An optional screenshot immediately follows the empty outcome before scroll or Cancel. Its SHA/dimensions or capture error live in an external artifact sidecar and do not score the observation. No scroll manufactures visibility. Internal validity is finalised after actual closure/removal and deadline checks; external containment is separately required. Limits are 90s internal, 105s external, 5s operations/closure and 2MiB raw. Nonpositive launch budgets are rejected.
+
+The 47 offline synthetic controls cover real-outcome predicates, ownership, filenames across midnight, strict confirmation, same-value extra writes, unknown storage keys, cancellation, terminal waiting, contrary/mismatched previews and resource closure. Readability changes preserved parsed JavaScript and the same controls. `offline.json` supplies checks and dependency hashes for coordinator staging. No actual freeze or commit was created by this preparation.
