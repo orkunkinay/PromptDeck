@@ -1,0 +1,113 @@
+{
+  "kind": "frozen-synthetic-New-draft-protection-score",
+  "revision": "7b9575811714fd21b8c53fd00fd4d41465106f26",
+  "optionsSha256": "fc97f35d5f2dbbacfac598ac9f6ff5f07d636742a1d74e6acb3f6b18ecbf3523",
+  "rawSha256": "80ca875c2e012bfe45d92d9850e0a0d74ab1ebca0f08757705ef89df80078ccf",
+  "results": [
+    {
+      "kind": "cancel",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "noNewRead": true,
+        "exactCancelDraft": true,
+        "cancelRailAndQuery": true,
+        "cancelFocus": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "affirmative",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "realFreshRead": true,
+        "usableStageFocus": true,
+        "untouchedStageReturnsSaved": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "failed-read",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "realFreshRead": true,
+        "failureKeepsDraft": true,
+        "failureFeedback": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "held-input",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "realFreshRead": true,
+        "heldBeforeLaterAction": true,
+        "laterDraftSurvives": true,
+        "laterTargetSurvives": true,
+        "actualLaterInput": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "held-focus",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "realFreshRead": true,
+        "heldBeforeLaterAction": true,
+        "laterDraftSurvives": true,
+        "laterTargetSurvives": true,
+        "actualLaterFocus": true
+      },
+      "pass": true
+    },
+    {
+      "kind": "clean",
+      "checks": {
+        "actualFixture": true,
+        "dialogPolicy": true,
+        "noMutation": true,
+        "exactDurable": true,
+        "trustedNewAndReturn": true,
+        "guardsAndCleanup": true,
+        "noUnownedStage": true,
+        "realFreshRead": true,
+        "usableStageFocus": true,
+        "untouchedStageReturnsSaved": true
+      },
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "checksPassed": 65,
+  "checksTotal": 65
+}
