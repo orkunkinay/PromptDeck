@@ -16,3 +16,9 @@ If both setup arms pass, a future timing run can preregister the original 100, 5
 ## Design challenge
 
 A source audit confirms the loaded editor uses the draft's actual title. Its authoring limit applies when typing a different name. Seed payload size, manager readiness, exact selection, native record shape and the zero-match transition remain separate observable gates. A successful 100-record setup can justify checking the 5,000-record setup. Prior timing thresholds and original stopped receipts stay fixed for any later measurement. The earlier backup review showed scrollable footer clipping with an actual successful recovery action, so the current evidence supports measuring large-library setup first.
+
+## Observation and learning
+
+The accepted O98 package passed both exact setup sizes, with all 28 case predicates and seven external checks. The automatically selected records were the last numbered fixtures, while the deliberate row selected `synthetic-00000` in both libraries. Its complete 71-unit title and 4,096-character body survived seeding, reload, deliberate selection and the zero-match query. Native prompt history and command index fingerprints matched the fixture, and all record and preference fingerprints stayed exact after the query. [Independent review](../evaluations/large-library-selection-preflight-v1/independent-review.md)
+
+The source and browser probes used bounded chunk hashes to compare the large records while retaining one full selected prompt. The first sequence took 15.899 seconds and produced a 63,960-byte raw receipt. Token and monetary accounting are unavailable. Product source remains at the accepted O98 build. A separately registered timing run can now investigate the original callback-gap question on the current package. [Timing experiment](100-manager-query-task-delay.md)

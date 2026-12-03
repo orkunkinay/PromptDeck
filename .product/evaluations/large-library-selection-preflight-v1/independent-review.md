@@ -1,0 +1,7 @@
+# Independent large-library setup review
+
+Confirm setup readiness on the accepted O98 package. Both the 100- and 5,000-record arms passed all 28 case predicates and all seven external assessment checks. The review independently regenerated the original fixture and recomputed the exact ordered, canonical, native and command index fingerprints. The original generator and query bytes matched their frozen references. [First raw](first/raw.json) · [Assessment](first/assessment.json)
+
+The manager initially selected `synthetic-00099` and `synthetic-04999`. A deliberate command-row click selected `synthetic-00000` in each library. Both versions of the journey exposed its exact 71-unit title and 4,096-character body. The genuine zero-match query kept that editor selected, and every saved-data and settings fingerprint stayed exact. Each profile accepted one real seed and recorded no subsequent mutating runtime request. [Source query check](source-query-receipt.json) · [First raw](first/raw.json)
+
+Both headless contexts closed and their exact PID/profile identities and removed directories were independently verified. The full sequence took 15.899 seconds and retained 63,960 bytes of raw evidence. This was setup work. The 16 ms runnable-task probe, measured broad search, paint and user latency remain separate. [Containment](first/containment.json) · [Next timing hypothesis](../../experiments/100-manager-query-task-delay.md)
