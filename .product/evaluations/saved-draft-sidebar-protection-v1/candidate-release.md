@@ -1,5 +1,7 @@
 # Exact saved-draft sidebar candidate
 
+The handoff recorded below contains a mistyped revision identifier. The separately rebuilt byte-identical package establishes the actual source commit `c7fa8bfff794ef2e7ba80554b98c74e8c2ee9dda`. The original handoff metadata and first raw files are retained. [Provenance correction](candidate-provenance-correction.md)
+
 The evaluated source archive is `c7fa8bfff794ef2e7ba80554b98c74e8c2ee2c6f`. Its only feature change is `src/options/main.tsx`, SHA-256 `da68e5ea4fa20579573f4059f28a62e564f69b807c32d5fd7ce7cd03d60a4d32`, which matches the detached product edit. The production options bundle SHA-256 is `b91434b35e0021da678e194d74db61f98b439959e7de7cd1e66a4d740aeb2bc4`. The options page SHA-256 is `823cf9683b4fdbf361f1cf972733879e0211751f31b48e772d6236fb7fc3fe87`. Type and browser package checks passed. The content bundle retains the accepted digest. Chromium executable SHA-256 stays `b1b9e2dd063115031f08eadc10ed381ca0fa05b2284baff8f721d87f5f0f61b7`.
 
 The candidate handles a different saved-target selection through the current dirty owner. Cancel preserves local state. Affirmative departure conditionally discards only the tab's corresponding rail proposal and lets the saved version state take effect. Same-row selection retains its existing pending-New cancellation. Ordinary saving and refresh paths continue. [Registered behavior](../../experiments/083-saved-draft-sidebar-protection.md)

@@ -1,0 +1,11 @@
+# Correct the saved-draft candidate source identifier
+
+The O83 handoff gave the fixed, independent and ownership runners `c7fa8bfff794ef2e7ba80554b98c74e8c2ee2c6f` in their revision argument. That identifier does not name a Git object. The original archive and build command obtained the actual detached commit by Git lookup and built `c7fa8bfff794ef2e7ba80554b98c74e8c2ee9dda` in the evaluated archive. The archived `src/options/main.tsx` matches that exact Git object, SHA-256 `da68e5ea4fa20579573f4059f28a62e564f69b807c32d5fd7ce7cd03d60a4d32`.
+
+A separate source archive from the actual commit passed production build and package validation. Its package matches the tested package byte for byte. Both contain 25 files, with SHA-256 `47706b374ab4b6851c82ec271c188dfe1c9c2fc6058d501cb89b99eed8020817` over the JSON array of file names, byte counts and SHA-256 values sorted by relative path. The options bundle has the recorded SHA-256 `b91434b35e0021da678e194d74db61f98b439959e7de7cd1e66a4d740aeb2bc4`. The options HTML has SHA-256 `823cf9683b4fdbf361f1cf972733879e0211751f31b48e772d6236fb7fc3fe87`.
+
+The first fixed raw remains `49545995733d5741e69654a44fcfa9dc588b52d3d0b613a1b5a539bf0e61bc8f`. The first independent raw remains `95947bab6b6446928af2eb800657771efc9d1ece1f96abf2008cf201a8a22ff5`. Both contain the supplied label and the correct options digest. The first ownership receipts also retain their supplied label. No trial or score was repeated or changed for this correction. The matched package supports attributing the observed behavior to the actual source. [Fixed raw](fixed/candidate-first.json) · [Independent raw](../saved-draft-navigation-v1/independent/candidate-first.json) · [Original handoff](candidate-release.md)
+
+Independent review compared 108 archived source, public, script and build input files with the actual Git archive and found no mismatches. The original browser observers checked options and executable bytes while recording the caller-supplied revision. They had no Git revision check or contemporaneous full-package manifest. The reconstruction resolves that attribution separately.
+
+Future release records should obtain the identifier directly from a verified Git object and compare it again before starting an observer. Use exact package hashes as an independent check.
