@@ -582,57 +582,14 @@
       "iterations": [
         "086-protect-unsaved-edits-on-new",
         "087-file-ownership-liveness-observer"
-      ]
+      ],
+      "closedAt": "2026-12-03T02:22:28.010Z",
+      "reason": "Two-iteration checkpoint complete. New protects reviewed unsaved work, and the file ownership diagnostic verifies both native liveness returns. Next is the settings-free import observation.",
+      "tokens": null,
+      "costUsd": null
     }
   ],
-  "active": {
-    "id": "087-file-ownership-liveness-observer",
-    "startedAt": "2026-12-03T02:19:53.969Z",
-    "checkpoints": [
-      {
-        "phase": "remember",
-        "time": "2026-12-03T02:19:54.023Z",
-        "evidence": ".product/intelligence.md",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "c822c7862aa19934862ed4b06a03d910f759086fd74645005e96721c4dc7c7cf"
-      },
-      {
-        "phase": "observe",
-        "time": "2026-12-03T02:19:54.083Z",
-        "evidence": ".product/evaluations/cli-remove-target-scope-v1/regression/README.md",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "a73fbd51a0855a4de71a3b7d014be18aa3c4d64d50071978bbe2dfe097a4f501"
-      },
-      {
-        "phase": "hypothesise",
-        "time": "2026-12-03T02:19:54.142Z",
-        "evidence": ".product/experiments/087-file-ownership-liveness-observer.md",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "e81cef24ffb1d5937489f8ffd430cb09dcdb78b4ead52a09eb00224cce141f68"
-      },
-      {
-        "phase": "prioritise",
-        "time": "2026-12-03T02:19:54.202Z",
-        "evidence": ".product/experiments/087-file-ownership-liveness-observer.md",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "e81cef24ffb1d5937489f8ffd430cb09dcdb78b4ead52a09eb00224cce141f68"
-      },
-      {
-        "phase": "challenge",
-        "time": "2026-12-03T02:19:54.256Z",
-        "evidence": ".product/evaluations/file-ownership-liveness-v1/README.md",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "86d125b3f4a5134a16fa259fb2c70f8484ba35d2ce46ab4224efe6ed49c74bce"
-      },
-      {
-        "phase": "experiment",
-        "time": "2026-12-03T02:19:54.306Z",
-        "evidence": ".product/evaluations/file-ownership-liveness-v1/release.json",
-        "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
-        "sha256": "f9882d6a41658b94662178a3c3cf59634c7168b8de732a6ab42be8a7a56fc437"
-      }
-    ]
-  },
+  "active": null,
   "completed": [
     {
       "id": "001-search-eligibility",
@@ -8366,6 +8323,97 @@
           "evidence": ".product/intelligence.md",
           "revision": "ae4dbed8c0cf22dd8a953b7a4ac200a55bb84069",
           "sha256": "c822c7862aa19934862ed4b06a03d910f759086fd74645005e96721c4dc7c7cf"
+        }
+      ]
+    },
+    {
+      "id": "087-file-ownership-liveness-observer",
+      "startedAt": "2026-12-03T02:19:53.969Z",
+      "checkpoints": [
+        {
+          "phase": "remember",
+          "time": "2026-12-03T02:19:54.023Z",
+          "evidence": ".product/intelligence.md",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "c822c7862aa19934862ed4b06a03d910f759086fd74645005e96721c4dc7c7cf"
+        },
+        {
+          "phase": "observe",
+          "time": "2026-12-03T02:19:54.083Z",
+          "evidence": ".product/evaluations/cli-remove-target-scope-v1/regression/README.md",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "a73fbd51a0855a4de71a3b7d014be18aa3c4d64d50071978bbe2dfe097a4f501"
+        },
+        {
+          "phase": "hypothesise",
+          "time": "2026-12-03T02:19:54.142Z",
+          "evidence": ".product/experiments/087-file-ownership-liveness-observer.md",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "e81cef24ffb1d5937489f8ffd430cb09dcdb78b4ead52a09eb00224cce141f68"
+        },
+        {
+          "phase": "prioritise",
+          "time": "2026-12-03T02:19:54.202Z",
+          "evidence": ".product/experiments/087-file-ownership-liveness-observer.md",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "e81cef24ffb1d5937489f8ffd430cb09dcdb78b4ead52a09eb00224cce141f68"
+        },
+        {
+          "phase": "challenge",
+          "time": "2026-12-03T02:19:54.256Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/README.md",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "86d125b3f4a5134a16fa259fb2c70f8484ba35d2ce46ab4224efe6ed49c74bce"
+        },
+        {
+          "phase": "experiment",
+          "time": "2026-12-03T02:19:54.306Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/release.json",
+          "revision": "02a62ce64657c5679095cbcec906160e6740a7cb",
+          "sha256": "f9882d6a41658b94662178a3c3cf59634c7168b8de732a6ab42be8a7a56fc437"
+        },
+        {
+          "phase": "evaluate",
+          "time": "2026-12-03T02:22:27.750Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/first-summary.json",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "ca2a6e1240abbc8e51290d911bdacb65b7dae28d6e634c42209cd92d88a09ef2"
+        },
+        {
+          "phase": "independent-review",
+          "time": "2026-12-03T02:22:27.799Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/independent-review.md",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "b7fe488be477724603f400251889a31ac18508be9f7a7f9b519f212abf089e25"
+        },
+        {
+          "phase": "decide",
+          "time": "2026-12-03T02:22:27.845Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/independent-review.md",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "b7fe488be477724603f400251889a31ac18508be9f7a7f9b519f212abf089e25",
+          "result": "accept"
+        },
+        {
+          "phase": "learn",
+          "time": "2026-12-03T02:22:27.890Z",
+          "evidence": ".product/experiments/087-file-ownership-liveness-observer.md",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "2f6b170515dac20a2c3a8920070bae24a4e0df6d6bcdeb11a8ea0b9160bc2197"
+        },
+        {
+          "phase": "improve-loop",
+          "time": "2026-12-03T02:22:27.933Z",
+          "evidence": ".product/evaluations/file-ownership-liveness-v1/README.md",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "e054fb6fc4f3878dda7d60a320227d8ccbad5b531e602d5bf530a87597bd97bc"
+        },
+        {
+          "phase": "repeat",
+          "time": "2026-12-03T02:22:27.975Z",
+          "evidence": ".product/intelligence.md",
+          "revision": "091e73ccb1010482fe6f83c2280217a1fd71ca4d",
+          "sha256": "f774dc095aa976d84eae02239be760b7dcb79f8dd4c41731356f907973f0ed6a"
         }
       ]
     }
