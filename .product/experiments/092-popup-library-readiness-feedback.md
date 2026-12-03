@@ -10,3 +10,11 @@ Hypothesis. Show a concise truthful status for the recent list and handle its re
 - Preserve exact saved data, the direct local read, trigger guidance, populated titles/commands and the actual manager recovery. Ensure the manager button remains hit-testable in all states; validate narrow geometry and the accessibility tree separately. The experiment uses the manifest entry. Native toolbar, assistive-technology speech, task timing and human comprehension require other evidence.
 - Independently verify the six-row maximum with distinct complete records and a nondefault trigger. Keep the older trigger readiness behavior, including the initial settings wait and failed settings read. Adopt actual O41 narrow holdings if their source/fixture still matches. The extra status must not introduce a second navigation path, write, retry, permission, schema or package dependency.
 - Keep the change in the popup. Production build, package policy, unit tests and accepted archive byte equality remain required. Run one first matched candidate and preserve any setup stops.
+
+## Design challenge and exact text
+
+Use one authoritative list state with loading, ready records and failed variants. Derive empty from a successful zero result. Catching the request and keeping the area blank would leave the same ambiguity. The existing manager button already recovers the task, so keep it as the single navigation action.
+
+The visible list text is “Loading recent prompts…”, “No saved prompts yet. Open manager to create one.”, or “Couldn’t load recent prompts. Open manager to check your library.” Nonempty results expose “1 recent prompt available.” or the plural with the number of displayed rows. Keep that success text visually hidden, with no additional gap in the populated layout. Use a stable status element. Compare actual status and accessibility-tree exposure, without interpreting them as screen-reader speech. If settings and the list both fail, preserve their distinct messages and one manager action.
+
+Use eight records and a literal nondefault trigger to verify the direct list boundary and exact six-row order. Independently check that successful rows and completion remain available when the separate settings read fails. Carry forward the existing settings-pending and manager-action controls where the exact observer and tested route permit it.
