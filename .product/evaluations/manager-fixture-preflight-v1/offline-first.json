@@ -1,0 +1,163 @@
+{
+  "kind": "synthetic-offline-manager-fixture-preflight",
+  "revision": "8e145e9f0dad71d3bc6882f2d78aa9e435d81a50",
+  "caps": {
+    "wallMs": 90000,
+    "outputBytes": 4194304
+  },
+  "cases": [
+    {
+      "name": "frozen-original-rejected",
+      "requestSha256": "766eff3a1073605ae64ff7d27ff1d48568d80fa23720faf0c2afd69e5c625562",
+      "response": {
+        "ok": false,
+        "error": "Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts."
+      },
+      "calls": [],
+      "checks": {
+        "exactRejection": true,
+        "zeroDelegates": true
+      }
+    },
+    {
+      "name": "complete-correction-delegates",
+      "requestSha256": "1660a315940fdb573569f2b6cccbfc3e365a477e602ff750cbc1fd7b82147ae9",
+      "response": {
+        "ok": true
+      },
+      "calls": [
+        {
+          "dependency": "promptRepository",
+          "method": "replaceAll",
+          "args": [
+            [
+              {
+                "id": "o81-a",
+                "title": "O81 Alpha",
+                "command": "/o81-a",
+                "aliases": [
+                  "/alpha81"
+                ],
+                "body": "PERSISTED ALPHA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-a",
+                    "label": "Original",
+                    "content": "PERSISTED ALPHA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              },
+              {
+                "id": "o81-b",
+                "title": "O81 Beta",
+                "command": "/o81-b",
+                "aliases": [
+                  "/beta81"
+                ],
+                "body": "PERSISTED BETA",
+                "tags": [],
+                "description": "",
+                "defaultVersionId": "v1",
+                "versions": [
+                  {
+                    "id": "v1",
+                    "promptId": "o81-b",
+                    "label": "Original",
+                    "content": "PERSISTED BETA",
+                    "changelog": "Fixture setup",
+                    "createdBy": "local user",
+                    "createdAt": "2026-01-01T00:00:00.000Z",
+                    "isDefault": true
+                  }
+                ],
+                "variables": {},
+                "variants": [],
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "usageCount": 0
+              }
+            ]
+          ]
+        }
+      ],
+      "checks": {
+        "actualAccepted": true,
+        "exactSingleDelegate": true
+      }
+    },
+    {
+      "name": "missing-only-changelog",
+      "requestSha256": "74820303e2b87134115686161f70b0cc7950530d92bbf768c460e78d4155db5f",
+      "response": {
+        "ok": false,
+        "error": "Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts."
+      },
+      "calls": [],
+      "checks": {
+        "exactRejection": true,
+        "zeroDelegates": true
+      }
+    },
+    {
+      "name": "missing-only-createdBy",
+      "requestSha256": "277fa11847ba424148f4c88e20b6e7dc0932a294ab93f52594f3c038d042e9e4",
+      "response": {
+        "ok": false,
+        "error": "Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts."
+      },
+      "calls": [],
+      "checks": {
+        "exactRejection": true,
+        "zeroDelegates": true
+      }
+    }
+  ],
+  "checks": {
+    "originalFaultDetected": true,
+    "correctedExactlyOnce": true,
+    "eachRequiredFieldIndependentlyChecked": true,
+    "noDurableState": true
+  },
+  "errors": [],
+  "rawSha256": "e1f6b00a7c0caa49b9a9824082f186de3cc02c4bf1706d4cb284a73382456f47",
+  "scenarioSha256": "f5de148e366045292c5e20a76aa27beaa47629717768de5bb9d7b90efa435ed5",
+  "originalRequestSha256": "766eff3a1073605ae64ff7d27ff1d48568d80fa23720faf0c2afd69e5c625562",
+  "correctedRequestSha256": "1660a315940fdb573569f2b6cccbfc3e365a477e602ff750cbc1fd7b82147ae9",
+  "fixtureSha256": "242ada0e70f27e6be28b789560718ad9a57bf3f56b3b7a80054c1e9fdb9cbb16",
+  "fixtureGeneratorSha256": "8a5dc54a23f9793e806068bbd4b08880005f95cae2058ae4fe488e4872aeb26c",
+  "preflightSha256": "c1ca65cc30c30a5683bdaf561f77a3701637bdd2fd7f1d64216cd94acdb92ed2",
+  "browserRunnerSha256": "32c9084c9a70121897c2305cdb00ec3aaae7c0d8f758132005d8ae8155ac7abf",
+  "backgroundSourceSha256": "a11ae48e8e6d15eb60a6ff552eaca21c49dc1d4615fcb2e52aac5816c9f345ae",
+  "packagedBackgroundSha256": "daf0e99fe4ded1feef25769ecc0c3096806b9db034f2ac6e2694a21b8b20e0e5",
+  "optionsSha256": "16c3aa166a7d48a010d8a5f93778a52ea6fd74bc1a6d0c84237f376a81ad5c55",
+  "sourceFiles": {
+    "src/shared/settings/validateSettings.ts": "2ba15524552169c76f3fec70f9471952ee19e838aa5f6e364906b24d482fcc0e",
+    "src/background/index.ts": "a11ae48e8e6d15eb60a6ff552eaca21c49dc1d4615fcb2e52aac5816c9f345ae",
+    "src/shared/storage/promptRepository.ts": "fead275b48f1aa357c614109f228684b6f95f9f3a2ed8d97d76d4fcab317075c",
+    "src/shared/settings/settingsService.ts": "f43c2e51680f4ac442999514c7e168c146adf9b9e75fc98b34264e629f90db2e"
+  },
+  "offlineBundleSha256": "ccfb4186d7e7f22891ad52a446d696c8f9f4ae91326a2fbe7505fa78552979bc",
+  "substitutions": [
+    "promptRepository",
+    "settingsService"
+  ],
+  "listenerRegistrations": [
+    "installed",
+    "message",
+    "command"
+  ],
+  "outcome": "pass"
+}
