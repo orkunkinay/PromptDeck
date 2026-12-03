@@ -1,0 +1,54 @@
+{
+  "kind": "offline-only-independent-O96-preparation",
+  "browserLaunches": 0,
+  "productCliLaunches": 0,
+  "candidateSourceInspections": 0,
+  "syntaxChecks": [
+    {
+      "file": ".product/evaluations/restore-history-with-absent-annotations-v1/independent/check-gates.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": ".product/evaluations/restore-history-with-absent-annotations-v1/independent/gates.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": ".product/evaluations/restore-history-with-absent-annotations-v1/independent/parser-preflight.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": ".product/evaluations/restore-history-with-absent-annotations-v1/independent/run.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "scorerStdout": "{\"kind\":\"offline-only-independent-O96-scorer-controls\",\"passed\":65,\"total\":65,\"negativeRuntimeCases\":22,\"browserLaunches\":0,\"fixtureTrueAbsence\":true}\n",
+  "scorerStderr": "",
+  "scorerExitCode": 0,
+  "parserReceiptSha256": "556c24a767e0e0ec05b9036029e37d2624316e99eb89ccf73113cf016d3a6386",
+  "parserCases": [
+    3,
+    3
+  ],
+  "fixtureSha256": "e8199150253811a23edd23dd2f95654c4a2c4884665e7d9906902235868e06d5",
+  "freezeSha256": "dd15f3e53a7305955a724f9ab615a9e52b26c868addb9a31483c08a9c138d601",
+  "dependencyPathsResolved": true,
+  "offlineFinalChecksMs": 180,
+  "preparationCorrections": [
+    "Initial pure scorer passed guarded records with own undefined usage fields into helper that requires absent inputs; corrected to public absent usage fields with separately expected own-undefined native keys. No runtime reached.",
+    "Root early review removed wrongly expected missing top-level body refusal (deliberately optional); present numeric body is the negative.",
+    "Generic failure checks replaced by exact validator incoming/expected route error checks, plus truthful preview and exact rejection requests/recovery.",
+    "Readability formatting completed before freeze; moved into shared O96 evaluation directory at same import depth. First parser receipt preserved without rerun.",
+    "Offline receipt-writing helper initially had a Python token typo; corrected before any output or runtime."
+  ],
+  "limits": {
+    "overallMs": 90000,
+    "operationMs": 5000,
+    "closureMs": 5000,
+    "rawBytes": 2097152,
+    "outerMs": 105000
+  }
+}
