@@ -1,3 +1,4 @@
+import { isPrompt } from "../shared/models/validatePrompt";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
@@ -80,7 +81,7 @@ export function App() {
   const [status, setStatus] = useState("");
   const [feedback, setFeedback] = useState<{ message: string; error: boolean }>();
   const [hasPreImportBackup, setHasPreImportBackup] = useState(false);
-  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: { text: string } } | null>(null);
+  const [pendingImport, setPendingImport] = useState<{ fileName: string; plan: ImportPlan; notice?: { text: string; refusedMode?: ImportMode } } | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>("merge-safe");
   const [replaceConfirmation, setReplaceConfirmation] = useState("");
   const [creatingPrompt, setCreatingPrompt] = useState(false);
@@ -547,6 +548,16 @@ export function App() {
     let replacementRequested = false;
     try {
       const result = applyImportPlanToState(pendingImport.plan, importMode);
+      if (!result.prompts.every(isPrompt)) {
+        const safeAvailable = importMode !== "merge-safe" &&
+          applyImportPlanToState(pendingImport.plan, "merge-safe").prompts.every(isPrompt);
+        const text = safeAvailable
+          ? "This mode includes invalid prompt data. Choose Merge safely or another backup."
+          : "This mode includes invalid prompt data. Choose another backup.";
+        setPendingImport({ ...pendingImport, notice: { text, refusedMode: importMode } });
+        setReplaceConfirmation("");
+        return;
+      }
       const [currentPrompts, currentSettings] = await Promise.all([
         sendRuntimeMessage<Prompt[]>({ type: "PROMPTS_LIST" }),
         sendRuntimeMessage<PromptDeckSettings>({ type: "SETTINGS_GET" })
@@ -785,7 +796,12 @@ export function App() {
           confirmation={replaceConfirmation}
           notice={pendingImport.notice}
           busy={applyingImport}
-          onMode={setImportMode}
+          onMode={(mode) => {
+            setImportMode(mode);
+            setPendingImport((current) => current?.notice?.refusedMode !== undefined && current.notice.refusedMode !== mode
+              ? { ...current, notice: undefined }
+              : current);
+          }}
           onConfirmation={setReplaceConfirmation}
           onCancel={() => { if (!applyingImportRef.current) setPendingImport(null); }}
           onApply={() => void applyBackupImport()}
