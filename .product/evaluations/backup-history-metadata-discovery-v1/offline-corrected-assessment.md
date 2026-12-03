@@ -1,0 +1,9 @@
+# Corrected offline parser and handler result
+
+Exact accepted O92 source `0a8dc3fb1b34749142d1714923c32752a1af5318`; canonical archive `/private/tmp/promptdeck-092-accepted-AZzFdY`. The corrected observer frozen in `3fdc9c3` completed one authorized offline attempt. The original path-alias fault remains separately preserved.
+
+All three actual File parser/shared-validator results are accepted. The complete two-version control reaches exactly one inert promptRepository.replaceAll delegate with the complete exact validated payload, returning `{ok:true}`. Each variant missing only the older changelog or createdBy is rejected by the actual background handleMessage with `Invalid PROMPTS_REPLACE_ALL message: prompts must be valid prompts.` and zero persistence delegates. Both older/current content fields remain in the parsed/validated records. Exact source-graph Git/archive checks and exactly two canonical inert substitutions passed; unchanged fixture bytes were rechecked.
+
+This demonstrates a pure validation-contract mismatch for these synthetic payloads. It does not prove the manager offers a preview or applies either file, that CLI import accepts it, that an old release emitted it, or that users encounter it. No browser or packaged CLI command ran. Handler persistence is unreachable because both persistence services are inert recorders. The source-derived prediction of a later Apply rejection remains untested through actual interfaces.
+
+The raw receipt retains exact parsed backups, validation output, handler responses, delegate payloads and counts, source/bundle hashes and release identities. Corrected stdout/stderr and external 90-second containment are separate. No runtime app or user store was touched. Browser/CLI comparison still needs a separate same-source release after O94 and observer review.
