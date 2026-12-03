@@ -12,3 +12,7 @@ The earlier 5,000-row sidebar comparison took approximately 592–708 ms to reve
 - Only after a clean exact 100-record setup, use one fresh 5,000-record profile with the same gates. Bound each profile to 30 seconds, the total to 90 seconds and raw evidence to 1 MiB. Keep the original 15-second launch and 15-second seed operation limits. External process, profile and final deadline checks apply. Persist the first partial result on any gate failure and stop the sequence.
 
 If both setup arms pass, a future timing run can preregister the original 100, 5,000, 5,000, 100 order, idle controls, 16 ms task, three-second reveal cap and paired large-gap thresholds on an exact current package. Preserve all three older stopped results and their decisions. This experiment can establish setup readiness and show where time is being consumed by the observer. It makes no claim about improved responsiveness or a scheduler change.
+
+## Design challenge
+
+A source audit confirms the loaded editor uses the draft's actual title. Its authoring limit applies when typing a different name. Seed payload size, manager readiness, exact selection, native record shape and the zero-match transition remain separate observable gates. A successful 100-record setup can justify checking the 5,000-record setup. Prior timing thresholds and original stopped receipts stay fixed for any later measurement. The earlier backup review showed scrollable footer clipping with an actual successful recovery action, so the current evidence supports measuring large-library setup first.
