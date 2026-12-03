@@ -10,3 +10,9 @@ O105 exposed a real backup validation error below the visible workspace pane whi
 - One run per frozen method after static independent review. Keep the first result if setup, observation, containment or the deadline fails. Record what is reproducibly visible in the tested viewports, with no general claim about human perception or usage frequency.
 
 The direct opportunity is reliable feedback for malformed and unsupported input. It is distinct from making a valid backup usable and from the older active-preview recovery footer. A smaller route could use the existing feedback region if observation shows a persistent gap. [Product opportunity and adjacent reports](../intelligence.md)
+
+## Observed outcome
+
+Both journeys completed all 22 validity checks, with the exact native store, preferences and earlier recovery preserved. The desktop malformed-file refusal rendered outside the viewport while `Backup exported` remained visible after selection. The prior success was active immediately before the file was supplied. At 390 × 844 the future-schema message was already visibly readable as a plain paragraph. Both actual errors lacked an alert role. The different inputs prevent attributing their visibility contrast to width. [Independent comparison](../evaluations/pre-preview-backup-feedback-v1/independent-review.md)
+
+Record this discovery without a product patch. Prioritise the existing feedback region for pre-preview errors. Preserve the narrow positive, test both error types at both widths, and keep the active preview and recovery scopes fixed. The isolated Chromium wrapper took 14.502 seconds across both owned profiles. Costs, tokens, human perception and frequency are unmeasured. [Next experiment](108-visible-pre-preview-backup-feedback.md)
