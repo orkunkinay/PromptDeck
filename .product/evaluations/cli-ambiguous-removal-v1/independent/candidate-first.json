@@ -1,0 +1,203 @@
+{
+  "evidenceType": "synthetic actual packaged CLI backup import/valid authoring and private child PTY ownership",
+  "source": "/private/tmp/promptdeck-084-exact-weeZZz",
+  "revision": "01f39fd1100ef2799831110b0d54a397a25de1a5",
+  "cliSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "python": "3.13.0 (main, Oct  7 2024, 05:02:14) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "observers": {
+    "run.py": "eee2aefb5278bbecbc934696b3ac7fef59b8859f7cb53b68e243bbc3218bc041",
+    "scenarios.json": "704056923355b1995cc350567f6727a835ad06535f9a3a471e869985d5852323",
+    "fixture.json": "d6f1769bc8ab3ecfca81559d641e370e5078adda23b7d483a666dc2e372d4b1a"
+  },
+  "artifacts": {
+    "src/cli/run.ts": "30153a213cb2391ba41ab231e77659688b1737bbc59448417aed39586a8990cf",
+    "src/core/library.ts": "6e7460e2ca0b2844c8e5999cb777af8ff98d75401418c1ddee8949a3296b58b8",
+    "src/core/resolve.ts": "74a392c68af14261626cbd2a6ffc09c260bf58398ac5c888f6e60b7cc188a0ca",
+    "src/core/fileStore.ts": "5de45bf5c6f70edb21b6aa8a1ccc31b0ae24ee00430d7b98127f1c37612689a6"
+  },
+  "cleanup": {
+    "ownedChildrenClosed": true,
+    "privatePtyDescriptorsClosed": true,
+    "ownedTemporaryFilesRemoved": true
+  },
+  "passed": 3,
+  "total": 3,
+  "assertionsPassed": 29,
+  "assertionsTotal": 29,
+  "releaseVerification": {
+    "releaseRef": "a07500f",
+    "releaseSha256": "6942f46fedd1e0d0dc1a98f4ab85b733f74a9a6b197fced9f77a517da1ac68f9",
+    "revision": "01f39fd1100ef2799831110b0d54a397a25de1a5",
+    "gitObjectVerified": true,
+    "archiveGitSourceHashes": {
+      "src/cli/run.ts": "30153a213cb2391ba41ab231e77659688b1737bbc59448417aed39586a8990cf",
+      "src/core/library.ts": "6e7460e2ca0b2844c8e5999cb777af8ff98d75401418c1ddee8949a3296b58b8",
+      "src/core/resolve.ts": "74a392c68af14261626cbd2a6ffc09c260bf58398ac5c888f6e60b7cc188a0ca"
+    },
+    "cliSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4"
+  },
+  "rawEvidence": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "73e46675a773b5342fecdabbbca4ba6a9687cd73a54b28382821ceeb98da79d2",
+    "compressedSha256": "faa546560c6f6cbb471d56f0dfbfa88c8be13389fe0e995f2b381181268f3789",
+    "decodedBytes": 146959,
+    "compressedBytes": 7054
+  },
+  "results": [
+    {
+      "id": "actual-import-id-versus-alias-refuses-before-question",
+      "pass": true,
+      "checks": {
+        "actualImportSuccess": true,
+        "actualDurableRecordsAndOrder": true,
+        "actualDurableSettings": true,
+        "refusedBeforeConfirmation": true,
+        "actionableAmbiguityNotLockOrMissing": true,
+        "noRemovalAck": true,
+        "exactLibraryBytesMtimeInode": true,
+        "exactTree": true,
+        "sourceBackupUnchanged": true
+      },
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd084-independent-553a_1s0/actual-import-id-versus-alias-refuses-before-question/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n"
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/SHARED-ADDRESS"
+        ],
+        "status": 1,
+        "transcript": "Ambiguous prompt target \"/SHARED-ADDRESS\". Use a unique command, alias or ID for the prompt you want to remove.\r\n",
+        "canonicalQuestion": null
+      },
+      "beforeIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner",
+        "self-owner"
+      ],
+      "afterIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner",
+        "self-owner"
+      ]
+    },
+    {
+      "id": "incumbent-unchanged-new-alias-ambiguity-after-question",
+      "pass": true,
+      "checks": {
+        "actualImportSuccess": true,
+        "actualDurableRecordsAndOrder": true,
+        "actualDurableSettings": true,
+        "realCanonicalQuestion": true,
+        "actualAuthoringSucceeded": true,
+        "incumbentAuthoredHistoryUnchanged": true,
+        "affirmativePrivateAnswer": true,
+        "refusedNewAmbiguity": true,
+        "noRemovalAck": true,
+        "exactLatestBytesMtimeInode": true,
+        "allLatestHistorySettingsExact": true,
+        "sourceBackupUnchanged": true
+      },
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd084-independent-553a_1s0/incumbent-unchanged-new-alias-ambiguity-after-question/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n"
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "shared-address"
+        ],
+        "status": 1,
+        "transcript": "Delete /record-a? [y/N] y\r\r\nAmbiguous prompt target \"shared-address\". Use a unique command, alias or ID for the prompt you want to remove.\r\n",
+        "canonicalQuestion": "/record-a",
+        "answer": "y"
+      },
+      "beforeIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner",
+        "self-owner"
+      ],
+      "afterIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner",
+        "self-owner"
+      ],
+      "actualAuthoringReceipt": {
+        "args": [
+          "edit",
+          "/alias-owner",
+          "--alias",
+          "/shared-address"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Updated /alias-owner (command-owner).\n"
+      }
+    },
+    {
+      "id": "unique-alias-remains-removable-in-ambiguous-corpus",
+      "pass": true,
+      "checks": {
+        "actualImportSuccess": true,
+        "actualDurableRecordsAndOrder": true,
+        "actualDurableSettings": true,
+        "ordinaryAliasSuccess": true,
+        "canonicalAck": true,
+        "onlyUniqueOwnerRemoved": true,
+        "unrelatedAmbiguityRemainsSupported": true,
+        "sourceBackupUnchanged": true
+      },
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd084-independent-553a_1s0/unique-alias-remains-removable-in-ambiguous-corpus/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n"
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/SELF-ALIAS",
+          "--yes"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "Removed /self-owner (self-owner).\n"
+      },
+      "beforeIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner",
+        "self-owner"
+      ],
+      "afterIds": [
+        "shared-address",
+        "command-owner",
+        "unrelated-owner"
+      ]
+    }
+  ]
+}
