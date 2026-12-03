@@ -1,0 +1,468 @@
+{
+  "revision": "01f39fd1100ef2799831110b0d54a397a25de1a5",
+  "bundle": "/tmp/promptdeck-084-exact-weeZZz/bin/promptdeck.mjs",
+  "expectedSha": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "bundleSha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+  "node": "v24.18.0",
+  "evidenceType": "synthetic actual packaged CLI import then removal; isolated owned file libraries",
+  "hashes": {
+    "run.mjs": "d373521245ee47207954b6778315ec382cd283205a7d8680847b3b27892cdc15",
+    "scenarios.json": "2563645fdb90f01b67d5188405e73e81345cc2aa60fdf01adf652da07e96d9e8",
+    "fixture.json": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+  },
+  "results": [
+    {
+      "id": "ambiguous-id-first",
+      "token": "/shared-address",
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-ambiguous-remove-9VOpry/ambiguous-id-first/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n",
+        "elapsedMs": 32
+      },
+      "checks": {
+        "importSuccess": true,
+        "importedRecordsAndOrderExact": true,
+        "importedSettingsExact": true,
+        "rejected": true,
+        "actionableAmbiguity": true,
+        "wholeBytesExact": true,
+        "mtimeExact": true,
+        "treeExact": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "7333ba0b8dbbf5df24ebdb05590f4cfbe0532f76956aa112ce4dd216f7d50697"
+        },
+        "mtimeNs": "1796262540652130061",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "7333ba0b8dbbf5df24ebdb05590f4cfbe0532f76956aa112ce4dd216f7d50697"
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/shared-address",
+          "--yes"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Ambiguous prompt target \"/shared-address\". Use a unique command, alias or ID for the prompt you want to remove.\n",
+        "elapsedMs": 32
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "7333ba0b8dbbf5df24ebdb05590f4cfbe0532f76956aa112ce4dd216f7d50697"
+        },
+        "mtimeNs": "1796262540652130061",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "7333ba0b8dbbf5df24ebdb05590f4cfbe0532f76956aa112ce4dd216f7d50697"
+          }
+        ]
+      },
+      "observedScope": {
+        "beforeIds": [
+          "shared-address",
+          "command-owner",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "afterIds": [
+          "shared-address",
+          "command-owner",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "removedIds": [],
+        "settingsExact": true
+      }
+    },
+    {
+      "id": "ambiguous-command-first",
+      "token": "/shared-address",
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-ambiguous-remove-9VOpry/ambiguous-command-first/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n",
+        "elapsedMs": 35
+      },
+      "checks": {
+        "importSuccess": true,
+        "importedRecordsAndOrderExact": true,
+        "importedSettingsExact": true,
+        "rejected": true,
+        "actionableAmbiguity": true,
+        "wholeBytesExact": true,
+        "mtimeExact": true,
+        "treeExact": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "5f3404902d05d76f383b0bced1371b79d193353ee6fa0726ff7905180f537050"
+        },
+        "mtimeNs": "1796262540719513066",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "be0743dc33b398e204b1bb12abbd17db7c6596fa858b347274d753b99eb13a97"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "5f3404902d05d76f383b0bced1371b79d193353ee6fa0726ff7905180f537050"
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/shared-address",
+          "--yes"
+        ],
+        "status": 1,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Ambiguous prompt target \"/shared-address\". Use a unique command, alias or ID for the prompt you want to remove.\n",
+        "elapsedMs": 33
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "5f3404902d05d76f383b0bced1371b79d193353ee6fa0726ff7905180f537050"
+        },
+        "mtimeNs": "1796262540719513066",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "be0743dc33b398e204b1bb12abbd17db7c6596fa858b347274d753b99eb13a97"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "5f3404902d05d76f383b0bced1371b79d193353ee6fa0726ff7905180f537050"
+          }
+        ]
+      },
+      "observedScope": {
+        "beforeIds": [
+          "command-owner",
+          "shared-address",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "afterIds": [
+          "command-owner",
+          "shared-address",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "removedIds": [],
+        "settingsExact": true
+      }
+    },
+    {
+      "id": "unique-command-control",
+      "token": "/record-a",
+      "expectedOwner": "shared-address",
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-ambiguous-remove-9VOpry/unique-command-control/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n",
+        "elapsedMs": 33
+      },
+      "checks": {
+        "importSuccess": true,
+        "importedRecordsAndOrderExact": true,
+        "importedSettingsExact": true,
+        "removalSuccess": true,
+        "acknowledgedExactOwner": true,
+        "survivingRecordsExact": true,
+        "settingsExact": true,
+        "sourceBackupExact": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "ca7d51cce36adca68f49ef7e4dd8046dc6e0615eaafe61aa4ff80a017f9faf8c"
+        },
+        "mtimeNs": "1796262540786781155",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "ca7d51cce36adca68f49ef7e4dd8046dc6e0615eaafe61aa4ff80a017f9faf8c"
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/record-a",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /record-a (shared-address).\n",
+        "elapsedMs": 34
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "length": 3659,
+          "sha256": "4b0634306b5fd06c726a30690d1cbf3643d9bae01a75234c41954b32deaf52f4"
+        },
+        "mtimeNs": "1796262540820603178",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "4b0634306b5fd06c726a30690d1cbf3643d9bae01a75234c41954b32deaf52f4"
+          }
+        ]
+      },
+      "observedScope": {
+        "beforeIds": [
+          "shared-address",
+          "command-owner",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "afterIds": [
+          "command-owner",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "removedIds": [
+          {
+            "id": "shared-address",
+            "versions": 2,
+            "variants": 1
+          }
+        ],
+        "settingsExact": true
+      }
+    },
+    {
+      "id": "same-record-id-and-command",
+      "token": "/SELF-OWNER",
+      "expectedOwner": "self-owner",
+      "imported": {
+        "args": [
+          "import",
+          "/var/folders/g8/31llxq_d46gdynjyr71stwdr0000gn/T/pd-ambiguous-remove-9VOpry/same-record-id-and-command/backup.json",
+          "--mode",
+          "replace"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Imported (replace): 4 added, 0 merged, 5 replaced, 0 skipped.\n",
+        "elapsedMs": 34
+      },
+      "checks": {
+        "importSuccess": true,
+        "importedRecordsAndOrderExact": true,
+        "importedSettingsExact": true,
+        "removalSuccess": true,
+        "acknowledgedExactOwner": true,
+        "survivingRecordsExact": true,
+        "settingsExact": true,
+        "sourceBackupExact": true
+      },
+      "before": {
+        "exists": true,
+        "bytes": {
+          "length": 5186,
+          "sha256": "cc00c4906de608ba5cc5824bf3aae2e68553992bbe94719e482f57ce8b9bfc2e"
+        },
+        "mtimeNs": "1796262540855431531",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "cc00c4906de608ba5cc5824bf3aae2e68553992bbe94719e482f57ce8b9bfc2e"
+          }
+        ]
+      },
+      "receipt": {
+        "args": [
+          "rm",
+          "/SELF-OWNER",
+          "--yes"
+        ],
+        "status": 0,
+        "signal": null,
+        "stdout": "",
+        "stderr": "Removed /self-owner (self-owner).\n",
+        "elapsedMs": 33
+      },
+      "after": {
+        "exists": true,
+        "bytes": {
+          "length": 4372,
+          "sha256": "055ca530b1db01ec53763cc64ffbbcde6ccd6ca6a5457916a26bc4d58cf39107"
+        },
+        "mtimeNs": "1796262540888891513",
+        "tree": [
+          {
+            "name": ".library.json.promptdeck-writers",
+            "directory": true,
+            "children": []
+          },
+          {
+            "name": "backup.json",
+            "directory": false,
+            "sha256": "fbe529ebc9e9b20364f3e6376b8155889a14b4c53fee931006476d5fcb419d42"
+          },
+          {
+            "name": "library.json",
+            "directory": false,
+            "sha256": "055ca530b1db01ec53763cc64ffbbcde6ccd6ca6a5457916a26bc4d58cf39107"
+          }
+        ]
+      },
+      "observedScope": {
+        "beforeIds": [
+          "shared-address",
+          "command-owner",
+          "unrelated-owner",
+          "self-owner"
+        ],
+        "afterIds": [
+          "shared-address",
+          "command-owner",
+          "unrelated-owner"
+        ],
+        "removedIds": [
+          {
+            "id": "self-owner",
+            "versions": 1,
+            "variants": 0
+          }
+        ],
+        "settingsExact": true
+      }
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "assertions": {
+    "passed": 32,
+    "total": 32
+  },
+  "ownedRootRemoved": true,
+  "childrenSettled": true,
+  "elapsedMs": 272,
+  "releaseProvenance": {
+    "committedReceipt": "a07500f:.product/evaluations/cli-ambiguous-removal-v1/candidate-release.json",
+    "gitCommitObjectVerified": true,
+    "archiveSourceHashesMatchedGit": true,
+    "frozenObserverMatched": "8e2cae6"
+  },
+  "raw": {
+    "path": "candidate-first.raw.json.gz",
+    "decodedSha256": "609d72b8978b29c2c5b07876c1c78f706a9a09d34d944634f45262e58772c567",
+    "compressedSha256": "c0c7dcc7566c7f832c8f2aa6746539e30c39ce12c2fc0faf18bcc757a2f25721",
+    "decodedBytes": 54837
+  }
+}
