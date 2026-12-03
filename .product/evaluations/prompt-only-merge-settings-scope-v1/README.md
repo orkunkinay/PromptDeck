@@ -7,3 +7,9 @@ The frozen score reads the original O89 raw before any candidate run. All three 
 ```sh
 node .product/evaluations/prompt-only-merge-settings-scope-v1/score-fixed.mjs OBSERVATION.json.gz
 ```
+
+## First candidate and historical checks
+
+The exact candidate passed all three fixed product groups and all 57 validity checks. Both external-edit cases retained `!?`. The no-edit case kept `::`. Each case performed its actual guarded prompt replacement, kept exact records and recovery, and sent no settings write. Technical checks passed the production build, package policy and 268 unit tests with eight optional IndexedDB skips. The content bundle matches the accepted bytes. [Fixed candidate](fixed-candidate.json) · [Runtime and cleanup receipt](fixed-first/receipt.json) · [Exact package](candidate-release.json)
+
+The unchanged O64 settings-import observer passed 10/10 groups and 106/106 checks on the candidate. The unchanged O7 stale-prompt and reconfirmation observer passed 6/6 on the accepted package and 6/6 on the candidate. These cover included and malformed settings, settings-free Replace defaults, safe merge and the original prompt freshness behavior. [Historical receipts](regression/historical-first/)
