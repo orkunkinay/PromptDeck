@@ -92,9 +92,12 @@ try {
     const inputPath = path.join(directory, fixture.file);
     await fs.writeFile(seedPath, JSON.stringify(incumbentBackup));
     await fs.writeFile(inputPath, bytes);
-    current.cli = { seed: cliCall(directory, ['import', seedPath]), before: null };
+    current.cli = { seed: cliCall(directory, ['import', seedPath, '--mode', 'replace']), before: null };
     if (current.cli.seed.status !== 0) throw Error('CLI complete seed failed');
     current.cli.before = JSON.parse(await fs.readFile(path.join(directory, 'library.json')));
+    current.cli.exactSetup = equal(current.cli.before.prompts, [fixtures.incumbent]) &&
+      equal(current.cli.before.settings, fixtures.settings);
+    if (!current.cli.exactSetup) throw Error('Exact CLI incumbent/history/settings setup mismatch; incoming import not attempted');
     current.cli.import = cliCall(directory, ['import', inputPath, '--mode', 'merge-safe', '--json']);
     current.cli.after = JSON.parse(await fs.readFile(path.join(directory, 'library.json')));
     if (current.cli.import.status === 0) {

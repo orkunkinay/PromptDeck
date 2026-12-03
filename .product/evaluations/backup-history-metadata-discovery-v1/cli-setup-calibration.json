@@ -1,0 +1,20 @@
+{
+  "kind": "Prospective CLI setup-only calibration",
+  "originalCommit": "a5b9652",
+  "originalRunnerSha256": "362e15e26808b0916cca366dfc1272d1139ec27abfdd84fd1c0a701952cc3ea7",
+  "correctedRunnerSha256": "a36116229e107cbbca9955f8b421095e1c768c91a82c1192178f2006166bfcce",
+  "changes": [
+    "Synthetic setup import explicitly uses --mode replace",
+    "Require exact one incumbent full record/history and all settings before incoming import"
+  ],
+  "incomingModeUnchanged": "merge-safe",
+  "fixtureSha256": "d99e00a4707ea35039a5648c5a2f3cf33b698ae209dc78194e4ccccdffae6db4",
+  "browserLaunches": 0,
+  "packagedCliExecutions": 0,
+  "productCodeExecutions": 0,
+  "sourceProof": [
+    "src/cli/run.ts defaults import to merge-safe and accepts explicit replace",
+    "src/core/fileStore.ts stores full prompts and settings at top-level"
+  ],
+  "syntax": "node --check run.mjs"
+}
