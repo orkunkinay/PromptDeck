@@ -45,9 +45,9 @@ function isPromptVersion(value: unknown): boolean {
     isString(value.promptId) &&
     isString(value.label) &&
     isString(value.content) &&
-    isString(value.changelog) &&
+    isOptionalString(value.changelog) &&
     isString(value.createdAt) &&
-    value.createdBy === "local user" &&
+    (value.createdBy === undefined || value.createdBy === "local user") &&
     isOptionalBoolean(value.isDefault)
   );
 }

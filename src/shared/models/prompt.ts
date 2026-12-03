@@ -16,9 +16,9 @@ export interface PromptVersion {
   promptId: string;
   label: string;
   content: string;
-  changelog: string;
+  changelog?: string;
   createdAt: ISODateString;
-  createdBy: "local user";
+  createdBy?: "local user";
   isDefault?: boolean;
 }
 
