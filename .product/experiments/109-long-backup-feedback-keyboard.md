@@ -1,0 +1,19 @@
+# 109. Observe keyboard recovery from a long backup refusal
+
+O108 made backup failures visible without moving focus. Its populated synthetic journey showed a 4,808-character conflict message in a fixed notice 798 pixels high at 1280×900. Programmatic scrolling reached the last details, and a click dismissed the notice. This leaves a specific question for a person who needs to review a conflict using a keyboard. The normal focus path may already reach the native scroll container. [Populated holdout](../evaluations/pre-preview-backup-feedback-v1/candidate-holdout-calibration-v2/first/assessment.json) · [Keyboard research](../evaluations/visible-pre-preview-backup-feedback-v1/long-feedback-keyboard-research.md)
+
+**Hypothesis to challenge.** A keyboard-only journey can keep its existing focus when the refusal arrives, reach the full diagnostic and Dismiss through normal focus order, and return to the underlying manager with visible focus. A long notice, narrow placement or both may interrupt that path. Use the matched short refusal to distinguish the long-message effect.
+
+## Prioritisation
+
+People who encounter an incompatible backup while editing need a clear way to recover. The first real screenshot establishes the size and placement of the long notice with high confidence. Keyboard behavior and natural frequency are unknown. This scoped observation has lower cost and regression risk than changing the notice preemptively. Older preview focus and keyboard-entry findings describe different controls. Revisit broader manager performance only when an idle baseline can be qualified.
+
+## Fixed observation
+
+- Exercise both exact O108 malformed and duplicate-record fixtures in fresh owned profiles at 1280×900 and 390×844. Keep the same populated records, distinguishable recovery and authored draft. Require actual browser document, input, file bytes, chooser activation, alert text, and readback provenance.
+- Use browser-local sequential Tab from the loaded page. Expand Workspace with Enter at narrow width if needed. Activate Import backup with Enter only when that exact button is focused. Observe current focus immediately before and after the chooser and settled refusal. Capture role and focus geometry without changing either. Set the unique synthetic file through the intercepted chooser.
+- Traverse at most 40 ordinary Tab transitions after refusal, capture each target and record overlay overlap, viewport clipping and sampled hit ownership separately. Record the first arrival at the actual paragraph and Dismiss, a repeat if one occurs, and a cap as an incomplete path. Require explicit hit and geometry evidence before classifying an apparently hidden focused control as covered. Document which controls can be recovered without advancing focus if an existing action permits this.
+- If the paragraph receives focus naturally, send up to eight actual browser-local scroll keys. Measure exact end text and hit ownership, paragraph scrolling, and document or editor scrolling separately. Attempt Dismiss with Enter only while that exact button owns focus. Capture the next ordinary Tab and whether the actual control is visible and usable. Use a bounded compact receipt and retain the first valid or invalid attempt.
+- Track all authored fields, native prompt history, settings and exact recovery. Keep zero mutations, blocked external origins and process/profile cleanup as validity requirements. Separate verification of the witness from any product outcome. This work uses a synthetic library in headless Chromium. Accessibility-tree exposure measures semantics, and browser-local key counts measure only the scripted path.
+
+If both widths expose usable keyboard paths and uncovered focus, keep the current implementation. A long-only obscured focus, skipped scroller, inaccessible final line, or unusable dismissal merits a separate hypothesis for the demonstrated cause.
