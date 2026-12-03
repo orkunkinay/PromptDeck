@@ -14,3 +14,9 @@ Hypothesis. If a complete `rm` address matches more than one saved record, refus
 ## Design challenge
 
 Count separate matching records using the existing complete-address normalization. A record with both its own matching command and ID counts once. An ID can itself collide across namespaces, so the diagnostic should help the user choose a unique command, alias or ID. Keep zero-match and real storage errors distinct. In the waiting-confirmation case, check uniqueness inside the transaction before relying on the incumbent's authored snapshot. The incumbent can remain exact while a different record gains a matching alias. Preserve O80's real first-use seed confirmation and ordinary exact literal owners. [Original removal scope](080-cli-remove-target-scope.md) · [Transaction ownership](048-cli-delete-confirmation-ownership.md)
+
+## Frozen fixed baseline
+
+The first run passed 2/4 groups and 22/32 checks. All four actual imports passed the exact record, order and settings preconditions. In the ID-first library, `rm /shared-address --yes` exited successfully and removed `shared-address`, whose command is `/record-a`. Reversing only the import order made the same invocation successfully remove `command-owner`, whose command is `/shared-address`. Each removed prompt had two versions and a variant. Both unique controls passed, including the one record addressed by its own ID and command. The actual removal and stored order meet the implementation gate.
+
+The fixed subprocess suite took 303 ms and closed all owned resources. The complete raw remains in lossless compressed form. Natural incidence, human expectation and cost are unavailable. [Baseline digest and controls](../evaluations/cli-ambiguous-removal-v1/baseline-first.json)
