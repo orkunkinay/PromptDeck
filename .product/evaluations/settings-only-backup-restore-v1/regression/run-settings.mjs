@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
 
 const [releasePath, rawPath, ownedParent] = process.argv.slice(2);
 if (!releasePath || !rawPath || !ownedParent) throw Error('EXACT_RELEASE NEW_RAW OWNED_PARENT required');
@@ -31,6 +33,23 @@ const candidate = JSON.parse(await fs.readFile(required.at(-1)));
 if (candidate.verified !== true || release.revision !== candidate.revision ||
     await fs.realpath(release.source) !== await fs.realpath(candidate.source) ||
     release.optionsSha256 !== candidate.optionsSha256) throw Error('Exact candidate artifact required');
+const dist = path.join(candidate.source, 'dist');
+const files = await fs.readdir(dist, { recursive: true, withFileTypes: true });
+const expectedFiles = candidate.chrome.fileSha256;
+let fileCount = 0;
+for (const file of files) {
+  if (file.isDirectory()) continue;
+  const actualPath = path.join(file.parentPath, file.name);
+  const relative = path.relative(dist, actualPath);
+  if (!file.isFile() || sha(await fs.readFile(actualPath)) !== expectedFiles[relative]) {
+    throw Error(`Exact Chrome artifact mismatch: ${relative}`);
+  }
+  fileCount += 1;
+}
+if (fileCount !== Object.keys(expectedFiles).length) throw Error('Chrome artifact inventory differs');
+const browserHash = createHash('sha256');
+for await (const chunk of createReadStream(chromium.executablePath())) browserHash.update(chunk);
+if (browserHash.digest('hex') !== candidate.chromiumSha256) throw Error('Exact Chromium executable required');
 
 const parent = await fs.realpath(ownedParent);
 if (!path.basename(parent).startsWith('promptdeck-owned-') || (await fs.readdir(parent)).length !== 0) {
@@ -44,9 +63,10 @@ const originalRaw = path.join(path.dirname(rawPath), 'original-settings.json');
 const ownedPrefix = path.join(parent, 'pd-backup-settings-fixed-');
 const nativeMkdtemp = fs.mkdtemp;
 fs.mkdtemp = async function (prefix, ...args) {
+  if (!report.ownedProfile && prefix !== ownedPrefix) throw Error('Historical profile prefix changed before launch');
+  if (prefix === ownedPrefix && report.ownedProfile) throw Error('Unexpected additional historical profile');
   const directory = await nativeMkdtemp(prefix, ...args);
   if (prefix === ownedPrefix) {
-    if (report.ownedProfile) throw Error('Unexpected additional historical profile');
     report.ownedProfile = path.join(directory, 'owned-profile');
     await fs.writeFile(rawPath, JSON.stringify(report) + '\n');
   }
