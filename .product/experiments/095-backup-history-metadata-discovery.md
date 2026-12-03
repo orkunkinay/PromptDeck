@@ -2,6 +2,8 @@
 
 The shared backup validator checks each version's ID and content and otherwise retains the version record. The browser background replacement separately requires a text changelog and `createdBy` equal to the model's `local user` value. The earlier fixture preflight proved that direct replacement rejects either missing field. It did not exercise a user's File input, import preview or CLI import. A backup with complete content and missing auxiliary history metadata could therefore pass preview and fail on Apply. This is a source-based hypothesis. [Shared validation](../../src/shared/backup/validateBackup.ts) · [Browser message validation](../../src/background/index.ts) · [Earlier fixture preflight](082-manager-fixture-preflight.md)
 
+The earliest tracked model in `92ec749` already required both fields, and its ordinary version authoring supplied them. Repository history therefore gives no evidence that an earlier released exporter omitted either field. The relevant open question is what the current import promises and actually accepts when given a valid-looking external file. [Version authoring](../../src/shared/versioning/versionService.ts)
+
 ## Bounded observation
 
 Freeze three prompt-only backups from one known complete two-version record: one complete control, one lacking only the older version's changelog, and one lacking only its `createdBy`. Keep IDs, labels, content, dates, the default version, aliases and all other fields exact. Preflight the actual shared parser and actual background preflight against each payload. Verify that the complete fixture passes each relevant check. Label the missing-field versions as synthetic variants of an imported history, with no claim that a specific old release emitted them.
