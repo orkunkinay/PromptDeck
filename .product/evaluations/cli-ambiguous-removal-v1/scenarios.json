@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "totalBudgetMs": 90000,
+  "childTimeoutMs": 10000,
+  "cases": [
+    { "id": "ambiguous-id-first", "kind": "reject", "token": "/shared-address", "order": ["shared-address", "command-owner", "unrelated-owner", "self-owner"] },
+    { "id": "ambiguous-command-first", "kind": "reject", "token": "/shared-address", "order": ["command-owner", "shared-address", "unrelated-owner", "self-owner"] },
+    { "id": "unique-command-control", "kind": "remove", "token": "/record-a", "owner": "shared-address", "order": ["shared-address", "command-owner", "unrelated-owner", "self-owner"] },
+    { "id": "same-record-id-and-command", "kind": "remove", "token": "/SELF-OWNER", "owner": "self-owner", "order": ["shared-address", "command-owner", "unrelated-owner", "self-owner"] }
+  ],
+  "rules": [
+    "Every active library is created by actual packaged import of a valid backup, never direct saved-library editing",
+    "Verify import success, exact durable records/history/order and settings before rm",
+    "Ambiguous supplied token must fail nonzero with ambiguity and unique-address guidance; bytes/mtimeNs/tree exact",
+    "Unique owner removes exactly one complete record; one record matching its own ID and command counts once",
+    "Owned file libraries only; argv arrays, ignored stdin, no shell/UI/clipboard"
+  ]
+}
