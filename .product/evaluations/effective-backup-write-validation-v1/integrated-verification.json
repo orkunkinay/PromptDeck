@@ -1,0 +1,130 @@
+{
+  "kind": "O98 exact integrated effective backup validation",
+  "revision": "eff30f04c7d345af4ac34269c09795047f5b8cf1",
+  "archive": "/tmp/promptdeck-098-accepted-mxi7Pw",
+  "evaluatedRevision": "184286a869d2b60c9eba23728899241e9d9a287f",
+  "productFiles": [
+    "src/background/index.ts",
+    "src/options/main.tsx",
+    "src/shared/models/validatePrompt.ts"
+  ],
+  "sourceEvidence": {
+    "count": 110,
+    "gitBlobListSha256": "4458b0eb81c5ed316cd36ec76e3169b04dd190127792dc85cd72095c57cb6bc7",
+    "matchingEvaluatedInputs": 109,
+    "remainingInputDifference": "Removed one terminal blank line in src/shared/models/validatePrompt.ts."
+  },
+  "chrome": {
+    "files": 25,
+    "distributionSha256": "5ca08a3771684aa6dd8c2bc4eb62a5fbd7372e373a99f0a3644ac4dfac1f46cb",
+    "matchesEvaluated": true
+  },
+  "cli": {
+    "sha256": "4a4cf50a1202fa4a585719998e833a0877ffda0bbc28961bcfc7f3406c292ac4",
+    "matchesBaselineAndEvaluated": true
+  },
+  "vscode": {
+    "files": 6,
+    "matchesBaselineAndEvaluated": true
+  },
+  "standardChecks": {
+    "chromeBuildAndTypecheck": true,
+    "packageValidation": true,
+    "cliBuild": true,
+    "vscodeTypecheckAndBuild": true,
+    "unitPassed": 268,
+    "optionalIndexedDBSkipped": 8
+  },
+  "metrics": {
+    "fixed": {
+      "baseline": [
+        1,
+        3
+      ],
+      "candidate": [
+        3,
+        3
+      ]
+    },
+    "independent": {
+      "baseline": "Known refusal closed the preview.",
+      "candidate": [
+        18,
+        18
+      ]
+    },
+    "lateOutcome": [
+      {
+        "arm": "baseline",
+        "groups": [
+          3,
+          3
+        ],
+        "checks": [
+          52,
+          52
+        ]
+      },
+      {
+        "arm": "candidate",
+        "groups": [
+          3,
+          3
+        ],
+        "checks": [
+          52,
+          52
+        ]
+      }
+    ],
+    "annotationWorkerControls": [
+      22,
+      22
+    ],
+    "settings": [
+      10,
+      10
+    ],
+    "settingsChecks": {
+      "passed": 106,
+      "total": 106
+    },
+    "capacity": {
+      "records": 5000,
+      "versions": 6000,
+      "samplesMs": [
+        0.46591600000004973,
+        0.40670799999998053,
+        0.3889159999999947,
+        0.3972079999999778,
+        0.3913329999999746
+      ],
+      "scope": "Source validator loop on this host."
+    }
+  },
+  "externalExecutionMs": {
+    "fixed": 5719,
+    "independentBaseline": 3141,
+    "independentCandidate": 7674,
+    "lateVerified": [
+      {
+        "arm": "baseline",
+        "wallMs": 10437
+      },
+      {
+        "arm": "candidate",
+        "wallMs": 19624
+      }
+    ],
+    "annotationRegression": 3020,
+    "settings": 9009
+  },
+  "tokenConsumption": null,
+  "costUsd": null,
+  "independentReview": "independent-review.md",
+  "limitations": [
+    "Synthetic fixture journeys.",
+    "Notice visible; part of the footer can fall below the dialog viewport.",
+    "Screen-reader speech and natural fault frequency remain unmeasured."
+  ]
+}
