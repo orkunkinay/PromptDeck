@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "suites": {
+    "sidebar": {
+      "runner": ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/run.mjs",
+      "scorer": ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/score.mjs",
+      "scenario": ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/scenarios.json",
+      "cases": 5,
+      "wallMs": 90000,
+      "rawBytes": 4194304,
+      "outerMs": 105000,
+      "allocation": "const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'pd-saved-navigation-'));",
+      "finalRemoved": "ownedProfilesRemoved: true"
+    },
+    "new": {
+      "runner": ".product/evaluations/dirty-saved-new-protection-v1/fixed/run.mjs",
+      "scorer": ".product/evaluations/dirty-saved-new-protection-v1/fixed/score.mjs",
+      "scenario": ".product/evaluations/dirty-saved-new-protection-v1/fixed/scenarios.json",
+      "cases": 6,
+      "wallMs": 90000,
+      "rawBytes": 4194304,
+      "outerMs": 105000,
+      "allocation": "const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'pd-dirty-new-'));",
+      "finalRemoved": "profilesRemoved: true"
+    }
+  },
+  "files": {
+    ".product/evaluations/manager-fixture-preflight-v1/fixtures.mjs": "8a5dc54a23f9793e806068bbd4b08880005f95cae2058ae4fe488e4872aeb26c",
+    ".product/evaluations/dirty-saved-new-discovery-v1/helpers.mjs": "a6d436afb6e86f0e3e92f499646679f393c964456bbffb0a89a48027b1c0174f",
+    ".product/evaluations/popup-library-readiness-discovery-v1/preflight.mjs": "7035c42e14296aee79c9c42048be400371e78e1bb739d6c3ecda26fa6ac90850",
+    ".product/evaluations/v1/run-owned-chromium.py": "034ed4281262c96b96b0eeb99c65c1bf707a9fcc6719e27b05c2303534f29eae",
+    ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/run.mjs": "6d6a087daa0de233268cd80fcaeb6eac657f553448bfa7066cd051a78a37a668",
+    ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/score.mjs": "74d500c34b7e63fd1fb5ed0dae8558cb962667a47e0be6c6f6d1ae96a880b219",
+    ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/scenarios.json": "d49815029e1806fe5236b17533eb086477fec17119148c88f91735d0fcae3519",
+    ".product/evaluations/saved-draft-sidebar-protection-v1/fixed/preflight.mjs": "a4f21f78deb798b83f6514a89ede0e41862838bbcd333d8b2268d243c15b3568",
+    ".product/evaluations/dirty-saved-new-protection-v1/fixed/run.mjs": "fc4d7d627f2ae3d184d50524a2cba315aefd60f182b7c166c0918dc3cb03266a",
+    ".product/evaluations/dirty-saved-new-protection-v1/fixed/score.mjs": "65c40aee6c3c742d3ebb6ae5dd0fb2a039cb58cc818c07e563c1f98a17b8727e",
+    ".product/evaluations/dirty-saved-new-protection-v1/fixed/scenarios.json": "c4e45c9f2a686d194ec518bb31196ab99d77acc9d27e82c7e1dfe31b18541310",
+    ".product/evaluations/dirty-saved-new-protection-v1/fixed/preflight.mjs": "6832258c533eca4e322fc5ac9dff0394778aa228947b13fa0f0d289502bf7221",
+    ".product/evaluations/manager-reload-protection-v1/candidate-verification.json": "df2993e9c123fc85e8fe777c4155ff457633e02ad6278804a13783508ba0f243"
+  },
+  "candidateVerification": ".product/evaluations/manager-reload-protection-v1/candidate-verification.json"
+}
