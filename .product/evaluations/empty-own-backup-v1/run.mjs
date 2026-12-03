@@ -82,8 +82,13 @@ async function closeOwned() {
   }
 }
 async function utilities() {
-  if (!await manager.getByRole("button", { name: "Export backup", exact: true }).isVisible()) await manager.getByRole("button", { name: "Workspace & backups", exact: true }).click();
+  await manager.getByRole("button", { name: "Export backup", exact: true }).waitFor();
+  await manager.getByRole("button", { name: "Import backup", exact: true }).waitFor();
 }
+async function mainIdentity() {
+  return manager.evaluate(() => ({ documentId: window.o105DocumentId, url: location.href }));
+}
+
 async function clearReceipts() {
   await manager.evaluate(() => {
     window.observerReceipts = [];
@@ -169,6 +174,7 @@ async function snapshot(label) {
     return {
       text: document.body.innerText,
       documentId: window.o105DocumentId,
+      url: location.href,
       dialog: dialog ? {
         text: dialog.innerText,
         filename: fileHeading?.nextElementSibling?.textContent ||
@@ -244,9 +250,11 @@ async function chooseOwn(file) {
   if (sha(actual) !== file.sha256 ||
      actual.toString("utf8") !== file.text ||
      ((await fs.stat(file.path)).mode & 511) !== 256) throw Error("Captured immutable export changed");
+  const mainBefore = await mainIdentity();
   const start = await manager.evaluate(() => o105FileReads.length), pending = manager.waitForEvent("filechooser", { timeout: protocol.limits.operationMs });
   await manager.getByRole("button", { name: "Import backup", exact: true }).click();
   const chooser = await pending;
+  const mainAfterChooser = await mainIdentity();
   const element = chooser.element();
   const input = await element.evaluate((el) => ({
     tag: el.tagName,
@@ -259,20 +267,30 @@ async function chooseOwn(file) {
     documentId: window.o105DocumentId,
     ownerUrl: el.ownerDocument.URL
   }));
+  input.ownerFrameIsMain = await element.ownerFrame() === manager.mainFrame();
   const choice = {
     input,
+    mainBefore,
+    mainAfterChooser,
     path: file.path,
     filename: file.filename,
     sha256: sha(actual),
     chooserType: "filechooser",
     multiple: chooser.isMultiple(),
-    documentId: await manager.evaluate(() => o105DocumentId)
+    documentId: mainAfterChooser.documentId
   };
   record.choices.push(choice);
+  if (!equal(mainBefore, mainAfterChooser) || mainBefore.url !== record.managerUrl ||
+      typeof mainBefore.documentId !== "string" || !mainBefore.documentId ||
+      input.ownerUrl !== record.managerUrl || !input.ownerFrameIsMain || !input.ownerDocumentMatches || !input.sameInput || !input.connected) {
+    throw Error("Exact chooser owner or main document changed before file selection");
+  }
   await chooser.setFiles(file.path);
   await manager.waitForFunction((start2) => o105FileReads.length > start2 &&
      o105FileReads.at(-1).completedAt, start);
   await settle(manager);
+  choice.mainAfterRead = await mainIdentity();
+  if (!equal(choice.mainAfterRead, mainBefore)) throw Error("Main document changed during own-file read");
   record.fileReads.push(...await manager.evaluate((start2) => structuredClone(o105FileReads.slice(start2)), start));
   healthy();
 }
@@ -344,6 +362,7 @@ try {
     };
   });
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker", { timeout: 1e4 }), origin = "chrome-extension://" + new URL(worker.url()).host;
+  record.managerUrl = origin + "/" + release.optionsPage;
   await context.route("**/*", (route) => {
     if (route.request().url().startsWith(origin + "/")) return route.continue();
     record.blockedRequests.push(route.request().url());
@@ -408,9 +427,8 @@ try {
   await save();
   const oldDocument = deleted.ui.documentId;
   await manager.reload();
-  await manager.getByRole("button", { name: "Workspace & backups", exact: true }).waitFor();
-  await guardPreflight(manager);
   await utilities();
+  await guardPreflight(manager);
   await manager.getByLabel("PromptDeck trigger", { exact: true }).waitFor();
   await manager.waitForFunction((trigger) => observerReceipts.some((r) => r.message.type === "PROMPTS_LIST" &&
      r.reply?.ok &&

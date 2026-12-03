@@ -1,3 +1,4 @@
+import {freezePath} from "./preflight.mjs";
 import vm from "node:vm";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -5,11 +6,12 @@ import { createHash } from "node:crypto";
 import { assess, finalize, exportExact, emptyTerminalEvidence } from "./gates.mjs";
 import { expectedStoredPrompts } from "../popup-library-readiness-discovery-v1/fixture-identity.mjs";
 const protocol = JSON.parse(await fs.readFile(new URL("./protocol.json", import.meta.url)));
+const managerUrl = "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/options/index.html";
 const sha = (text) => createHash("sha256").update(text).digest("hex");
 const prompt = { id: "pure-owned-control", title: "Pure scorer control", command: "/pure-control", aliases: [], body: "EXACT PURE BODY", tags: [], description: "", defaultVersionId: "v1", versions: [{ id: "v1", promptId: "pure-owned-control", label: "Original", content: "EXACT PURE BODY", changelog: "Pure fixture", createdBy: "local user", createdAt: "2026-01-01T00:00:00.000Z", isDefault: true }], variables: {}, variants: [], createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z", usageCount: 0 };
 const prefs = { schemaVersion: 1, theme: "light", trigger: protocol.exportedTrigger, insertionMode: "ask", disabledHosts: [], favoritePromptIdsByHost: {}, rememberVariableValues: false, telemetryEnabled: false };
 function state(label, prompts, settings = prefs) {
-  return { label, prompts: structuredClone(prompts), settings: structuredClone(settings), raw: { version: 2, stores: ["meta", "prompts"], meta: [{ key: "seeded", value: true }], prompts: expectedStoredPrompts(prompts) }, storage: { "promptdeck.settings": structuredClone(settings), "synthetic-owned-signal": "stable" }, peerGuard: { intact: true, calls: [] }, ui: { documentId: ["emptyReloaded", "currentConfigured", "emptyOutcome", "emptyCancelled"].includes(label) ? "doc-after" : "doc-before", text: "Manager", dialog: null, emptyMatches: [], cancelClicks: 0, deleteClicks: 0, applyClicks: 0, receipts: [], guard: { intact: true, calls: [] }, ax: [] } };
+  return { label, prompts: structuredClone(prompts), settings: structuredClone(settings), raw: { version: 2, stores: ["meta", "prompts"], meta: [{ key: "seeded", value: true }], prompts: expectedStoredPrompts(prompts) }, storage: { "promptdeck.settings": structuredClone(settings), "synthetic-owned-signal": "stable" }, peerGuard: { intact: true, calls: [] }, ui: { url: managerUrl, documentId: ["emptyReloaded", "currentConfigured", "emptyOutcome", "emptyCancelled"].includes(label) ? "doc-after" : "doc-before", text: "Manager", dialog: null, emptyMatches: [], cancelClicks: 0, deleteClicks: 0, applyClicks: 0, receipts: [], guard: { intact: true, calls: [] }, ax: [] } };
 }
 const start = Date.parse("2026-12-03T12:00:00.000Z");
 function exported(name, state2) {
@@ -30,10 +32,10 @@ function sample() {
   emptyOutcome.ui.text = protocol.emptyCopy;
   const exports = { populated: exported("populated", configured), empty: exported("empty", emptyReloaded) };
   populatedPreview.ui.dialog = { filename: exports.populated.filename, prompts: 1, settings: "Included", cancelMatches: 2, trustedImportClicks: 1 };
-  const record = { states: [configured, populatedPreview, populatedCancelled, deleted, emptyReloaded, currentConfigured, emptyOutcome], exports, choices: [], cancellations: [{ phase: "populated", matchCount: 2, selectedIndex: 0 }], fileReads: [], settingsWrites: [prefs, currentConfigured.settings].map((settings) => ({ message: { type: "SETTINGS_SAVE", settings: structuredClone(settings) }, reply: { ok: true, data: structuredClone(settings) } })), deletionDialogs: [{ phase: "delete-library", type: "confirm", message: protocol.deleteQuestion, handled: true }], deleteWrites: [{ message: { type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts: [prompt] }, reply: { ok: true } }], emptyTerminal: { kind: "exact-empty-copy", text: protocol.emptyCopy, matchCount: 1 }, emptyDocumentChanged: true, errors: [], blockedRequests: [], unexpectedDialogs: [], closed: true, closeEvent: true, profileRemoved: true, finalizedAt: 10, deadlineAt: 20 };
+  const record = { managerUrl, states: [configured, populatedPreview, populatedCancelled, deleted, emptyReloaded, currentConfigured, emptyOutcome], exports, choices: [], cancellations: [{ phase: "populated", matchCount: 2, selectedIndex: 0 }], fileReads: [], settingsWrites: [prefs, currentConfigured.settings].map((settings) => ({ message: { type: "SETTINGS_SAVE", settings: structuredClone(settings) }, reply: { ok: true, data: structuredClone(settings) } })), deletionDialogs: [{ phase: "delete-library", type: "confirm", message: protocol.deleteQuestion, handled: true }], deleteWrites: [{ message: { type: "PROMPTS_REPLACE_ALL", prompts: [], expectedPrompts: [prompt] }, reply: { ok: true } }], emptyTerminal: { kind: "exact-empty-copy", text: protocol.emptyCopy, matchCount: 1 }, emptyDocumentChanged: true, errors: [], blockedRequests: [], unexpectedDialogs: [], closed: true, closeEvent: true, profileRemoved: true, finalizedAt: 10, deadlineAt: 20 };
   for (const file2 of Object.values(exports)) {
     const documentId = record.choices.length === 0 ? "doc-before" : "doc-after";
-    record.choices.push({ documentId, input: { tag: "INPUT", type: "file", accept: "application/json", multiple: false, connected: true, sameInput: true, ownerDocumentMatches: true, documentId }, path: file2.path, sha256: file2.sha256, filename: file2.filename, chooserType: "filechooser", multiple: false });
+    record.choices.push({ mainBefore:{documentId,url:managerUrl},mainAfterChooser:{documentId,url:managerUrl},mainAfterRead:{documentId,url:managerUrl},documentId, input: { tag: "INPUT", type: "file", accept: "application/json", multiple: false, connected: true, sameInput: true, ownerDocumentMatches: true, ownerFrameIsMain:true, ownerUrl:managerUrl, documentId }, path: file2.path, sha256: file2.sha256, filename: file2.filename, chooserType: "filechooser", multiple: false });
     record.fileReads.push({ name: file2.filename, text: file2.text, bytes: file2.bytes, startedAt: 1, completedAt: 2 });
   }
   return record;
@@ -133,4 +135,23 @@ assert(terminal({ copy: true }).kind === "exact-empty-copy");
 count++;
 assert(terminal({ preview: true }).kind === "named-preview");
 count++;
+const utilityWorldMissing = sample();
+for(const picked of utilityWorldMissing.choices) delete picked.input.documentId;
+assert(assess(utilityWorldMissing,protocol).observationValid);count++;
+for(const mutate of [
+ r=>r.choices[1].input.ownerUrl='chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/wrong.html',
+ r=>r.choices[1].mainBefore.documentId='different-before',
+ r=>r.choices[1].mainAfterChooser.documentId='different-after-chooser',
+ r=>r.choices[1].mainAfterRead.documentId='different-after-read',
+ r=>r.choices[1].mainAfterChooser.url='chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/wrong.html',
+ r=>r.states.find(s=>s.label==='currentConfigured').ui.url='chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/wrong.html',
+ r=>r.choices[1].input.ownerFrameIsMain=false,
+ r=>delete r.choices[1].mainBefore
+]) {
+ const record=sample();delete record.choices[1].input.documentId;mutate(record);
+ assert(!assess(record,protocol).observationValid);count++;
+}
+assert.equal(freezePath('One calibrated O105 headless own-backup discovery'),'./freeze-v2.json');count++;
+assert.equal(freezePath('One calibrated O105 headless own-backup discovery '),'./freeze.json');count++;
+assert.equal(freezePath(protocol.kind),'./freeze.json');count++;
 console.log(JSON.stringify({ kind: "offline-only-own-empty-backup-scorer-controls", passed: count, total: count, browserLaunches: 0, productExecutions: 0 }));

@@ -61,7 +61,15 @@ function assess(record, protocol) {
        picked.input.connected === true &&
        picked.input.sameInput === true &&
        picked.input.ownerDocumentMatches === true &&
-       picked.input.documentId === picked.documentId &&
+       picked.input.ownerFrameIsMain === true &&
+       (picked.input.documentId === undefined || picked.input.documentId === picked.documentId) &&
+       typeof record.managerUrl === "string" && record.managerUrl.length > 0 &&
+       picked.input.ownerUrl === record.managerUrl &&
+       state.ui.url === record.managerUrl &&
+       typeof state.ui.documentId === "string" && state.ui.documentId.length > 0 &&
+       equal(picked.mainBefore, {documentId:state.ui.documentId,url:record.managerUrl}) &&
+       equal(picked.mainAfterChooser, picked.mainBefore) &&
+       equal(picked.mainAfterRead, picked.mainBefore) &&
        picked.documentId === state.ui.documentId &&
        read?.name === file.filename &&
        read.text === file.text &&

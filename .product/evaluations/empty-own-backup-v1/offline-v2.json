@@ -1,0 +1,61 @@
+{
+  "kind": "offline-only-O105-prospective-method-v2",
+  "browserLaunches": 0,
+  "productExecutions": 0,
+  "oldSourceReferences": [
+    "d759134",
+    "0e9052a"
+  ],
+  "preservedFirstObservation": "633a228",
+  "newReleaseKind": "One calibrated O105 headless own-backup discovery",
+  "selectedFreeze": "freeze-v2.json",
+  "actualFreezeCreated": false,
+  "sourceHashes": {
+    "run.mjs": "dbc6a6d44bd8ee215bafa7ce8c21eede2e0d9f909e109e79ef2f906f92e76b59",
+    "preflight.mjs": "8042355eb7bfe4de48ad70a3c83210d06bf7f9ea7616bdfb68a331b5c799a184",
+    "gates.mjs": "7bf1852890d34f10f088d7147f3bcd080dd8f8e9a3239ac35140a4ac6ccf8a28",
+    "check-gates.mjs": "8fd720a3418533080b8b4ba0590ae792bde8d2de1c196e8d717c02e933c4266e"
+  },
+  "syntax": [
+    {
+      "file": "run.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "preflight.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "gates.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "check-gates.mjs",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "scorerStdout": "{\"kind\":\"offline-only-own-empty-backup-scorer-controls\",\"passed\":59,\"total\":59,\"browserLaunches\":0,\"productExecutions\":0}\n",
+  "scorerStderr": "",
+  "scorerExitCode": 0,
+  "originalControlScopePreserved": 47,
+  "methodCorrections": [
+    "Registered desktop waits for real Export backup and Import backup; no narrow disclosure path.",
+    "Actual chooser input/ownerDocument/mainFrame and exact known manager URL stay mandatory.",
+    "Before-click, after-chooser and after-file-read main-world document identity/URL must match each other and recorded state.",
+    "Missing custom utility-world document state is allowed only with all authoritative main-world/frame/URL proofs; an observed incorrect utility ID still rejects.",
+    "Separate freeze-v2 selection only for the exact new kind; original freeze and release files untouched."
+  ],
+  "newControls": [
+    "missing utility-world custom state with full owner proof",
+    "wrong owner URL",
+    "main document drift before chooser, after chooser and after read",
+    "wrong main URL and recorded state URL",
+    "wrong ownerFrame",
+    "missing main proof",
+    "exact freeze kind versus near miss and original kind"
+  ]
+}

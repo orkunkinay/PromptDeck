@@ -3,9 +3,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual as equal } from "node:util";
 import { verifyRelease, sha } from "../popup-library-readiness-discovery-v1/preflight.mjs";
+export function freezePath(kind) {
+  return kind === "One calibrated O105 headless own-backup discovery" ? "./freeze-v2.json" : "./freeze.json";
+}
 async function released(file, protocol) {
   const supplied = JSON.parse(await fs.readFile(file));
-  const freeze = JSON.parse(await fs.readFile(new URL("./freeze.json", import.meta.url)));
+  const freeze = JSON.parse(await fs.readFile(new URL(freezePath(supplied.kind), import.meta.url)));
   if (supplied.runtimeAuthorized !== true || supplied.revision !== protocol.sourcePin.revision || !/^[a-f0-9]{40}$/.test(supplied.freezeRevision || "") || !equal(supplied.observerHashes, freeze.fileHashes) || !equal(supplied.limits, protocol.limits)) throw Error("Separate exact discovery release required");
   if (await fs.realpath(supplied.source) !== await fs.realpath(protocol.sourcePin.archive)) throw Error("Accepted archive mismatch");
   for (const [name, hash] of Object.entries(freeze.fileHashes)) {
