@@ -1,0 +1,94 @@
+{
+  "kind": "Synthetic fixed candidate manager reload protection",
+  "resource": {
+    "exactRaw": true,
+    "profileIdentities": true,
+    "quiescence": true,
+    "deadline": true
+  },
+  "resourceVerified": true,
+  "observedArms": {
+    "count": 3,
+    "kinds": [
+      "calibration",
+      "clean",
+      "dirty"
+    ],
+    "complete": [
+      "calibration",
+      "clean"
+    ],
+    "outcomes": [
+      {
+        "kind": "calibration",
+        "complete": true,
+        "checks": {
+          "calibrated": true,
+          "guarded": true,
+          "noSyntheticSideEffects": true,
+          "noErrors": true,
+          "closed": true
+        }
+      },
+      {
+        "kind": "clean",
+        "complete": true,
+        "observation": "control-completed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": true,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "cleanControl": true,
+          "noProductControlWarning": true
+        }
+      },
+      {
+        "kind": "dirty",
+        "complete": false,
+        "observation": "unclassified-reload",
+        "failure": "Error: Fixed first warning/dismiss exact draft/storage gate failed",
+        "checks": {
+          "exactPreReloadNativeAndPublic": true,
+          "trustedStickyActivation": true,
+          "actualReloadBoundary": false,
+          "sameOwnedUrl": true,
+          "noUnknownDialogs": true,
+          "guardsAndErrors": true,
+          "exactLibraryAfterReload": true,
+          "settingsAndOtherStorage": true,
+          "noReloadWrites": true,
+          "exactReopenedIdentity": true,
+          "trustedReopenOrSameDirtyDocument": true,
+          "closedAndDeadline": true,
+          "dirtyBeforeReload": true,
+          "noSaveBeforeReload": true,
+          "originalDurableDraftAbsent": true,
+          "exactFirstWarningStay": false,
+          "exactReviewedDraftBeforeSecondAction": false,
+          "separateSecondReloadWarning": false,
+          "explicitProceedNewReloadDocument": false,
+          "exactOriginalDurableHistoryAfterProceed": false,
+          "deliberateReopenedSavedEditor": false,
+          "zeroWritesThroughStayAndProceed": true,
+          "proceedGuard": false
+        }
+      }
+    ]
+  },
+  "runnerExitCode": 1,
+  "comparisonComplete": false,
+  "observationDeadlineMet": true,
+  "outcome": "partial-or-incomplete",
+  "hypothesis": "open",
+  "observedDirtyOutcome": "unclassified-reload",
+  "scope": "Synthetic candidate current extension-document reload only; no browser-quit, native window-close, crash, prevalence or other-configuration claim"
+}
