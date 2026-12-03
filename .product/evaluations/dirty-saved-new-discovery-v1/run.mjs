@@ -123,7 +123,11 @@ try {
     const afterNew = await snapshot(page, 'after-New-settled-or-dialog-dismissed');
     current.states.push(afterNew);
     current.freshRead = afterNew.ui.receipts.filter(r => r.message.type === 'PROMPTS_LIST').slice(readCount).map(r => ({ ok: r.reply?.ok, ids: r.reply?.data?.map(p => p.id) }));
-    current.stageObserved = !before.saved.some(p => p.command.slice(1) === afterNew.ui.fields.Command?.value);
+    current.stageObserved = typeof afterNew.ui.fields.Command?.value === 'string' &&
+      afterNew.ui.fields.Command.value.length > 0 && Boolean(afterNew.ui.fields['Prompt title']) &&
+      Boolean(afterNew.ui.fields['Prompt content']) &&
+      !before.saved.some(p => p.command.slice(1) === afterNew.ui.fields.Command.value) &&
+      /new prompt is not saved yet/i.test(afterNew.ui.bodyText);
     if (!current.dialogs.length && (!current.freshRead.some(r => r.ok && equal(r.ids?.sort(), ['o81-a', 'o81-b'])) || !current.stageObserved)) {
       throw new Error('No genuine fresh-list/actual-stage observation; state retained');
     }
@@ -139,9 +143,11 @@ try {
       allClicksTrusted: clicks.length >= 2 && clicks.every(g => g.trusted),
       lostAuthoredFields: kind === 'dirty-new' ? Object.keys(start.ui.fields).filter(name => name !== 'Command' && start.ui.fields[name].value !== final.ui.fields[name].value) : [],
       finalCommand: final.ui.fields.Command.value,
+      cleanReturnExact: kind === 'clean-new' ? equal(Object.fromEntries(Object.entries(before.ui.fields).map(([k,v])=>[k,v?.value])), Object.fromEntries(Object.entries(final.ui.fields).map(([k,v])=>[k,v?.value]))) : null,
       dialogs: current.dialogs.length,
       guardIntact: final.ui.guard.intact, clipboardCalls: final.ui.guard.calls.length
     };
+    if (!current.observation.allClicksTrusted) throw new Error('Nonzero trusted New/return clicks not established');
     await closeOwned();
     current.closeCompleted = true;
     await fs.rm(profile, { recursive: true, force: true });
