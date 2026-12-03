@@ -31,5 +31,25 @@
   "retryWindowMs": 500,
   "transientMessage": "The message port closed before a response was received.",
   "targetCandidate": "ba49e89dd910d5fcefbda1fa126b601492221f7d",
-  "simulation": "After exact native ok+durable prefs, inject transient lastError into actual callback once; any repeat is counted and blocked before native dispatch."
+  "simulation": "After exact native ok+durable prefs, inject transient lastError into actual callback once; any repeat is counted and blocked before native dispatch.",
+  "methodVersion": 2,
+  "expectedNotice": {
+    "count": 1,
+    "role": "alert",
+    "text": "Settings restore could not be confirmed. Reload the manager and review settings before trying again."
+  },
+  "visibilityMethod": {
+    "fractions": [
+      0.08,
+      0.5,
+      0.92
+    ],
+    "verticalFraction": 0.5,
+    "viewportFit": true,
+    "topElementOwnership": "target or target descendant",
+    "neutralRaw": ".product/evaluations/settings-only-backup-restore-v1/transport/neutral-first/raw.json",
+    "neutralRawSha256": "959bad0f9b5c51eb887763740eb367e4ca90796c3d791d5539f629f8c6e1b0f3",
+    "neutralCommit": "70e835e",
+    "priorObservation": "399ef10"
+  }
 }

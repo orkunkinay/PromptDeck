@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import {installLostAckObserver} from "./loss-observer.mjs";
+import {sampleNotice} from "./visibility.mjs";
 import path from "node:path";
 import { isDeepStrictEqual as equal } from "node:util";
 import { chromium } from "playwright-core";
@@ -94,17 +95,7 @@ async function snapshot(label) {
        triggerBox.bottom <= innerHeight &&
        triggerBox.left >= 0 &&
        triggerBox.right <= innerWidth);
-    const lossNotices=[...document.querySelectorAll('p,[role="alert"],[role="status"]')]
-      .filter(el=>/could not be confirmed|unconfirmed|not confirmed/i.test(el.textContent.trim()))
-      .map(el=>{
-        const text=el.textContent.trim(),rect=el.getBoundingClientRect(),style=getComputedStyle(el);
-        const range=document.createRange();range.selectNodeContents(el);
-        const textRects=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom}));range.detach();
-        const clipping=[{left:0,top:0,right:innerWidth,bottom:innerHeight,clipX:true,clipY:true}];
-        for(let ancestor=el;ancestor;ancestor=ancestor.parentElement){const s=getComputedStyle(ancestor),clipX=/(auto|scroll|hidden|clip)/.test(s.overflowX),clipY=/(auto|scroll|hidden|clip)/.test(s.overflowY);if(clipX||clipY){const b=ancestor.getBoundingClientRect();clipping.push({left:b.left+ancestor.clientLeft,top:b.top+ancestor.clientTop,right:b.left+ancestor.clientLeft+ancestor.clientWidth,bottom:b.top+ancestor.clientTop+ancestor.clientHeight,clipX,clipY});}}
-        const visible=rect.width>0&&rect.height>0&&style.visibility!=='hidden'&&style.display!=='none'&&textRects.length>0&&textRects.every(r=>clipping.every(c=>(!c.clipX||(r.left>=c.left-1&&r.right<=c.right+1))&&(!c.clipY||(r.top>=c.top-1&&r.bottom<=c.bottom+1))));
-        return {text,visible,role:el.getAttribute('role'),textRects,clipping};
-      });
+    const lossNotices=[];
     const value = (label2) => document.querySelector('[aria-label="' + label2 + '"]')?.value;
     return {
       documentId: window.o106DocumentId,
@@ -136,6 +127,12 @@ async function snapshot(label) {
       guard: { intact: observerGuard.intact(), calls: [...observerGuard.calls] }
     };
   });
+  const noticeElements=await manager.locator('p,[role="alert"],[role="status"]').elementHandles();
+  ui.lossNotices=[];
+  for(const element of noticeElements){
+    const text=(await element.textContent())?.trim()||'';
+    if(/could not be confirmed|unconfirmed|not confirmed/i.test(text)) ui.lossNotices.push(await element.evaluate(sampleNotice));
+  }
   const state = { label, prompts, settings, raw, storage, peerGuard, ui };
   record.states.push(state);
   return state;
@@ -339,6 +336,10 @@ try {
       record.retryObservedUntil=Date.now();
       record.afterLoss=await snapshot('afterLoss');
       record.transport=await manager.evaluate(()=>window.restoreTransport.snapshot());
+      const screenshot=path.join(path.dirname(output),'lost-ack-visible.png');
+      const imageReservation=await fs.open(screenshot,'wx',0o600);await imageReservation.close();
+      const imageBytes=await manager.screenshot({path:screenshot,timeout:protocol.limits.operationMs});
+      record.visibilityScreenshot={file:screenshot,sha256:sha(imageBytes),bytes:imageBytes.length,width:imageBytes.readUInt32BE(16),height:imageBytes.readUInt32BE(20),capturedAt:Date.now(),phase:'before-deliberate-read-and-reload'};
       record.readback=await snapshot('deliberateReadback');
       record.transportAfterRead=await manager.evaluate(()=>window.restoreTransport.snapshot());
       await save();

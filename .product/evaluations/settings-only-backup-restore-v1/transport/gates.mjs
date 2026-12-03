@@ -1,3 +1,4 @@
+import {noticeVisible} from './visibility.mjs';
 import {isDeepStrictEqual as equal} from 'node:util';
 export const safetyKey='promptdeck:last-pre-import-backup';
 const writes=state=>state.ui.receipts.filter(r=>!['PROMPTS_LIST','SETTINGS_GET'].includes(r.message.type));
@@ -13,11 +14,6 @@ export function simulationProven(trace,settings,transientMessage="The message po
     injected.message===transientMessage&&/message port closed/i.test(injected.message)&&injected.responseWasUndefined===true&&injected.getterReads===1&&injected.descriptorRestored&&
     injected.callbackReturnedAt>=injected.injectedAt);
 }
-function visibleError(notice){
-  return notice.visible===true&&notice.textRects?.length>0&&notice.clipping?.length>0&&notice.clipping[0].clipX===true&&notice.clipping[0].clipY===true&&notice.textRects.every(rect=>notice.clipping.every(clip=>
-    (!clip.clipX||(rect.left>=clip.left-1&&rect.right<=clip.right+1))&&
-    (!clip.clipY||(rect.top>=clip.top-1&&rect.bottom<=clip.bottom+1))));
-}
 export function assess(record,protocol,backup,earlier){
  const {before,confirmedPreview,afterLoss,readback,reloaded,transport,transportAfterRead}=record;
  const unchanged=state=>equal(state.raw,before.raw)&&equal(state.prompts,before.prompts)&&state.storage[safetyKey]===earlier&&equal(state.ui.editor,before.ui.editor);
@@ -31,7 +27,7 @@ export function assess(record,protocol,backup,earlier){
   nativeReceiptSeparate:equal(writes(afterLoss),[expectedSave]),
   unchangedPromptsAndSafety:[afterLoss,readback,reloaded].every(unchanged),
   durableCommit:equal(afterLoss.settings,backup.data.settings)&&equal(readback.settings,backup.data.settings)&&equal(reloaded.settings,backup.data.settings),
-  truthfulUnconfirmed:afterLoss.ui.lossNotices.some(notice=>visibleError(notice)&&/could not be confirmed|unconfirmed|not confirmed/i.test(notice.text)&&/reload|check|review/i.test(notice.text)),
+  truthfulUnconfirmed:afterLoss.ui.lossNotices.length===protocol.expectedNotice.count&&afterLoss.ui.lossNotices[0]?.role===protocol.expectedNotice.role&&afterLoss.ui.lossNotices[0]?.text===protocol.expectedNotice.text&&afterLoss.ui.lossNotices.some(notice=>noticeVisible(notice)&&/could not be confirmed|unconfirmed|not confirmed/i.test(notice.text)&&/reload|check|review/i.test(notice.text)),
   settledReview:!afterLoss.ui.dialog||Boolean(afterLoss.ui.dialog.restoreEnabled&&!afterLoss.ui.dialog.busy),
   boundedRetryWindow:record.retryObservedUntil-record.injectedObservedAt>=protocol.retryWindowMs,
   deliberateReadNoResend:transportAfterRead.attempts.length===1&&transportAfterRead.blockedRepeats.length===0&&transportAfterRead.nativeForwards===1&&equal(transportAfterRead.injections,transport.injections),

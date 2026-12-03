@@ -15,7 +15,11 @@ function sample(){
  afterLoss.ui.gestures=[{type:'click',trusted:true,label:'Restore settings'}];
  afterLoss.ui.receipts=[{message:{type:'SETTINGS_SAVE',settings},reply:{ok:true,data:settings}}];
  afterLoss.ui.dialog={restoreEnabled:true,busy:false};
- afterLoss.ui.lossNotices=[{text:'The settings restore outcome could not be confirmed. Reload to check your saved settings.',visible:true,textRects:[{left:10,top:10,right:100,bottom:30}],clipping:[{left:0,top:0,right:1280,bottom:900,clipX:true,clipY:true}]}];
+ afterLoss.ui.lossNotices=[{
+   text:protocol.expectedNotice.text,role:protocol.expectedNotice.role,cssVisible:true,
+   viewport:{width:1280,height:900},textRects:[{left:10,top:10,right:100,bottom:30}],
+   hitSamples:[0.08,0.5,0.92].map(fraction=>({lineIndex:0,fraction,x:10+90*fraction,y:20,targetOwnsHit:true,top:{tag:'P'}}))
+ }];
  reloaded.ui.documentId='new-owned';
  const transport=trace();
  return {id:'populated',before,confirmedPreview,afterLoss,readback,reloaded,transport,transportAfterRead:structuredClone(transport),states:[before,confirmedPreview,afterLoss,readback,reloaded],restoreStartedAt:9,injectedObservedAt:20,retryObservedUntil:20+protocol.retryWindowMs,fileReads:[0,1].map(()=>({name:protocol.fixture,bytes:432,text})),fixtureText:text,errors:[],unexpectedDialogs:[],blockedRequests:[],closed:true,closeEvent:true,profileRemoved:true,finalizedAt:1000,deadlineAt:2000};
@@ -30,7 +34,11 @@ for(const mutate of [
  r=>r.transport.injections.push(r.transport.injections[0]),r=>r.transport.injections[0].injectedAt=10,r=>r.transport.fault='unsupported simulation',
  r=>r.afterLoss.ui.receipts[0].reply.ok=false,r=>r.afterLoss.ui.receipts.push(r.afterLoss.ui.receipts[0]),
  r=>r.afterLoss.raw.prompts[0].versions[0].content='damaged',r=>r.readback.storage[safetyKey]='different recovery',
- r=>r.afterLoss.ui.lossNotices[0].visible=false,r=>r.afterLoss.ui.lossNotices[0].textRects[0].right=2000,r=>r.afterLoss.ui.lossNotices[0].clipping=[],
+ r=>r.afterLoss.ui.lossNotices[0].cssVisible=false,r=>r.afterLoss.ui.lossNotices[0].textRects[0].right=2000,r=>r.afterLoss.ui.lossNotices[0].hitSamples=[],
+ r=>r.afterLoss.ui.lossNotices.push(structuredClone(r.afterLoss.ui.lossNotices[0])),
+ r=>r.afterLoss.ui.lossNotices[0].role='status',
+ ...[0,1,2].map(index=>r=>r.afterLoss.ui.lossNotices[0].hitSamples[index].targetOwnsHit=false),
+ r=>r.afterLoss.ui.lossNotices[0].hitSamples[1].x+=1,
  r=>r.afterLoss.ui.lossNotices[0].text='Settings restored.',r=>r.afterLoss.ui.dialog.busy=true,r=>r.afterLoss.ui.dialog.restoreEnabled=false,
  r=>r.retryObservedUntil=r.injectedObservedAt+49,r=>r.transportAfterRead.attempts.push(r.transportAfterRead.attempts[0]),
  r=>r.reloaded.ui.receipts.push(r.afterLoss.ui.receipts[0]),r=>r.reloaded.ui.documentId='owned',r=>r.fileReads[0].text+=' ',
