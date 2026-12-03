@@ -41,6 +41,14 @@ def inputs():
         result[name] = data
     return result
 
+def legacy_destination(fixture):
+    raw = copy.deepcopy(fixture)
+    del raw['prompts'][0]['body']
+    raw['prompts'][0]['variables']['unused_authored'] = {
+        'name': 'unused_authored', 'required': False, 'inputKind': 'text'
+    }
+    return raw
+
 def settings_receipt(out, err):
     return out == b'' and err == b'Settings restored. Current prompts and history were kept.\n'
 
@@ -145,7 +153,7 @@ def verify(release):
     required = [str(Path(__file__).resolve().relative_to(ROOT)), str(FIXTURE.relative_to(ROOT)), str(RAW.relative_to(ROOT)), str(Path(__file__).with_name('README.md').resolve().relative_to(ROOT)), str(Path(__file__).with_name('offline.py').resolve().relative_to(ROOT))]
     if not all(name in release['observerHashes'] for name in required):
         raise ValueError('Missing method/input pin')
-    for relative in ['src/cli/run.ts', 'src/cli/args.ts', 'src/core/library.ts', 'src/core/fileStore.ts', 'src/shared/backup/validateBackup.ts', 'src/shared/backup/migrateBackup.ts', 'src/shared/backup/importPlan.ts', 'src/shared/backup/index.ts', 'src/shared/library/validation.ts', 'src/shared/settings/validateSettings.ts', 'src/shared/settings/defaultSettings.ts']:
+    for relative in ['src/cli/run.ts', 'src/cli/args.ts', 'src/core/library.ts', 'src/core/fileStore.ts', 'src/shared/backup/validateBackup.ts', 'src/shared/backup/migrateBackup.ts', 'src/shared/backup/importPlan.ts', 'src/shared/backup/index.ts', 'src/shared/backup/types.ts', 'src/shared/settings/validateSettings.ts', 'src/shared/settings/defaultSettings.ts']:
         actual = (source / relative).read_bytes()
         frozen = subprocess.check_output(['git', 'show', release['revision']+':'+relative], cwd=ROOT, timeout=3)
         if actual != frozen or sha(actual) != release['sourceHashes'][relative]:
@@ -163,7 +171,7 @@ def observe(release, report):
     deadline = time.monotonic() + 30
     owned = Path(tempfile.mkdtemp(prefix='pd106-cli-', dir='/tmp')).resolve()
     report['ownedRoot'] = str(owned)
-    def lane(name, data, mode, apply=False, absent=False, expected='refusal'):
+    def lane(name, data, mode, apply=False, absent=False, expected='refusal', destination=None):
         if time.monotonic() >= deadline:
             raise ValueError('Overall30s cap')
         root = owned / name
@@ -175,7 +183,7 @@ def observe(release, report):
         library = root / 'future' / 'library.json'
         if not absent:
             library.parent.mkdir(mode=0o700)
-            library.write_text(json.dumps(fixture, ensure_ascii=False, indent=2)+'\n')
+            library.write_text(json.dumps(fixture if destination is None else destination, ensure_ascii=False, indent=2)+'\n')
             library.chmod(0o600)
         before = snapshot(root, library)
         record = {'id': name, 'inputSha256': sha(data), 'before': before, 'process': {}}
@@ -239,6 +247,7 @@ def observe(release, report):
         for name, data in negatives.items():
             lane(name, (json.dumps(data, ensure_ascii=False)+'\n').encode(), 'merge-update', apply=True)
         lane('ordinary-populated-preview', original['populated'], 'merge-update', expected='preview')
+        lane('legacy-raw-empty-apply', original['empty'], 'merge-update', apply=True, expected='apply', destination=legacy_destination(fixture))
         report['outcome'] = 'all-cli-controls-pass'
     finally:
         report['childrenReaped'] = all(c['process'].get('exit') is not None for c in report['cases'])

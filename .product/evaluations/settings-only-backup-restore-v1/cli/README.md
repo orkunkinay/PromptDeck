@@ -4,7 +4,7 @@ Prepared against O106 preregistration `11b329b`; no runtime authorization is sup
 
 `observe.py RELEASE_JSON NEW_RAW_JSON` deterministically extracts the actual O105 populated and empty downloads from the pinned calibrated raw gzip. It reads the recorded UTF-8 `text`, never the historical external download paths. The empty file stays exactly 432 bytes, SHA256 `3fba50e6d12f9bd6e9c775cae514133cd9fc0ca0fc351f4f73d97f55f6f46cdf`; populated stays 12,324 bytes, SHA256 `325935c48cd176746c9be421a4fffd8d8bd2faef23486c60a8fda1e3dc816082`. The decompressed raw SHA is independently checked. The old complete O80 two-prompt fixture supplies distinct destination settings and full version histories, preserving its source bytes.
 
-One first sequence uses fourteen fresh destination scopes:
+One first sequence uses fifteen fresh destination scopes:
 
 1. Exact empty download, explicit merge-update dry-run: valid zero-prompt settings-bearing preview, changed-settings count positive, no bytes/mtime/tree changes.
 2. Same exact download, explicit merge-update apply: zero stdout and exact truthful `Settings restored. Current prompts and history were kept.` stderr receipt, complete imported settings, all destination prompts/history and other fields exact; only top-level commit clock may change, within the actual child invocation.
@@ -30,10 +30,12 @@ Required `sourceHashes` keys (each archive byte-equal to the named Git object):
 - `src/shared/backup/migrateBackup.ts`
 - `src/shared/backup/importPlan.ts`
 - `src/shared/backup/index.ts`
-- `src/shared/library/validation.ts`
+- `src/shared/backup/types.ts`
 - `src/shared/settings/validateSettings.ts`
 - `src/shared/settings/defaultSettings.ts`
 
 The parent may additionally publish full source-evidence manifest/count hashes; this observer does not claim those larger proofs from this targeted eleven-file comparison.
 
-Prospective pre-runtime oracle correction: generic `Imported` output does not establish settings-only completion. The apply gate requires the exact dedicated receipt, and pure controls reject generic import success and nonempty stdout. All fourteen lanes and other predicates remain unchanged.
+Prospective pre-runtime oracle correction: generic `Imported` output does not establish settings-only completion. The apply gate requires the exact dedicated receipt, and pure controls reject generic import success and nonempty stdout. The original fourteen lanes and other predicates remain unchanged; one separately labeled legacy-raw apply control is appended.
+
+Prospective raw-preservation control appended as lane fifteen: `legacy-raw-empty-apply` removes the optional top-level `body` from the first O80 prompt and adds an unused authored variable definition. Its full valid default/history remains unchanged. Tracked `src/core/fileStore.ts::normalizePrompt` reads missing body from the default version and runs `ensureVariableDefinitions(content, prompt.variables)`, so this is a readable legacy-compatible representation whose coercion can change authored raw fields. Settings-only apply must preserve its exact raw prompt objects, absent body, unused definition and histories; only complete settings and top-level in-window commit clock may change. No read normalization is used to construct the expected saved prompts. The original fourteen lanes keep the same order and inputs.

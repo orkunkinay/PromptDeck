@@ -39,4 +39,9 @@ receipt = module['settings_receipt']
 assert receipt(b'', b'Settings restored. Current prompts and history were kept.\n')
 assert not receipt(b'', b'Imported (merge-update): 0 added, 0 merged.\n')
 assert not receipt(b'unexpected stdout', b'Settings restored. Current prompts and history were kept.\n')
-print('16 pure source/input/exactness/receipt controls passed; no product execution')
+legacy = module['legacy_destination'](fixture)
+assert 'body' not in legacy['prompts'][0]
+assert legacy['prompts'][0]['variables']['unused_authored'] == {'name': 'unused_authored', 'required': False, 'inputKind': 'text'}
+assert legacy['prompts'][0]['versions'] == fixture['prompts'][0]['versions']
+assert fixture['prompts'][0].get('body') and fixture['prompts'][0]['variables'] == {}
+print('20 pure source/input/exactness/receipt/legacy controls passed; no product execution')
