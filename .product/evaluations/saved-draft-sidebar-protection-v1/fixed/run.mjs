@@ -39,7 +39,7 @@ const report = {
   runnerSha256: sha(await fs.readFile(new URL(import.meta.url))),
   legacyRunnerSha256: '555c5566bb61fe0b6443a4ef2c82d0afcdec322e917fe9c1fe4425c4d4a9dabc',
   fixtureMethodRevision: 'O82-required-version-metadata-v1',
-  fixtureGeneratorSha256: sha(await fs.readFile(new URL('../manager-fixture-preflight-v1/fixtures.mjs', import.meta.url))),
+  fixtureGeneratorSha256: sha(await fs.readFile(new URL('../../manager-fixture-preflight-v1/fixtures.mjs', import.meta.url))),
   fixtureSha256: sha(Buffer.from(JSON.stringify(fixtures))),
   caps: { wallMs: MAX_WALL_MS, outputBytes: MAX_OUTPUT_BYTES },
   cases: []
