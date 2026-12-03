@@ -1,0 +1,38 @@
+"""Pure source and immutable input checks; no application execution."""
+import ast
+import copy
+import json
+import hashlib
+from pathlib import Path
+import runpy
+
+here = Path(__file__).resolve().parent
+source = (here / 'observe.py').read_text()
+ast.parse(source)
+module = runpy.run_path(str(here / 'observe.py'), run_name='offline_source_only')
+inputs = module['inputs']()
+assert len(inputs['empty']) == 432
+assert hashlib.sha256(inputs['empty']).hexdigest() == module['EMPTY_SHA']
+assert len(inputs['populated']) == 12324
+assert hashlib.sha256(inputs['populated']).hexdigest() == module['POPULATED_SHA']
+assert "deadline = min(started + 5, overall_deadline)" in source
+assert "byte_cap = 65536" in source and "len(payload) > 1048576" in source
+assert "'--dry-run', '--json'" in source
+assert "args += ['--mode', mode]" in source
+backup = json.loads(inputs['empty'])
+strict = module['exact']
+assert strict(backup, copy.deepcopy(backup))
+wrong_type = copy.deepcopy(backup)
+wrong_type['data']['settings']['rememberVariableValues'] = 1
+assert not strict(backup, wrong_type)
+missing = copy.deepcopy(backup)
+del missing['data']['settings']['trigger']
+assert not strict(backup, missing)
+extra = copy.deepcopy(backup)
+extra['unexpected'] = None
+assert not strict(backup, extra)
+fixture = json.loads(module['FIXTURE'].read_bytes())['library']
+changed = copy.deepcopy(fixture)
+changed['prompts'][0]['versions'][0]['content'] += 'changed history'
+assert not strict(fixture, changed)
+print('13 pure source/input/exactness controls passed; no product execution')
