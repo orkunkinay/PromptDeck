@@ -1,0 +1,7 @@
+# Independent holdout source review
+
+The quiet and dirty partitions exercise the eight registered cases with fresh profiles. Each first proves neutral Chromium dismissal and confirmation through the shared calibrated helper. In-page discard uses one separate exact confirmation during preparation and removes that listener before arming the browser reload. The archived candidate is bound to the accepted base revision and full package receipt. The shipped prompt validator accepts the independent fixture and rejects a malformed prior version in an offline control.
+
+The dirty cases require actual editor state, trusted input, complete stored records and browser decision authority. The deletion peer uses the real background API and verifies guarded behaviour after the action. The held Save forwards the genuine request, verifies the returned commit in durable storage, holds its delivery, records later owned input and then delivers exactly one acknowledgement. The released dirty partition also asks the browser to Stay while the reply is held. Its original ten-second hold limit remains in force. Quiet cases must show no reload warning and preserve their relevant exact saved records.
+
+Use one released observation per partition. A failure in one partition leaves its affected claims open and does not alter the other partition's evidence. [Registered holdouts](../../../experiments/102-protect-dirty-manager-reload.md) · [Shared fixed calibration](../../manager-reload-protection-v2/first/assessment.json)
