@@ -1,0 +1,477 @@
+{
+  "kind": "first-only-independent-O92-baseline-assessment",
+  "sourceRevision": "7eb99d313f96dff9081ad9d5d549e2fbe2ba618d",
+  "rawSha256": "0c7902727547f62f5201d2b6c2353121365dc6a74e6f58d876663ad52a8d80fb",
+  "groups": [
+    0,
+    3
+  ],
+  "checks": [
+    41,
+    49
+  ],
+  "observerFailure": null,
+  "cases": [
+    {
+      "id": "bounded-native-pending",
+      "passedChecks": 14,
+      "totalChecks": 17,
+      "failedChecks": [
+        "singleExposedStatusEveryState",
+        "completion",
+        "pendingStatus"
+      ],
+      "nativeAndTransportEvidence": [
+        {
+          "label": "pending",
+          "terminalPromptReads": [],
+          "completedNativeTransactions": [],
+          "settingsProbe": {
+            "reads": [
+              "promptdeck.settings"
+            ],
+            "writes": [],
+            "messages": [],
+            "forwarded": 0,
+            "delivered": 0,
+            "ready": false,
+            "held": false,
+            "mode": null
+          },
+          "guidance": "Type \u201c<>\u201d in an editor.",
+          "live": [],
+          "axStatusRoles": []
+        },
+        {
+          "label": "read-complete",
+          "terminalPromptReads": [
+            {
+              "store": "prompts",
+              "index": "updatedAt",
+              "method": "getAll",
+              "transaction": 3,
+              "keys": [],
+              "seq": 10,
+              "at": 1796268386888,
+              "terminal": {
+                "count": 8,
+                "ids": [
+                  "o92-row-7",
+                  "o92-row-6",
+                  "o92-row-5",
+                  "o92-row-4",
+                  "o92-row-3",
+                  "o92-row-2",
+                  "o92-row-1",
+                  "o92-row-0"
+                ],
+                "trusted": true,
+                "seq": 11,
+                "at": 1796268386888
+              }
+            }
+          ],
+          "completedNativeTransactions": [
+            {
+              "id": 1,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 3,
+              "at": 1796268386854,
+              "complete": {
+                "trusted": true,
+                "seq": 6,
+                "at": 1796268386887
+              }
+            },
+            {
+              "id": 2,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readwrite",
+              "seq": 4,
+              "at": 1796268386855,
+              "complete": {
+                "trusted": true,
+                "seq": 8,
+                "at": 1796268386887
+              }
+            },
+            {
+              "id": 3,
+              "stores": [
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 9,
+              "at": 1796268386888,
+              "complete": {
+                "trusted": true,
+                "seq": 12,
+                "at": 1796268386889
+              }
+            }
+          ],
+          "settingsProbe": {
+            "reads": [
+              "promptdeck.settings"
+            ],
+            "writes": [],
+            "messages": [],
+            "forwarded": 0,
+            "delivered": 0,
+            "ready": false,
+            "held": false,
+            "mode": null
+          },
+          "guidance": "Type \u201c<>\u201d in an editor.",
+          "live": [],
+          "axStatusRoles": []
+        }
+      ],
+      "managerRecovered": null,
+      "completeStoreAndPreferencesExact": true,
+      "closed": true
+    },
+    {
+      "id": "settings-failed-list-success",
+      "passedChecks": 13,
+      "totalChecks": 15,
+      "failedChecks": [
+        "singleExposedStatusEveryState",
+        "completion"
+      ],
+      "nativeAndTransportEvidence": [
+        {
+          "label": "read-complete",
+          "terminalPromptReads": [
+            {
+              "store": "prompts",
+              "index": "updatedAt",
+              "method": "getAll",
+              "transaction": 3,
+              "keys": [],
+              "seq": 10,
+              "at": 1796268388057,
+              "terminal": {
+                "count": 8,
+                "ids": [
+                  "o92-row-7",
+                  "o92-row-6",
+                  "o92-row-5",
+                  "o92-row-4",
+                  "o92-row-3",
+                  "o92-row-2",
+                  "o92-row-1",
+                  "o92-row-0"
+                ],
+                "trusted": true,
+                "seq": 11,
+                "at": 1796268388058
+              }
+            }
+          ],
+          "completedNativeTransactions": [
+            {
+              "id": 1,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 3,
+              "at": 1796268388053,
+              "complete": {
+                "trusted": true,
+                "seq": 6,
+                "at": 1796268388056
+              }
+            },
+            {
+              "id": 2,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readwrite",
+              "seq": 4,
+              "at": 1796268388054,
+              "complete": {
+                "trusted": true,
+                "seq": 8,
+                "at": 1796268388056
+              }
+            },
+            {
+              "id": 3,
+              "stores": [
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 9,
+              "at": 1796268388057,
+              "complete": {
+                "trusted": true,
+                "seq": 12,
+                "at": 1796268388058
+              }
+            }
+          ],
+          "settingsProbe": {
+            "reads": [
+              "promptdeck.settings"
+            ],
+            "writes": [],
+            "messages": [],
+            "forwarded": 0,
+            "delivered": 0,
+            "ready": false,
+            "held": false,
+            "mode": null,
+            "controlledFailure": {
+              "name": "Error",
+              "message": "Independent popup settings read failed",
+              "boundary": "popup-settings-transport"
+            }
+          },
+          "guidance": "Open the manager to check your trigger.",
+          "live": [],
+          "axStatusRoles": []
+        }
+      ],
+      "managerRecovered": true,
+      "completeStoreAndPreferencesExact": true,
+      "closed": true
+    },
+    {
+      "id": "settings-held-list-success",
+      "passedChecks": 14,
+      "totalChecks": 17,
+      "failedChecks": [
+        "singleExposedStatusEveryState",
+        "completion",
+        "listIndependent"
+      ],
+      "nativeAndTransportEvidence": [
+        {
+          "label": "settings-pending",
+          "terminalPromptReads": [
+            {
+              "store": "prompts",
+              "index": "updatedAt",
+              "method": "getAll",
+              "transaction": 3,
+              "keys": [],
+              "seq": 10,
+              "at": 1796268389650,
+              "terminal": {
+                "count": 8,
+                "ids": [
+                  "o92-row-7",
+                  "o92-row-6",
+                  "o92-row-5",
+                  "o92-row-4",
+                  "o92-row-3",
+                  "o92-row-2",
+                  "o92-row-1",
+                  "o92-row-0"
+                ],
+                "trusted": true,
+                "seq": 11,
+                "at": 1796268389650
+              }
+            }
+          ],
+          "completedNativeTransactions": [
+            {
+              "id": 1,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 3,
+              "at": 1796268389645,
+              "complete": {
+                "trusted": true,
+                "seq": 6,
+                "at": 1796268389648
+              }
+            },
+            {
+              "id": 2,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readwrite",
+              "seq": 4,
+              "at": 1796268389646,
+              "complete": {
+                "trusted": true,
+                "seq": 8,
+                "at": 1796268389650
+              }
+            },
+            {
+              "id": 3,
+              "stores": [
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 9,
+              "at": 1796268389650,
+              "complete": {
+                "trusted": true,
+                "seq": 12,
+                "at": 1796268389651
+              }
+            }
+          ],
+          "settingsProbe": {
+            "reads": [
+              "promptdeck.settings"
+            ],
+            "writes": [],
+            "messages": [],
+            "forwarded": 1,
+            "delivered": 0,
+            "ready": true,
+            "held": true,
+            "reply": {
+              "promptdeck.settings": {
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "insertionMode": "prefer-direct",
+                "rememberVariableValues": true,
+                "schemaVersion": 1,
+                "telemetryEnabled": false,
+                "theme": "system",
+                "trigger": "<>"
+              }
+            },
+            "mode": null
+          },
+          "guidance": "Use your saved trigger in an editor.",
+          "live": [],
+          "axStatusRoles": []
+        },
+        {
+          "label": "read-complete",
+          "terminalPromptReads": [
+            {
+              "store": "prompts",
+              "index": "updatedAt",
+              "method": "getAll",
+              "transaction": 3,
+              "keys": [],
+              "seq": 10,
+              "at": 1796268389650,
+              "terminal": {
+                "count": 8,
+                "ids": [
+                  "o92-row-7",
+                  "o92-row-6",
+                  "o92-row-5",
+                  "o92-row-4",
+                  "o92-row-3",
+                  "o92-row-2",
+                  "o92-row-1",
+                  "o92-row-0"
+                ],
+                "trusted": true,
+                "seq": 11,
+                "at": 1796268389650
+              }
+            }
+          ],
+          "completedNativeTransactions": [
+            {
+              "id": 1,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 3,
+              "at": 1796268389645,
+              "complete": {
+                "trusted": true,
+                "seq": 6,
+                "at": 1796268389648
+              }
+            },
+            {
+              "id": 2,
+              "stores": [
+                "meta",
+                "prompts"
+              ],
+              "mode": "readwrite",
+              "seq": 4,
+              "at": 1796268389646,
+              "complete": {
+                "trusted": true,
+                "seq": 8,
+                "at": 1796268389650
+              }
+            },
+            {
+              "id": 3,
+              "stores": [
+                "prompts"
+              ],
+              "mode": "readonly",
+              "seq": 9,
+              "at": 1796268389650,
+              "complete": {
+                "trusted": true,
+                "seq": 12,
+                "at": 1796268389651
+              }
+            }
+          ],
+          "settingsProbe": {
+            "reads": [
+              "promptdeck.settings"
+            ],
+            "writes": [],
+            "messages": [],
+            "forwarded": 1,
+            "delivered": 1,
+            "ready": true,
+            "held": false,
+            "reply": {
+              "promptdeck.settings": {
+                "disabledHosts": [],
+                "favoritePromptIdsByHost": {},
+                "insertionMode": "prefer-direct",
+                "rememberVariableValues": true,
+                "schemaVersion": 1,
+                "telemetryEnabled": false,
+                "theme": "system",
+                "trigger": "<>"
+              }
+            },
+            "mode": null
+          },
+          "guidance": "Type \u201c<>\u201d in an editor.",
+          "live": [],
+          "axStatusRoles": []
+        }
+      ],
+      "managerRecovered": null,
+      "completeStoreAndPreferencesExact": true,
+      "closed": true
+    }
+  ],
+  "cleanup": {
+    "ownedProfilesRemoved": true
+  },
+  "comparisonConclusion": "Missing status and completion only; no candidate observed. settings-held listIndependent is composite rows plus completion: rows exact, completion absent."
+}
