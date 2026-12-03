@@ -1,0 +1,130 @@
+{
+  "kind": "Independent exact CLI edit ownership holdouts",
+  "runtimeReleaseRequired": true,
+  "fixtureSource": ".product/evaluations/cli-remove-target-scope-v1/fixture.json",
+  "cases": [
+    {
+      "id": "literal-alias-minor",
+      "token": "/emergency:brief",
+      "ownerId": "literal-alias",
+      "route": "direct",
+      "ambiguous": false
+    },
+    {
+      "id": "literal-id-minor",
+      "token": "incident:archive",
+      "ownerId": "incident:archive",
+      "route": "direct",
+      "ambiguous": false
+    },
+    {
+      "id": "case-insensitive-new",
+      "token": "LiTeRaL-ID-OWNER",
+      "ownerId": "incident:archive",
+      "route": "direct-new",
+      "ambiguous": false
+    },
+    {
+      "id": "trailing-separator",
+      "token": "/incident:",
+      "ownerId": null,
+      "route": "direct",
+      "ambiguous": false
+    },
+    {
+      "id": "whole-ambiguous",
+      "token": "/emergency:brief",
+      "ownerId": null,
+      "route": "direct",
+      "ambiguous": true
+    },
+    {
+      "id": "no-input-exact",
+      "token": "/EMERGENCY:BRIEF",
+      "ownerId": "literal-alias",
+      "route": "no-input",
+      "ambiguous": false
+    },
+    {
+      "id": "no-input-qualified",
+      "token": "/incident:missing",
+      "ownerId": null,
+      "route": "no-input",
+      "ambiguous": false
+    },
+    {
+      "id": "no-input-ambiguous",
+      "token": "/emergency:brief",
+      "ownerId": null,
+      "route": "no-input",
+      "ambiguous": true
+    },
+    {
+      "id": "missing-first-use",
+      "token": "/owned-missing104",
+      "ownerId": null,
+      "route": "direct-first",
+      "ambiguous": false
+    },
+    {
+      "id": "no-input-first-seed",
+      "token": "/paper-reading",
+      "ownerId": "paper-reading",
+      "route": "no-input-first",
+      "ambiguous": false
+    },
+    {
+      "id": "valid-first-seed",
+      "token": "/PAPER-READING",
+      "ownerId": "paper-reading",
+      "route": "first-positive",
+      "ambiguous": false
+    },
+    {
+      "id": "editor-invalid",
+      "token": "/incident:missing",
+      "ownerId": null,
+      "route": "editor",
+      "ambiguous": false
+    },
+    {
+      "id": "editor-ambiguous",
+      "token": "/emergency:brief",
+      "ownerId": null,
+      "route": "editor",
+      "ambiguous": true
+    },
+    {
+      "id": "editor-literal-alias",
+      "token": "/emergency:brief",
+      "ownerId": "literal-alias",
+      "route": "editor",
+      "ambiguous": false
+    },
+    {
+      "id": "editor-literal-id-new",
+      "token": "incident:archive",
+      "ownerId": "incident:archive",
+      "route": "editor-new",
+      "ambiguous": false
+    },
+    {
+      "id": "stale-editor-cas",
+      "token": "/literal-alias-owner",
+      "ownerId": "literal-alias",
+      "route": "stale",
+      "ambiguous": false
+    }
+  ],
+  "limits": {
+    "overallMs": 90000,
+    "outerMs": 105000,
+    "processMs": 5000,
+    "heldProcessMs": 15000,
+    "editorWaitMs": 10000,
+    "streamBytes": 65536,
+    "rawBytes": 2097152
+  },
+  "firstUseSeedReference": "Separate explicit owned list library from same actual package; compare all non-time fields, validate only actual seed/library timestamps inside respective process windows; edit target library remains absent until its first edit command",
+  "scope": "Actual packaged CLI only upon exact later release. No native/real editor/browser/UI/input/clipboard, no user/default library."
+}
